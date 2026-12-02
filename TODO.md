@@ -129,7 +129,11 @@ before charging or adding ads.
 ## Support and ads
 
 - [ ] Donations: Pix, GitHub Sponsors or Apoia.se, with a link in the footer and on the "Sobre" (About) page
-- [ ] Supporter plan at R$ 5/month or R$ 50/year, without ads (Mercado Pago or Stripe, with Pix)
+- [ ] Paid tiers for more AI and no ads (draft in [docs/plans.md](docs/plans.md)): R$ 5 without ads, R$ 15–20 with a
+  larger AI budget and a choice of model; Mercado Pago or Stripe, with Pix
+- [ ] AI budget per account, metered on the server from the cost OpenRouter returns (docs/plans.md, "How to meter")
+- [ ] Count free AI per account and per address together, so extra accounts on one connection share the limit
+- [ ] Confirm in the YouTube Developer Policies the rules on ads next to YouTube content and on subscriptions
 - [ ] Ads only once there is search traffic: one block per catalog page, cookie notice, CSP adjusted only for that
 
 ## Pending steps in the trails

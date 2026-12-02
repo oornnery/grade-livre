@@ -63,6 +63,7 @@ interface para o Astro e coloca login e progresso numa API FastAPI.
 | [Decisões](docs/pt-BR/decisions.md) | stack, prioridade, anúncios, apoio |
 | [TODO](TODO.md) | o que ficou para depois |
 | [Pesquisa de mercado](docs/pt-BR/market-research.md) | concorrentes e viabilidade |
+| [Planos](docs/pt-BR/plans.md) | faixas pagas, orçamento de IA e limites (rascunho) |
 
 O documento de produto, com personas, requisitos e roadmap, está no
 [claude.ai](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb) (privado por enquanto).

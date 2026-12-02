@@ -63,6 +63,7 @@ the rest of the interface to Astro and puts login and progress in a FastAPI API.
 | [Decisions](docs/decisions.md) | stack, priority, ads, support |
 | [TODO](TODO.md) | what was left for later |
 | [Market research](docs/market-research.md) | competitors and viability |
+| [Plans](docs/plans.md) | paid tiers, AI budgets and limits (draft) |
 
 The product document, with personas, requirements and roadmap, is on
 [claude.ai](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb) (private for now).
