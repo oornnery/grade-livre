@@ -78,5 +78,6 @@ def create_app() -> FastAPI:
     app.add_middleware(Security)
     app.add_api_route("/healthz", healthz, methods=["GET"])
     app.add_api_route("/api/ask", ai.endpoint(DIST), methods=["POST"])
+    app.add_api_route("/api/cards", ai.cards_endpoint(DIST), methods=["POST"])
     app.mount("/", StaticFiles(directory=DIST, html=True, check_dir=False), name="site")
     return app

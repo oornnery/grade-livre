@@ -395,3 +395,64 @@ def endpoint(dist: Path):
         )
 
     return ask
+
+
+# The same text is AI_CARDS in site/index.html (tests/test_ai.py checks).
+CARDS = """Faça de 4 a 8 flashcards em português sobre a aula aberta, para revisão espaçada. Cada card tem uma \
+pergunta curta e objetiva (front) e uma resposta de até duas frases (back), sobre um conceito só. Baseie-se no que o \
+título da aula, o curso e as aulas vizinhas indicam e nas anotações do aluno; não invente o que o professor disse \
+(exemplos, nomes, números da aula). Se o título não diz o assunto e não há anotações, devolva a lista vazia. \
+Responda só com JSON, assim: {"cards": [{"front": "O que é uma variável?", "back": "Um nome que guarda um valor."}]}"""
+MAX_CARDS = 8
+
+
+def clean_cards(value) -> list[dict]:
+    """Only well-formed cards, trimmed: the model's JSON is data from outside."""
+    items = value.get("cards") if isinstance(value, dict) else value
+    out = []
+    for c in items if isinstance(items, list) else []:
+        if isinstance(c, dict) and isinstance(c.get("front"), str) and isinstance(c.get("back"), str):
+            front, back = c["front"].strip()[:300], c["back"].strip()[:600]
+            if front and back:
+                out.append({"front": front, "back": back})
+    return out[:MAX_CARDS]
+
+
+def cards_endpoint(dist: Path):
+    async def cards(request: Request):
+        key = os.environ.get("OPENROUTER_API_KEY", "")
+        if not key:
+            return JSONResponse({"error": "assistant not configured"}, status_code=503)
+        try:
+            body = await request.json()
+        except ValueError:
+            return JSONResponse({"error": "invalid body"}, status_code=400)
+        if not isinstance(body, dict) or not body.get("resource") or not body.get("lesson"):
+            return JSONResponse({"error": "no lesson"}, status_code=400)
+        if not allowed(request.client.host if request.client else "?"):
+            return JSONResponse({"error": "too many questions"}, status_code=429)
+        page = context(dist, {k: body.get(k) for k in ("resource", "lesson", "notes")})
+        payload = {
+            "model": MODEL,
+            "messages": [
+                {"role": "system", "content": SYSTEM},
+                {"role": "system", "content": "Contexto:\n" + page},
+                {"role": "user", "content": CARDS},
+            ],
+            "response_format": {"type": "json_object"},
+            "max_tokens": 1500,
+            "temperature": 0.3,
+        }
+        headers = {"Authorization": f"Bearer {key}", "X-Title": "Grade Livre"}
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(60, connect=10)) as client:
+                res = await client.post(API, json=payload, headers=headers)
+            content = res.json()["choices"][0]["message"]["content"] if res.status_code == 200 else None
+            found = clean_cards(json.loads(content)) if content else None
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+            found = None
+        if found is None:
+            return JSONResponse({"error": "the assistant did not answer"}, status_code=502)
+        return JSONResponse({"cards": found}, headers={"Cache-Control": "no-store"})
+
+    return cards
