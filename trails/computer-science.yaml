@@ -68,6 +68,10 @@ steps:
 - resource: usp-ach2044-sistemas-operacionais-2021
   module: Sistemas
   required: true
+- resource: deadlock-empire
+  module: Sistemas
+  required: false
+  comment: 'Concorrência na prática: provoque deadlocks num jogo. Em inglês.'
 - resource: unesp-redes-de-computadores-2021-fabricio-breve
   module: Sistemas
   required: true
@@ -79,6 +83,10 @@ steps:
   comment: Programação paralela, em inglês.
 - resource: linguagens-formais-e-automatos
   module: Teoria
+- resource: jflap
+  module: Teoria
+  required: false
+  comment: 'Prática: teste autômatos e máquinas de Turing no simulador.'
 - resource: teoria-da-computacao
   module: Teoria
 - resource: judson-santiago-compiladores

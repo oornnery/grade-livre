@@ -1,0 +1,15 @@
+id: pwn-college
+name: pwn.college
+type: laboratório
+institution: Arizona State University
+area: Computação
+topic: Segurança
+subject: Segurança
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://pwn.college/
+verified: true
+note: Desafios de segurança em ordem, do terminal Linux à exploração de binários, com um ambiente pronto no navegador.
+curation_note: Site abriu; plataforma gratuita da Arizona State University. Conferido em 2026-12-02.
+added: '2026-12-02'

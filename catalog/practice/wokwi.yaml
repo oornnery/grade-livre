@@ -1,0 +1,17 @@
+id: wokwi
+name: Wokwi
+type: simulador
+institution: Wokwi
+area: Engenharia
+topic: Embarcados
+subject: Sistemas embarcados
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://wokwi.com/
+verified: true
+note: Simulador de Arduino, ESP32 e outras placas no navegador, com sensores, displays e Wi-Fi virtual. Projetos públicos
+  são gratuitos.
+curation_note: 'Página de preços: plano Community a €0 para projetos públicos; Hobby e superiores são pagos. Conferido em
+  2026-12-02.'
+added: '2026-12-02'

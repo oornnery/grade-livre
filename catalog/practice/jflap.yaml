@@ -1,0 +1,16 @@
+id: jflap
+name: JFLAP
+type: simulador
+institution: Duke University
+area: Computação
+topic: Teoria da computação
+subject: Teoria da computação
+level: graduação
+language: inglês
+cost: gratuito
+url: https://www.jflap.org/
+verified: true
+note: Programa para desenhar e testar autômatos, gramáticas e máquinas de Turing passo a passo, com as palavras que você digita.
+curation_note: Site da Duke (Susan Rodger) abriu; o .jar da versão 7.1 é gratuito, precisa de Java 8 ou mais novo. Conferido
+  em 2026-12-02.
+added: '2026-12-02'

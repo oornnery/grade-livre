@@ -1,0 +1,15 @@
+id: tinkercad-circuits
+name: Tinkercad Circuits
+type: simulador
+institution: Autodesk
+area: Engenharia
+topic: Embarcados
+subject: Sistemas embarcados
+level: básico
+language: vários idiomas
+cost: gratuito
+url: https://www.tinkercad.com/circuits
+verified: true
+note: Monte circuitos com Arduino numa protoboard virtual, programe em blocos ou em código e rode a simulação.
+curation_note: Página abriu; o Tinkercad é gratuito com conta Autodesk e tem interface em português. Conferido em 2026-12-02.
+added: '2026-12-02'

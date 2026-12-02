@@ -1,0 +1,15 @@
+id: plc-fiddle
+name: PLC Fiddle
+type: simulador
+institution: Projeto independente
+area: Engenharia
+topic: Controle e automação
+subject: Controle e automação
+level: básico
+language: inglês
+cost: gratuito
+url: https://www.plcfiddle.com/
+verified: true
+note: Escreva lógica ladder de CLP no navegador e teste com botões, temporizadores e contadores.
+curation_note: Playground abriu sem conta, com exemplo de partida de motor. Conferido em 2026-12-02.
+added: '2026-12-02'

@@ -27,6 +27,10 @@ steps:
 - resource: genetica-e-biologia-molecular-bbg-501-licenciatura-em-cienci
   module: Bioquímica e genética
   required: true
+- resource: learn-genetics-virtual-labs
+  module: Bioquímica e genética
+  required: false
+  comment: 'Prática: PCR, gel e extração de DNA em laboratório virtual. Em inglês.'
 - resource: yale-eeb-122-principles-of-evolution-ecology-and-behavior
   module: Evolução e ecologia
   required: true
@@ -37,6 +41,10 @@ steps:
 - resource: ecologia-licenciatura-em-ciencias-biologicas-univesp-13-bime
   module: Evolução e ecologia
   required: true
+- resource: virtual-biology-lab
+  module: Evolução e ecologia
+  required: false
+  comment: 'Prática: experimentos de ecologia e evolução no simulador. Em inglês.'
 - resource: zoologia-dos-invertebrados-licenciatura-em-ciencias-biologic
   module: Zoologia
   required: true

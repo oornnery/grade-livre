@@ -1,0 +1,15 @@
+id: stellarium
+name: Stellarium
+type: simulador
+institution: Projeto Stellarium
+area: Física
+topic: Astronomia
+level: básico
+language: português
+cost: gratuito
+url: https://stellarium.org/pt/
+verified: true
+note: 'Planetário no computador e no navegador: mostra o céu de qualquer lugar e data, com planetas, constelações e telescópios.'
+curation_note: Site em português abriu; programa de código aberto e gratuito. Stellarium Web roda no navegador; o app Stellarium
+  Mobile Plus é pago. Conferido em 2026-12-02.
+added: '2026-12-02'

@@ -19,6 +19,10 @@ steps:
   module: Terminal
   required: false
   comment: 'Prática: aventura de texto que ensina o terminal.'
+- resource: terminus
+  module: Terminal
+  required: false
+  comment: Outro jogo de terminal, para quem está começando.
 - resource: boson-curso-de-linux-basico-lpic-1
   module: Terminal
   required: true
@@ -47,6 +51,10 @@ steps:
 - resource: aws-skill-builder
   module: Contêineres e nuvem
   required: false
+- resource: aws-cloud-quest
+  module: Contêineres e nuvem
+  required: false
+  comment: Prática de nuvem em forma de jogo; parte é paga.
 - resource: danielfm-prometheus-for-developers
   module: Contêineres e nuvem
   required: false

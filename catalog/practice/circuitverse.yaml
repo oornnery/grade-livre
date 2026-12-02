@@ -1,0 +1,16 @@
+id: circuitverse
+name: CircuitVerse
+type: simulador
+institution: CircuitVerse
+area: Computação
+topic: Arquitetura e sistemas
+subject: Arquitetura de computadores
+level: básico
+language: vários idiomas
+cost: gratuito
+url: https://circuitverse.org/
+verified: true
+note: 'Simulador de circuitos digitais no navegador: portas lógicas, flip-flops, diagramas de tempo e projetos prontos de
+  outras pessoas.'
+curation_note: Página abriu; o site diz que é gratuito e de código aberto. Precisa de conta para salvar. Conferido em 2026-12-02.
+added: '2026-12-02'

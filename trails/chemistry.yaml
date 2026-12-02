@@ -38,6 +38,10 @@ steps:
 - resource: universidade-da-quimica-canal
   module: Química orgânica
   required: false
+- resource: chemtube3d
+  module: Química orgânica
+  required: false
+  comment: Mecanismos de reação em 3D. Em inglês.
 - resource: fisico-quimica-i-qfq-001-licenciatura-em-quimica-univesp-11
   module: Físico-química
   required: true
@@ -61,6 +65,10 @@ steps:
   module: Laboratório
   required: false
   comment: Segurança no laboratório e descarte de resíduos.
+- resource: chemcollective-virtual-lab
+  module: Laboratório
+  required: false
+  comment: Laboratório virtual para treinar os cálculos antes da bancada. Em inglês.
 - resource: historia-e-filosofia-da-quimica-licenciatura-em-quimica-univ
   module: História da química
   required: false

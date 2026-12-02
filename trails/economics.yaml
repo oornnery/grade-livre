@@ -14,6 +14,10 @@ steps:
   module: Microeconomia
   required: false
   comment: Aprofundamento em inglês.
+- resource: evolution-of-trust
+  module: Microeconomia
+  required: false
+  comment: Teoria dos jogos jogando; tem tradução para o português.
 - resource: khan-academy-brasil-macroeconomia
   module: Macroeconomia
   required: true

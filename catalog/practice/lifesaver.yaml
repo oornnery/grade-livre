@@ -1,0 +1,14 @@
+id: lifesaver
+name: Lifesaver
+type: simulador
+institution: Resuscitation Council UK
+area: Saúde
+level: básico
+language: inglês
+cost: gratuito
+url: https://life-saver.org.uk/
+verified: true
+note: Filme interativo em que você decide o que fazer diante de uma parada cardíaca e aprende os passos da reanimação.
+curation_note: Site do Resuscitation Council UK abriu; gratuito. A versão para empresas (e-Lifesaver) é à parte. Conferido
+  em 2026-12-02.
+added: '2026-12-02'

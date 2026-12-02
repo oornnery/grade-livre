@@ -9,6 +9,10 @@ steps:
 - resource: uff-humani-anatome
   module: Anatomia e histologia
   required: false
+- resource: zygote-body
+  module: Anatomia e histologia
+  required: false
+  comment: Anatomia em 3D no navegador; a versão Lite é gratuita.
 - resource: tatiana-luft-aulas-de-histologia-canal
   module: Anatomia e histologia
 - resource: khan-academy-brasil-biologia

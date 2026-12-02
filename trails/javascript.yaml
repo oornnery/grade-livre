@@ -16,6 +16,10 @@ steps:
 - resource: asabeneh-30-days-of-javascript
   module: Fundamentos
   required: false
+- resource: untrusted
+  module: Fundamentos
+  required: false
+  comment: Jogo em que você muda o código para passar de fase. Em inglês.
 - resource: leonardomso-33-js-concepts
   module: Conceitos
   comment: Escopo, closures, this, protótipos e o event loop.
@@ -27,6 +31,10 @@ steps:
   required: false
 - resource: ydkjs-async-pt
   module: Conceitos
+- resource: bitburner
+  module: Conceitos
+  required: false
+  comment: Scripts assíncronos num jogo de hacker. Em inglês.
 - resource: cfbcursos-curso-de-node
   module: Node
 - resource: node-js-express

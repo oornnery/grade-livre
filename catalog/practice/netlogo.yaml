@@ -1,0 +1,15 @@
+id: netlogo
+name: NetLogo
+type: simulador
+institution: Northwestern University
+area: Multidisciplinar
+level: graduação
+language: inglês
+cost: gratuito
+url: https://www.netlogo.org/
+verified: true
+note: Ambiente de simulação com agentes, com centenas de modelos prontos de biologia, física, economia e ciências sociais.
+  Roda no navegador ou no computador.
+curation_note: Site abriu (ccl.northwestern.edu/netlogo redireciona para netlogo.org); gratuito e de código aberto, da Northwestern
+  University. Conferido em 2026-12-02.
+added: '2026-12-02'

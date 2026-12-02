@@ -1,0 +1,15 @@
+id: beergame
+name: Beergame
+type: simulador
+institution: beergame.org
+area: Administração
+topic: Logística
+level: graduação
+language: inglês
+cost: gratuito
+url: https://beergame.org/
+verified: true
+note: Simulação de uma cadeia de suprimentos de cerveja em quatro elos, jogada pela turma, que mostra o efeito chicote.
+curation_note: Site abriu; a página de download diz que o software é gratuito sob licença Creative Commons. Feito para o professor
+  conduzir a turma. Conferido em 2026-12-02.
+added: '2026-12-02'

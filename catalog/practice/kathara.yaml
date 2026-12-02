@@ -1,0 +1,16 @@
+id: kathara
+name: Kathará
+type: laboratório
+institution: Projeto independente
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://www.kathara.org/
+verified: true
+note: 'Emulador de redes com contêineres: cada roteador é um Linux e o laboratório é uma pasta de arquivos. Traz cenários
+  prontos de roteamento e serviços.'
+curation_note: Site abriu; código aberto em Python; roda sobre Docker. Conferido em 2026-12-02.
+added: '2026-12-02'

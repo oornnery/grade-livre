@@ -20,6 +20,10 @@ steps:
   module: HTML e CSS
   required: false
   comment: 'Prática: aprenda CSS grid jogando.'
+- resource: css-diner
+  module: HTML e CSS
+  required: false
+  comment: 'Prática: seletores CSS em forma de jogo.'
 - resource: w3c-wai-developing
   module: HTML e CSS
   comment: Em inglês.
@@ -30,6 +34,10 @@ steps:
 - resource: curso-em-video-javascript
   module: JavaScript
   required: true
+- resource: elevator-saga
+  module: JavaScript
+  required: false
+  comment: 'Prática: programe elevadores em JavaScript. Em inglês.'
 - resource: cfbcursos-curso-de-node
   module: JavaScript
   required: false

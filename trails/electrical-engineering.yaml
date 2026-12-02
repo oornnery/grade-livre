@@ -29,6 +29,10 @@ steps:
   module: Circuitos elétricos
   required: false
   comment: 'Prática: monte circuitos no simulador.'
+- resource: falstad-circuit-simulator
+  module: Circuitos elétricos
+  required: false
+  comment: Circuitos com corrente e tensão animadas.
 - resource: ufmg-elt085-circuitos-eletronicos-analogicos
   module: Eletrônica
   required: true
@@ -43,6 +47,10 @@ steps:
   module: Eletrônica
   required: true
   comment: Eletrônica digital.
+- resource: circuitverse
+  module: Eletrônica
+  required: false
+  comment: 'Prática: monte os circuitos digitais no simulador.'
 - resource: curso-de-sinais-e-sistemas-ufpa
   module: Sinais e controle
   required: true

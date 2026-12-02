@@ -21,6 +21,10 @@ steps:
 - resource: univesp-estatistica-e-probabilidade
   module: Probabilidade
   required: true
+- resource: seeing-theory
+  module: Probabilidade
+  required: false
+  comment: Probabilidade com animações. Em inglês.
 - resource: probabilidade-e-estatistica-ufrgs
   module: Probabilidade
   required: false

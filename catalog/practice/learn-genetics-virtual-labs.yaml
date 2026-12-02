@@ -1,0 +1,15 @@
+id: learn-genetics-virtual-labs
+name: 'Learn.Genetics: laboratórios virtuais'
+type: laboratório
+institution: Universidade de Utah
+area: Biologia
+topic: Genética e biologia molecular
+subject: Genética
+level: básico
+language: inglês
+cost: gratuito
+url: https://learn.genetics.utah.edu/content/labs/
+verified: true
+note: 'Laboratórios virtuais de genética: extração de DNA, eletroforese em gel, PCR, citometria de fluxo e microarranjo.'
+curation_note: Página de laboratórios da Universidade de Utah abriu; gratuito, sem conta. Conferido em 2026-12-02.
+added: '2026-12-02'

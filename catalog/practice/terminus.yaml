@@ -1,0 +1,15 @@
+id: terminus
+name: Terminus
+type: jogo
+institution: MIT
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+cost: gratuito
+url: https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html
+verified: true
+note: Aventura de texto em que você anda pelos lugares com cd e ls e resolve problemas com comandos do terminal.
+curation_note: Jogo hospedado no MIT, feito por Shawn Conrad e Michele Pratusevich; abriu no navegador, gratuito. Conferido
+  em 2026-12-02.
+added: '2026-12-02'

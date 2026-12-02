@@ -1,0 +1,16 @@
+id: falstad-circuit-simulator
+name: Falstad Circuit Simulator
+type: simulador
+institution: Paul Falstad
+area: Engenharia
+topic: Engenharia elétrica
+subject: Eletrônica
+level: básico
+language: vários idiomas
+cost: gratuito
+url: https://www.falstad.com/circuit/
+verified: true
+note: Monte circuitos no navegador e veja a corrente se mover e as tensões mudarem enquanto mexe nos componentes. Tem dezenas
+  de exemplos prontos.
+curation_note: Página abriu; gratuito, sem conta. De Paul Falstad. Conferido em 2026-12-02.
+added: '2026-12-02'

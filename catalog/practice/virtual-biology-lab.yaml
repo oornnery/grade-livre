@@ -1,0 +1,16 @@
+id: virtual-biology-lab
+name: Virtual Biology Lab
+type: simulador
+institution: East Tennessee State University
+area: Biologia
+topic: Ecologia e diversidade
+subject: Ecologia
+level: básico
+language: inglês
+cost: gratuito
+url: https://virtualbiologylab.org/
+verified: true
+note: Modelos de ecologia e evolução em que você muda as condições do ambiente e mede o que acontece com as populações.
+curation_note: Site abriu; diz ser um recurso gratuito. Feito por Thomas C. Jones (East Tennessee State University). Conferido
+  em 2026-12-02.
+added: '2026-12-02'

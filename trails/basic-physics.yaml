@@ -15,6 +15,10 @@ steps:
   module: Mecânica
   required: false
   comment: 'Prática: simulações interativas de cada tema.'
+- resource: ophysics
+  module: Mecânica
+  required: false
+  comment: Mais simulações, separadas por tema. Em inglês.
 - resource: usp-fisica-ii-escola-politecnica
   module: Fluidos, ondas e calor
   required: true
@@ -28,6 +32,10 @@ steps:
   module: Eletromagnetismo
   required: false
   comment: Eletromagnetismo com Walter Lewin.
+- resource: falstad-circuit-simulator
+  module: Eletromagnetismo
+  required: false
+  comment: 'Prática: monte circuitos e veja a corrente se mover.'
 - resource: unicamp-mecanica-quantica-i-2020
   module: Física moderna
   required: true

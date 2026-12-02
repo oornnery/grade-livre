@@ -1,0 +1,17 @@
+id: aws-cloud-quest
+name: AWS Cloud Quest
+type: jogo
+institution: Amazon Web Services
+area: Computação
+topic: Nuvem e DevOps
+subject: DevOps
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://aws.amazon.com/training/digital/aws-cloud-quest/
+verified: true
+note: Jogo de papéis em 3D em que você resolve problemas de clientes montando soluções de verdade na AWS. A conta gratuita
+  do Skill Builder dá acesso limitado; o resto é por assinatura.
+curation_note: Página oficial (redireciona para Immersive learning) diz que contas gratuitas têm acesso limitado. Conferido
+  em 2026-12-02.
+added: '2026-12-02'
