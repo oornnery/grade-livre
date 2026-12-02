@@ -1,0 +1,16 @@
+id: corey-schafer-fastapi
+name: FastAPI Tutorials
+type: curso/playlist
+institution: Corey Schafer
+professors:
+- Corey Schafer
+area: Computação
+topic: Desenvolvimento web
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI
+youtube_playlist: PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI
+verified: true
+curation_note: APIs web com FastAPI, em 19 aulas.

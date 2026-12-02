@@ -1,0 +1,11 @@
+id: curso-de-avr-perifericos
+name: Curso de AVR Periféricos
+type: curso/playlist
+area: Engenharia
+subject: Sistemas embarcados
+url: https://www.youtube.com/playlist?list=PLMdNWywlSE5TtOxRm6frvH_om1NOyj33H
+youtube_playlist: PLMdNWywlSE5TtOxRm6frvH_om1NOyj33H
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
+  ainda não conferidos pela API.
+institution: Professor Rodrigo Rech

@@ -1,0 +1,12 @@
+id: ooclaar-overthewire-bandit
+name: OverTheWire Bandit, resolvido em vídeo
+type: curso/playlist
+institution: ooclaar
+area: Computação
+topic: Segurança
+subject: Linux
+level: básico
+url: https://www.youtube.com/playlist?list=PLqbGyXSFc23l_XtYqGY7fZ73Ppxn5c-I6
+youtube_playlist: PLqbGyXSFc23l_XtYqGY7fZ73Ppxn5c-I6
+verified: true
+note: Resolução comentada dos níveis do Bandit, para quem travar no jogo.

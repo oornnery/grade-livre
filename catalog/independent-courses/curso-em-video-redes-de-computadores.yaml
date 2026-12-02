@@ -1,0 +1,13 @@
+id: curso-em-video-redes-de-computadores
+name: Curso Redes de Computadores
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Redes
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dkd4lr9G0Up-W-YaHYdTDuP
+youtube_playlist: PLHz_AreHm4dkd4lr9G0Up-W-YaHYdTDuP
+verified: true
+note: Introdução a redes em 26 aulas.

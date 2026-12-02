@@ -1,0 +1,13 @@
+id: curso-em-video-html5-e-css3-modulo-1
+name: Curso de HTML5 e CSS3 – Módulo 1 de 5
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Desenvolvimento web
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n
+youtube_playlist: PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n
+verified: true
+note: Primeiro dos cinco módulos do curso de HTML e CSS, em 41 aulas.

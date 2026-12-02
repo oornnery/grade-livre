@@ -1,0 +1,15 @@
+id: hardware-redes-brasil-seguranca
+name: Curso de Segurança com Prática
+type: curso/playlist
+institution: Hardware Redes Brasil
+area: Computação
+topic: Segurança
+subject: Segurança
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLAp37wMSBouB70jGTeT0JjW_LNC_JBHCo
+youtube_playlist: PLAp37wMSBouB70jGTeT0JjW_LNC_JBHCo
+verified: false
+note: Segurança de redes na prática, em português.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:581. Link não aberto na conferência:
+  verificar.'
+added: '2026-12-02'

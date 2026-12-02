@@ -1,0 +1,13 @@
+id: filipe-morelli-curso-de-lua
+name: Curso de Lua
+type: curso/playlist
+institution: Filipe Morelli Developer
+professors:
+- Filipe Morelli
+area: Computação
+topic: Programação
+level: básico
+url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbCpwS13xVCenO199NoaRTPC
+youtube_playlist: PLWhiA_CuQkbCpwS13xVCenO199NoaRTPC
+verified: true
+note: A linguagem Lua do zero, em 29 aulas.

@@ -1,0 +1,12 @@
+id: curso-de-introducao-ao-vagrant
+name: Curso de Introdução ao Vagrant
+type: curso/playlist
+area: Computação
+topic: Linux, ferramentas e DevOps
+subject: DevOps
+url: https://www.youtube.com/playlist?list=PLmSWX0ePcw4j6xaMvvTuYI0BgKadati5L
+youtube_playlist: PLmSWX0ePcw4j6xaMvvTuYI0BgKadati5L
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (DevOps). Canal e número de aulas ainda
+  não conferidos pela API.
+institution: Videos de Ti

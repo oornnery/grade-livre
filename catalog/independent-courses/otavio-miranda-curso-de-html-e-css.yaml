@@ -1,0 +1,13 @@
+id: otavio-miranda-curso-de-html-e-css
+name: Curso de HTML e CSS
+type: curso/playlist
+institution: Otávio Miranda
+professors:
+- Otávio Miranda
+area: Computação
+topic: Desenvolvimento web
+level: básico
+url: https://www.youtube.com/playlist?list=PLbIBj8vQhvm00J3f3rD33tRuNLem8EgEA
+youtube_playlist: PLbIBj8vQhvm00J3f3rD33tRuNLem8EgEA
+verified: true
+note: HTML e CSS construindo uma landing page do início ao fim, em 45 aulas.

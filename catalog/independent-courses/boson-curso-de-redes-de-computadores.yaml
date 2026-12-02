@@ -1,0 +1,13 @@
+id: boson-curso-de-redes-de-computadores
+name: Curso de Redes de Computadores
+type: curso/playlist
+institution: Bóson Treinamentos
+professors:
+- Fábio dos Reis
+area: Computação
+topic: Redes
+level: básico
+url: https://www.youtube.com/playlist?list=PLucm8g_ezqNpGh95n-OdEk06ity7YYfvU
+youtube_playlist: PLucm8g_ezqNpGh95n-OdEk06ity7YYfvU
+verified: true
+note: Curso de redes em 74 aulas, de modelos de camadas a endereçamento e protocolos.

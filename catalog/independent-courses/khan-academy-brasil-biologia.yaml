@@ -1,0 +1,12 @@
+id: khan-academy-brasil-biologia
+name: Biologia
+type: curso/playlist
+institution: Khan Academy Brasil
+professors:
+- Salman Khan
+area: Biologia
+level: básico
+url: https://www.youtube.com/playlist?list=PLE4D8FA03F661A5D0
+youtube_playlist: PLE4D8FA03F661A5D0
+verified: true
+note: Biologia celular, genética, evolução e fisiologia em 462 vídeos dublados.

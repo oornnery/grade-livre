@@ -1,0 +1,12 @@
+id: khan-academy-brasil-quimica
+name: Química
+type: curso/playlist
+institution: Khan Academy Brasil
+professors:
+- Salman Khan
+area: Química
+level: básico
+url: https://www.youtube.com/playlist?list=PLC467E9BB39C51770
+youtube_playlist: PLC467E9BB39C51770
+verified: true
+note: Química geral e orgânica em 817 vídeos dublados.

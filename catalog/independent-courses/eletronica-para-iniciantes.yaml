@@ -1,0 +1,11 @@
+id: eletronica-para-iniciantes
+name: Eletrônica para Iniciantes
+type: curso/playlist
+area: Engenharia
+subject: Eletrônica
+url: https://www.youtube.com/playlist?list=PLZ8dBTV2_5HQpKzBt3nJex3Mbk7hmhFHl
+youtube_playlist: PLZ8dBTV2_5HQpKzBt3nJex3Mbk7hmhFHl
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
+  ainda não conferidos pela API.
+institution: WR Kits

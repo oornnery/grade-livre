@@ -1,0 +1,15 @@
+id: otavio-miranda-python-poo
+name: Python Orientado a Objetos
+type: curso/playlist
+institution: Otávio Miranda
+area: Computação
+topic: Python
+subject: Python
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLbIBj8vQhvm34qAAEEH_PdL2tMG9rz-P7
+youtube_playlist: PLbIBj8vQhvm34qAAEEH_PdL2tMG9rz-P7
+verified: false
+note: Classes, herança e métodos especiais em Python, em português.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:445. Link não aberto na conferência:
+  verificar.'
+added: '2026-12-02'

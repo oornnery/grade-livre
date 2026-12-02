@@ -1,0 +1,13 @@
+id: curso-em-video-python-mundo-2
+name: 'Curso de Python 3 – Mundo 2: Estruturas de Controle'
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Python
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dk_nZHmxxf_J0WRAqy5Czye
+youtube_playlist: PLHz_AreHm4dk_nZHmxxf_J0WRAqy5Czye
+verified: true
+note: Condições e repetições em Python, em 42 aulas.

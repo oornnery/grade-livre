@@ -1,0 +1,11 @@
+id: curso-de-freertos
+name: Curso de FreeRTOS
+type: curso/playlist
+area: Engenharia
+subject: Sistemas embarcados
+url: https://www.youtube.com/playlist?list=PLU15eSNTfwrnlzgvMmb1NK7l0qNo8UMKr
+youtube_playlist: PLU15eSNTfwrnlzgvMmb1NK7l0qNo8UMKr
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
+  ainda não conferidos pela API.
+institution: Meetanços

@@ -1,0 +1,11 @@
+id: cfbcursos-curso-de-node
+name: Curso de Node
+type: curso/playlist
+institution: CFBCursos
+area: Computação
+topic: Desenvolvimento web
+level: básico
+url: https://www.youtube.com/playlist?list=PLx4x_zx8csUjFC41ev2qX5dnr-0ThpoXE
+youtube_playlist: PLx4x_zx8csUjFC41ev2qX5dnr-0ThpoXE
+verified: true
+note: Node.js do zero, em 21 aulas.

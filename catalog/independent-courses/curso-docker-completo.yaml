@@ -1,0 +1,12 @@
+id: curso-docker-completo
+name: Curso Docker Completo
+type: curso/playlist
+area: Computação
+topic: Linux, ferramentas e DevOps
+subject: DevOps
+url: https://www.youtube.com/playlist?list=PLg7nVxv7fa6dxsV1ftKI8FAm4YD6iZuI4
+youtube_playlist: PLg7nVxv7fa6dxsV1ftKI8FAm4YD6iZuI4
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (DevOps). Canal e número de aulas ainda
+  não conferidos pela API.
+institution: Robert Silva

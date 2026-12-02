@@ -1,0 +1,16 @@
+id: learn-linux-tv-ansible
+name: Getting Started with Ansible
+type: curso/playlist
+institution: Learn Linux TV
+area: Computação
+topic: DevOps
+subject: DevOps
+level: intermediário
+language: inglês
+url: https://www.youtube.com/playlist?list=PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70
+youtube_playlist: PLT98CRl2KxKEUHie1m24-wkyHpEsa4Y70
+verified: false
+note: Automação de servidores com Ansible.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-en.md:727. Link não aberto na conferência:
+  verificar.'
+added: '2026-12-02'

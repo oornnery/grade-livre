@@ -1,0 +1,13 @@
+id: khan-academy-brasil-algebra-linear
+name: Álgebra Linear
+type: curso/playlist
+institution: Khan Academy Brasil
+professors:
+- Salman Khan
+area: Matemática
+topic: Álgebra linear
+level: graduação
+url: https://www.youtube.com/playlist?list=PLTtZUJqLYbCmGfl498ASK1x7OmomkEB4x
+youtube_playlist: PLTtZUJqLYbCmGfl498ASK1x7OmomkEB4x
+verified: true
+note: Vetores, matrizes e transformações lineares em 130 vídeos dublados.

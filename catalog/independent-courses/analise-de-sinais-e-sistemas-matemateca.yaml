@@ -1,0 +1,16 @@
+id: analise-de-sinais-e-sistemas-matemateca
+name: Análise de Sinais e Sistemas (Matemateca)
+type: curso
+institution: Canal Matemateca
+professors:
+- Star Velasques
+area: Engenharia
+topic: Telecomunicações
+subject: Telecomunicações
+level: intermediário
+language: português
+url: https://www.youtube.com/playlist?list=PLmtT_GZAQdt_oVvV1r6Q8uEQIH3qw_SEv
+youtube_playlist: PLmtT_GZAQdt_oVvV1r6Q8uEQIH3qw_SEv
+verified: true
+note: Playlist de 25 vídeos com teoria e exercícios resolvidos (sinais, sistemas LIT, soma de convolução) com exemplos em
+  MATLAB; ID visto via agregador videohighlight.

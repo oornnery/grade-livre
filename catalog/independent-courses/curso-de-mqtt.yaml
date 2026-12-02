@@ -1,0 +1,9 @@
+id: curso-de-mqtt
+name: Curso de MQTT
+type: vídeo
+area: Engenharia
+subject: Sistemas embarcados
+url: https://www.youtube.com/watch?v=WqHIFSYMHy0
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
+  ainda não conferidos pela API. Link abriu na conferência automática de 2026-12-02.

@@ -1,0 +1,13 @@
+id: minicurso-de-roteamento-ospf-e-bgp-com-emulador-core
+name: Minicurso de Roteamento (OSPF e BGP com emulador CORE)
+type: curso
+institution: RNP — PoP-BA (WTR 2019)
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: português
+url: https://wtr.pop-ba.rnp.br/2019/files/cursos/roteamento_bella/curso_bella_roteamento_dia_1_pt1.pdf
+verified: true
+note: Slides de minicurso de dois dias com OSPF para roteamento interno e BGP para roteamento externo, com práticas no emulador
+  CORE.

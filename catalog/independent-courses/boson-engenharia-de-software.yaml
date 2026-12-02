@@ -1,0 +1,13 @@
+id: boson-engenharia-de-software
+name: Engenharia de Software
+type: curso/playlist
+institution: Bóson Treinamentos
+professors:
+- Fábio dos Reis
+area: Computação
+topic: Engenharia de software
+level: graduação
+url: https://www.youtube.com/playlist?list=PLucm8g_ezqNqEHHm_4Q3z7T-IsKVuWh8C
+youtube_playlist: PLucm8g_ezqNqEHHm_4Q3z7T-IsKVuWh8C
+verified: true
+note: Fundamentos de engenharia de software em 20 aulas.

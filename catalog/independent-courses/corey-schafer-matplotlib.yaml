@@ -1,0 +1,16 @@
+id: corey-schafer-matplotlib
+name: Matplotlib Tutorials
+type: curso/playlist
+institution: Corey Schafer
+professors:
+- Corey Schafer
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL-osiE80TeTvipOqomVEeZ1HRrcEvtZB_
+youtube_playlist: PL-osiE80TeTvipOqomVEeZ1HRrcEvtZB_
+verified: true
+note: Gráficos em Python com Matplotlib, em 10 aulas.

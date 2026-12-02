@@ -1,0 +1,12 @@
+id: khan-academy-brasil-fisica
+name: Física
+type: curso/playlist
+institution: Khan Academy Brasil
+professors:
+- Salman Khan
+area: Física
+level: básico
+url: https://www.youtube.com/playlist?list=PL116EFF51756A17AD
+youtube_playlist: PL116EFF51756A17AD
+verified: true
+note: Mecânica, energia, ondas e eletricidade em 496 vídeos dublados.

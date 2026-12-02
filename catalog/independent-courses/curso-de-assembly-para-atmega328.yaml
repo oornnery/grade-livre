@@ -1,0 +1,11 @@
+id: curso-de-assembly-para-atmega328
+name: Curso de Assembly para ATMega328
+type: curso/playlist
+area: Engenharia
+subject: Sistemas embarcados
+url: https://www.youtube.com/playlist?list=PLw-GnG0Kv5F7UM9y-FUmw7sI5sjdbaSpe
+youtube_playlist: PLw-GnG0Kv5F7UM9y-FUmw7sI5sjdbaSpe
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
+  ainda não conferidos pela API.
+institution: Adalbery Castro

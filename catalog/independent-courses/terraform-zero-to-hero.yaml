@@ -1,0 +1,16 @@
+id: terraform-zero-to-hero
+name: Terraform Zero to Hero
+type: curso/playlist
+institution: Abhishek Veeramalla
+area: Computação
+topic: DevOps
+subject: DevOps
+level: intermediário
+language: inglês
+url: https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf
+youtube_playlist: PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf
+verified: false
+note: Infraestrutura como código com Terraform.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-en.md:1898. Link não aberto na conferência:
+  verificar.'
+added: '2026-12-02'

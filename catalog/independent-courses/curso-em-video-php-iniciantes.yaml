@@ -1,0 +1,16 @@
+id: curso-em-video-php-iniciantes
+name: Curso de PHP para Iniciantes
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: PHP
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dm4beCCCmW4xwpmLf6EHY9k
+youtube_playlist: PLHz_AreHm4dm4beCCCmW4xwpmLf6EHY9k
+verified: false
+note: PHP do zero.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:379. Link não aberto na conferência:
+  verificar.'
+added: '2026-12-02'

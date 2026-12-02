@@ -1,0 +1,13 @@
+id: boas-praticas-operacionais-para-sistemas-autonomos-bcop-modu
+name: Boas Práticas Operacionais para Sistemas Autônomos (BCOP) — módulo BGP
+type: curso
+institution: NIC.br / CEPTRO.br
+area: Computação
+topic: Redes
+subject: Redes
+level: avançado
+language: português
+url: https://moodle.saladeaula.nic.br/pluginfile.php/3423/mod_resource/content/15/9%20BGP_v1%20%285%29.pdf
+verified: true
+note: Material público do curso BCOP para provedores (BGP, boas práticas de roteamento, IX, RPKI/MANRS, laboratório em EVE-NG
+  com Mikrotik e Linux); demais módulos no mesmo Moodle.

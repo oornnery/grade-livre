@@ -1,0 +1,14 @@
+id: curso-basico-de-frances-prof-jerome
+name: Curso básico de Francês (Prof. Jérôme)
+type: curso/playlist
+professors:
+- Jérôme
+area: Humanidades
+topic: Francês
+level: básico
+url: https://www.youtube.com/playlist?list=PLV7hJhAcE3WKUsXsGYXU6ddisuSkdEvoN
+youtube_playlist: PLV7hJhAcE3WKUsXsGYXU6ddisuSkdEvoN
+verified: true
+curation_note: Autoria ainda não identificada.
+institution: Fala Francês com Jérôme
+note: Curso básico de francês com professor nativo de Paris.

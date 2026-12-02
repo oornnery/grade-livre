@@ -1,0 +1,14 @@
+id: econometria-um-curso-completo
+name: 'Econometria: Um Curso Completo'
+type: curso/playlist
+professors:
+- Guilherme Augusto Pianezzer
+area: Economia
+topic: Econometria
+level: graduação
+url: https://www.youtube.com/playlist?list=PLlHOl7iGhJA9fFaElfcduRjqw2FKEBKUD
+youtube_playlist: PLlHOl7iGhJA9fFaElfcduRjqw2FKEBKUD
+verified: true
+curation_note: Autoria ainda não identificada.
+institution: Prof. Dr. Gui Pianezzer
+note: Curso baseado no livro Técnicas de Regressão do próprio professor (ao menos 17 aulas, de regressão simples à múltipla).

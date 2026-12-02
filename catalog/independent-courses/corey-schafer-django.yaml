@@ -1,0 +1,16 @@
+id: corey-schafer-django
+name: Django Tutorials
+type: curso/playlist
+institution: Corey Schafer
+professors:
+- Corey Schafer
+area: Computação
+topic: Desenvolvimento web
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL-osiE80TeTtoQCKZ03TU5fNfx2UY6U4p
+youtube_playlist: PL-osiE80TeTtoQCKZ03TU5fNfx2UY6U4p
+verified: true
+note: Aplicação web completa com Django, em 17 aulas.

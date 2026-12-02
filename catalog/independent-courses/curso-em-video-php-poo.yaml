@@ -1,0 +1,16 @@
+id: curso-em-video-php-poo
+name: PHP Orientado a Objetos
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: PHP
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dmGuLII3tsvryMMD7VgcT7x
+youtube_playlist: PLHz_AreHm4dmGuLII3tsvryMMD7VgcT7x
+verified: false
+note: Orientação a objetos em PHP.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), casts/free-podcasts-screencasts-pt_BR.md:107. Link não aberto
+  na conferência: verificar.'
+added: '2026-12-02'

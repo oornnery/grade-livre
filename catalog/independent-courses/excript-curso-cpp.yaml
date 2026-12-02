@@ -1,0 +1,14 @@
+id: excript-curso-cpp
+name: Curso C++
+type: curso/playlist
+institution: eXcript
+area: Computação
+topic: C++
+level: básico
+url: https://www.youtube.com/playlist?list=PLesCEcYj003QTw6OhCOFb1Fdl8Uiqyrqo
+youtube_playlist: PLesCEcYj003QTw6OhCOFb1Fdl8Uiqyrqo
+verified: false
+note: C++ em português.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:87. Link não aberto na conferência:
+  verificar.'
+added: '2026-12-02'

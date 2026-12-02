@@ -1,0 +1,13 @@
+id: curso-em-video-javascript
+name: Curso de JavaScript e ECMAScript para Iniciantes
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Desenvolvimento web
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1
+youtube_playlist: PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1
+verified: true
+note: JavaScript do zero, em 33 aulas.

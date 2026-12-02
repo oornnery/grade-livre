@@ -1,0 +1,14 @@
+id: professor-kenny-ingles-para-iniciantes
+name: Inglês para Iniciantes
+type: curso/playlist
+institution: Professor Kenny
+professors:
+- Kenny
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+url: https://www.youtube.com/playlist?list=PL41dMNqXopt85RhRgFp_jdoI5Bz7DUG-c
+youtube_playlist: PL41dMNqXopt85RhRgFp_jdoI5Bz7DUG-c
+verified: true
+note: Curso de inglês do zero em 79 aulas, com professor nativo do Canadá.

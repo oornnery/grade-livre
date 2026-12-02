@@ -1,0 +1,12 @@
+id: curso-de-introducao-ao-kubernetes
+name: Curso de Introdução ao Kubernetes
+type: curso/playlist
+area: Computação
+topic: Linux, ferramentas e DevOps
+subject: DevOps
+url: https://www.youtube.com/playlist?list=PLXzx948cNtr8XI5JBemHT9OWuYSPNUtXs
+youtube_playlist: PLXzx948cNtr8XI5JBemHT9OWuYSPNUtXs
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (DevOps). Canal e número de aulas ainda
+  não conferidos pela API.
+institution: Insight Lab

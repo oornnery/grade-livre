@@ -1,0 +1,13 @@
+id: curso-em-video-inteligencia-artificial-modulo-01
+name: Curso Grátis de Inteligência Artificial – Módulo 01
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: IA e dados
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dm24MhlWJYiR_Rm7TFtvs6S
+youtube_playlist: PLHz_AreHm4dm24MhlWJYiR_Rm7TFtvs6S
+verified: true
+note: Introdução à inteligência artificial em 59 aulas; continua no módulo 02.

@@ -1,0 +1,13 @@
+id: khan-academy-brasil-pre-calculo
+name: Pré-cálculo
+type: curso/playlist
+institution: Khan Academy Brasil
+professors:
+- Salman Khan
+area: Matemática
+topic: Cálculo e análise
+level: básico
+url: https://www.youtube.com/playlist?list=PLTtZUJqLYbCmSkL5p9RFJg5bvaTlgFexe
+youtube_playlist: PLTtZUJqLYbCmSkL5p9RFJg5bvaTlgFexe
+verified: true
+note: Base de funções, trigonometria e números complexos antes do Cálculo, em 109 vídeos dublados.

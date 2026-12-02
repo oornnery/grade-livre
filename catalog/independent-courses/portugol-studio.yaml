@@ -1,0 +1,15 @@
+id: portugol-studio
+name: Portugol Studio
+type: curso/playlist
+institution: Portugol Studio
+area: Computação
+topic: Lógica
+subject: Lógica de programação
+level: básico
+url: https://www.youtube.com/playlist?list=PLJ4lbwalqv3Eaiay2pCeU_QU6vb-Hz989
+youtube_playlist: PLJ4lbwalqv3Eaiay2pCeU_QU6vb-Hz989
+verified: false
+note: Lógica de programação com pseudocódigo em português.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), casts/free-podcasts-screencasts-pt_BR.md:22. Link não aberto
+  na conferência: verificar.'
+added: '2026-12-02'

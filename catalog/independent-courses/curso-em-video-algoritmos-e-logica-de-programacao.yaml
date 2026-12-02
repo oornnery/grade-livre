@@ -1,0 +1,13 @@
+id: curso-em-video-algoritmos-e-logica-de-programacao
+name: Curso de Algoritmos e Lógica de Programação
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV
+youtube_playlist: PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV
+verified: true
+note: Primeiro contato com algoritmos e lógica, em 17 aulas.

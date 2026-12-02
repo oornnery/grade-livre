@@ -1,0 +1,13 @@
+id: boson-curso-de-programacao-com-python
+name: Curso de Programação com Python – Completo
+type: curso/playlist
+institution: Bóson Treinamentos
+professors:
+- Fábio dos Reis
+area: Computação
+topic: Python
+level: básico
+url: https://www.youtube.com/playlist?list=PLucm8g_ezqNrrtduPx7s4BM8phepMn9I2
+youtube_playlist: PLucm8g_ezqNrrtduPx7s4BM8phepMn9I2
+verified: true
+note: Python do básico a tópicos intermediários, em 113 aulas.

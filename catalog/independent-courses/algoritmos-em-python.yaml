@@ -1,0 +1,14 @@
+id: algoritmos-em-python
+name: Algoritmos em Python
+type: curso
+institution: Douglas do Couto
+area: Computação
+topic: Algoritmos
+subject: Estruturas de dados
+level: intermediário
+url: https://algoritmosempython.com.br
+verified: true
+note: Algoritmos e estruturas de dados implementados em Python, em português.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:413. Link não aberto na conferência:
+  verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

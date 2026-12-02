@@ -1,0 +1,16 @@
+id: curso-em-video-php-moderno
+name: Curso de PHP Moderno
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: PHP
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dlFPrCXCmd5g92860x_Pbr_
+youtube_playlist: PLHz_AreHm4dlFPrCXCmd5g92860x_Pbr_
+verified: false
+note: PHP atual, com as versões mais recentes da linguagem.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:378. Link não aberto na conferência:
+  verificar.'
+added: '2026-12-02'

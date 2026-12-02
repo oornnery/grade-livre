@@ -1,0 +1,12 @@
+id: curso-de-makefile
+name: Curso de Makefile
+type: curso/playlist
+area: Computação
+topic: Linux, ferramentas e DevOps
+subject: Linux
+url: https://www.youtube.com/playlist?list=PLLCFxfe9wkl-tCZvSCbzQGcNv9nSN5ZAP
+youtube_playlist: PLLCFxfe9wkl-tCZvSCbzQGcNv9nSN5ZAP
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
+  ainda não conferidos pela API.
+institution: Geofisicando

@@ -1,0 +1,16 @@
+id: corey-schafer-pandas
+name: Pandas Tutorials
+type: curso/playlist
+institution: Corey Schafer
+professors:
+- Corey Schafer
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL-osiE80TeTsWmV9i9c58mdDCSskIFdDS
+youtube_playlist: PL-osiE80TeTsWmV9i9c58mdDCSskIFdDS
+verified: true
+note: Análise de dados com pandas, em 11 aulas.

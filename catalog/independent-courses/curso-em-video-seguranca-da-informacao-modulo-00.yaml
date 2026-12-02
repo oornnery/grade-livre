@@ -1,0 +1,13 @@
+id: curso-em-video-seguranca-da-informacao-modulo-00
+name: Curso de Segurança da Informação – Módulo 00
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Segurança
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dlaTyjolzCFC6IjLzO8O0XV
+youtube_playlist: PLHz_AreHm4dlaTyjolzCFC6IjLzO8O0XV
+verified: true
+note: Abertura do curso de segurança da informação, que continua nos módulos 01 a 04.

@@ -1,0 +1,11 @@
+id: backend-souls-rust-the-book
+name: Linguagem de Programação Rust – The Book
+type: curso/playlist
+institution: Backend Souls
+area: Computação
+topic: Programação
+level: graduação
+url: https://www.youtube.com/playlist?list=PL_GnGNW8VjDpObMf6DcYhyTrI6xIpDiVX
+youtube_playlist: PL_GnGNW8VjDpObMf6DcYhyTrI6xIpDiVX
+verified: true
+note: Estudo guiado do livro oficial de Rust, em 20 aulas.

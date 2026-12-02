@@ -1,0 +1,17 @@
+id: curso-em-video-java-iniciantes
+name: Curso de Java para Iniciantes
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Java
+subject: Java
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dkI2ZdjTwZA4mPMxWTfNSpR
+youtube_playlist: PLHz_AreHm4dkI2ZdjTwZA4mPMxWTfNSpR
+verified: false
+note: Java do zero, com exercícios.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:224. Link não aberto na conferência:
+  verificar.'
+added: '2026-12-02'

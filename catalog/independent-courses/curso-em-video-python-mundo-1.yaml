@@ -1,0 +1,14 @@
+id: curso-em-video-python-mundo-1
+name: 'Curso de Python 3 – Mundo 1: Fundamentos'
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Python
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6
+youtube_playlist: PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6
+verified: true
+note: Primeiro dos três mundos do curso de Python, em 48 aulas. Exercícios na playlist Exercícios de Python 3.
+featured: true

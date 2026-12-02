@@ -1,0 +1,12 @@
+id: curso-basico-de-bash
+name: Curso Básico de Bash
+type: curso/playlist
+area: Computação
+topic: Linux, ferramentas e DevOps
+subject: Linux
+url: https://www.youtube.com/playlist?list=PLXoSGejyuQGpf4X-NdGjvSlEFZhn2f2H7
+youtube_playlist: PLXoSGejyuQGpf4X-NdGjvSlEFZhn2f2H7
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (DevOps). Canal e número de aulas ainda
+  não conferidos pela API.
+institution: debxp (Blau Araujo)

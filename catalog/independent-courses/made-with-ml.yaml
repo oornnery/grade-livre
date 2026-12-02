@@ -1,0 +1,15 @@
+id: made-with-ml
+name: Made With ML
+type: curso
+institution: Goku Mohandas
+area: Computação
+topic: IA e dados
+subject: Machine learning
+level: intermediário
+language: inglês
+url: https://madewithml.com
+verified: true
+note: 'Machine learning aplicado e MLOps: levar modelos para produção.'
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-en.md:1443. Link não aberto na conferência:
+  verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

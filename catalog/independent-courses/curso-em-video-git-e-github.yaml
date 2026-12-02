@@ -1,0 +1,13 @@
+id: curso-em-video-git-e-github
+name: Curso de Git e GitHub
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA
+youtube_playlist: PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA
+verified: true
+note: Versionamento com Git e GitHub sem usar o terminal, em 13 aulas.

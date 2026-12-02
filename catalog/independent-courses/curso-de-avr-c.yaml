@@ -1,0 +1,11 @@
+id: curso-de-avr-c
+name: Curso de AVR-C
+type: curso/playlist
+area: Engenharia
+subject: Sistemas embarcados
+url: https://www.youtube.com/playlist?list=PLMdNWywlSE5QPsEeT_cXisUT366NS3U8R
+youtube_playlist: PLMdNWywlSE5QPsEeT_cXisUT366NS3U8R
+verified: true
+curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
+  ainda não conferidos pela API.
+institution: Professor Rodrigo Rech

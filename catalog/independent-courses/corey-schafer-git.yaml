@@ -1,0 +1,16 @@
+id: corey-schafer-git
+name: Git Tutorials
+type: curso/playlist
+institution: Corey Schafer
+professors:
+- Corey Schafer
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL-osiE80TeTuRUfjRe54Eea17-YfnOOAx
+youtube_playlist: PL-osiE80TeTuRUfjRe54Eea17-YfnOOAx
+verified: true
+note: Git pela linha de comando, em 7 aulas.

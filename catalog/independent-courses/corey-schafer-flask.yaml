@@ -1,0 +1,16 @@
+id: corey-schafer-flask
+name: Flask Tutorials
+type: curso/playlist
+institution: Corey Schafer
+professors:
+- Corey Schafer
+area: Computação
+topic: Desenvolvimento web
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH
+youtube_playlist: PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH
+verified: true
+note: Aplicação web completa com Flask, em 15 aulas.
