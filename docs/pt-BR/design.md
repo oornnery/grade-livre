@@ -81,7 +81,7 @@ Os controles usam três alturas: 32, 36 e 40 px.
   rascunhar alguns; a pessoa tira o que estiver errado e salva em "Meus cards", um baralho guardado no navegador) e as aulas do curso ao lado
   (embaixo no celular). A página do curso abre com um card "Continuar: aula N"; a playlist vira só um link.
 - **Página da trilha, "Gerar com IA"**: mapa de habilidades (objetivo, grupos, áreas e habilidades, desenhado em
-  árvore) e plano de estudos por semana com links para as etapas da própria trilha. Os textos gerados podem citar um
+  árvore), checklist de 15 a 20 itens para dominar (salvo no navegador e marcado item a item) e plano de estudos por semana com links para as etapas da própria trilha. Os textos gerados podem citar um
   ícone de uma lista fixa (`[cloud]`, `[terminal]`…); o site desenha o próprio SVG, o modelo nunca escreve SVG.
 - **Painel do assistente** (`aipanel`): "Perguntar" na barra do topo, um botão redondo acima da barra de abas no
   celular. Abre à direita (tela cheia no celular; em telas largas a página abre espaço para ele), mostra de qual
