@@ -501,9 +501,6 @@ details > summary.lnk::-webkit-details-marker { display: none }
 .lnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 6px }
 .lnav > :last-child { justify-self: end }
 #lnote { min-height: 140px; font-size: 15px }
-.answer { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6 }
-.answer:empty { display: none }
-.answer ul, .answer ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px }
 .pub { white-space: nowrap }
 .fpub { margin-top: 24px }
 .aibtn { margin-left: 6px }
@@ -650,14 +647,8 @@ GROUPS.mapped = "Aguardando revisão";
 /* ---------- State saved in the browser ---------- */
 const KEY = "grade-livre-v2";
 let S = { status: {}, saved: [], cards: {}, recent: [], activity: {} };
-try { // the project was called Trilha Aberta before: progress saved under that name moves over
-  const raw = localStorage.getItem(KEY) || localStorage.getItem("trilha-aberta-v2"); if (raw) S = Object.assign(S, JSON.parse(raw));
-} catch (e) {}
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-try { // progress saved before the English rename: keep statuses, recent items and study days
-  const old = !localStorage.getItem(KEY) && !localStorage.getItem("trilha-aberta-v2") && JSON.parse(localStorage.getItem("trilha-aberta-v1") || "null");
-  if (old) { const st = { quero: "want", estudando: "studying", concluido: "done" }; for (const [k, v] of Object.entries(old.status || {})) S.status[k] = st[v] || v; S.recent = old.recentes || []; S.activity = old.atividade || {}; save(); }
-} catch (e) {}
 S.activity ||= {};
 S.likes ||= {};
 S.watched ||= {}; // lessons watched: { videoId: "YYYY-MM-DD" }
@@ -1206,7 +1197,6 @@ function deckCard(b) {
 /* ---------- Views ---------- */
 const app = $("#app");
 let X = { q: "", group: "", area: "", topic: "", subject: "", dedup: true, level: "", transl: "", conf: false, ord: "rel", n: 30 };
-let preset = null;
 
 /* Explore's filters on the home page: picked here, applied when the search is sent */
 function heroFilters() {
@@ -1345,7 +1335,6 @@ const xActive = () => [X.group, X.area, X.topic, X.level, X.transl, X.conf, !X.d
 const pool0 = () => X.subject ? (bySubject[X.subject] || []) : X.group === "mapped" ? (M || []) : D.resources.filter(r => !X.group || r.group === X.group);
 function exploreFilters() {
   const pool = pool0();
-  const sub = bySubject[X.subject] || [];
   $("#xsubject").innerHTML = X.subject ? `<div class="sechead"><h2>${esc(X.subject)}</h2><span class="row-btns" style="align-items:center">${SEQ[X.subject] ? `<button class="lnk sm" data-act="subject" data-v="${esc(SEQ[X.subject])}">Depois: ${esc(SEQ[X.subject])}</button>` : ""}${D.resources.some(r => r.subject === X.subject) ? pub(`/subjects/${slugOf(X.subject)}/`) : ""}<button class="btn small" data-act="subject" data-v="">Voltar ao catálogo</button></span></div>` + pickBlock(X.subject) : "";
   $("#xgroupf").hidden = !!X.subject;
   if ($("#xq").value !== X.q) $("#xq").value = X.q;
