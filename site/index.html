@@ -692,9 +692,9 @@ let S = EMPTY(), noteT = 0;
 const ACC = { user: null, providers: [], version: 0, ready: PREVIEW, timer: 0, warned: false, queue: Promise.resolve(), busy: 0, replace: false };
 const legacy = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
 if (PREVIEW) S = Object.assign(S, legacy() || {});
-function save() {
+function save(quiet = false) {
   if (PREVIEW) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} return; }
-  if (!ACC.user) { if (ACC.ready && !ACC.warned) { ACC.warned = true; toast("Entre na conta para salvar o seu progresso."); } return; }
+  if (!ACC.user) { if (!quiet && ACC.ready && !ACC.warned) { ACC.warned = true; toast("Entre na conta para salvar o seu progresso."); } return; }
   clearTimeout(ACC.timer); ACC.timer = setTimeout(push, 800);
 }
 /* Two copies of the progress in one: everything from both, and this device's value where both have the same item */
@@ -1741,7 +1741,7 @@ function exploreResults() {
 function viewMaterial(id, cur = "") {
   const r = byId[id];
   if (!r) return viewMissing();
-  S.recent = [id, ...S.recent.filter(x => x !== id)].slice(0, 12); save();
+  S.recent = [id, ...S.recent.filter(x => x !== id)].slice(0, 12); save(true);
   if (r.group === "social") return viewProfile(r);
   const v = verb(r), st = S.status[id], url = safeUrl(r.url);
   const practice = (r.practice || []).map(a => byId[a]).filter(Boolean);
