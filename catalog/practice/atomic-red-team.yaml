@@ -1,0 +1,18 @@
+id: atomic-red-team
+name: Atomic Red Team
+type: laboratório
+institution: Red Canary
+area: Computação
+topic: Segurança
+level: avançado
+language: inglês
+license: MIT
+cost: gratuito
+url: https://www.atomicredteam.io/
+github: redcanaryco/atomic-red-team
+note: Biblioteca aberta de pequenos testes mapeados no MITRE ATT&CK, para conferir em laboratório se as defesas e detecções
+  disparam.
+curation_note: 'Visto num reel sobre simulação de ataques, enviado em 2/12/2026. Pentera, do mesmo reel, ficou de fora: é
+  comercial.'
+verified: true
+added: '2026-12-02'

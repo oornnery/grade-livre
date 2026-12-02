@@ -36,6 +36,14 @@ steps:
   required: false
   comment: A ferramenta para ver os pacotes na sua própria rede.
   module: Fundamentos
+- resource: kunal-kushwaha-computer-networking-full-course
+  module: Fundamentos
+  required: false
+  comment: Curso de 4 horas com anotações à mão, em inglês.
+- resource: hacker-academy-every-networking-concept-8-minutes
+  module: Fundamentos
+  required: false
+  comment: Panorama de 8 minutos para revisar.
 - resource: curso-em-video-linux-primeiros-passos
   module: Linux para redes
   required: true
@@ -148,3 +156,15 @@ steps:
 - resource: computer-networking-principles-protocols-and-practice-cnp3
   module: Livros
   required: false
+- resource: cisco-ccst-networking
+  module: Certificação
+  required: false
+  comment: Certificação de entrada; prova em português.
+- resource: go-cloud-architects-ccna-training
+  module: Certificação
+  required: false
+  comment: Curso gratuito para o CCNA, em inglês.
+- resource: cisco-ccna
+  module: Certificação
+  required: false
+  comment: A certificação mais pedida em vagas de redes.

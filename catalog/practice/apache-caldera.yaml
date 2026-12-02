@@ -1,0 +1,18 @@
+id: apache-caldera
+name: Caldera
+type: laboratório
+institution: Apache Software Foundation (criado pelo MITRE)
+area: Computação
+topic: Segurança
+level: avançado
+language: inglês
+license: Apache-2.0
+cost: gratuito
+url: https://caldera.apache.org/
+github: apache/caldera
+note: Plataforma aberta de emulação de adversários baseada no MITRE ATT&CK, para testar detecção e treinar times azul e vermelho
+  em laboratório. Tem um plugin de treinamento no estilo CTF.
+curation_note: Visto num reel sobre simulação de ataques, enviado em 2/12/2026. O MITRE doou o Caldera à Apache em maio de
+  2026; caldera.mitre.org redireciona.
+verified: true
+added: '2026-12-02'
