@@ -79,10 +79,10 @@ Controls use three heights: 32, 36 and 40 px.
   next, notes saved as you type, "Gerar com IA" (notes, summary, a command sheet (table of
   command, what it does and example, plus flow and tips), a revision sheet drawn as a card grid with the central idea, blocks, commands, a checklist and a tip, mind map drawn as a tree, exercises, glossary, and on English courses a pronunciation list with YouGlish links; shown on the page, saved into the notes on request; "Me teste" and "Perguntar" open the
   assistant), the lesson's cards (the AI can draft some; the person removes
-  what is wrong and saves them in "Meus cards", a deck kept in the browser), and the course's lessons on
+  what is wrong and saves them in "Meus cards", a deck kept in the account), and the course's lessons on
   the side (below on a phone). The course page opens with a "Continuar: aula N" card; the playlist is only a link.
 - **Trail page, "Gerar com IA"**: a skills map (goal, groups, areas, skills, drawn as a tree), a checklist of 15 to 20 things to master
-  (saved in the browser and ticked one by one) and a weekly study plan
+  (saved in the account and ticked one by one) and a weekly study plan
   that links the trail's own steps. Generated texts may name an icon from a fixed set (`[cloud]`, `[terminal]`…); the
   site draws its own SVG for it, the model never writes SVG.
 - **Course page, "Gerar com IA"** (courses with mapped lessons): a course outline in parts, with lesson ranges, and a

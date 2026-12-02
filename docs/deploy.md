@@ -8,7 +8,7 @@ CI, the VPS builds it from the repository, with the lessons mapped there ([VPS w
 
 | Service | Listens on | Writes |
 | --- | --- | --- |
-| `site` | `127.0.0.1:8003` | nothing: read-only file system |
+| `site` | `127.0.0.1:8003` | only the `data` volume (accounts); the rest is read-only |
 
 ## 1. Cloudflare
 
@@ -85,6 +85,24 @@ cd ~/grade-livre && git pull && uv run --env-file .env task videos && docker com
 The user running these needs to be in the `docker` group. The workflow `.github/workflows/refresh.yml` does the same
 in GitHub Actions (on the 1st and the 15th, or by hand), with the `YOUTUBE_API_KEY` secret, and publishes the image
 with lessons to GHCR; the data stays in the Actions cache, so the image of each push to `main` keeps the lessons.
+
+## Accounts
+
+Sign-in needs an OAuth app at each provider, with the keys in `.env` (`.env.example` lists them):
+
+- Google: Google Cloud console, APIs & Services, Credentials, "OAuth client ID" of type Web application. Authorized
+  redirect URI `https://gradelivre.com.br/auth/google/callback`. The consent screen asks only for e-mail and profile.
+- GitHub: Settings, Developer settings, OAuth Apps. Callback URL `https://gradelivre.com.br/auth/github/callback`.
+- `PUBLIC_URL=https://gradelivre.com.br`, so the callbacks don't depend on the proxy's Host header.
+
+Accounts live in the `data` volume (`/data/grade-livre.db`). A daily copy outside the VPS, with SQLite's own backup,
+which is safe while the site runs:
+
+```cron
+41 4 * * * docker compose -f ~/grade-livre/docker/compose.yml exec -T site python -c "import sqlite3; sqlite3.connect('/data/grade-livre.db').backup(sqlite3.connect('/data/backup.db'))" && docker cp grade-livre-site-1:/data/backup.db ~/backups/grade-livre-$(date +\%u).db
+```
+
+Copy `~/backups/` off the VPS (rclone, another machine) and try restoring one now and then.
 
 ## Update
 

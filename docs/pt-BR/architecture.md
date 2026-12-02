@@ -26,6 +26,8 @@ visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main
                                                                 ├─ cabeçalhos: CSP, HSTS, nosniff, COOP
                                                                 ├─ /healthz
                                                                 ├─ POST /api/ask ──► OpenRouter (modelo do env), em streaming
+                                                                ├─ /auth/google, /auth/github ──► login (OAuth com PKCE)
+                                                                ├─ /api/me, PUT /api/state ──► SQLite em DATA_DIR (volume)
                                                                 └─ dist/  (o app em /, as páginas estáticas, assets, JSON)
 ```
 
@@ -40,7 +42,8 @@ visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main
   trocar duas vizinhas conta como uma), então `calclo` acha Cálculo e `pyton` acha Python; o explorar põe as palavras
   mais próximas primeiro. As palavras distintas (~7.000) são indexadas quando uma caixa de busca recebe o foco, sem
   biblioteca; cada tecla leva menos de 25 ms no catálogo inteiro.
-- Progresso, trilhas salvas, revisões e dias de estudo ficam no `localStorage`. Não há contas nem banco de dados.
+- Progresso, trilhas salvas, revisões e dias de estudo ficam salvos na conta (`app/accounts.py`), um JSON por
+  conta; sem conta, nada fica salvo. Só a prévia no claude.ai guarda no `localStorage`.
 - Aulas: o `videos.json` (`{resource_id: [[video_id, título, segundos, incorporável], ...]}`) carrega uma vez, na
   primeira página de material ou de trilha, ou nas páginas com cards de trilha depois de alguma aula vista. As aulas
   vistas ficam em `S.watched = {video_id: "AAAA-MM-DD"}`. A fração de uma etapa é aulas vistas sobre o total (1 quando
@@ -74,6 +77,8 @@ app/
   build.py       gera dist/: valida, roda scripts/build_data.py, separa CSS e JS de site/index.html,
                  copia as páginas estáticas de web/dist/
   main.py        create_app(): arquivos de dist/, cabeçalhos de segurança, /healthz, /api/ask, /api/cards, rebuild em dev
+  accounts.py    login com Google ou GitHub (uma conta por e-mail confirmado), sessões, o estado de estudo salvo
+                 (um JSON por conta com versão: um salvamento atrasado recebe 409), sair e excluir a conta; SQLite
   ai.py          o assistente de estudos: resolve os ids da página em dist/data.json, junta materiais do catálogo
                  que combinam, pergunta ao OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) e devolve o texto em
                  streaming; ferramentas só de leitura (search_catalog, get_trail, get_resource) rodam aqui, até 3

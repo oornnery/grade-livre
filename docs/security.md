@@ -14,6 +14,11 @@ What is implemented today.
   together to 3,000 a day (`AI_DAILY_CAP`). The address comes from the connection, or from the header the proxy
   writes (`CLIENT_IP_HEADER=cf-connecting-ip` behind Cloudflare: there the start of `X-Forwarded-For` is whatever the
   visitor sent). Without a key the endpoint answers 503. Set a monthly spending limit on the OpenRouter key.
+- **Accounts.** Sign-in with Google or GitHub, by OAuth with PKCE and a `state` that must match a cookie set by the
+  same browser (no login CSRF) and is used once, within 10 minutes. Only a verified e-mail signs in. The session is a
+  random token in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie, valid 30 days from the last use; the database keeps
+  only its SHA-256. Saving, signing out and deleting refuse requests from another site's page (`Sec-Fetch-Site`);
+  the saved state is capped at 2 MB. Deleting the account removes it, its sign-ins, sessions and state at once.
 - **Strict CSP.** No inline script or style in the served HTML: the build splits the blocks into files, and the
   static pages of `web/` have no script and link their CSS (`tests/test_web.py` checks). Scripts only from the site
   itself and three exact external sources: d3 7.8.5 on cdnjs, YouTube's IFrame API (`/iframe_api`) and the widget

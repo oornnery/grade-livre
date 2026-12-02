@@ -45,7 +45,7 @@ Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`.
 ## How it is built
 
 The catalog is YAML validated by JSON Schema. A script generates the site data, and a minimal FastAPI app serves the
-page with a strict CSP. Progress stays in the browser; there are no accounts yet. In production it is a container on
+page with a strict CSP. Progress is saved in an account (Google or GitHub sign-in, SQLite). In production it is a container on
 the VPS, behind a Cloudflare Tunnel, with the image published by CI to GHCR. Astro already generates one static,
 indexable page per subject, trail and resource next to the single page (`uv run task web`); the next version moves
 the rest of the interface to Astro and puts login and progress in a FastAPI API.

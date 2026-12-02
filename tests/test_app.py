@@ -152,3 +152,13 @@ def test_unknown_path_is_404(client):
 
 def test_build_if_stale_skips_fresh_build(dist):
     assert b.build_if_stale(dist) is False
+
+
+def test_account_routes_are_served_and_never_cached(client, tmp_path, monkeypatch):
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("GOOGLE_CLIENT_ID", raising=False)
+    monkeypatch.delenv("GITHUB_CLIENT_ID", raising=False)
+    res = client.get("/api/me")
+    assert res.json()["user"] is None and res.headers["cache-control"] == "no-store"
+    assert "content-security-policy" in res.headers
+    assert client.get("/auth/google", follow_redirects=False).status_code == 404  # no keys: provider off
