@@ -62,6 +62,31 @@ A free budget invites people to open several accounts. In order, from least to m
   and a line in the privacy policy, and it gets in the way of people who share a computer (schools, libraries).
   Paid tiers don't need any of this: payment already ties the account to a person.
 
+## What goes in git and what stays in the environment
+
+The code is open, so the rules are public: how sign-ins link, how limits count. Security doesn't rest on hiding a
+rule. What never goes to git: keys and OAuth secrets, the numbers that tune abuse limits (`AI_*`, already read from
+the environment) and the list of admins. All of these live in `.env` on the server.
+
+## Admin panel (idea)
+
+- **Who.** E-mails in `ADMIN_EMAILS` (environment, not git), and optionally a Google Workspace domain in
+  `ADMIN_GOOGLE_DOMAIN`. They count only when the sign-in proves the address now: Google, for a Gmail address or
+  through the domain's `hd` claim. A verified e-mail on GitHub can be old or recycled. Checking membership of a
+  GitHub organization would make everyone grant `read:org` at sign-in. The check runs on every request, so removing
+  an e-mail and restarting ends that person's access.
+- **What it shows.** Totals only: accounts, sign-ins per day, active sessions, AI questions today against the
+  limits, the AI spending of the month. It never shows anyone's notes, progress or cards. The LGPD asks for the
+  minimum, and running the site doesn't need them.
+- **What it manages.** End someone's sessions, delete an account on request, block an account from the AI, turn the
+  AI on or off, change limits.
+- **Settings vs `.env`.** Limits and switches that should change without a deploy go in a `settings` table, editable
+  by an admin, with the environment values as defaults. Keys, secrets and `PUBLIC_URL` stay only in `.env`, never
+  shown or edited on the web: otherwise a stolen admin session would hand over the keys. Every admin change goes to
+  a log (who, when, before and after).
+- **Protection.** Admin routes refuse requests from other sites, ask for a sign-in from the last 12 hours, and answer
+  404 to anyone else.
+
 ## Ads
 
 - Only after there is search traffic, with a cookie banner before the ad script (LGPD) and the CSP opened only for

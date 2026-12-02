@@ -62,6 +62,32 @@ Um orçamento grátis convida a abrir várias contas. Em ordem, do menos ao mais
   de uma linha na política de privacidade, e atrapalha quem divide computador (escolas, bibliotecas). As faixas pagas
   não precisam de nada disso: o pagamento já liga a conta a uma pessoa.
 
+## O que vai para o git e o que fica no ambiente
+
+O código é aberto, então as regras são públicas: como os logins se ligam, como os limites contam. A segurança não
+depende de esconder uma regra. O que nunca vai para o git: chaves e segredos do OAuth, os números que ajustam os
+limites contra abuso (`AI_*`, que já vêm do ambiente) e a lista de administradores. Tudo isso fica no `.env` do
+servidor.
+
+## Painel de administração (ideia)
+
+- **Quem.** E-mails em `ADMIN_EMAILS` (ambiente, não git) e, se quiser, um domínio do Google Workspace em
+  `ADMIN_GOOGLE_DOMAIN`. Só valem quando o login prova o endereço agora: Google, para um Gmail ou pelo `hd` do
+  domínio. Um e-mail confirmado no GitHub pode ser antigo ou reaproveitado. Conferir se alguém é membro de uma
+  organização do GitHub obrigaria todo mundo a liberar `read:org` no login. A conferência roda a cada pedido, então
+  tirar um e-mail e reiniciar acaba com o acesso da pessoa.
+- **O que mostra.** Só totais: contas, logins por dia, sessões ativas, perguntas à IA hoje contra os limites, o gasto
+  de IA do mês. Nunca mostra anotações, progresso ou cards de ninguém. A LGPD pede o mínimo, e cuidar do site não
+  precisa deles.
+- **O que gerencia.** Encerrar as sessões de alguém, excluir uma conta a pedido, bloquear uma conta na IA, ligar ou
+  desligar a IA, mudar limites.
+- **Configurações e `.env`.** Limites e chaves liga/desliga que devem mudar sem novo deploy ficam numa tabela
+  `settings`, editável por um administrador, com os valores do ambiente como padrão. Chaves, segredos e `PUBLIC_URL`
+  ficam só no `.env`, nunca aparecem nem mudam pela web: senão uma sessão de administrador roubada entregaria as
+  chaves. Toda mudança de administrador vai para um registro (quem, quando, antes e depois).
+- **Proteção.** As rotas de administração recusam pedidos de outros sites, pedem um login das últimas 12 horas e
+  respondem 404 para qualquer outra pessoa.
+
 ## Anúncios
 
 - Só depois de ter tráfego de busca, com aviso de cookies antes do script de anúncio (LGPD) e a CSP aberta só para o

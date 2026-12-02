@@ -132,6 +132,8 @@ before charging or adding ads.
 - [ ] Paid tiers for more AI and no ads (draft in [docs/plans.md](docs/plans.md)): R$ 5 without ads, R$ 15–20 with a
   larger AI budget and a choice of model; Mercado Pago or Stripe, with Pix
 - [ ] AI budget per account, metered on the server from the cost OpenRouter returns (docs/plans.md, "How to meter")
+- [ ] Admin panel: `ADMIN_EMAILS` / `ADMIN_GOOGLE_DOMAIN`, totals only, sessions and AI controls, runtime limits in a
+  `settings` table, secrets only in `.env`, an audit log (docs/plans.md, "Admin panel")
 - [x] Count free AI per account and per address together, so extra accounts on one connection share the limit
 - [ ] Confirm in the YouTube Developer Policies the rules on ads next to YouTube content and on subscriptions
 - [ ] Ads only once there is search traffic: one block per catalog page, cookie notice, CSP adjusted only for that
