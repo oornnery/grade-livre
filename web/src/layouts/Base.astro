@@ -1,0 +1,86 @@
+---
+// The frame of every static page: the head (title, description, canonical, Open Graph) and the header, footer and
+// phone tab bar of site/index.html, with its links pointing to the app at /. No scripts: the pages need none.
+import "../generated/app.css";
+import "../styles/pages.css";
+import links from "../generated/links.json";
+
+interface Props {
+  title: string; // the page's name; " · Grade Livre" is added
+  description: string;
+  nav?: "trails" | "subjects" | "explore";
+}
+const { title, description, nav } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = `${title} · Grade Livre`;
+const current = (k: string) => (nav === k ? "page" : undefined);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Grade Livre" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {links.map((l) => <link rel={l.rel} href={l.href} />)}
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Grade Livre, início">
+          <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>Grade Livre</span>
+        </a>
+        <nav class="topnav" aria-label="Principal">
+          <a href="/#trails" aria-current={current("trails")}>Trilhas</a>
+          <a href="/subjects/" aria-current={current("subjects")}>Disciplinas</a>
+          <a href="/#explore" aria-current={current("explore")}>Explorar</a>
+          <a href="/#map">Mapa</a>
+          <a href="/#suggest" class="cta">Indicar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap"><slot /></main>
+
+    <footer class="site">
+      <div class="wrap fgrid">
+        <div class="fabout">
+          <a class="fbrand" href="/"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Grade Livre</a>
+          <p>Aulas abertas de universidades, com curadoria e organizadas para estudar. Gratuito e sem cadastro.</p>
+        </div>
+        <nav aria-label="Catálogo">
+          <h2>Catálogo</h2>
+          <a href="/trails/">Trilhas</a><a href="/subjects/">Disciplinas</a><a href="/#map">Mapa</a><a href="/#books">Livros</a><a href="/#repos">Repositórios</a><a href="/#platforms">Plataformas</a><a href="/#social">Perfis</a>
+        </nav>
+        <nav aria-label="Projeto">
+          <h2>Projeto</h2>
+          <a href="/#about">Sobre</a><a href="/#sources">Fontes e licenças</a><a href="/#suggest">Indicar material</a><a href="/#suggest">Reportar problema</a>
+        </nav>
+        <div>
+          <h2>Responsável</h2>
+          <p>Mantido por <a href="https://github.com/oornnery" target="_blank" rel="noopener noreferrer">@oornnery</a>. Catálogo, trilhas e cards são arquivos abertos no GitHub.</p>
+          <p>Algum link infringe direito seu? <a href="/#suggest">Peça a retirada</a>.</p>
+        </div>
+      </div>
+      <div class="wrap"><p class="fbase">Os materiais pertencem aos seus autores e instituições. Aqui só tem links para a fonte original; nada é copiado.</p></div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Principal">
+      <a href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Início</a>
+      <a href="/#explore" aria-current={current("explore")}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>Explorar</a>
+      <a href="/#map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="7" r="2.5"></circle><circle cx="18" cy="6" r="2"></circle><circle cx="12" cy="17" r="3"></circle><path d="M8 8l3 7M16.5 7.5l-3.2 7.3M8.4 6.8l7.6-.6"></path></svg>Mapa</a>
+      <a href="/#trails" aria-current={current("trails")}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>Trilhas</a>
+      <a href="/#review"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="13" height="15" rx="2"></rect><path d="M8 3h10a2 2 0 0 1 2 2v12"></path></svg>Revisar</a>
+      <a href="/#mine"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>Minhas</a>
+    </nav>
+  </body>
+</html>

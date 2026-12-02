@@ -1,0 +1,14 @@
+{
+  "name": "grade-livre-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/sync-css.mjs",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "predev": "node scripts/sync-css.mjs",
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  }
+}

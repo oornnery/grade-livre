@@ -1,0 +1,7 @@
+---
+// One segment per trail step: solid is required, dashed is optional, amber is pending (as trailCard() in the app).
+import type { Trail } from "../lib/catalog";
+const { trail } = Astro.props as { trail: Trail };
+---
+
+<div class="strip" aria-hidden="true">{trail.steps.map((e) => <i class={e.pending ? "p" : e.required === false ? "o" : undefined}></i>)}</div>

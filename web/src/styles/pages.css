@@ -1,0 +1,4 @@
+/* What the static pages need beyond the app's CSS (src/generated/app.css): the app sets these as style attributes. */
+.access > div { min-width: 0 }
+.access .nm { font-weight: 600 }
+.links .nm .small { font-weight: 400 }

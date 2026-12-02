@@ -1,0 +1,95 @@
+---
+// /trails/<id>/: the trail's modules and steps in order. Progress and saving stay in the app (/#trail-<id>).
+import Base from "../../layouts/Base.astro";
+import Meta from "../../components/Meta.astro";
+import Strip from "../../components/Strip.astro";
+import { byId, describe, plural, resourcePath, safeUrl, titleOf, trailPath, trails, who, type Trail } from "../../lib/catalog";
+
+export const getStaticPaths = () => trails.map((trail) => ({ params: { id: trail.id }, props: { trail } }));
+const { trail } = Astro.props as { trail: Trail };
+
+const modules: [string, { step: Trail["steps"][number]; n: number }[]][] = [];
+trail.steps.forEach((step, i) => {
+  const name = step.module || "";
+  let m = modules.find((x) => x[0] === name);
+  if (!m) modules.push((m = [name, []]));
+  m[1].push({ step, n: i + 1 });
+});
+const pending = trail.steps.filter((e) => e.pending).length;
+const sources = (trail.sources || []).filter((s) => safeUrl(s.url));
+---
+
+<Base title={titleOf(trailPath(trail))} description={describe(trail.description)} nav="trails">
+  <nav class="crumbs" aria-label="Caminho"><a href="/trails/">Trilhas</a></nav>
+  <section class="mhead">
+    <h1>{trail.title}</h1>
+    <p class="lead">{trail.description}</p>
+    {
+      sources.length > 0 && (
+        <p class="small muted">
+          Sequência baseada em{" "}
+          {sources.map((s, i) => (<>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></>))}.
+        </p>
+      )
+    }
+    <div class="progress">
+      <div class="lbl">
+        <span>{plural(trail.steps.length - pending, "etapa", "etapas")} · {plural(modules.length, "módulo", "módulos")}</span>
+        {pending > 0 && <span class="tag todo">{plural(pending, "pendente", "pendentes")}</span>}
+      </div>
+      <Strip trail={trail} />
+    </div>
+    <p class="cgrid-key"><span><i></i>obrigatória</span><span><i class="opt"></i>optativa</span><span><i class="pending"></i>pendente</span></p>
+    <div class="row-btns">
+      <a class="btn primary" href={`/#trail-${trail.id}`}>Abrir no app</a>
+      <span class="small muted">No app você marca as etapas concluídas e salva a trilha.</span>
+    </div>
+  </section>
+
+  {
+    modules.map(([name, steps], mi) => (
+      <section class="module">
+        {(modules.length > 1 || name) && (
+          <div class="modhead">
+            <h2>{modules.length > 1 ? `Módulo ${mi + 1}: ` : ""}{name || "Etapas"}</h2>
+          </div>
+        )}
+        <ol class="steps">
+          {steps.map(({ step, n }) => {
+            if (step.pending)
+              return (
+                <li class="step pending">
+                  <span class="mark" aria-hidden="true">{n}</span>
+                  <div class="body">
+                    <p class="t">{step.pending}</p>
+                    <p class="small"><span class="flag">pendente</span> {step.comment || "Ainda não há material no catálogo para esta etapa."}</p>
+                    <div><a class="btn small" href="/#suggest">Indicar material</a></div>
+                  </div>
+                </li>
+              );
+            const r = byId.get(step.resource!);
+            if (!r) return null;
+            const practice = (r.practice || []).map((id) => byId.get(id)).filter((x) => x !== undefined);
+            return (
+              <li class="step">
+                <span class="mark" aria-hidden="true">{n}</span>
+                <div class="body">
+                  <a class="t" href={resourcePath(r)}>{r.name}</a>
+                  {who(r) && <p class="small muted">{who(r)}</p>}
+                  <Meta resource={r} extra={step.required === false ? "optativa" : "obrigatória"} />
+                  {practice.length > 0 && (
+                    <p class="practice">
+                      Para praticar:{" "}
+                      {practice.map((a, i) => (<>{i > 0 && ", "}<a href={resourcePath(a)}>{a.name}</a></>))}
+                    </p>
+                  )}
+                  {step.comment && <p class="small">{step.comment}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))
+  }
+</Base>

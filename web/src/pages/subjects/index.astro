@@ -1,0 +1,34 @@
+---
+// /subjects/: the subjects by area, with how many sources each has.
+import Base from "../../layouts/Base.astro";
+import { AREA_ORDER, plural, subjectPath, subjects } from "../../lib/catalog";
+
+// within an area, the subjects with more sources first, as in the app
+const byCount = (list: typeof subjects) => list.slice().sort((x, y) => y.resources.length - x.resources.length);
+const areas = AREA_ORDER.map((a) => [a, byCount(subjects.filter((s) => s.area === a))] as const).filter(([, list]) => list.length);
+const other = byCount(subjects.filter((s) => !AREA_ORDER.includes(s.area)));
+if (other.length) areas.push(["Outras", other]);
+---
+
+<Base title="Disciplinas" description="Disciplinas de graduação com aulas abertas e gratuitas, por área: computação, matemática, física, química, biologia, saúde, engenharia, economia, direito e humanidades." nav="subjects">
+  <section>
+    <h1>Disciplinas</h1>
+    <p class="lead">O número é quantas fontes cada disciplina tem.</p>
+    <p class="small muted lcount">{plural(subjects.length, "disciplina", "disciplinas")}</p>
+  </section>
+  {
+    areas.map(([area, list]) => (
+      <section>
+        <h2>{area}</h2>
+        <div class="chips">
+          {list.map((s) => (
+            <a class="chip" href={subjectPath(s)}>
+              {s.name}
+              <span class="n">{s.resources.length}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Base>

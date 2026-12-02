@@ -1,0 +1,118 @@
+---
+// /resources/<id>/: one resource with its details, the trails that use it and the alternatives of the same subject.
+import Base from "../../layouts/Base.astro";
+import Meta from "../../components/Meta.astro";
+import {
+  GROUPS, byId, describe, inst, lang, nextSubject, plural, resourcePath, resources, safeUrl, subjectByName,
+  subjectPath, titleOf, trailPath, trailsByResource, verb, who, type Resource,
+} from "../../lib/catalog";
+
+export const getStaticPaths = () => resources.map((r) => ({ params: { id: r.id }, props: { r } }));
+const { r } = Astro.props as { r: Resource };
+
+const url = safeUrl(r.url);
+const { block, label } = verb(r);
+const host = url ? new URL(url).hostname.replace(/^www\./, "") : "";
+const subject = r.subject ? subjectByName.get(r.subject) : undefined;
+const others = subject ? subject.resources.filter((x) => x.id !== r.id) : [];
+const next = r.subject ? nextSubject(r.subject) : undefined;
+const usedIn = (trailsByResource.get(r.id) || []).map((t) => ({ t, i: t.steps.findIndex((e) => e.resource === r.id) }));
+const practice = (r.practice || []).map((id) => byId.get(id)).filter((x) => x !== undefined);
+const description = describe(r.note || `${r.name}${who(r) ? `, de ${who(r)}` : ""}. ${r.subject || r.topic || r.area}, em ${lang(r)}.`);
+---
+
+<Base title={titleOf(resourcePath(r))} description={description} nav="explore">
+  <nav class="crumbs" aria-label="Caminho">
+    <a href="/#explore">Explorar</a><span>/</span><span>{GROUPS[r.group] || r.group}</span>
+    {subject && (<><span>/</span><a href={subjectPath(subject)}>{subject.name}</a></>)}
+  </nav>
+  <section class="mhead">
+    <h1>{r.name}</h1>
+    {who(r) && <p class="who">{who(r)}</p>}
+    <Meta resource={r} />
+    {r.note && <p class="lead">{r.note}</p>}
+    <div class="row-btns">
+      <a class="btn" href={`/#res-${r.id}`}>Abrir no app</a>
+      <span class="small muted">No app você marca o que estudou e curte.</span>
+    </div>
+  </section>
+  <div class="mlayout">
+    <div class="blocks">
+      <section class="block">
+        <header><h2>{block}</h2></header>
+        <div class="access">
+          <div><div class="nm">{host || "Link não informado"}</div><div class="u">{url || "Ainda sem link."}</div></div>
+          {url ? <a class="btn primary" href={url} target="_blank" rel="noopener noreferrer">{label}</a> : <a class="btn" href="/#suggest">Reportar</a>}
+        </div>
+      </section>
+      {
+        practice.length > 0 && (
+          <section class="block">
+            <header><h2>Onde praticar</h2></header>
+            <div class="links">
+              {practice.map((a) => (
+                <a href={resourcePath(a)}><span class="nm">{a.name}</span><span class="meta">{a.type}</span></a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+      {
+        subject && others.length > 0 && (
+          <section class="block">
+            <header><h2>Outras fontes</h2></header>
+            <p class="small muted">Mesma disciplina, outro professor.</p>
+            <div class="links">
+              {others.slice(0, 8).map((a) => (
+                <a href={resourcePath(a)}>
+                  <span class="nm">{a.name}{inst(a) && <><br /><span class="small muted">{inst(a)}</span></>}</span>
+                  <span class="meta">{lang(a)}{a.verified ? "" : " · não verificado"}</span>
+                </a>
+              ))}
+            </div>
+            {others.length > 8 && <div><a class="btn small" href={subjectPath(subject)}>Ver as {others.length + 1} opções de {subject.name}</a></div>}
+          </section>
+        )
+      }
+    </div>
+    <aside class="aside">
+      {
+        usedIn.length > 0 && (
+          <div class="panel">
+            <h3>Nas trilhas</h3>
+            <div class="links">
+              {usedIn.map(({ t, i }) => (
+                <a href={trailPath(t)}><span class="nm">{t.title}</span><span class="meta">etapa {i + 1}/{t.steps.length}</span></a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      <div class="panel">
+        <h3>Detalhes</h3>
+        <dl class="dl">
+          <dt>Tipo</dt><dd>{r.type}</dd>
+          {r.area && (<><dt>Área</dt><dd>{r.area}</dd></>)}
+          {subject && (<><dt>Disciplina</dt><dd><a href={subjectPath(subject)}>{subject.name}</a></dd></>)}
+          {r.topic && (<><dt>Tema</dt><dd>{r.topic}</dd></>)}
+          {r.level && (<><dt>Nível</dt><dd>{r.level}</dd></>)}
+          <dt>Idioma</dt><dd>{r.language || "português"}</dd>
+          {r.translation && (<><dt>Tradução</dt><dd>{r.translation}{r.translation_checked_at && (<><br /><span class="small muted">legendas conferidas em {r.translation_checked_at}</span></>)}</dd></>)}
+          {r.videos ? (<><dt>Vídeos</dt><dd>{r.videos}</dd></>) : null}
+          {r.license && (<><dt>Licença</dt><dd>{r.license}</dd></>)}
+          {r.cost && (<><dt>Custo</dt><dd>{r.cost}</dd></>)}
+          <dt>Link</dt><dd>{r.verified ? "verificado" : "não verificado"}</dd>
+        </dl>
+      </div>
+      {
+        next && (
+          <div class="panel">
+            <h3>Depois</h3>
+            <div><a class="btn small" href={subjectPath(next)}>{next.name} · {plural(next.resources.length, "opção", "opções")}</a></div>
+          </div>
+        )
+      }
+      <p class="small"><a href="/#suggest">Reportar um problema</a></p>
+    </aside>
+  </div>
+</Base>

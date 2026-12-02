@@ -1,0 +1,8 @@
+---
+// The badge line under a resource: topic, level, language, cost and "não verificado".
+import { tags, type Resource } from "../lib/catalog";
+const { resource, extra } = Astro.props as { resource: Resource; extra?: string };
+const { text, flag } = tags(resource);
+---
+
+<p class="meta"><span>{[text, extra].filter(Boolean).join(" · ")}</span>{flag && <span class="flag">{flag}</span>}</p>

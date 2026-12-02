@@ -1,0 +1,35 @@
+---
+// /trails/: every trail as a card with its step strip.
+import Base from "../../layouts/Base.astro";
+import Strip from "../../components/Strip.astro";
+import { plural, trailPath, trails } from "../../lib/catalog";
+---
+
+<Base title="Trilhas" description="Trilhas de estudo gratuitas: disciplinas em ordem, com aulas abertas de universidades, prática e revisão em cada etapa." nav="trails">
+  <section>
+    <h1>Trilhas</h1>
+    <p class="lead">Disciplinas em ordem, com aula, prática e revisão em cada etapa.</p>
+    <p class="small muted lcount">{plural(trails.length, "trilha", "trilhas")}</p>
+  </section>
+  <section>
+    <div class="trows">
+      {
+        trails.map((t) => {
+          const modules = new Set(t.steps.map((e) => e.module || "")).size;
+          const pending = t.steps.filter((e) => e.pending).length;
+          return (
+            <a class="trow" href={trailPath(t)}>
+              <h3>{t.title}</h3>
+              <p class="muted small">{t.description}</p>
+              <Strip trail={t} />
+              <div class="tfoot">
+                <span class="tmeta">{plural(t.steps.length - pending, "etapa", "etapas")} · {plural(modules, "módulo", "módulos")}</span>
+                {pending ? <span class="tag todo">{plural(pending, "pendente", "pendentes")}</span> : <span class="tag kind">Completa</span>}
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+</Base>

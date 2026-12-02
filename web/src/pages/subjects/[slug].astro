@@ -1,0 +1,42 @@
+---
+// /subjects/<slug>/: every resource of one subject, verified first, then in Portuguese first.
+import Base from "../../layouts/Base.astro";
+import Meta from "../../components/Meta.astro";
+import { describe, inst, nextSubject, plural, resourcePath, subjectPath, subjects, titleOf, who, type Subject } from "../../lib/catalog";
+
+export const getStaticPaths = () => subjects.map((subject) => ({ params: { slug: subject.slug }, props: { subject } }));
+const { subject } = Astro.props as { subject: Subject };
+const next = nextSubject(subject.name);
+const n = subject.resources.length;
+const from = [...new Set(subject.resources.map(inst).filter(Boolean))];
+const description = describe(
+  `${subject.name} (${subject.area}): ${plural(n, "material gratuito", "materiais gratuitos")}` +
+    (from.length ? `, de ${from.slice(0, 3).join(", ")}${from.length > 3 ? " e outros" : ""}.` : "."),
+);
+---
+
+<Base title={titleOf(subjectPath(subject))} description={description} nav="subjects">
+  <nav class="crumbs" aria-label="Caminho"><a href="/subjects/">Disciplinas</a><span>/</span><span>{subject.area}</span></nav>
+  <section>
+    <div class="sechead">
+      <h1>{subject.name}</h1>
+      {next && <a class="lnk sm" href={subjectPath(next)}>Depois: {next.name}</a>}
+    </div>
+    <p class="lead">Área: {subject.area}. Conferidos primeiro, depois os em português.</p>
+    <p class="small muted lcount">{plural(n, "fonte", "fontes")}</p>
+    <div class="list">
+      {
+        subject.resources.map((r) => (
+          <article class="item">
+            <div class="main">
+              <a class="t" href={resourcePath(r)}>{r.name}</a>
+              {who(r) && <p class="src">{who(r)}</p>}
+              {r.note && <p class="note">{r.note}</p>}
+              <Meta resource={r} />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
