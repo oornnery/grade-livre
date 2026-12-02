@@ -1,0 +1,17 @@
+id: cs1332-visualization-tool
+name: CS 1332 Visualization Tool
+type: visualizador
+institution: Georgia Tech
+area: Computação
+topic: Algoritmos e estruturas de dados
+subject: Estruturas de dados
+level: básico
+language: inglês
+cost: gratuito
+url: https://csvistool.com/
+verified: true
+note: Animações passo a passo de listas, pilhas, filas, árvores, heaps, hashing, ordenação e grafos, feitas para a
+  disciplina de estruturas de dados da Georgia Tech.
+curation_note: Visto num reel enviado em 2/12/2026 (visualgo, csvistool, geeksforgeeks). O site se apresenta como a
+  ferramenta oficial da CS 1332; abriu em 2026-12-02. Complementa o VisuAlgo.
+added: '2026-12-02'

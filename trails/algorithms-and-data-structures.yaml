@@ -24,6 +24,10 @@ steps:
 - resource: visualgo
   module: Estruturas de dados
   required: false
+- resource: cs1332-visualization-tool
+  module: Estruturas de dados
+  required: false
+  comment: Outra ferramenta de animação, da disciplina de estruturas de dados da Georgia Tech.
 - resource: analise-de-algoritmos
   module: Complexidade e análise
 - resource: univesp-projeto-e-analise-de-algoritmos
