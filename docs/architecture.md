@@ -11,10 +11,11 @@ FastAPI app. The migration moves the single page's views to Astro one by one ([d
 ```
 YAML (catalog/, trails/, decks/)                  YouTube Data API
         │                                                 │
-        │ scripts/validate.py  (schema/, ids, links)      │ scripts/map_youtube.py, check_*.py
+        │ scripts/validate.py  (schema/, ids, links)      │ scripts/map_youtube.py, map_videos.py, check_*.py
         ▼                                                 ▼
 scripts/build_data.py ───────────────► dist/data.json      build/youtube/  (outside git: API terms, 30 days)
-        │                              dist/mapped.json ◄─┘
+        │                              dist/mapped.json ◄─┤
+        │                              dist/videos.json ◄─┘  (lessons: videos.json minus `skip`; vn, vs in data.json)
         ▼
 app/build.py: site/index.html ──► dist/index.html + dist/assets/app.css, app.js   (CSS and JS split out for the CSP)
         │     + web/dist/ ──────► dist/trails/, subjects/, resources/, sitemap.xml, robots.txt, _astro/
@@ -29,6 +30,11 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
 
 - The browser downloads `data.json` once and does everything on the client: search, filters, map (d3), trails, review.
 - Progress, saved trails, reviews and study days stay in `localStorage`. There are no accounts and no database.
+- Lessons: `videos.json` (`{resource_id: [[video_id, title, seconds, embeddable], ...]}`) loads once, on the first
+  resource or trail page, or on pages with trail cards once something was watched. Watched lessons are
+  `S.watched = {video_id: "YYYY-MM-DD"}`. A step's fraction is watched over all lessons (1 when the resource is marked
+  done); a trail's percentage weighs each step by its total seconds (`vs` in `data.json`), and a step without lessons
+  by the trail's median, or one hour. Without `videos.json` the site works as before, by course status.
 - In the preview published as an artifact, likes and opens (how many people opened each resource) use the artifact's
   database, in `likes` and `opens`: each person writes only their own list. On the served site, likes stay in the
   browser.
@@ -58,8 +64,9 @@ web/             Astro: the static pages (src/pages/), their layout and the cata
 scripts/
   validate.py           schemas, duplicate ids and links; --export generates build/catalog.json
   subjects.py          the standardized subjects (regex) and the sequence between them
-  build_data.py        data.json and mapped.json
+  build_data.py        data.json, mapped.json and videos.json
   map_youtube.py    lists the playlists of the catalog's channels
+  map_videos.py     lists the videos of each catalog playlist (title, duration, embeddable)
   check_playlists.py, check_captions.py   confirm playlists and Portuguese captions
   export_anki.py, export_obsidian.py        an .apkg per deck and an Obsidian vault
   rename.py          changes the project name
@@ -79,6 +86,7 @@ docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
 | `build/youtube/` | the channels' playlists, titles and counts | scripts, with the API key |
 | `dist/data.json` | catalog + subjects + sequences, ready for the site | `build_data.py` |
 | `dist/mapped.json` | playlists found and not yet reviewed | `build_data.py` |
+| `dist/videos.json` | the lessons of each playlist: id, title, seconds, embeddable; only when `build/youtube/videos.json` exists | `build_data.py` |
 | `web/dist/` | the static pages, copied into `dist/` | `npm run build` in `web/` |
 
 Duplicates are not deleted: resources of the same subject (`subject`) show up as alternatives; of the same topic, as

@@ -27,7 +27,9 @@ What was left for later. The RFxx codes are the requirements in the
 - [ ] Share image and structured course data per page (RF24)
 - [ ] Static search tolerant of accents and typos, with Pagefind or MiniSearch (RF02)
 - [ ] Filter by institution and duration (RF03); today there are area, topic, level, translation and group
-- [ ] Official YouTube player on the course page, with the list of lectures in curation order (RF05, RF06)
+- [x] Official YouTube player on the course page, with the list of lectures in playlist order (RF05, RF06): the
+  privacy-enhanced player on the served site; in the artifact each lesson opens on YouTube
+- [ ] The lesson list on the static resource pages (`web/`), read from `dist/videos.json`
 - [ ] Move the single page's views to Astro one by one (home, explore with search and filters, map, review, my trails,
   suggestion form), then retire `site/index.html` and make the hash routes redirect to the real URLs
 - [ ] Suggest and report button opening the GitHub issue form (RF16, RF20); today it generates text to copy
@@ -37,7 +39,7 @@ What was left for later. The RFxx codes are the requirements in the
 
 - [ ] FastAPI with Google and GitHub login, accounts with the same email merged (RF10)
 - [ ] Progress, lists, saved trails and reviews on the server (RF11–RF13, RF15); today they stay in the browser
-- [ ] Mark lectures as watched one by one (RF11); today the status is per course
+- [x] Mark lectures as watched one by one (RF11): `S.watched`, in the browser; trail progress weighted by duration
 - [ ] Import progress from the browser on first login
 - [ ] Likes on the server; today only in the artifact and the browser
 - [ ] Export data and delete the account (RF23); today only "Apagar meus dados" (Delete my data) in the browser
@@ -138,6 +140,12 @@ orange box, with the "Indicar material" (Suggest a resource) button. Found a goo
 - [ ] Find the current address of the book "Kali Linux Revealed"
 - [ ] Review the 107 cards (they are drafts) and create decks for the trails that have none
 - [ ] Weekly CI job: resync playlists and flag removed or private videos (RF21)
+- [ ] First real run of `uv run --env-file .env task videos` (~900–1,000 units; trails first with `--trails-only`),
+  then rerun at least every 30 days before publishing (API terms)
+- [ ] Curate `skip` for the trail playlists: intros, trailers, duplicates and off-topic videos
+- [ ] Write per-lesson cards (`video` on each card), starting with the trail decks
+- [ ] Partnerships with channels for captions and lesson lists, where the playlist order or the automatic captions are
+  not good enough
 - [ ] Weekly CI job: check for broken links
 
 ## V1

@@ -49,7 +49,15 @@ Controls use three heights: 32, 36 and 40 px.
 
 - **Grid** (`gradeTrilha`), on the page of a trail with more than one module: one numbered column per module; one box per step with code, subject and institution.
   On a phone the columns scroll sideways, one at a time.
-- **Strip** (`trailCard`): one segment per trail step, with the same convention as the grid.
+- **Strip** (`trailCard`): one segment per trail step, with the same convention as the grid. A step started lesson
+  by lesson fills its segment in green from the left, by the share of lessons watched. The grid box of such a step
+  gets a thin green line at the bottom, and the step on the trail page shows "12/40 aulas", a small bar and
+  "Continuar: aula 13" (continue: lesson 13).
+- **Lessons** (`lessonsBlock`), on a resource page with a mapped playlist: the "Aulas" (lessons) block under the
+  player, with "12 de 40 aulas · 3 h 20 de 14 h", a bar, a "Próxima aula" (next lesson) button and the list: number,
+  title, duration in Geist Mono (1:02:05, 25:00), a card count badge when cards point to the lesson, and a "vista"
+  (watched) checkbox. The list scrolls inside the block after about 34 rem. On the site a lesson plays in the
+  privacy-enhanced player in the "Assistir" block; in the artifact it opens on YouTube in a new tab.
 - **Entry list**: link + one line of description, separated by a thin line.
 - **Search with filters** (`finder`): search field and "Filtros" (filters) button side by side; the panel opens below,
   closed by default, with the number of active filters on the button. The same on every list and on the Explore page.

@@ -30,8 +30,8 @@ Run `uv run task check` before saying a change is done. CI runs the same, plus `
 | `decks/*.yaml` | review decks, linked to subjects |
 | `schema/` | the JSON schemas; `scripts/validate.py` applies them and checks for duplicate ids and links |
 | `scripts/subjects.py` | the standardized subjects (regex) and the sequence between them |
-| `scripts/build_data.py` | `dist/data.json` (catalog) and `dist/mapped.json` (YouTube queue) |
-| `scripts/map_youtube.py`, `check_*.py` | YouTube Data API; output in `build/youtube/`, outside git |
+| `scripts/build_data.py` | `dist/data.json` (catalog), `dist/mapped.json` (YouTube queue) and `dist/videos.json` (lessons) |
+| `scripts/map_youtube.py`, `map_videos.py`, `check_*.py` | YouTube Data API; output in `build/youtube/`, outside git |
 | `scripts/export_anki.py`, `export_obsidian.py` | exports to `build/` |
 | `site/index.html` | the whole interface (HTML, CSS and JS in one file); also published as an artifact |
 | `web/` | Astro: static pages per trail, subject and resource, sitemap; reads `dist/data.json`, reuses the app's CSS |

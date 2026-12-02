@@ -52,3 +52,8 @@ English · [Português](pt-BR/decisions.md)
 - **Subject names:** short and direct ("Python", "Redes", "Algoritmos", "Estatística").
 - **Pirated books:** sites and repositories that distribute copies of paid books (WeLib, Libgen, Z-Library, Anna's
   Archive, BibliotecaDev) do not get in, even when suggested.
+- **Per-video progress:** each video of a playlist is a lesson with its own "vista" (watched) mark, and trail progress
+  grows by lesson, weighted by duration; a card can wait for its lesson (`video`). Titles and durations come from the
+  API and live only in generated files (`build/youtube/videos.json`, `dist/videos.json`) under the 30-day rule; the
+  catalog keeps only curation's `skip` list. The video is embedded (privacy-enhanced player, IFrame API to mark it
+  watched at the end) only on the served site; the artifact blocks iframes, so there it opens on YouTube.

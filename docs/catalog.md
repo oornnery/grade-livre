@@ -46,6 +46,7 @@ The accepted fields are in `schema/resource.schema.json`. Keys are in English; t
 | `added` | date it entered the catalog (YYYY-MM-DD); sorts "Mais recentes" (most recent). Older items do not have it |
 | `featured` | curation's pick for the featured carousel on the home page |
 | `via` | ids of the profiles that suggested the resource; the profile lists its own tips |
+| `skip` | YouTube video ids of the playlist that the lesson list hides: intros, trailers, duplicates, off-topic videos |
 
 ## Social media profiles
 
@@ -89,6 +90,27 @@ Universidade Livre curriculum end with "(UBL)".
 `scripts/map_youtube.py` lists all playlists of the channels already in the catalog. Those that are not resources yet
 show up on the site as "a revisar" (to review) and do not go into trails. To get into the catalog, someone opens the
 playlist, checks the criteria above and writes the YAML.
+
+## Lessons
+
+Each video of a playlist is a lesson on the site, in playlist order, with its own "vista" (watched) checkbox. Titles
+and durations come from the API (`scripts/map_videos.py`) and never enter the catalog. Curation only writes which
+videos to hide, in `skip`:
+
+```yaml
+youtube_playlist: PLxxxxxxxx
+skip: [dQw4w9WgXcQ]   # channel trailer at the start of the playlist
+```
+
+A review card can point to the lesson it covers with `video` (the 11-character YouTube id). The card stays out of
+review until that lesson is watched, then it is due the same day. Cards without `video` work as before.
+
+```yaml
+- id: list-comprehension
+  video: dQw4w9WgXcQ
+  front: O que faz [x * 2 for x in xs]?
+  back: Cria uma lista nova com cada elemento de xs multiplicado por 2.
+```
 
 ## Notes
 

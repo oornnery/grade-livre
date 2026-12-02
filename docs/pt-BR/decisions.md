@@ -52,3 +52,8 @@
 - **Nomes das disciplinas:** curtos e diretos ("Python", "Redes", "Algoritmos", "Estatística").
 - **Livros piratas:** sites e repositórios que distribuem cópias de livros pagos (WeLib, Libgen, Z-Library, Anna's
   Archive, BibliotecaDev) não entram, mesmo quando sugeridos.
+- **Progresso por vídeo:** cada vídeo de uma playlist é uma aula com a sua marca "vista", e o progresso da trilha
+  cresce por aula, pesado pela duração; um card pode esperar a sua aula (`video`). Títulos e durações vêm da API e
+  ficam só nos arquivos gerados (`build/youtube/videos.json`, `dist/videos.json`), dentro da regra dos 30 dias; o
+  catálogo guarda só a lista `skip` da curadoria. O vídeo é incorporado (player de privacidade aprimorada, IFrame API
+  para marcar como visto no fim) só no site servido; o artifact bloqueia iframes, então lá ele abre no YouTube.

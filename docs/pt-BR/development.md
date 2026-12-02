@@ -26,6 +26,7 @@ Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`, també
 | `task obsidian` | o vault do Obsidian em `build/obsidian/` |
 | `task links` | links do catálogo que não abrem mais; `--write` marca como conferidos os que abrem |
 | `task youtube` | mapeia os canais e confere as playlists (precisa da chave) |
+| `task videos` | lista os vídeos de cada playlist do catálogo: título, duração, se pode ser incorporado (precisa da chave) |
 
 Rode `uv run task check` antes de abrir um pull request.
 
@@ -44,6 +45,28 @@ e guardam o que já fizeram.
 
 O que a API devolve fica em `build/youtube/`, fora do git: os termos da API não permitem guardar títulos e contagens
 por mais de 30 dias. O catálogo guarda só o que a curadoria escreveu.
+
+### Aulas (vídeos)
+
+`task videos` (`scripts/map_videos.py`) lista todos os vídeos de cada playlist do catálogo em
+`build/youtube/videos.json`: título, duração em segundos, se pode ser incorporado, na ordem da playlist, sem vídeos
+privados e apagados. As playlists usadas em trilhas vêm primeiro; `--trails-only` para nelas, e ids de recursos como
+argumentos buscam só esses:
+
+```bash
+uv run --env-file .env task videos                                   # catálogo inteiro
+uv run --env-file .env task videos --trails-only
+uv run --env-file .env python scripts/map_videos.py --refresh curso-em-video-python-mundo-1
+```
+
+Cada chamada custa 1 unidade: `playlistItems` lista 50 vídeos por chamada e `videos.list` dá 50 durações por chamada,
+então cerca de 1 unidade a cada 50 vídeos para a lista e mais 1 a cada 50 para as durações. Os ~17.900 vídeos das 511
+playlists custam cerca de 900 a 1.000 unidades; os ~10.400 das trilhas, cerca de 550. Entradas buscadas nos últimos 7
+dias são mantidas, a não ser com `--refresh`, e entradas com mais de 30 dias são descartadas. Quando a cota acaba, o
+script salva o que tem e sai com 0; a próxima execução continua dali. Ele mostra as unidades gastas.
+
+`scripts/build_data.py` transforma esse arquivo em `dist/videos.json` (sem os ids do `skip` de cada recurso) e
+acrescenta `vn` e `vs` a cada recurso em `data.json`. Sem o arquivo, o site funciona como antes, sem lista de aulas.
 
 ## Mudar a interface
 

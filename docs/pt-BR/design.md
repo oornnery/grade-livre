@@ -49,7 +49,15 @@ Os controles usam três alturas: 32, 36 e 40 px.
 
 - **Grade** (`gradeTrilha`), na página de uma trilha com mais de um módulo: uma coluna numerada por módulo; uma caixa por etapa com código, disciplina e instituição.
   No celular as colunas rolam para o lado, uma de cada vez.
-- **Faixa** (`trailCard`): um segmento por etapa da trilha, com a mesma convenção da grade.
+- **Faixa** (`trailCard`): um segmento por etapa da trilha, com a mesma convenção da grade. Uma etapa começada aula
+  por aula preenche o seu segmento de verde a partir da esquerda, pela fração de aulas vistas. A caixa dessa etapa na
+  grade ganha uma linha verde fina embaixo, e a etapa na página da trilha mostra "12/40 aulas", uma barra pequena e
+  "Continuar: aula 13".
+- **Aulas** (`lessonsBlock`), na página de um material com playlist mapeada: o bloco "Aulas" abaixo do player, com
+  "12 de 40 aulas · 3 h 20 de 14 h", uma barra, o botão "Próxima aula" e a lista: número, título, duração em Geist
+  Mono (1:02:05, 25:00), um selo com o número de cards quando há cards da aula, e a caixa "vista". A lista rola
+  dentro do bloco depois de uns 34 rem. No site a aula toca no player de privacidade aprimorada do bloco "Assistir";
+  no artefato ela abre no YouTube, em outra aba.
 - **Lista de entradas**: link + uma linha de descrição, separados por uma linha fina.
 - **Busca com filtros** (`finder`): campo de busca e botão "Filtros" lado a lado; o painel abre embaixo, fechado por
   padrão, com o número de filtros ativos no botão. Igual em todas as listas e na página Explorar.

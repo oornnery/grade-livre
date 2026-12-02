@@ -11,10 +11,11 @@ app FastAPI mínimo. A migração leva as telas da página única para o Astro, 
 ```
 YAML (catalog/, trails/, decks/)                  YouTube Data API
         │                                                 │
-        │ scripts/validate.py  (schema/, ids, links)      │ scripts/map_youtube.py, check_*.py
+        │ scripts/validate.py  (schema/, ids, links)      │ scripts/map_youtube.py, map_videos.py, check_*.py
         ▼                                                 ▼
 scripts/build_data.py ───────────────► dist/data.json      build/youtube/  (fora do git: termos da API, 30 dias)
-        │                              dist/mapped.json ◄─┘
+        │                              dist/mapped.json ◄─┤
+        │                              dist/videos.json ◄─┘  (aulas: videos.json sem o `skip`; vn, vs no data.json)
         ▼
 app/build.py: site/index.html ──► dist/index.html + dist/assets/app.css, app.js   (CSS e JS separados por causa da CSP)
         │     + web/dist/ ──────► dist/trails/, subjects/, resources/, sitemap.xml, robots.txt, _astro/
@@ -29,6 +30,12 @@ visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main
 
 - O navegador baixa o `data.json` uma vez e faz tudo no cliente: busca, filtros, mapa (d3), trilhas, revisão.
 - Progresso, trilhas salvas, revisões e dias de estudo ficam no `localStorage`. Não há contas nem banco de dados.
+- Aulas: o `videos.json` (`{resource_id: [[video_id, título, segundos, incorporável], ...]}`) carrega uma vez, na
+  primeira página de material ou de trilha, ou nas páginas com cards de trilha depois de alguma aula vista. As aulas
+  vistas ficam em `S.watched = {video_id: "AAAA-MM-DD"}`. A fração de uma etapa é aulas vistas sobre o total (1 quando
+  o material está marcado como concluído); o percentual da trilha pesa cada etapa pelo total de segundos (`vs` no
+  `data.json`), e uma etapa sem aulas pela mediana da trilha, ou uma hora. Sem o `videos.json` o site funciona como
+  antes, pelo status de cada curso.
 - Na prévia publicada como artifact, curtidas e acessos (quantas pessoas abriram cada material) usam o banco do
   artifact, em `likes` e `opens`: cada pessoa escreve só a própria lista. No site servido, as curtidas ficam no
   navegador.
@@ -59,8 +66,9 @@ web/             Astro: as páginas estáticas (src/pages/), o layout delas e o 
 scripts/
   validate.py           schemas, ids duplicados e links; --export gera build/catalog.json
   subjects.py          as disciplinas padronizadas (regex) e a sequência entre elas
-  build_data.py        data.json e mapped.json
+  build_data.py        data.json, mapped.json e videos.json
   map_youtube.py    lista as playlists dos canais do catálogo
+  map_videos.py     lista os vídeos de cada playlist do catálogo (título, duração, incorporável)
   check_playlists.py, check_captions.py   confirmam playlists e legendas em português
   export_anki.py, export_obsidian.py        um .apkg por baralho e um vault do Obsidian
   rename.py          muda o nome do projeto
@@ -80,6 +88,7 @@ docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
 | `build/youtube/` | as playlists dos canais, títulos e contagens | scripts, com a chave da API |
 | `dist/data.json` | catálogo + disciplinas + sequências, pronto para o site | `build_data.py` |
 | `dist/mapped.json` | playlists encontradas e ainda não revisadas | `build_data.py` |
+| `dist/videos.json` | as aulas de cada playlist: id, título, segundos, incorporável; só quando `build/youtube/videos.json` existe | `build_data.py` |
 | `web/dist/` | as páginas estáticas, copiadas para `dist/` | `npm run build` em `web/` |
 
 Duplicatas não são apagadas: materiais da mesma disciplina (`subject`) aparecem como alternativas; do mesmo tema,

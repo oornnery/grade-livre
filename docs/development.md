@@ -26,6 +26,7 @@ Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`, also
 | `task obsidian` | the Obsidian vault in `build/obsidian/` |
 | `task links` | catalog links that no longer open; `--write` marks the ones that open as checked |
 | `task youtube` | maps the channels and checks the playlists (needs the key) |
+| `task videos` | lists the videos of each catalog playlist: title, duration, embeddable (needs the key) |
 
 Run `uv run task check` before opening a pull request.
 
@@ -44,6 +45,28 @@ and keep what they already did.
 
 What the API returns stays in `build/youtube/`, outside git: the API terms do not allow storing titles and counts
 for more than 30 days. The catalog keeps only what curation wrote.
+
+### Lessons (videos)
+
+`task videos` (`scripts/map_videos.py`) lists every video of each catalog playlist into
+`build/youtube/videos.json`: title, duration in seconds, whether it can be embedded, in playlist order, without
+private and deleted videos. The playlists used in trails go first; `--trails-only` stops there, and resource ids as
+arguments fetch only those:
+
+```bash
+uv run --env-file .env task videos                                   # whole catalog
+uv run --env-file .env task videos --trails-only
+uv run --env-file .env python scripts/map_videos.py --refresh curso-em-video-python-mundo-1
+```
+
+Each call costs 1 unit: `playlistItems` lists 50 videos per call and `videos.list` gives 50 durations per call, so
+about 1 unit per 50 videos for the list plus 1 per 50 for the durations. The ~17,900 videos of the 511 playlists cost
+about 900 to 1,000 units; the ~10,400 of the trails, about 550. Entries fetched in the last 7 days are kept unless
+`--refresh`, and entries older than 30 days are dropped. When the quota runs out the script saves what it has and
+exits 0; the next run continues from there. It prints the units it spent.
+
+`scripts/build_data.py` turns that file into `dist/videos.json` (without the ids in each resource's `skip`) and adds
+`vn` and `vs` to each resource in `data.json`. Without the file the site works as before, with no lesson lists.
 
 ## Change the interface
 

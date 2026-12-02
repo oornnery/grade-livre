@@ -46,6 +46,7 @@ Os campos aceitos estão em `schema/resource.schema.json`. As chaves são em ing
 | `added` | data em que entrou no catálogo (YYYY-MM-DD); ordena "Mais recentes". Itens mais antigos não têm |
 | `featured` | escolha da curadoria para o carrossel de destaques da página inicial |
 | `via` | ids dos perfis que sugeriram o material; o perfil lista as próprias dicas |
+| `skip` | ids de vídeos do YouTube da playlist que a lista de aulas esconde: introduções, trailers, duplicados, vídeos fora do tema |
 
 ## Perfis em redes sociais
 
@@ -89,6 +90,27 @@ currículo da Universidade Livre terminam com "(UBL)".
 `scripts/map_youtube.py` lista todas as playlists dos canais que já estão no catálogo. As que ainda não são materiais
 aparecem no site como "a revisar" e não entram em trilhas. Para entrar no catálogo, alguém abre a playlist, confere
 os critérios acima e escreve o YAML.
+
+## Aulas
+
+Cada vídeo de uma playlist é uma aula no site, na ordem da playlist, com a sua caixa "vista". Títulos e durações
+vêm da API (`scripts/map_videos.py`) e nunca entram no catálogo. A curadoria só escreve quais vídeos esconder, em
+`skip`:
+
+```yaml
+youtube_playlist: PLxxxxxxxx
+skip: [dQw4w9WgXcQ]   # trailer do canal no começo da playlist
+```
+
+Um card de revisão pode apontar para a aula que ele cobre com `video` (o id de 11 caracteres do YouTube). O card fica
+fora da revisão até a aula ser vista e vence no mesmo dia. Cards sem `video` funcionam como antes.
+
+```yaml
+- id: list-comprehension
+  video: dQw4w9WgXcQ
+  front: O que faz [x * 2 for x in xs]?
+  back: Cria uma lista nova com cada elemento de xs multiplicado por 2.
+```
 
 ## Notas
 
