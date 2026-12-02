@@ -6,5 +6,7 @@ topic: Segurança
 subject: Segurança
 url: https://www.youtube.com/watch?v=bUqu8fh7xUg
 verified: true
+note: Minicurso gravado da GoHacking sobre pós-exploração e infraestrutura de comando e controle (C2) em Windows e Linux;
+  a aula começa aos 20 minutos.
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (CyberSecurity). Canal e número de aulas
   ainda não conferidos pela API. Link abriu na conferência automática de 2026-12-02.

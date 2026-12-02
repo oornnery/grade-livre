@@ -11,5 +11,7 @@ free_certificate: false
 url: https://web.stanford.edu/class/cs224n/
 youtube_playlist: PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D
 verified: true
+note: 'Processamento de linguagem natural com deep learning: vetores de palavras, redes neurais, modelos de sequência e transformers,
+  com o prof. Christopher Manning.'
 curation_note: Curso de processamento de linguagem natural; edições arquivadas com vídeos (2017, 2019, 2021) confirmadas em
   web.stanford.edu/class/archive/cs/cs224n/.

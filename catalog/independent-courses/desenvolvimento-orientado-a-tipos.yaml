@@ -5,6 +5,7 @@ area: Computação
 url: https://www.youtube.com/playlist?list=PLYItvall0TqKaY6qObQMlZ45Bo94xq9Ym
 youtube_playlist: PLYItvall0TqKaY6qObQMlZ45Bo94xq9Ym
 verified: true
+note: 'Programação em nível de tipos em Haskell, da UFABC: classes de tipos, kinds, GADTs, singleton types e type families.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Programação). Canal e número de aulas
   ainda não conferidos pela API.
 institution: ufabc_hal

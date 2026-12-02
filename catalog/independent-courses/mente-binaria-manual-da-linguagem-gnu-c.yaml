@@ -7,6 +7,8 @@ topic: Programação
 level: graduação
 url: https://www.youtube.com/playlist?list=PLIfZMtpPYFP6Lwvd5M53806wMDd307DoU
 youtube_playlist: PLIfZMtpPYFP6Lwvd5M53806wMDd307DoU
+skip:
+- _GrN71JZ7dg
 verified: true
 note: 15 vídeos que acompanham o livro Manual da Linguagem GNU C, traduzido para o português pela ONG Mente Binária e aberto
   em menteb.in/gnuc.

@@ -6,6 +6,8 @@ subject: Sistemas embarcados
 url: https://www.youtube.com/playlist?list=PLMdNWywlSE5QPsEeT_cXisUT366NS3U8R
 youtube_playlist: PLMdNWywlSE5QPsEeT_cXisUT366NS3U8R
 verified: true
+note: 'Microcontroladores AVR com o prof. Rodrigo Rech: arquitetura, Assembly, portas de entrada e saída, linguagem C e interrupções,
+  com laboratórios.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
   ainda não conferidos pela API.
 institution: Professor Rodrigo Rech

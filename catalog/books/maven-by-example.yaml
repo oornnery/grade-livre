@@ -7,9 +7,9 @@ topic: Java
 subject: Java
 level: intermediário
 language: inglês
-url: http://books.sonatype.com/mvnex-book/reference/public-book.html
-verified: false
+url: https://www.sonatype.com/resources/guides/maven-by-example
+verified: true
 note: Como organizar e compilar projetos Java com Maven.
-curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:1660. Link não aberto
-  na conferência: verificar. Link deu 404 em 2026-12-02.'
+curation_note: Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:1660. O endereço antigo
+  (books.sonatype.com) deu 404 em 2026-12-02; o livro mudou para o site da Sonatype, aberto e conferido em 2026-12-02.
 added: '2026-12-02'

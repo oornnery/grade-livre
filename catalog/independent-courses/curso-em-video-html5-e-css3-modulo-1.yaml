@@ -9,5 +9,7 @@ topic: Desenvolvimento web
 level: básico
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n
 youtube_playlist: PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n
+skip:
+- Ejkb_YpuHWs
 verified: true
 note: Primeiro dos cinco módulos do curso de HTML e CSS, em 41 aulas.

@@ -6,5 +6,6 @@ topic: Segurança
 subject: Segurança
 url: https://www.youtube.com/watch?v=HCHqtpipwu4
 verified: true
+note: Fabio Akita trata de armazenamento de senhas, derivação de chaves (PBKDF2, Bcrypt) e criptografia assimétrica.
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (CyberSecurity). Canal e número de aulas
   ainda não conferidos pela API. Link abriu na conferência automática de 2026-12-02.

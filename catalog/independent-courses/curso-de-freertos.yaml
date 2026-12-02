@@ -6,6 +6,7 @@ subject: Sistemas embarcados
 url: https://www.youtube.com/playlist?list=PLU15eSNTfwrnlzgvMmb1NK7l0qNo8UMKr
 youtube_playlist: PLU15eSNTfwrnlzgvMmb1NK7l0qNo8UMKr
 verified: true
+note: 'FreeRTOS em microcontroladores e no simulador para Linux: tarefas, semáforos, mutex e notificações.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
   ainda não conferidos pela API.
 institution: Meetanços

@@ -9,4 +9,6 @@ language: português
 url: https://github.com/dunossauro/fastapi-do-zero
 github: dunossauro/fastapi-do-zero
 verified: true
+note: 'Curso de FastAPI de Eduardo Mendes, do ambiente ao deploy: rotas CRUD, banco com SQLAlchemy e Alembic, autenticação
+  JWT, Docker e integração contínua.'
 curation_note: Curso básico de FastAPI em português, de Eduardo Mendes, com site e aulas.

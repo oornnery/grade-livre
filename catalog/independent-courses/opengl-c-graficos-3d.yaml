@@ -7,6 +7,8 @@ subject: Computação gráfica
 url: https://www.youtube.com/playlist?list=PLVRDPs83ZhmcXYuktF3r2hfyoabg_EVPO
 youtube_playlist: PLVRDPs83ZhmcXYuktF3r2hfyoabg_EVPO
 verified: true
+note: 'OpenGL legado em C++ com GLFW: primitivas, projeção, câmera, texturas, iluminação, ImGui e carregamento de modelos
+  OBJ.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Computação Gráfica). Canal e número de
   aulas ainda não conferidos pela API.
 institution: Sergio Silva

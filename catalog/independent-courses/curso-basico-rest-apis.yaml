@@ -5,6 +5,8 @@ area: Computação
 url: https://www.youtube.com/playlist?list=PL3B-OV5dZTqbaLi1f2UmXEWbcx9WyYaTX
 youtube_playlist: PL3B-OV5dZTqbaLi1f2UmXEWbcx9WyYaTX
 verified: true
+note: 'Conceitos de REST: princípios, verbos HTTP, query strings, HATEOAS, contratos e OAuth 2.0, com base em um guia em PDF
+  do autor.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Desenvolvimento Web). Canal e número
   de aulas ainda não conferidos pela API.
 institution: Michel Oliveira

@@ -6,5 +6,6 @@ topic: Segurança
 subject: Segurança
 url: https://www.youtube.com/watch?v=CcU5Kc_FN_4
 verified: true
+note: Fabio Akita explica criptografia simétrica, funções de hash como SHA-256 e HMAC.
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (CyberSecurity). Canal e número de aulas
   ainda não conferidos pela API. Link abriu na conferência automática de 2026-12-02.

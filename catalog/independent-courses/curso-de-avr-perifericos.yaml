@@ -6,6 +6,7 @@ subject: Sistemas embarcados
 url: https://www.youtube.com/playlist?list=PLMdNWywlSE5TtOxRm6frvH_om1NOyj33H
 youtube_playlist: PLMdNWywlSE5TtOxRm6frvH_om1NOyj33H
 verified: true
+note: 'Periféricos de microcontroladores AVR com o prof. Rodrigo Rech: display LCD, timers, conversor AD, UART, I2C e SPI.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
   ainda não conferidos pela API.
 institution: Professor Rodrigo Rech

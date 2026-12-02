@@ -10,4 +10,6 @@ free_certificate: true
 url: https://cs50.harvard.edu/x/
 youtube_playlist: PLhQjrBD2T380hlTqAU8HfvVepCcjCqTg6
 verified: true
+note: 'Introdução à ciência da computação de Harvard com David J. Malan: Scratch, C, algoritmos, memória, estruturas de dados,
+  Python, SQL e web.'
 curation_note: O FAQ oficial confirma certificado gratuito do CS50; o certificado verificado do edX é pago.

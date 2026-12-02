@@ -6,7 +6,14 @@ topic: Python
 subject: Python
 url: https://www.youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn
 youtube_playlist: PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn
+skip:
+- rj8Sqsgh5TM
+- DRfEY-qzyvk
+- SXA58yKo9IY
+- E8a6avKhZgA
 verified: true
+note: 'Videoaulas do curso de introdução à computação com Python do IME-USP: entrada de dados, funções, matrizes, ordenação
+  e exercícios resolvidos.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (1ª Etapa). Canal e número de aulas ainda
   não conferidos pela API.
 institution: CCSL do IME/USP

@@ -7,6 +7,8 @@ subject: Deep learning
 url: https://www.youtube.com/playlist?list=PL5TJqBvpXQv54i_HWjd7s70vbP4Is7sK_
 youtube_playlist: PL5TJqBvpXQv54i_HWjd7s70vbP4Is7sK_
 verified: true
+note: Vídeos sobre representação de imagens, cores, filtros, detecção de bordas, chroma key e aliasing, com código em Python
+  e Julia.
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Computação Gráfica). Canal e número de
   aulas ainda não conferidos pela API.
 institution: Programação Dinâmica

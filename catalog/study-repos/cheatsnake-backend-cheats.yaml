@@ -10,4 +10,6 @@ license: MIT
 url: https://github.com/cheatsnake/backend-cheats
 github: cheatsnake/backend-cheats
 verified: true
+note: 'Resumos ilustrados de back-end por tema: redes, sistemas operacionais, bancos de dados, APIs, segurança e arquitetura,
+  com links para as fontes. Em inglês.'
 curation_note: 'Guia ilustrado dos fundamentos de back-end: redes, bancos, APIs e arquitetura.'

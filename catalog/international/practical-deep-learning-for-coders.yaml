@@ -9,4 +9,6 @@ translation: não confirmada
 free_certificate: false
 url: https://course.fast.ai
 verified: true
+note: 'Curso prático de deep learning da fast.ai para quem já programa, com vídeos e notebooks: visão computacional, NLP,
+  dados tabulares e, na parte 2, Stable Diffusion do zero. Em inglês.'
 curation_note: Curso gratuito e prático de deep learning para quem já programa; edição mais recente confirmada é a de 2022.

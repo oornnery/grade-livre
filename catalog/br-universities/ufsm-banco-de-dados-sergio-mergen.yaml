@@ -8,4 +8,6 @@ area: Computação
 topic: Bancos de dados e SQL
 level: graduação
 verified: false
-curation_note: 'De memória: canal com disciplinas de banco de dados e implementação de SGBD; não confirmado na busca.'
+note: Aulas de banco de dados e de implementação de SGBD do prof. Sérgio Mergen (UFSM).
+curation_note: 'De memória: canal com disciplinas de banco de dados e implementação de SGBD; não confirmado na busca. Em 2026-12-02
+  o canal não foi achado pelos identificadores testados na API (sem busca); falta a URL.'

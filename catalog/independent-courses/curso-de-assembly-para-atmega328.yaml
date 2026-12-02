@@ -6,6 +6,7 @@ subject: Sistemas embarcados
 url: https://www.youtube.com/playlist?list=PLw-GnG0Kv5F7UM9y-FUmw7sI5sjdbaSpe
 youtube_playlist: PLw-GnG0Kv5F7UM9y-FUmw7sI5sjdbaSpe
 verified: true
+note: 'Sete aulas de introdução ao Assembly e à linguagem de máquina do ATmega328: instruções, registradores, pinos e pilha.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
   ainda não conferidos pela API.
 institution: Adalbery Castro

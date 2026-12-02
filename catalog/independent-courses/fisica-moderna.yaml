@@ -6,7 +6,11 @@ topic: Física moderna
 subject: Física moderna
 url: https://www.youtube.com/playlist?list=PLW5Hta-B_II5vB4Vn9wVWaJVHTo4XxB_i
 youtube_playlist: PLW5Hta-B_II5vB4Vn9wVWaJVHTo4XxB_i
+skip:
+- _FOUqng0KTo
 verified: true
+note: 'Física moderna com o prof. Vanderlei Bagnato (IFSC-USP): relatividade, radiação de corpo negro, efeito Compton, modelo
+  de Bohr e física nuclear.'
 curation_note: Indicado no currículo de Matemática da Universidade Livre (Teoria Avançada). Canal e número de aulas ainda
   não conferidos pela API.
 institution: Física Quântica em Ação

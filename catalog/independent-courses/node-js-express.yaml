@@ -7,6 +7,8 @@ subject: Desenvolvimento web
 url: https://www.youtube.com/playlist?list=PLJ_KhUnlXUPtbtLwaxxUxHqvcNQndmI4B
 youtube_playlist: PLJ_KhUnlXUPtbtLwaxxUxHqvcNQndmI4B
 verified: true
+note: 'Node.js do zero: módulos, Express, MySQL com Sequelize, MongoDB, sessões e autenticação, construindo uma aplicação
+  de postagens.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Desenvolvimento Web). Canal e número
   de aulas ainda não conferidos pela API.
 institution: Victor Lima
