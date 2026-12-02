@@ -1,0 +1,10 @@
+id: geogebra
+name: GeoGebra
+type: ferramenta
+area: Matemática
+language: português
+cost: gratuito
+url: https://www.geogebra.org/
+verified: true
+note: Geometria dinâmica, gráficos e cálculo no navegador.
+curation_note: Link abriu na conferência automática de 2026-12-02.

@@ -1,0 +1,16 @@
+id: gns3
+name: GNS3
+type: simulador
+institution: GNS3 (código aberto)
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://www.gns3.com/
+note: Emulador de redes de código aberto que roda imagens reais de roteadores e switches; vai além do Packet Tracer.
+verified: true
+curation_note: 'Visto no reel https://www.instagram.com/reel/DbyU6wSO8mq/ (ruim, bom, melhor por assunto), enviado em 2/12/2026.
+  Link oficial não aberto na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

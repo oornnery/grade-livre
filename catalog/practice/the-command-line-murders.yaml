@@ -1,0 +1,11 @@
+id: the-command-line-murders
+name: The Command Line Murders
+type: jogo
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+cost: gratuito
+url: https://github.com/veltman/clmystery
+github: veltman/clmystery
+verified: true
+note: Mistério de assassinato resolvido com grep, cat e outros comandos.

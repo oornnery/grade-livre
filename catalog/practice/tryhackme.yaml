@@ -1,0 +1,16 @@
+id: tryhackme
+name: TryHackMe
+type: laboratório
+institution: TryHackMe
+area: Computação
+topic: Segurança
+subject: Segurança
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://tryhackme.com/
+note: Salas guiadas de segurança com máquinas no navegador, do básico ao pentest. Parte das salas exige assinatura.
+verified: true
+curation_note: 'Visto no reel https://www.instagram.com/reel/DbyU6wSO8mq/ (ruim, bom, melhor por assunto), enviado em 2/12/2026.
+  Link oficial não aberto na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

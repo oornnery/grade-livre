@@ -1,0 +1,11 @@
+id: kaggle-learn
+name: Kaggle Learn
+type: cursos com notebooks
+area: Computação
+topic: IA e dados
+language: inglês
+cost: gratuito
+url: https://www.kaggle.com/learn
+verified: true
+note: Minicursos práticos de Python, pandas, SQL e aprendizado de máquina.
+curation_note: Abriu num navegador na conferência de 2026-12-02 (o site recusa robôs).

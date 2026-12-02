@@ -1,0 +1,16 @@
+id: offsec-proving-grounds-play
+name: Proving Grounds Play
+type: laboratório
+institution: OffSec
+area: Computação
+topic: Segurança
+subject: Segurança
+level: intermediário
+language: inglês
+cost: gratuito com parte paga
+url: https://www.offsec.com/products/proving-grounds/
+verified: true
+note: Máquinas vulneráveis para praticar invasão, da criadora do Kali Linux e da certificação OSCP. O plano Play é gratuito;
+  os demais são pagos.
+curation_note: Endereço e limites do plano gratuito não conferidos (rede bloqueada na sessão). O endereço antigo redireciona
+  para esta página (2026-12-02).

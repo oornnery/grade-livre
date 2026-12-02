@@ -1,0 +1,16 @@
+id: owasp-juice-shop
+name: OWASP Juice Shop
+type: laboratório
+institution: OWASP
+area: Computação
+topic: Segurança
+subject: Segurança
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://owasp.org/www-project-juice-shop/
+note: Loja virtual cheia de falhas de propósito, para treinar ataques web na própria máquina, com placar de desafios.
+verified: true
+curation_note: 'Visto no reel https://www.instagram.com/reel/DbyU6wSO8mq/ (ruim, bom, melhor por assunto), enviado em 2/12/2026.
+  Link oficial não aberto na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

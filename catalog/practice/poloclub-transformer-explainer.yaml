@@ -1,0 +1,12 @@
+id: poloclub-transformer-explainer
+name: poloclub/transformer-explainer
+type: prática interativa
+institution: GitHub · poloclub
+area: Computação
+topic: IA e dados
+language: inglês
+license: MIT
+url: https://github.com/poloclub/transformer-explainer
+github: poloclub/transformer-explainer
+verified: true
+note: Visualização interativa de como funciona um transformer, no navegador.

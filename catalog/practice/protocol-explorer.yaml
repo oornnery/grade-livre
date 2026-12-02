@@ -1,0 +1,16 @@
+id: protocol-explorer
+name: Protocol Explorer
+type: simulador
+institution: Projeto independente
+area: Computação
+topic: Redes
+subject: Redes
+level: básico
+language: inglês
+url: https://protocol-explorer-alpha.vercel.app/
+verified: true
+note: Mostra passo a passo os pacotes de HTTP, TCP, DNS e outros protocolos entre cliente, roteador e servidor, com a camada
+  OSI de cada um.
+curation_note: Visto num vídeo enviado em 2/12/2026. Versão alpha, de um autor independente; conferir se continua no ar.
+added: '2026-12-02'
+featured: true

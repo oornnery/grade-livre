@@ -1,0 +1,10 @@
+id: rosalind
+name: Rosalind
+type: desafios
+area: Biologia
+language: inglês
+cost: gratuito
+url: https://rosalind.info/
+verified: true
+note: Problemas de bioinformática resolvidos com programação.
+curation_note: Link abriu na conferência automática de 2026-12-02.

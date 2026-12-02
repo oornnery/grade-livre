@@ -1,0 +1,10 @@
+id: sadservers
+name: SadServers
+type: laboratório
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+cost: gratuito com parte paga
+url: https://sadservers.com/
+verified: true
+note: Servidores Linux com defeito para diagnosticar e consertar.

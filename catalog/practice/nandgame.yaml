@@ -1,0 +1,11 @@
+id: nandgame
+name: NandGame
+type: jogo
+area: Computação
+topic: Arquitetura e sistemas
+language: inglês
+cost: gratuito
+url: https://nandgame.com/
+verified: true
+note: Montar um computador a partir de portas lógicas, no navegador.
+curation_note: Link abriu na conferência automática de 2026-12-02.

@@ -1,0 +1,11 @@
+id: beecrowd
+name: beecrowd
+type: juiz online
+area: Computação
+topic: Programação
+language: português
+cost: gratuito
+url: https://judge.beecrowd.com/
+verified: true
+note: Juiz online brasileiro (antigo URI Online Judge). Muitas disciplinas de programação usam.
+curation_note: Link abriu na conferência automática de 2026-12-02.

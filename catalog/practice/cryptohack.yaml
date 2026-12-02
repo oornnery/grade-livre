@@ -1,0 +1,11 @@
+id: cryptohack
+name: CryptoHack
+type: desafios
+area: Computação
+topic: Segurança
+language: inglês
+cost: gratuito
+url: https://cryptohack.org/
+verified: true
+note: Desafios para aprender criptografia.
+curation_note: Link abriu na conferência automática de 2026-12-02.

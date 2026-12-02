@@ -1,0 +1,10 @@
+id: bashcrawl
+name: bashcrawl
+type: jogo
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+cost: gratuito
+url: https://gitlab.com/slackermedia/bashcrawl
+verified: true
+note: Aventura de texto em que as salas são diretórios; ensina o básico do terminal.

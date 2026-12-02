@@ -1,0 +1,11 @@
+id: picoctf
+name: picoCTF
+type: CTF
+area: Computação
+topic: Segurança
+language: inglês
+cost: gratuito
+url: https://picoctf.org/
+verified: true
+note: Competição e treino de segurança para iniciantes, da Carnegie Mellon.
+curation_note: Link abriu na conferência automática de 2026-12-02.

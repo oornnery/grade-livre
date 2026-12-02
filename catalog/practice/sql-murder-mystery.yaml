@@ -1,0 +1,11 @@
+id: sql-murder-mystery
+name: SQL Murder Mystery
+type: jogo
+area: Computação
+topic: Bancos de dados e SQL
+language: inglês
+cost: gratuito
+url: https://mystery.knightlab.com/
+verified: true
+note: Mistério resolvido com consultas SQL.
+curation_note: Link abriu na conferência automática de 2026-12-02.

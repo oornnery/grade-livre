@@ -1,0 +1,14 @@
+id: rails-girls-guia-pt
+name: Guias Rails Girls
+type: tutorial
+institution: Rails Girls
+area: Computação
+topic: Ruby
+level: básico
+url: https://guides.railsgirls.com/
+verified: true
+note: Primeira aplicação em Rails, passo a passo.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:498. Link não aberto na conferência:
+  verificar. A versão em português (guides-ptbr) saiu do ar; o guia principal abriu em 2026-12-02.'
+language: inglês
+added: '2026-12-02'

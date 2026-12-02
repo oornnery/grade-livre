@@ -1,0 +1,10 @@
+id: overthewire-bandit
+name: OverTheWire Bandit
+type: jogo
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+cost: gratuito
+url: https://overthewire.org/wargames/bandit/
+verified: true
+note: 'Desafios por SSH em níveis: cada nível esconde a senha do próximo e ensina um comando.'

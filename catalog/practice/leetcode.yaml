@@ -1,0 +1,11 @@
+id: leetcode
+name: LeetCode
+type: juiz online
+area: Computação
+topic: Algoritmos e estruturas de dados
+language: inglês
+cost: gratuito com parte paga
+url: https://leetcode.com/
+verified: true
+note: Problemas de algoritmos usados em preparação para entrevistas.
+curation_note: Abriu num navegador na conferência de 2026-12-02 (o site recusa robôs).

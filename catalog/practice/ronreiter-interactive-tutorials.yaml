@@ -1,0 +1,13 @@
+id: ronreiter-interactive-tutorials
+name: ronreiter/interactive-tutorials
+type: prática interativa
+institution: GitHub · ronreiter
+area: Computação
+topic: Programação
+subject: Python
+language: inglês
+license: Apache-2.0
+url: https://github.com/ronreiter/interactive-tutorials
+github: ronreiter/interactive-tutorials
+verified: true
+note: Tutoriais interativos no navegador (learnpython.org e similares).

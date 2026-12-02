@@ -1,0 +1,11 @@
+id: phet
+name: PhET
+type: simulador
+area: Física
+topic: Simulações
+language: português
+cost: gratuito
+url: https://phet.colorado.edu/pt_BR/
+verified: true
+note: Simulações interativas de física, química e matemática da Universidade do Colorado.
+curation_note: Link abriu na conferência automática de 2026-12-02.

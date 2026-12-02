@@ -1,0 +1,16 @@
+id: learn-arduino
+name: Learn Arduino
+type: simulador
+institution: Projeto independente
+area: Engenharia
+topic: Embarcados
+subject: Sistemas embarcados
+level: básico
+language: vários idiomas
+url: https://learn-arduino-red.vercel.app/
+verified: true
+note: 'Aulas interativas de Arduino sobre uma placa desenhada: cada lição explica as peças, mostra o circuito e traz o código.
+  Tem interface em português.'
+curation_note: Visto num vídeo enviado em 2/12/2026 (série Internet Trinkets).
+added: '2026-12-02'
+featured: true

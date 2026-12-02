@@ -1,0 +1,11 @@
+id: oh-my-git
+name: Oh My Git!
+type: jogo
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+cost: gratuito
+url: https://ohmygit.org/
+verified: true
+note: Jogo de código aberto que mostra a estrutura interna do Git.
+curation_note: Link abriu na conferência automática de 2026-12-02.

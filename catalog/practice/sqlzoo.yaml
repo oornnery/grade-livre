@@ -1,0 +1,11 @@
+id: sqlzoo
+name: SQLZoo
+type: exercícios interativos
+area: Computação
+topic: Bancos de dados e SQL
+language: inglês
+cost: gratuito
+url: https://sqlzoo.net/
+verified: true
+note: Tutoriais e exercícios de SQL em etapas.
+curation_note: Link abriu na conferência automática de 2026-12-02.

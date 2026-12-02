@@ -1,0 +1,15 @@
+id: portswigger-web-security-academy
+name: Web Security Academy
+type: laboratório
+institution: PortSwigger
+area: Computação
+topic: Segurança
+subject: Segurança
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://portswigger.net/web-security
+verified: true
+note: Teoria e laboratórios de segurança web, de SQL injection e XSS a CSRF e falhas de autenticação, feitos pelos criadores
+  do Burp Suite. A certificação é paga.
+curation_note: Abriu num navegador na conferência de 2026-12-02 (o site recusa robôs).

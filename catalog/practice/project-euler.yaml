@@ -1,0 +1,11 @@
+id: project-euler
+name: Project Euler
+type: desafios
+area: Computação
+topic: Programação
+language: inglês
+cost: gratuito
+url: https://projecteuler.net/
+verified: true
+note: Problemas de matemática resolvidos com programação.
+curation_note: Abriu num navegador na conferência de 2026-12-02 (o site recusa robôs).
