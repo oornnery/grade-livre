@@ -516,6 +516,12 @@ details > summary.lnk::-webkit-details-marker { display: none }
 .aibody { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 14px 2px }
 .ai-q { align-self: flex-end; max-width: 85%; background: var(--surface-2); border-radius: 12px; padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere }
 .ai-a { display: flex; flex-direction: column; gap: 8px; line-height: 1.6; overflow-wrap: anywhere }
+.genout { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2) }
+.mmap ul { list-style: none; margin: 0; padding-left: 20px; border-left: 1px solid var(--edge); display: flex; flex-direction: column; gap: 6px }
+.mmap > ul { padding-left: 0; border-left: 0 }
+.mmap li { display: flex; flex-direction: column; gap: 6px }
+.mmap span { align-self: flex-start; padding: 3px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 14px; line-height: 1.5 }
+.mmap > ul > li > span { font-weight: 600; border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink) }
 .ai-a ul, .ai-a ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px }
 .ai-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px }
 .ai-empty .chip { height: auto; min-height: var(--ctl-sm); padding: 6px 12px; line-height: 1.35; text-align: left }
@@ -653,6 +659,7 @@ S.activity ||= {};
 S.likes ||= {};
 S.watched ||= {}; // lessons watched: { videoId: "YYYY-MM-DD" }
 S.notes ||= {}; // lesson notes: { videoId: { t: text, at: "YYYY-MM-DD" } }
+S.mycards ||= []; // cards the person generated: { id, front, back, video, resource, at }; they form the deck "mine"
 const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.3 1.1 4.2 2.3h3C14.4 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg>`;
 const L = { counts: {}, mine: new Set(), ok: false, db: null, uid: null, queue: Promise.resolve() };
 const liked = id => L.ok ? L.mine.has(id) : !!S.likes[id];
@@ -773,6 +780,8 @@ let D = null, M = null, byId = {}, decksByRes = {}, trailsByRes = {}, supportedB
 let SEQ = {}, cardsByVideo = {};
 function index() {
   SEQ = D.next || {};
+  D.decks = D.decks.filter(b => b.id !== "mine");
+  if (S.mycards.length) D.decks.push({ id: "mine", title: "Meus cards", description: "Cards que você gerou com a IA a partir das aulas.", resources: [...new Set(S.mycards.map(c => c.resource))], cards: S.mycards });
   byId = {}; decksByRes = {}; trailsByRes = {}; supportedBy = {};
   for (const r of D.resources) byId[r.id] = r;
   for (const b of D.decks) for (const rid of b.resources) (decksByRes[rid] ||= []).push(b);
@@ -858,7 +867,7 @@ function lessonLine(r) {
   return `<div class="lprog"><span class="small muted num">${w}/${l.length} aulas</span><div class="bar"><i style="width:${pct}%"></i></div>${ni >= 0 ? `<a class="lnk sm" ${lessonLink(r, l[ni])}>${w ? "Continuar" : "Começar"}: aula ${ni + 1}</a>` : ""}</div>`;
 }
 /* ---------- Lesson page: player, previous/next, watched, notes, AI and the lesson's cards ---------- */
-const AI_ASKS = [["Resumo", "Resuma o que esta aula deve cobrir, em tópicos."], ["Conceitos", "Explique os conceitos principais desta aula com um exemplo simples."], ["Flashcards", "Faça 5 flashcards desta aula, no formato Pergunta / Resposta."], ["Me teste", "Me faça 3 perguntas sobre esta aula, uma de cada vez, e espere minha resposta."]];
+const AI_ASKS = [["Resumo", "Resuma o que esta aula deve cobrir, em tópicos."], ["Conceitos", "Explique os conceitos principais desta aula com um exemplo simples."], ["Me teste", "Me faça 3 perguntas sobre esta aula, uma de cada vez, e espere minha resposta."]];
 function viewLesson(rid, vid) {
   const r = byId[rid];
   if (!r) return viewMissing();
@@ -867,7 +876,6 @@ function viewLesson(rid, vid) {
   if (i < 0) return viewMissing();
   const v = l[i], prev = l[i - 1], next = l[i + 1], on = !!S.watched[vid], note = S.notes[vid]?.t || "";
   const embed = !window.claude && v[3] !== false, yt = ytWatch(r, vid, i);
-  const cards = D.decks.flatMap(b => b.cards.filter(c => c.video === vid).map(c => [b, c]));
   return `
   <nav class="crumbs" aria-label="Caminho"><a href="#res-${esc(rid)}">${esc(r.name)}</a><span>/</span><span>Aula ${i + 1} de ${l.length}</span></nav>
   <div class="lesson">
@@ -886,17 +894,99 @@ function viewLesson(rid, vid) {
         <textarea id="lnote" data-v="${esc(vid)}" placeholder="O que você aprendeu, dúvidas e minutos importantes (ex.: 12:30 exemplo de recursão)">${esc(note)}</textarea>
         <p class="small muted">Ficam neste navegador e vão junto quando você baixa o progresso em Minhas trilhas.</p>
       </section>
-      <section class="block"><header><h2>Perguntar sobre esta aula</h2></header>
-        <div class="chips">${AI_ASKS.map(([l2, q]) => `<button type="button" class="chip" data-act="ai-ask" data-v="${esc(q)}">${l2}</button>`).join("")}</div>
-        <p class="small muted">As respostas abrem no assistente ao lado. Ele conhece o título da aula, o curso e as suas anotações, não o vídeo.</p>
-      </section>
-      <section class="block"><header><h2>Cards desta aula</h2></header>
-        ${cards.length ? `<p class="small">${cards.length} ${cards.length === 1 ? "card entra" : "cards entram"} na revisão ${on ? "a partir de hoje" : "quando você marcar a aula como vista"}.</p><div class="row-btns">${[...new Set(cards.map(([b]) => b))].map(b => `<a class="btn small" href="#deck-${esc(b.id)}">${esc(b.title)}</a>`).join("")}</div>`
-          : `<p class="small muted">Ainda sem cards para esta aula. <a href="#suggest" data-act="propose-cards" data-v="${esc(rid)}">Propor cards</a></p>`}
-      </section>
+      <section class="block" id="lgen">${lessonGen(vid)}</section>
+      <section class="block" id="lcards">${lessonCards(rid, vid)}</section>
     </div>
     <aside class="laside">${lessonsBlock(r, vid)}</aside>
   </div>`;
+}
+/* Things the AI writes about a lesson (notes, summary, mind map…), shown on the page and kept in the notes if wanted */
+// same texts as TASKS in app/ai.py
+const AI_TASKS = {"notes": "Escreva anotações de estudo desta aula para o aluno guardar: os tópicos que o título, o curso e as aulas vizinhas indicam, em lista com subitens curtos, uma definição de uma frase para cada conceito e um exemplo pequeno quando ajudar. Junte o que o aluno já anotou. Termine com uma linha \"Conferir na aula:\" com o que depende do que o professor mostrou. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "summary": "Resuma em 5 a 8 tópicos curtos o que esta aula deve cobrir, pelo título, pelo curso, pelas aulas vizinhas e pelas anotações do aluno. Uma frase por tópico. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "mindmap": "Faça um mapa mental desta aula. Responda só com uma lista em Markdown, com dois espaços de recuo por nível: o tema da aula no primeiro item, de 3 a 6 ramos abaixo dele e até 4 subitens por ramo, cada item com até seis palavras. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "exercises": "Proponha 4 exercícios sobre o assunto desta aula, do mais fácil ao mais difícil, numerados. Depois de cada um, uma linha \"Resposta:\" com a solução curta. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "glossary": "Liste de 6 a 10 termos do assunto desta aula, em ordem alfabética, cada um como \"**termo**: definição de uma frase\". Responda só com isso, sem introdução e sem oferecer mais ajuda no fim."};
+const GEN_TASKS = [["notes", "Anotações"], ["summary", "Resumo"], ["mindmap", "Mapa mental"], ["exercises", "Exercícios"], ["glossary", "Glossário"]];
+const LG = { vid: "", task: "", text: "", busy: false, err: "", ctl: null };
+function lessonGen(vid) {
+  const g = LG.vid === vid && LG.task ? LG : null, label = g ? GEN_TASKS.find(x => x[0] === g.task)[1] : "";
+  return `<header><h2>Gerar com IA</h2></header>
+    <div class="chips">${GEN_TASKS.map(([k, l]) => `<button type="button" class="chip" data-act="gen-task" data-v="${k}" aria-pressed="${g?.task === k}"${g?.busy ? " disabled" : ""}>${l}</button>`).join("")}<button type="button" class="chip" data-act="ai-ask" data-v="Me faça 3 perguntas sobre esta aula, uma de cada vez, e espere minha resposta.">Me teste</button><button type="button" class="chip" data-act="ai-open">Perguntar</button></div>
+    ${g ? `<div class="genout"><p class="small muted">${label}${g.busy ? " · gerando…" : ""}</p><div class="ai-a" id="lgenout">${genRender(g)}</div>
+      ${g.err ? `<p class="small muted">${esc(g.err)}</p>` : ""}
+      <div class="row-btns">${g.busy ? `<button type="button" class="btn small" data-act="gen-stop">Parar</button>` : `${g.text ? `<button type="button" class="btn small primary" data-act="gen-keep" data-v="${esc(vid)}">Salvar nas anotações</button><button type="button" class="btn small" data-act="gen-copy">Copiar</button>` : ""}<button type="button" class="btn small" data-act="gen-close">Fechar</button>`}</div></div>` : ""}
+    <p class="small muted">A IA escreve a partir do título da aula, do curso, das aulas vizinhas e das suas anotações, não do vídeo. Confira na aula.</p>`;
+}
+const genRender = g => g.task === "mindmap" ? mindmap(g.text) : md(g.text);
+const redrawGen = () => { const el = $("#lgen"), p = aiPage(); if (el && p.lesson) el.innerHTML = lessonGen(p.lesson); };
+/* An indented Markdown list as a tree: the lesson in the middle, branches below */
+function mindmap(text) {
+  const items = String(text || "").split("\n").filter(l => !/^\s*```/.test(l))
+    .map(l => [l.replace(/\t/g, "  ").match(/^ */)[0].length, l.trim().replace(/^([-*•+]|\d+[.)])\s+/, "").replace(/\*\*/g, "")]).filter(([, x]) => x);
+  if (!items.length) return "";
+  const base = Math.min(...items.map(([d]) => d));
+  let html = "", depth = -1;
+  for (const [ind, x] of items) {
+    const d = Math.min(Math.round((ind - base) / 2), depth + 1);
+    html += d > depth ? "<ul>" : "</li>" + "</ul></li>".repeat(depth - d);
+    html += `<li><span>${esc(x)}</span>`; depth = d;
+  }
+  return `<div class="mmap">${html}</li>${"</ul></li>".repeat(depth)}</ul></div>`;
+}
+async function genTask(rid, vid, task) {
+  if (LG.ctl) LG.ctl.abort();
+  const ctl = new AbortController();
+  Object.assign(LG, { vid, task, text: "", busy: true, err: "", ctl }); redrawGen();
+  const paint = t => { LG.text = t; const el = $("#lgenout"); if (el && LG.ctl === ctl) el.innerHTML = genRender(LG); };
+  try { paint(await aiStream({ resource: rid, lesson: vid, notes: S.notes[vid]?.t || "" }, "", paint, ctl.signal, task)); }
+  catch (e) {
+    if (e?.name !== "AbortError" && e?.code !== "aborted") LG.err = e?.code === "off" || e?.code === "not_granted" ? "A IA não está disponível aqui." : e?.code === "rate_limited" ? "Muitos pedidos agora. Tente daqui a pouco." : "A IA não respondeu. Tente de novo.";
+  }
+  if (LG.ctl === ctl) { LG.busy = false; LG.ctl = null; redrawGen(); }
+}
+/* The lesson's cards: from the open decks, and generated by the AI, checked by the person, saved in "Meus cards" */
+const GEN = { vid: "", cards: [], busy: false, err: "" };
+function lessonCards(rid, vid) {
+  const on = !!S.watched[vid], g = GEN.vid === vid ? GEN : null, mine = S.mycards.filter(c => c.video === vid).length;
+  const cards = D.decks.flatMap(b => b.cards.filter(c => c.video === vid).map(c => [b, c]));
+  return `<header><h2>Cards desta aula</h2></header>
+    ${cards.length ? `<p class="small">${cards.length} ${cards.length === 1 ? "card entra" : "cards entram"} na revisão ${on ? "a partir de hoje" : "quando você marcar a aula como vista"}.</p><div class="row-btns">${[...new Set(cards.map(([b]) => b))].map(b => `<a class="btn small" href="#deck-${esc(b.id)}">${esc(b.title)}</a>`).join("")}</div>`
+      : `<p class="small muted">Ainda sem cards para esta aula.</p>`}
+    ${g?.cards.length ? `<p class="small">Confira antes de salvar. Tire o que estiver errado.</p>
+      <div class="qa">${g.cards.map((c, n) => `<div><span>${fmt(c.front)}</span><span class="muted">${fmt(c.back)} <button type="button" class="lnk sm" data-act="gen-del" data-v="${n}" aria-label="Tirar este card">Tirar</button></span></div>`).join("")}</div>
+      <div class="row-btns"><button type="button" class="btn small primary" data-act="gen-save" data-r="${esc(rid)}" data-v="${esc(vid)}">Salvar ${g.cards.length} ${g.cards.length === 1 ? "card" : "cards"} na revisão</button><button type="button" class="btn small" data-act="gen-drop">Descartar</button></div>`
+      : `<div class="row-btns"><button type="button" class="btn small" data-act="gen-cards" data-r="${esc(rid)}" data-v="${esc(vid)}"${g?.busy ? " disabled" : ""}>${g?.busy ? "Gerando…" : "Gerar cards com IA"}</button>${mine ? `<button type="button" class="btn small" data-act="gen-clear" data-v="${esc(vid)}">Apagar meus ${mine} ${mine === 1 ? "card" : "cards"}</button>` : ""}<a class="lnk sm" href="#suggest" data-act="propose-cards" data-v="${esc(rid)}">Propor cards</a></div>`}
+    ${g?.err ? `<p class="small muted">${esc(g.err)}</p>` : ""}
+    <p class="small muted">A IA vê o título da aula, o curso e as suas anotações, não o vídeo. Os cards gerados ficam em Meus cards, neste navegador.</p>`;
+}
+const redrawCards = () => { const el = $("#lcards"), p = aiPage(); if (el && p.lesson) el.innerHTML = lessonCards(p.resource, p.lesson); };
+// same text as CARDS in app/ai.py
+const AI_CARDS = "Faça de 4 a 8 flashcards em português sobre a aula aberta, para revisão espaçada. Cada card tem uma pergunta curta e objetiva (front) e uma resposta de até duas frases (back), sobre um conceito só. Baseie-se no que o título da aula, o curso e as aulas vizinhas indicam e nas anotações do aluno; não invente o que o professor disse (exemplos, nomes, números da aula). Se o título não diz o assunto e não há anotações, devolva a lista vazia. Responda só com JSON, assim: {\"cards\": [{\"front\": \"O que é uma variável?\", \"back\": \"Um nome que guarda um valor.\"}]}";
+const cleanCards = v => (Array.isArray(v?.cards) ? v.cards : Array.isArray(v) ? v : [])
+  .filter(c => typeof c?.front === "string" && typeof c?.back === "string" && c.front.trim() && c.back.trim())
+  .map(c => ({ front: c.front.trim().slice(0, 300), back: c.back.trim().slice(0, 600) })).slice(0, 8);
+async function genCards(rid, vid) {
+  Object.assign(GEN, { vid, cards: [], busy: true, err: "" }); redrawCards();
+  const notes = S.notes[vid]?.t || "";
+  try {
+    let v;
+    if (window.claude?.use) {
+      const sample = await window.claude.use("sample").catch(() => null);
+      if (!sample) throw { code: "off" };
+      v = await sample.json(`${AI_RULES}\n\nContexto:\n${aiContextText({ resource: rid, lesson: vid, notes }, "")}\n\n${AI_CARDS}`, { cache: false });
+    } else {
+      const res = await fetch("/api/cards", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resource: rid, lesson: vid, notes }) });
+      if (!res.ok) throw { code: res.status === 503 ? "off" : res.status === 429 ? "rate_limited" : "error" };
+      v = await res.json();
+    }
+    GEN.cards = cleanCards(v);
+    if (!GEN.cards.length) GEN.err = "O título da aula não diz o assunto. Escreva umas anotações e tente de novo.";
+  } catch (e) {
+    GEN.err = e?.code === "off" || e?.code === "not_granted" ? "A IA não está disponível aqui." : e?.code === "rate_limited" ? "Muitos pedidos agora. Tente daqui a pouco." : "A IA não respondeu. Tente de novo.";
+  }
+  GEN.busy = false; if (GEN.vid === vid) redrawCards();
+}
+function saveGenCards(rid, vid) {
+  const at = todayISO(), base = Date.now().toString(36);
+  S.mycards.push(...GEN.cards.map((c, n) => ({ id: `${vid}-${base}${n}`, ...c, video: vid, resource: rid, at })));
+  Object.assign(GEN, { vid: "", cards: [], err: "" }); save(); index(); redrawCards(); toast("Cards salvos em Meus cards");
 }
 /* Small Markdown for AI answers: escapes first, then lists, bold, inline code and paragraphs */
 function md(text) {
@@ -981,16 +1071,17 @@ const AI_TOOLS = [
       return out.join("\n");
     } },
 ];
-async function aiStream(c, q, onText, signal) {
+async function aiStream(c, q, onText, signal, task) {
   const history = AI.msgs.slice(0, -2).slice(-6).map(m => ({ role: m.role, content: m.text.slice(0, 1500) }));
   if (window.claude?.use) {
     const sample = await window.claude.use("sample").catch(() => null);
     if (!sample) throw { code: "off" };
     const past = history.map(m => `${m.role === "user" ? "Aluno" : "Assistente"}: ${m.content}`).join("\n\n");
+    if (task) return (await sample(`${AI_RULES}\n\nContexto:\n${aiContextText(c, "")}\n\n${AI_TASKS[task]}`, { signal, cache: false, onText: ({ text }) => onText(text) })).text;
     const res = await sample(`${AI_RULES}\n\nContexto:\n${aiContextText(c, q)}${past ? `\n\nConversa até aqui:\n${past}` : ""}\n\nPergunta do aluno: ${q}`, { signal, cache: false, tools: AI_TOOLS, onText: ({ text }) => onText(text) });
     return res.text;
   }
-  const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, ...c, history }), signal });
+  const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(task ? { task, ...c } : { question: q, ...c, history }), signal });
   if (!res.ok) throw { code: res.status === 503 ? "off" : res.status === 429 ? "rate_limited" : "error" };
   const reader = res.body.getReader(), dec = new TextDecoder(); let text = "";
   for (;;) { const { done, value } = await reader.read(); if (done) break; text += dec.decode(value, { stream: true }); onText(text); }
@@ -1892,11 +1983,11 @@ function viewDeck(id) {
   <section class="mhead"><h1>${esc(b.title)}</h1>${b.resources.map(x => byId[x]).filter(Boolean).length ? `<p class="who">Reforça ${(() => { const l = b.resources.map(x => byId[x]).filter(Boolean); return l.slice(0, 3).map(r => `<a href="#res-${esc(r.id)}">${esc(r.name)}</a>`).join(", ") + (l.length > 3 ? ` e mais ${l.length - 3}` : ""); })()}</p>` : ""}</section>
   <div id="study"></div>
   <section>
-    <div class="sechead"><h2>Todos os cards</h2><span class="muted small">${b.cards.length} perguntas, abertas a todos</span></div>
+    <div class="sechead"><h2>Todos os cards</h2><span class="muted small">${b.cards.length} perguntas, ${b.id === "mine" ? "só neste navegador" : "abertas a todos"}</span></div>
     <details><summary class="btn small" style="display:inline-flex">Mostrar perguntas e respostas</summary>
       <div class="qa" style="margin-top:12px">${b.cards.map(c => `<div><span>${fmt(c.front)}</span><span class="muted">${fmt(c.back)}</span></div>`).join("")}</div>
     </details>
-    <div><a class="lnk sm" href="#suggest" data-act="propose-cards" data-v="${esc(b.resources[0] || "")}">Corrigir ou propor cards</a></div>
+    ${b.id === "mine" ? "" : `<div><a class="lnk sm" href="#suggest" data-act="propose-cards" data-v="${esc(b.resources[0] || "")}">Corrigir ou propor cards</a></div>`}
   </section>`;
 }
 function renderStudy() {
@@ -1946,13 +2037,15 @@ function cleanState(st) {
     cards: Object.fromEntries(Object.entries(obj(st.cards)).map(([d, cs]) => [d, pick(cs, v => obj(v) === v, card)])),
     activity: pick(st.activity, num, Number), likes: pick(st.likes, v => v === true),
     watched: pick(st.watched, date), notes: pick(st.notes, v => typeof v?.t === "string", v => ({ t: v.t.slice(0, 20000), at: date(v.at) ? v.at : "" })),
+    mycards: (Array.isArray(st.mycards) ? st.mycards : []).filter(c => ["id", "front", "back", "video", "resource"].every(k => typeof c?.[k] === "string"))
+      .map(c => ({ id: c.id.slice(0, 40), front: c.front.slice(0, 300), back: c.back.slice(0, 600), video: c.video.slice(0, 11), resource: c.resource.slice(0, 120), at: date(c.at) ? c.at : "" })).slice(0, 2000),
   };
 }
 function importState(text) {
   let d; try { d = JSON.parse(text); } catch (e) { return "O texto não é um progresso válido."; }
   const st = d && d.app === "grade-livre" && d.state;
   if (!st || typeof st !== "object" || typeof st.status !== "object" || !Array.isArray(st.saved)) return "O arquivo não é um progresso do Grade Livre.";
-  S = cleanState(st); save(); route(); toast("Progresso carregado"); return "";
+  S = cleanState(st); save(); index(); route(); toast("Progresso carregado"); return "";
 }
 function viewMine() {
   const savedTrails = S.saved.map(id => D.trails.find(t => t.id === id)).filter(Boolean);
@@ -2075,7 +2168,7 @@ function viewPrivacy() {
     <h2>Sem conta</h2>
     <p>Não existe cadastro nem login. O site não pede nome, e-mail ou documento.</p>
     <h2>O que fica no seu navegador</h2>
-    <p>Trilhas salvas, status das disciplinas, aulas vistas, anotações, curtidas, revisões de cards e dias de estudo ficam no armazenamento local (localStorage) deste navegador. Eles não vão para o nosso servidor.</p>
+    <p>Trilhas salvas, status das disciplinas, aulas vistas, anotações, cards que você gerou, curtidas, revisões de cards e dias de estudo ficam no armazenamento local (localStorage) deste navegador. Eles não vão para o nosso servidor.</p>
     <p>Para apagar tudo, use “Apagar meus dados” em <a href="#mine">Minhas trilhas</a>. Limpar os dados do site no navegador tem o mesmo efeito.</p>
     <p>“Baixar progresso” salva um arquivo com esses dados no seu aparelho. “Carregar arquivo” lê o arquivo dentro do navegador, sem enviar nada.</p>
     <h2>Cookies, estatísticas e anúncios</h2>
@@ -2083,7 +2176,7 @@ function viewPrivacy() {
     <h2>Servidor</h2>
     <p>Como qualquer site, o servidor recebe o endereço IP, a data e a página de cada acesso. Esses registros técnicos servem só para manter o site no ar e seguro.</p>
     <h2>Perguntas à IA</h2>
-    <p>Quando você faz uma pergunta ao assistente, o navegador envia ao nosso servidor a pergunta, a conversa em andamento, o que está na tela (aula, curso ou trilha) e, numa aula, as suas anotações dela. O servidor repassa isso a um provedor de modelos de IA pelo OpenRouter. Nenhum dado de conta vai junto, porque não há conta.</p>
+    <p>Quando você faz uma pergunta ao assistente ou pede à IA cards, anotações, resumo ou outro material de uma aula, o navegador envia ao nosso servidor a pergunta, a conversa em andamento, o que está na tela (aula, curso ou trilha) e, numa aula, as suas anotações dela. O servidor repassa isso a um provedor de modelos de IA pelo OpenRouter. Nenhum dado de conta vai junto, porque não há conta.</p>
     <p>Para limitar o número de perguntas, o servidor guarda na memória o endereço IP e a hora de cada pergunta por até um dia. Não escreva dados pessoais nas perguntas nem nas anotações.</p>
     <h2>Serviços de terceiros</h2>
     <ul>
@@ -2205,6 +2298,16 @@ document.addEventListener("click", e => {
     case "like": e.preventDefault(); e.stopPropagation(); toggleLike(v); break;
     case "onb": ONB[el.dataset.k] = ONB[el.dataset.k] === v ? "" : v; document.querySelectorAll(`[data-act=onb][data-k="${el.dataset.k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ONB[el.dataset.k])); $("#startres").innerHTML = startResults(); break;
     case "lwatch": setWatched(el.dataset.r, v, !S.watched[v]); lwatchButton(v); break;
+    case "gen-cards": genCards(el.dataset.r, v); break;
+    case "gen-task": { const p = aiPage(); if (p.lesson) genTask(p.resource, p.lesson, v); break; }
+    case "gen-stop": if (LG.ctl) LG.ctl.abort(); break;
+    case "gen-close": if (LG.ctl) LG.ctl.abort(); Object.assign(LG, { vid: "", task: "", text: "", busy: false, err: "", ctl: null }); redrawGen(); break;
+    case "gen-copy": navigator.clipboard?.writeText(LG.text).then(() => toast("Copiado"), () => toast("Não deu para copiar aqui")); break;
+    case "gen-keep": { const t = $("#lnote"), label = GEN_TASKS.find(x => x[0] === LG.task)[1]; if (t && LG.text) { t.value = (t.value.trim() ? t.value.trim() + "\n\n" : "") + `${label} (IA)\n${LG.text.trim().replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^#{1,4}\s+/gm, "")}`; saveNote(v, t.value); toast("Salvo nas anotações"); } break; }
+    case "gen-del": GEN.cards.splice(+v, 1); redrawCards(); break;
+    case "gen-drop": Object.assign(GEN, { vid: "", cards: [], err: "" }); redrawCards(); break;
+    case "gen-save": saveGenCards(el.dataset.r, v); break;
+    case "gen-clear": if (confirm("Apagar os cards que você gerou para esta aula?")) { S.mycards = S.mycards.filter(c => c.video !== v); save(); index(); redrawCards(); } break;
     case "ai-ask": aiAsk(v); break;
     case "ai-open": aiOpen(!document.body.classList.contains("ai-open")); break;
     case "ai-close": aiOpen(false); break;

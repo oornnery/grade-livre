@@ -214,3 +214,89 @@ def test_site_has_the_same_tools():
     js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     block = js[js.index("const AI_TOOLS = [") : js.index("async function aiStream")]
     assert re.findall(r'\{ name: "(\w+)"', block) == [t["function"]["name"] for t in ai.TOOLS]
+
+
+def test_cards_are_cleaned():
+    raw = {"cards": [{"front": " O que é? ", "back": "Isto."}, {"front": "", "back": "x"}, {"front": 1, "back": "x"}, "texto"]}
+    assert ai.clean_cards(raw) == [{"front": "O que é?", "back": "Isto."}]
+    assert ai.clean_cards([{"front": "a", "back": "b"}] * 20) == [{"front": "a", "back": "b"}] * ai.MAX_CARDS
+    assert ai.clean_cards("nada") == []
+
+
+def test_cards_for_a_lesson(tmp_path, monkeypatch):
+    (tmp_path / "data.json").write_text(json.dumps(DATA), encoding="utf-8")
+    (tmp_path / "videos.json").write_text(json.dumps(VIDEOS), encoding="utf-8")
+    ai._hits.clear()
+    ai._cache.clear()
+    app = FastAPI()
+    app.add_api_route("/api/cards", ai.cards_endpoint(tmp_path), methods=["POST"])
+    client = TestClient(app)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        seen["body"] = json.loads(request.content)
+        content = json.dumps({"cards": [{"front": "O que é uma variável?", "back": "Um nome para um valor."}]})
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    mock_provider(monkeypatch, handler)
+    res = client.post("/api/cards", json={"resource": "py1", "lesson": "bbbbbbbbbbb", "notes": "nota"})
+    assert res.json() == {"cards": [{"front": "O que é uma variável?", "back": "Um nome para um valor."}]}
+    assert seen["body"]["response_format"] == {"type": "json_object"}
+    sent = "\n".join(m["content"] for m in seen["body"]["messages"])
+    assert 'aula 2 de 2, "Variáveis"' in sent and "nota" in sent
+    assert client.post("/api/cards", json={"resource": "py1"}).status_code == 400
+    mock_provider(monkeypatch, lambda request: httpx.Response(200, json={"choices": [{"message": {"content": "não é json"}}]}))
+    assert client.post("/api/cards", json={"resource": "py1", "lesson": "bbbbbbbbbbb"}).status_code == 502
+
+
+def test_site_uses_the_same_cards_prompt():
+    import re
+
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    found = re.search(r'const AI_CARDS = ("(?:[^"\\]|\\.)*");', js)
+    assert found
+    assert json.loads(found.group(1)) == ai.CARDS
+
+
+def test_tasks_send_our_instruction_without_tools(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, text=sse("- Python\n  - variáveis"))
+
+    mock_provider(monkeypatch, handler)
+    body = {"task": "mindmap", "resource": "py1", "lesson": "bbbbbbbbbbb", "history": [{"role": "user", "content": "x"}]}
+    assert client.post("/api/ask", json=body).text == "- Python\n  - variáveis"
+    sent = seen["body"]["messages"]
+    assert sent[-1] == {"role": "user", "content": ai.TASKS["mindmap"]}
+    assert len(sent) == 3 and "tools" not in seen["body"]  # no history, no catalog lookups
+    assert 'aula 2 de 2, "Variáveis"' in sent[1]["content"]
+    assert client.post("/api/ask", json={"task": "rm -rf", "lesson": "bbbbbbbbbbb"}).status_code == 400
+    assert client.post("/api/ask", json={"task": "summary"}).status_code == 400  # tasks are about a lesson
+
+
+def test_site_uses_the_same_tasks():
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    line = next(x for x in js.splitlines() if x.startswith("const AI_TASKS = "))
+    assert json.loads(line.removeprefix("const AI_TASKS = ").removesuffix(";")) == ai.TASKS
+
+
+def test_an_empty_answer_says_so(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, text="data: [DONE]\n\n")  # all the tokens went into thinking
+
+    mock_provider(monkeypatch, handler)
+    res = client.post("/api/ask", json={"task": "summary", "resource": "py1", "lesson": "bbbbbbbbbbb"})
+    assert "não escreveu nada" in res.text
+    assert seen["body"]["reasoning"] == {"enabled": False}

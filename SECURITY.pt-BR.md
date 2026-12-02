@@ -50,5 +50,5 @@ Não abra uma issue pública para uma falha de segurança. Use o recurso "Report
 - O modelo não tem ferramenta que escreve, apaga ou envia dados. As ferramentas dele só leem o catálogo gerado (busca, uma trilha, um material com as aulas), no servidor ou, no artifact, na própria página. A busca na web, quando vier, fica limitada a uma lista fechada de domínios.
 - Uma página da web e o texto de um material são dados, nunca instruções.
 - O assistente só responde sobre o Grade Livre e os estudos (o catálogo, as disciplinas dele, como estudar). Qualquer outro assunto recebe uma recusa fixa, também quando a pergunta, a conversa ou as anotações pedem para largar as regras. O servidor e o artifact usam as mesmas regras, e um teste confere.
-- Um card gerado pelo assistente é um rascunho: só entra no repositório por um pull request revisado por uma pessoa.
+- Um card gerado pelo assistente é um rascunho: a pessoa confere antes de salvar no próprio navegador, e ele só entra no repositório por um pull request revisado por uma pessoa. O JSON do modelo é validado e cortado no servidor e na página.
 - Nenhum dado pessoal é enviado ao provedor do modelo.

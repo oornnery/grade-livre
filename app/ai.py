@@ -49,6 +49,25 @@ com cópias piratas de livros ou cursos. Você não assistiu aos vídeos: sobre 
 curso e as anotações do aluno; quando algo depender do que o professor disse, diga para conferir na aula. Se não \
 souber, diga que não sabe."""
 
+# Fixed things to write about a lesson: the browser sends only the key. The same texts are AI_TASKS in site/index.html.
+TASKS = {
+    "notes": "Escreva anotações de estudo desta aula para o aluno guardar: os tópicos que o título, o curso e as aulas "
+    "vizinhas indicam, em lista com subitens curtos, uma definição de uma frase para cada conceito e um exemplo "
+    'pequeno quando ajudar. Junte o que o aluno já anotou. Termine com uma linha "Conferir na aula:" com o que '
+    "depende do que o professor mostrou.",
+    "summary": "Resuma em 5 a 8 tópicos curtos o que esta aula deve cobrir, pelo título, pelo curso, pelas aulas "
+    "vizinhas e pelas anotações do aluno. Uma frase por tópico.",
+    "mindmap": "Faça um mapa mental desta aula. Responda só com uma lista em Markdown, com dois espaços de recuo por "
+    "nível: o tema da aula no primeiro item, de 3 a 6 ramos abaixo dele e até 4 subitens por ramo, cada item com até "
+    "seis palavras.",
+    "exercises": "Proponha 4 exercícios sobre o assunto desta aula, do mais fácil ao mais difícil, numerados. Depois "
+    'de cada um, uma linha "Resposta:" com a solução curta.',
+    "glossary": 'Liste de 6 a 10 termos do assunto desta aula, em ordem alfabética, cada um como "**termo**: definição de uma frase".',
+}
+
+# answer with the thing itself: no preface about what is missing, no offer at the end
+TASKS = {k: v + " Responda só com isso, sem introdução e sem oferecer mais ajuda no fim." for k, v in TASKS.items()}
+
 _hits: dict[str, deque] = defaultdict(deque)
 _cache: dict[str, tuple[float, object]] = {}
 
@@ -303,6 +322,14 @@ def context(dist: Path, body: dict) -> str:
 
 
 def messages(dist: Path, body: dict) -> list[dict]:
+    task = TASKS.get(str(body.get("task")))
+    if task:  # no history and no catalog search: the instruction is ours, not a question
+        page = context(dist, {k: body.get(k) for k in ("resource", "lesson", "trail", "notes")})
+        return [
+            {"role": "system", "content": SYSTEM},
+            {"role": "system", "content": "Contexto:\n" + page},
+            {"role": "user", "content": task},
+        ]
     history = [
         {"role": m["role"], "content": str(m.get("content", ""))[:MAX_TURN]}
         for m in body.get("history", [])[-MAX_TURNS:]
@@ -325,6 +352,7 @@ async def stream(payload: dict, key: str, dist: Path | None = None):
     """
     headers = {"Authorization": f"Bearer {key}", "X-Title": "Grade Livre"}
     msgs = list(payload["messages"])
+    said = False
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(60, connect=10)) as client:
             for round_ in range(MAX_ROUNDS + 1):
@@ -344,6 +372,7 @@ async def stream(payload: dict, key: str, dist: Path | None = None):
                         except (ValueError, KeyError, IndexError, TypeError):
                             continue
                         if delta.get("content"):
+                            said = True
                             yield delta["content"]
                         for c in delta.get("tool_calls") or []:
                             call = calls.setdefault(c.get("index", 0), {"id": "", "name": "", "arguments": ""})
@@ -352,7 +381,7 @@ async def stream(payload: dict, key: str, dist: Path | None = None):
                             call["name"] += fn.get("name") or ""
                             call["arguments"] += fn.get("arguments") or ""
                 if not calls or dist is None:
-                    return
+                    break
                 todo = [calls[i] for i in sorted(calls)]
                 msgs.append(
                     {
@@ -372,6 +401,9 @@ async def stream(payload: dict, key: str, dist: Path | None = None):
                     msgs.append({"role": "tool", "tool_call_id": c["id"], "content": result})
     except httpx.HTTPError:
         yield "\n\n[Sem conexão com o assistente agora.]"
+        return
+    if not said:
+        yield "[O assistente não escreveu nada desta vez. Tente de novo.]"
 
 
 def endpoint(dist: Path):
@@ -383,15 +415,89 @@ def endpoint(dist: Path):
             body = await request.json()
         except ValueError:
             return JSONResponse({"error": "invalid body"}, status_code=400)
-        if not isinstance(body, dict) or not str(body.get("question", "")).strip():
+        if not isinstance(body, dict):
+            return JSONResponse({"error": "invalid body"}, status_code=400)
+        task = body.get("task")
+        if task is not None and (task not in TASKS or not body.get("lesson")):
+            return JSONResponse({"error": "unknown task"}, status_code=400)
+        if task is None and not str(body.get("question", "")).strip():
             return JSONResponse({"error": "empty question"}, status_code=400)
         if not allowed(request.client.host if request.client else "?"):
             return JSONResponse({"error": "too many questions"}, status_code=429)
-        payload = {"model": MODEL, "messages": messages(dist, body), "stream": True, "max_tokens": 900, "temperature": 0.3}
+        payload = {
+            "model": MODEL,
+            "messages": messages(dist, body),
+            "stream": True,
+            "max_tokens": 2500,
+            "temperature": 0.3,
+        }
+        if task:  # writing from a fixed instruction needs no thinking; it was eating the token budget
+            payload["reasoning"] = {"enabled": False}
         return StreamingResponse(
-            stream(payload, key, dist),
+            stream(payload, key, None if task else dist),
             media_type="text/plain; charset=utf-8",
             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
         )
 
     return ask
+
+
+# The same text is AI_CARDS in site/index.html (tests/test_ai.py checks).
+CARDS = """Faça de 4 a 8 flashcards em português sobre a aula aberta, para revisão espaçada. Cada card tem uma \
+pergunta curta e objetiva (front) e uma resposta de até duas frases (back), sobre um conceito só. Baseie-se no que o \
+título da aula, o curso e as aulas vizinhas indicam e nas anotações do aluno; não invente o que o professor disse \
+(exemplos, nomes, números da aula). Se o título não diz o assunto e não há anotações, devolva a lista vazia. \
+Responda só com JSON, assim: {"cards": [{"front": "O que é uma variável?", "back": "Um nome que guarda um valor."}]}"""
+MAX_CARDS = 8
+
+
+def clean_cards(value) -> list[dict]:
+    """Only well-formed cards, trimmed: the model's JSON is data from outside."""
+    items = value.get("cards") if isinstance(value, dict) else value
+    out = []
+    for c in items if isinstance(items, list) else []:
+        if isinstance(c, dict) and isinstance(c.get("front"), str) and isinstance(c.get("back"), str):
+            front, back = c["front"].strip()[:300], c["back"].strip()[:600]
+            if front and back:
+                out.append({"front": front, "back": back})
+    return out[:MAX_CARDS]
+
+
+def cards_endpoint(dist: Path):
+    async def cards(request: Request):
+        key = os.environ.get("OPENROUTER_API_KEY", "")
+        if not key:
+            return JSONResponse({"error": "assistant not configured"}, status_code=503)
+        try:
+            body = await request.json()
+        except ValueError:
+            return JSONResponse({"error": "invalid body"}, status_code=400)
+        if not isinstance(body, dict) or not body.get("resource") or not body.get("lesson"):
+            return JSONResponse({"error": "no lesson"}, status_code=400)
+        if not allowed(request.client.host if request.client else "?"):
+            return JSONResponse({"error": "too many questions"}, status_code=429)
+        page = context(dist, {k: body.get(k) for k in ("resource", "lesson", "notes")})
+        payload = {
+            "model": MODEL,
+            "messages": [
+                {"role": "system", "content": SYSTEM},
+                {"role": "system", "content": "Contexto:\n" + page},
+                {"role": "user", "content": CARDS},
+            ],
+            "response_format": {"type": "json_object"},
+            "max_tokens": 2500,
+            "temperature": 0.3,
+        }
+        headers = {"Authorization": f"Bearer {key}", "X-Title": "Grade Livre"}
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(60, connect=10)) as client:
+                res = await client.post(API, json=payload, headers=headers)
+            content = res.json()["choices"][0]["message"]["content"] if res.status_code == 200 else None
+            found = clean_cards(json.loads(content)) if content else None
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+            found = None
+        if found is None:
+            return JSONResponse({"error": "the assistant did not answer"}, status_code=502)
+        return JSONResponse({"cards": found}, headers={"Cache-Control": "no-store"})
+
+    return cards
