@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "type",
+    "verified"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "same as the file name"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "type": {
+      "type": "string",
+      "description": "shown on the site, in Portuguese: curso/playlist, canal, livro aberto..."
+    },
+    "institution": {
+      "type": "string"
+    },
+    "professors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "area": {
+      "enum": [
+        "Computação",
+        "Matemática",
+        "Física",
+        "Química",
+        "Biologia",
+        "Engenharia",
+        "Saúde",
+        "Economia",
+        "Administração",
+        "Direito",
+        "Humanidades",
+        "Educação",
+        "Multidisciplinar"
+      ]
+    },
+    "topic": {
+      "type": "string",
+      "description": "a broader grouping inside the area, e.g. Redes, Python"
+    },
+    "subject": {
+      "type": "string",
+      "description": "standard subject (scripts/subjects.py); overrides automatic detection; joins alternatives"
+    },
+    "level": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "translation": {
+      "enum": [
+        "dublado",
+        "legenda oficial",
+        "legenda automática",
+        "versão brasileira",
+        "sem tradução",
+        "não confirmada"
+      ]
+    },
+    "translation_checked_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "date the captions were checked through the YouTube API"
+    },
+    "license": {
+      "type": "string"
+    },
+    "cost": {
+      "enum": [
+        "gratuito",
+        "gratuito com parte paga"
+      ]
+    },
+    "free_certificate": {
+      "type": "boolean"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "youtube_playlist": {
+      "type": "string"
+    },
+    "github": {
+      "type": "string",
+      "pattern": "^[^/]+/[^/]+$"
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "practice": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ids of practice platforms and support material for this resource"
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "true once someone confirmed the link opens the right material"
+    },
+    "note": {
+      "type": "string",
+      "description": "shown on the site: what the material covers"
+    },
+    "curation_note": {
+      "type": "string",
+      "description": "internal notes; not shown on the site"
+    },
+    "via": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ids of social profiles that recommended this resource"
+    },
+    "added": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "date the resource entered the catalog; sorts 'Mais recentes'"
+    },
+    "featured": {
+      "type": "boolean",
+      "description": "curator pick, shown in the home page carousel"
+    }
+  }
+}
