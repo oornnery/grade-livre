@@ -1,0 +1,26 @@
+{
+ "generated_at": "2026-12-01",
+ "resources": {
+  "curso-em-video-python-mundo-1": {
+   "fetched_at": "2026-12-01",
+   "videos": [
+    {"id": "fakeVideo01", "t": "Aula de teste 1", "s": 600, "e": true},
+    {"id": "fakeVideo02", "t": "Aula de teste 2", "s": 1500, "e": true},
+    {"id": "fakeVideo03", "t": "Aula de teste 3", "s": 3725, "e": true},
+    {"id": "fakeVideo04", "t": "Aula de teste 4", "s": 900, "e": true}
+   ]
+  },
+  "curso-em-video-python-mundo-2": {
+   "fetched_at": "2026-12-01",
+   "videos": [
+    {"id": "fakeVideo05", "t": "Aula de teste 5", "s": 1200, "e": true},
+    {"id": "fakeVideo06", "t": "Aula de teste 6", "s": 1800, "e": false},
+    {"id": "fakeVideo07", "t": "Aula de teste 7", "s": 2400, "e": true}
+   ]
+  },
+  "not-in-the-catalog": {
+   "fetched_at": "2026-12-01",
+   "videos": [{"id": "fakeVideo08", "t": "Aula de teste 8", "s": 60, "e": true}]
+  }
+ }
+}

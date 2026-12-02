@@ -5,6 +5,8 @@ Usage: python scripts/build_data.py [output_folder]   (default: dist/)
 
 Outputs (outside git, rebuilt on every publish):
 - data.json: validated catalog, trails and decks, with the video count of each playlist.
+- videos.json: the lessons of each playlist (title, duration, embeddable), when build/youtube/videos.json exists
+  (scripts/map_videos.py); data.json then gets the count (`vn`) and total seconds (`vs`) of each resource.
 - mapped.json: playlists from mapped channels that are not in the catalog yet, with a suggested
   area and subject. It is the curation queue: nothing in it was reviewed by a person.
 
@@ -52,6 +54,24 @@ def area_of(text):
     return ""
 
 
+def lessons(resources):
+    """{resource_id: [[video_id, title, seconds, embeddable], ...]} from build/youtube/videos.json, without the
+    videos curation hides (`skip`). Adds to each resource its video count (`vn`) and total seconds (`vs`), so the
+    site computes trail progress without downloading the lesson lists."""
+    path = YT / "videos.json"
+    if not path.exists():
+        return {}
+    fetched = json.loads(path.read_text(encoding="utf-8"))["resources"]
+    out = {}
+    for r in resources:
+        skip = set(r.get("skip", []))
+        videos = [[v["id"], v["t"], v["s"], v["e"]] for v in fetched.get(r["id"], {}).get("videos", []) if v["id"] not in skip]
+        if videos:
+            out[r["id"]] = videos
+            r["vn"], r["vs"] = len(videos), sum(v[2] for v in videos)
+    return out
+
+
 def main(out: pathlib.Path | None = None) -> None:
     out = out or (pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist")
     out.mkdir(parents=True, exist_ok=True)
@@ -72,7 +92,7 @@ def main(out: pathlib.Path | None = None) -> None:
     known = {r["youtube_playlist"] for r in data["resources"] if r.get("youtube_playlist")}
     mapped, seen, dates = [], set(), set()
     for path in sorted(YT.glob("*.json")):
-        if path.name == "playlists.json":
+        if path.name in ("playlists.json", "videos.json"):
             continue
         channel = json.loads(path.read_text(encoding="utf-8"))
         dates.add(channel.get("checked_at", ""))
@@ -98,6 +118,11 @@ def main(out: pathlib.Path | None = None) -> None:
     mapped.sort(key=lambda m: (m["a"], m["c"], -m["v"]))
     data["generated_at"] = max(dates) if dates else ""
     data["next"] = NEXT
+    videos = lessons(data["resources"])
+    if videos:
+        (out / "videos.json").write_text(json.dumps(videos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    else:
+        (out / "videos.json").unlink(missing_ok=True)
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "mapped.json").write_text(json.dumps({"checked_at": data["generated_at"], "items": mapped}, ensure_ascii=False, separators=(",", ":")),
                                      encoding="utf-8")
