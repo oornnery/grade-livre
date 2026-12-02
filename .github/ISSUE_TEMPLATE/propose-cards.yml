@@ -6,7 +6,7 @@ body:
   - type: input
     id: resource
     attributes:
-      label: Material ou baralho
+      label: Material
       description: Curso, repositório ou baralho a que os cards se referem
     validations:
       required: true

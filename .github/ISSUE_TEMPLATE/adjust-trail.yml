@@ -19,6 +19,7 @@ body:
         - Remover ou trocar uma etapa
         - Mudar a ordem
         - Corrigir pré-requisitos
+        - Ligar uma plataforma de prática
         - Criar uma trilha nova
     validations:
       required: true
