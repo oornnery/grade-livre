@@ -91,7 +91,9 @@ Universidade Livre curriculum end with "(UBL)".
 
 `scripts/map_youtube.py` lists all playlists of the channels already in the catalog. Those that are not resources yet
 show up on the site as "a revisar" (to review) and do not go into trails. To get into the catalog, someone opens the
-playlist, checks the criteria above and writes the YAML.
+playlist, checks the criteria above and writes the YAML. A reviewed playlist that does not get in goes into
+`curation/rejected-playlists.yaml`, with only its id and the reason (`not_course`, `duplicate`, `low_reach`…), and
+leaves the queue.
 
 ## Lessons
 

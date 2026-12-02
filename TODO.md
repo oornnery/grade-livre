@@ -121,7 +121,9 @@ The current list: `uv run task validate` (prints every pending step with its tra
 ## Catalog
 
 - [ ] Review the 12 resources marked "não verificado" (unverified)
-- [ ] Empty the curation queue (`mapped.json`): playlists marked "a revisar" (to review)
+- [ ] Empty the curation queue (`mapped.json`): playlists marked "a revisar" (to review). The 3,179 playlists queued on
+  2026-12-02 were decided: 1,377 entered the catalog and the rest are in `curation/rejected-playlists.yaml`; new
+  playlists from the channels still show up there
 - [ ] `build/pending-links.txt`: find the right handles of 5 channels (@TVUFPB, @AGEADUFMS, @UTFPRCuritiba1909,
   @CanalCeadIfes, @comunicacaoifmg) and the official CS162 (Berkeley) page
 - [ ] Check the free-programming-books resources still unverified

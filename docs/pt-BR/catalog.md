@@ -91,7 +91,8 @@ currículo da Universidade Livre terminam com "(UBL)".
 
 `scripts/map_youtube.py` lista todas as playlists dos canais que já estão no catálogo. As que ainda não são materiais
 aparecem no site como "a revisar" e não entram em trilhas. Para entrar no catálogo, alguém abre a playlist, confere
-os critérios acima e escreve o YAML.
+os critérios acima e escreve o YAML. A playlist conferida que não entra vai para `curation/rejected-playlists.yaml`,
+só com o id e o motivo (`not_course`, `duplicate`, `low_reach`…), e sai da fila.
 
 ## Aulas
 

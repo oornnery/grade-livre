@@ -108,6 +108,33 @@ def test_build_data_leaves_out_api_data_older_than_30_days(tmp_path, monkeypatch
     assert "2 channel files" in err and "playlists.json" in err and "2 playlists of videos.json" in err
 
 
+def test_build_data_leaves_rejected_playlists_out_of_the_queue(tmp_path, monkeypatch):
+    mod = b.build_data()
+    yt = tmp_path / "youtube"
+    (yt / "channels").mkdir(parents=True)
+    playlists = [{"youtube_playlist": f"PL{name}", "title": f"Curso de Python {name}", "videos": 20} for name in ("kept", "rejected")]
+    channel = {"channel": "c", "channel_id": "UCc", "playlists": playlists, "checked_at": datetime.date.today().isoformat()}
+    (yt / "channels" / "UCc.json").write_text(json.dumps(channel), encoding="utf-8")
+    rejected = tmp_path / "rejected-playlists.yaml"
+    rejected.write_text("- playlist: PLrejected\n  reason: duplicate\n", encoding="utf-8")
+    monkeypatch.setattr(mod, "YT", yt)
+    monkeypatch.setattr(mod, "REJECTED", rejected)
+    mod.main(tmp_path / "out")
+    mapped = json.loads((tmp_path / "out" / "mapped.json").read_text(encoding="utf-8"))
+    assert [m["p"] for m in mapped["items"]] == ["PLkept"]
+
+
+def test_rejected_playlists_are_sorted_unique_and_not_in_the_catalog():
+    mod = b.build_data()
+    rows = yaml.safe_load(mod.REJECTED.read_text(encoding="utf-8"))
+    ids = [r["playlist"] for r in rows]
+    assert ids == sorted(set(ids))
+    reasons = {"not_course", "too_small", "private_or_gone", "low_reach", "bad_comments", "duplicate", "off_topic", "other"}
+    assert all(set(r) == {"playlist", "reason"} and r["reason"] in reasons for r in rows)
+    in_catalog = {yaml.safe_load(p.read_text(encoding="utf-8")).get("youtube_playlist") for p in mod.ROOT.glob("catalog/*/*.yaml")}
+    assert not in_catalog & set(ids)
+
+
 def test_check_links_git_never_prompts_and_times_out(monkeypatch):
     mod = load_script("check_links")
     seen = {}
