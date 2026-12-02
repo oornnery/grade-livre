@@ -2,7 +2,7 @@
 
 English · [Português](README.pt-BR.md)
 
-Open university lectures, by subject and in order.
+Free courses from universities and teachers, in study trails.
 
 Free courses from USP, Unicamp, Univesp, UFMG, MIT, Stanford and others, sorted by subject and into trails, with
 spaced-repetition cards. The site only indexes: each item leads to the original page and nothing is downloaded. The

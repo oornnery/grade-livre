@@ -2,7 +2,7 @@
 
 [English](README.md) · Português
 
-Aulas abertas de universidades, por disciplina e em ordem.
+Cursos gratuitos de universidades e professores, em trilhas de estudo.
 
 Cursos gratuitos da USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras, separados por disciplina e em trilhas, com
 cards de repetição espaçada. O site só indexa: cada item leva à página original e nada é baixado. O catálogo inteiro
