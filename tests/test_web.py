@@ -1,5 +1,6 @@
 """The static pages from web/ (Astro): the CSP rules on its output, and how the build and the app serve them."""
 
+import json
 import re
 
 import pytest
@@ -32,6 +33,20 @@ def test_web_pages_have_their_own_title_description_and_canonical():
         assert re.search(r'<meta name="description" content="[^"]+">', html), page
         assert re.search(r'<link rel="canonical" href="https://[^"]+/">', html), page
         assert re.search(r'<link rel="stylesheet" href="/_astro/[^"]+\.css">', html), page
+
+
+@needs_web
+def test_resource_pages_link_their_lessons_to_the_app():
+    """A resource page lists only its own lessons (from dist/videos.json), each opening the app's lesson route."""
+    listed = 0
+    for page in sorted((b.WEB / "resources").glob("*/index.html")):
+        rid, html = page.parent.name, page.read_text(encoding="utf-8")
+        links = re.findall(r'href="/#lesson-([^"~]+)~[^"]+"', html)
+        assert set(links) <= {rid}, page
+        listed += bool(links)
+    videos = b.ROOT / "dist" / "videos.json"
+    if videos.is_file() and json.loads(videos.read_text(encoding="utf-8")):
+        assert listed, "dist/videos.json has lessons but no resource page lists them (uv run task web)"
 
 
 @pytest.fixture()

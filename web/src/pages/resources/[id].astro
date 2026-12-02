@@ -3,8 +3,8 @@
 import Base from "../../layouts/Base.astro";
 import Meta from "../../components/Meta.astro";
 import {
-  GROUPS, byId, describe, inst, lang, nextSubject, plural, resourcePath, resources, safeUrl, subjectByName,
-  subjectPath, titleOf, trailPath, trailsByResource, verb, who, type Resource,
+  GROUPS, byId, clock, describe, hours, inst, lang, lessonsOf, nextSubject, plural, resourcePath, resources, safeUrl,
+  subjectByName, subjectPath, titleOf, trailPath, trailsByResource, verb, who, type Resource,
 } from "../../lib/catalog";
 
 export const getStaticPaths = () => resources.map((r) => ({ params: { id: r.id }, props: { r } }));
@@ -18,6 +18,7 @@ const others = subject ? subject.resources.filter((x) => x.id !== r.id) : [];
 const next = r.subject ? nextSubject(r.subject) : undefined;
 const usedIn = (trailsByResource.get(r.id) || []).map((t) => ({ t, i: t.steps.findIndex((e) => e.resource === r.id) }));
 const practice = (r.practice || []).map((id) => byId.get(id)).filter((x) => x !== undefined);
+const lessons = lessonsOf(r);
 const description = describe(r.note || `${r.name}${who(r) ? `, de ${who(r)}` : ""}. ${r.subject || r.topic || r.area}, em ${lang(r)}.`);
 ---
 
@@ -45,6 +46,19 @@ const description = describe(r.note || `${r.name}${who(r) ? `, de ${who(r)}` : "
           {url ? <a class="btn primary" href={url} target="_blank" rel="noopener noreferrer">{label}</a> : <a class="btn" href="/#suggest">Reportar</a>}
         </div>
       </section>
+      {
+        lessons.length > 0 && (
+          <section class="block" id="lessons">
+            <header><h2>Aulas</h2></header>
+            <p class="small muted">{plural(lessons.length, "aula", "aulas")} · {hours(lessons.reduce((n, v) => n + v[2], 0))}</p>
+            <ol class="lessons">
+              {lessons.map(([vid, title, s], i) => (
+                <li><span class="ln">{i + 1}</span><span class="lb"><a href={`/#lesson-${r.id}~${vid}`}>{title}</a><span class="lm">{clock(s)}</span></span></li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
       {
         practice.length > 0 && (
           <section class="block">

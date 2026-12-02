@@ -1,6 +1,6 @@
 // The catalog as scripts/build_data.py writes it (dist/data.json): resources, trails, decks and the subject sequence.
 // The YAML is parsed and validated only in Python; this module only reads the JSON and indexes it for the pages.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 export type Resource = {
@@ -41,6 +41,13 @@ try {
 }
 const data = JSON.parse(raw) as { resources: Resource[]; trails: Trail[]; next: Record<string, string> };
 
+// The lessons of each playlist, next to data.json only when the build had YouTube API data (build/youtube/):
+// {resource_id: [[video_id, title, seconds, embeddable], ...]}. Without the file, the pages have no lesson lists.
+export type Lesson = [string, string, number, boolean];
+const videosFile = resolve(file, "../videos.json");
+const lessonData: Record<string, Lesson[]> = existsSync(videosFile) ? JSON.parse(readFileSync(videosFile, "utf8")) : {};
+export const lessonsOf = (r: Resource) => lessonData[r.id] || [];
+
 // Shown on the site, so in Portuguese; same names and order as site/index.html.
 export const GROUPS: Record<string, string> = {
   "br-universities": "Universidades BR",
@@ -63,6 +70,16 @@ export const who = (r: Resource) => [inst(r), (r.professors || []).join(", ")].f
 export const isPortuguese = (r: Resource) => !r.language || r.language === "português";
 export const lang = (r: Resource) => (isPortuguese(r) ? "português" : `${r.language}${r.translation ? ", " + r.translation : ""}`);
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+// Durations, as clock() and hours() in site/index.html: 1:02:05 or 25:00; 3 h 20 or 45 min.
+const pad = (n: number) => String(n).padStart(2, "0");
+export function clock(s: number) {
+  const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+  return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
+}
+export function hours(s: number) {
+  const h = Math.floor(s / 3600), m = Math.round(s / 60) % 60;
+  return h ? `${h} h${m ? " " + pad(m) : ""}` : `${m} min`;
+}
 
 // The badge line under a resource, as tagsFor() in site/index.html.
 export function tags(r: Resource): { text: string; flag: string } {
