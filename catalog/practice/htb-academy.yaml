@@ -1,0 +1,16 @@
+id: htb-academy
+name: HTB Academy
+type: laboratório
+institution: Hack The Box
+area: Computação
+topic: Segurança
+subject: Segurança
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://academy.hackthebox.com/
+verified: true
+note: Módulos de segurança com teoria e máquinas para atacar no navegador. Os módulos Tier 0 são gratuitos; os outros usam
+  créditos ou assinatura.
+curation_note: 'FAQ oficial: todos os módulos Tier 0 são gratuitos e cada conta nova ganha 200 cubes. Conferido em 2026-12-02.'
+added: '2026-12-02'

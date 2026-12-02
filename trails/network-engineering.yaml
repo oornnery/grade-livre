@@ -109,6 +109,10 @@ steps:
   module: Automação
   required: false
   comment: Ansible, o mais usado para automatizar redes e servidores, em inglês.
+- resource: containerlab
+  module: Automação
+  required: false
+  comment: Laboratório descrito em YAML, para testar a automação antes da rede real.
 - resource: software-defined-networks-a-systems-approach
   module: Automação
   required: false

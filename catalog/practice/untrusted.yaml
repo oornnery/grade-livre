@@ -1,0 +1,15 @@
+id: untrusted
+name: Untrusted
+type: jogo
+institution: Projeto independente
+area: Computação
+topic: Programação
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://untrustedgame.com/
+verified: true
+note: Jogo de aventura em que você só sai de cada fase editando o código JavaScript do próprio jogo.
+curation_note: O link antigo (alexnisnevich.github.io/untrusted) redireciona para untrustedgame.com, que abriu. Gratuito;
+  o licenciamento comercial é à parte. Conferido em 2026-12-02.
+added: '2026-12-02'

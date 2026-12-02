@@ -1,0 +1,16 @@
+id: foldit
+name: Foldit
+type: jogo
+institution: Universidade de Washington
+area: Biologia
+topic: Bioquímica
+subject: Bioquímica
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://fold.it/
+verified: true
+note: 'Jogo de dobrar proteínas: você ajusta a forma da molécula para ganhar pontos e, nos quebra-cabeças abertos, ajuda pesquisas.'
+curation_note: Site abriu; jogo gratuito, desenvolvido pela Universidade de Washington com outras universidades. Conferido
+  em 2026-12-02.
+added: '2026-12-02'

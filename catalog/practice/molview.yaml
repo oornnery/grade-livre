@@ -1,0 +1,14 @@
+id: molview
+name: MolView
+type: visualizador
+institution: Projeto independente
+area: Química
+topic: Química orgânica
+level: básico
+language: inglês
+cost: gratuito
+url: https://molview.org/
+verified: true
+note: Desenhe uma molécula ou busque pelo nome e veja a estrutura em 3D, que dá para girar.
+curation_note: Site abriu; gratuito, sem conta. De Herman Bergwerf. Conferido em 2026-12-02.
+added: '2026-12-02'

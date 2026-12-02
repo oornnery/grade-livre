@@ -1,0 +1,15 @@
+id: incredible-proof-machine
+name: The Incredible Proof Machine
+type: jogo
+institution: Projeto independente
+area: Humanidades
+topic: Lógica
+subject: Lógica
+level: básico
+language: inglês
+cost: gratuito
+url: https://incredible.pm/
+verified: true
+note: Monte provas de lógica proposicional e de predicados ligando blocos de regras num quadro.
+curation_note: Site abriu; gratuito e de código aberto, feito por Joachim Breitner. Conferido em 2026-12-02.
+added: '2026-12-02'

@@ -1,0 +1,16 @@
+id: chemcollective-virtual-lab
+name: ChemCollective Virtual Lab
+type: laboratório
+institution: Carnegie Mellon University
+area: Química
+topic: Química geral
+subject: Química geral
+level: básico
+language: inglês
+cost: gratuito
+url: https://chemcollective.org/vlabs
+verified: true
+note: 'Laboratório de química virtual: escolha reagentes, meça e misture, e veja pH, temperatura e concentrações. Os problemas
+  vão de estequiometria a eletroquímica.'
+curation_note: Página da Carnegie Mellon abriu; gratuito, com versão para baixar. Conferido em 2026-12-02.
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: natural-number-game
+name: Natural Number Game
+type: jogo
+institution: Lean Game Server
+area: Matemática
+topic: Matemática discreta
+level: graduação
+language: inglês
+cost: gratuito
+url: https://adam.math.hhu.de/#/g/leanprover-community/nng4
+verified: true
+note: 'Jogo de provas no assistente Lean: você demonstra as propriedades da soma e da multiplicação a partir dos axiomas.'
+curation_note: Jogo abriu no Lean Game Server (Universidade de Düsseldorf); gratuito, sem conta. Conferido em 2026-12-02.
+added: '2026-12-02'

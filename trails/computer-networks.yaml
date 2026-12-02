@@ -32,6 +32,10 @@ steps:
   module: Fundamentos
   required: false
   comment: Para ver os pacotes de cada protocolo passo a passo.
+- resource: filius
+  module: Fundamentos
+  required: false
+  comment: 'Prática: monte uma rede pequena e veja os pacotes, antes do Packet Tracer.'
 - resource: wireshark
   required: false
   comment: A ferramenta para ver os pacotes na sua própria rede.
@@ -87,6 +91,10 @@ steps:
   module: Roteamento e IPv6
   required: false
   comment: 'Prática: laboratórios de IPv6.'
+- resource: kathara
+  module: Roteamento e IPv6
+  required: false
+  comment: Laboratórios de roteamento com roteadores Linux em contêineres.
 - resource: cafe-com-redes-workbook-advanced-labs-bgp
   module: Roteamento e IPv6
   required: false

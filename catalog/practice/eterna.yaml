@@ -1,0 +1,15 @@
+id: eterna
+name: Eterna
+type: jogo
+institution: Stanford University
+area: Biologia
+topic: Genética e biologia molecular
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://eternagame.org/
+verified: true
+note: Quebra-cabeças de desenho de RNA; algumas soluções são testadas em laboratório pelos pesquisadores.
+curation_note: Site abriu; jogo gratuito de Stanford e Carnegie Mellon, com testes na escola de medicina de Stanford. Conferido
+  em 2026-12-02.
+added: '2026-12-02'

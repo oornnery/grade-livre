@@ -1,0 +1,14 @@
+id: css-diner
+name: CSS Diner
+type: jogo
+institution: Projeto independente
+area: Computação
+topic: Desenvolvimento web
+level: básico
+language: inglês
+cost: gratuito
+url: https://flukeout.github.io/
+verified: true
+note: Fases curtas para aprender seletores CSS escolhendo pratos e talheres numa mesa.
+curation_note: Jogo abriu no navegador; gratuito, sem conta. Conferido em 2026-12-02.
+added: '2026-12-02'

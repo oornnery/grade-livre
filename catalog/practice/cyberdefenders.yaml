@@ -1,0 +1,16 @@
+id: cyberdefenders
+name: CyberDefenders
+type: laboratório
+institution: CyberDefenders
+area: Computação
+topic: Segurança
+subject: Segurança
+level: intermediário
+language: inglês
+cost: gratuito com parte paga
+url: https://cyberdefenders.org/
+verified: true
+note: 'Laboratórios de defesa: investigue logs, tráfego e discos para responder ao que o atacante fez. Parte dos laboratórios
+  é paga.'
+curation_note: Lista de laboratórios abriu, com filtros Community e Premium. Conferido em 2026-12-02.
+added: '2026-12-02'

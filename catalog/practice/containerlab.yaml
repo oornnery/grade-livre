@@ -1,0 +1,16 @@
+id: containerlab
+name: Containerlab
+type: laboratório
+institution: Projeto independente
+area: Computação
+topic: Redes
+subject: Redes
+level: avançado
+language: inglês
+cost: gratuito
+url: https://containerlab.dev/
+verified: true
+note: Sobe laboratórios de rede com roteadores virtuais (Nokia, Arista, Cisco, FRR e outros) descritos num arquivo YAML.
+curation_note: Site abriu; licença de código aberto na própria página. Imagens de alguns fabricantes exigem conta ou licença
+  deles. Conferido em 2026-12-02.
+added: '2026-12-02'

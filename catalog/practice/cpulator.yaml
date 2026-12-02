@@ -1,0 +1,16 @@
+id: cpulator
+name: CPUlator
+type: simulador
+institution: Universidade de Toronto
+area: Computação
+topic: Arquitetura e sistemas
+subject: Arquitetura de computadores
+level: graduação
+language: inglês
+cost: gratuito
+url: https://cpulator.01xz.net/
+verified: true
+note: 'Simulador de processador ARM, MIPS, RISC-V e Nios II no navegador: escreva assembly, rode passo a passo e veja registradores
+  e memória.'
+curation_note: Página abriu; gratuito e sem conta. Criado para disciplinas da Universidade de Toronto. Conferido em 2026-12-02.
+added: '2026-12-02'

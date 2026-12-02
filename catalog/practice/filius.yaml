@@ -1,0 +1,17 @@
+id: filius
+name: Filius
+type: simulador
+institution: Projeto independente
+area: Computação
+topic: Redes
+subject: Redes
+level: básico
+language: alemão / inglês
+cost: gratuito
+url: https://www.lernsoftware-filius.de/
+verified: true
+note: 'Simulador de redes para escolas: monte computadores, switches e roteadores, configure IP e veja os pacotes passarem.
+  Tem interface em inglês.'
+curation_note: Site abriu; página de download diz que é gratuito, sob GPL. Feito na Alemanha; o guia em inglês está em Begleitmaterial.
+  Conferido em 2026-12-02.
+added: '2026-12-02'

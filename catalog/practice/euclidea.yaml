@@ -1,0 +1,14 @@
+id: euclidea
+name: Euclidea
+type: jogo
+institution: Horis International
+area: Matemática
+topic: Geometria
+level: básico
+language: vários idiomas
+cost: gratuito com parte paga
+url: https://www.euclidea.xyz/
+verified: true
+note: Mais de 120 problemas de construção geométrica com régua e compasso, verificados automaticamente.
+curation_note: Site abriu; o FAQ explica como jogar de graça. Dicas e alguns pacotes são vendidos no app. Conferido em 2026-12-02.
+added: '2026-12-02'

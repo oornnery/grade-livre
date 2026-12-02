@@ -1,0 +1,14 @@
+id: elevator-saga
+name: Elevator Saga
+type: jogo
+institution: Projeto independente
+area: Computação
+topic: Programação
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://play.elevatorsaga.com/
+verified: true
+note: Você programa em JavaScript os elevadores de um prédio e passa de fase quando transporta as pessoas a tempo.
+curation_note: Jogo abriu no navegador; código aberto, de Magnus Wolffelt. Conferido em 2026-12-02.
+added: '2026-12-02'

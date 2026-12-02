@@ -1,0 +1,16 @@
+id: bitburner
+name: Bitburner
+type: jogo
+institution: Projeto independente
+area: Computação
+topic: Programação
+level: básico
+language: inglês
+cost: gratuito
+url: https://bitburner-official.github.io/
+verified: true
+note: Jogo de hacker em que você automatiza tudo escrevendo scripts em JavaScript. Roda no navegador e também é gratuito na
+  Steam.
+curation_note: Página do jogo abriu (v3.0.2); na Steam aparece como Free to Play. Código aberto, mantido pela comunidade.
+  Conferido em 2026-12-02.
+added: '2026-12-02'

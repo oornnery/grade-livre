@@ -1,0 +1,16 @@
+id: deadlock-empire
+name: The Deadlock Empire
+type: jogo
+institution: Projeto independente
+area: Computação
+topic: Arquitetura e sistemas
+subject: Sistemas operacionais
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://deadlockempire.github.io/
+verified: true
+note: Você controla o escalonador e tenta quebrar programas concorrentes, provocando deadlocks e condições de corrida. Ensina
+  por que travas e semáforos existem.
+curation_note: Jogo abriu no navegador; feito por Petr Hudeček e Michal Pokorný (HackCambridge 2016). Conferido em 2026-12-02.
+added: '2026-12-02'
