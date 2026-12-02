@@ -1,0 +1,16 @@
+id: data-with-marc-apache-airflow-for-beginners
+name: Apache Airflow for Beginners
+type: curso/playlist
+institution: Data with Marc
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PL79i7SgJCJ9hf7JgG3S-3lOpsk2QCpWkD
+youtube_playlist: PL79i7SgJCJ9hf7JgG3S-3lOpsk2QCpWkD
+verified: true
+note: Apache Airflow para iniciantes, em 14 aulas, do porquê usar à instalação e ao agendamento de DAGs, a ferramenta
+  mais usada para orquestrar pipelines de dados.
+curation_note: Visto num reel sobre virar engenheiro de dados em 40 dias, enviado em 2/12/2026. Conferido pela API do
+  YouTube. O canal tem playlists intermediária, avançada e de projetos.
+added: '2026-12-02'
