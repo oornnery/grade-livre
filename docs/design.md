@@ -1,0 +1,69 @@
+# Design
+
+English · [Português](pt-BR/design.md)
+
+The reference is the curriculum grid (grade curricular), drawn with the shadcn/ui look: quiet neutrals and one color per meaning. The approved mock is in `docs/mocks/shadcn-home.html`.
+
+## Principles
+
+- Style follows shadcn/ui: neutral zinc surfaces, 1px borders, 8–10px radius, near-black primary buttons, almost
+  invisible shadows. Color is reserved for meaning: green for the brand and for progress, amber for pending, rose for
+  likes.
+- The piece that stands out is the trail: on cards, one segment per step; on the trail's page, the grid drawn as a
+  course flowchart. Solid is required, dashed is elective, green is done, amber is pending.
+- Cards for things that open (trails, featured items, catalog sections); long result lists are rows.
+- The home page: search with filters, the catalog in six rows, featured carousel, trails, subjects.
+
+## Color
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#ffffff` | `#09090b` | background, inputs, outline buttons |
+| `--surface` | `#ffffff` | `#0f0f11` | cards, panels |
+| `--surface-2` | `#f4f4f5` | `#1c1c1f` | hover, secondary badges, muted blocks |
+| `--fg` | `#09090b` | `#fafafa` | text, required steps |
+| `--muted` | `#71717a` | `#a1a1aa` | secondary text |
+| `--line` | `#e4e4e7` | `#27272a` | borders |
+| `--accent` | `#18181b` | `#fafafa` | primary buttons, active chips |
+| `--brand` | `#16a34a` | `#22c55e` | logo, progress, done |
+| `--warn` | `#b45309` | `#f59e0b` | pending, "não verificado" (not verified) |
+| `--like` | `#e11d48` | `#fb7185` | likes |
+
+The current menu item only changes to `--fg`. The 13 area colors (`--g1`…`--g13`) are only for the map.
+
+## Type
+
+Geist everywhere, weights 400, 500 and 600. Geist Mono for counts, codes (MC202, 6.006), step meta and issue text.
+
+| Use | Size | Weight |
+| --- | --- | --- |
+| Home title | 30–46 px, fluid, tracking −0.035em | 600 |
+| Page title | 28–40 px, fluid | 600 |
+| Section | 20 px | 600 |
+| Card title | 15–16 px | 500–600 |
+| Body | 14 px, line height 1.55 | 400 |
+
+Controls use three heights: 32, 36 and 40 px.
+
+## Components
+
+- **Grid** (`gradeTrilha`), on the page of a trail with more than one module: one numbered column per module; one box per step with code, subject and institution.
+  On a phone the columns scroll sideways, one at a time.
+- **Strip** (`trailCard`): one segment per trail step, with the same convention as the grid.
+- **Entry list**: link + one line of description, separated by a thin line.
+- **Search with filters** (`finder`): search field and "Filtros" (filters) button side by side; the panel opens below,
+  closed by default, with the number of active filters on the button. The same on every list and on the Explore page.
+- **Home search**: the same block with Explore's filters (type, area, level, translation, sort, verified only).
+  Filters picked there are applied when the search is sent and carry over to Explore. The area chips under the search
+  were removed.
+- **Footer**: name and one sentence, catalog links, project links, maintainer (with takedown request) and the line
+  saying the resources belong to their authors. Two columns on a phone, four on a computer.
+- **Carousel** (`carousel`): four cards per row on a computer, two on a tablet, one and a peek of the next on a
+  phone, with previous/next buttons; subject badge, name on one line, institution, two-line note, language and
+  "Conferido" badges.
+
+## Text
+
+Short, direct, no slogans. Each sentence states one fact. No bold label in the middle of a sentence, no all caps in
+labels, no "Do X ao Y" (from X to Y) in series. A button says what happens ("Salvar trilha", save trail; "Abrir
+plataforma", open platform). An error says what happened and what to do.

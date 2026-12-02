@@ -1,0 +1,27 @@
+# Security
+
+English · [Português](pt-BR/security.md)
+
+What is implemented today.
+
+- **No secrets in the repository.** The only key is the YouTube Data API key, used only by the scripts, read from
+  `YOUTUBE_API_KEY`. It never goes to the site, the catalog, the image or the browser. `.env` is in `.gitignore` and in
+  `.dockerignore`, and a test fails if something that looks like a key shows up in the catalog.
+- **Strict CSP.** No inline script or style in the served HTML: the build splits the blocks into files, and the
+  static pages of `web/` have no script and link their CSS (`tests/test_web.py` checks). Scripts only from the site
+  itself and from cdnjs (d3); styles and fonts from Google Fonts. `frame-ancestors 'none'`, `object-src 'none'`,
+  `base-uri 'none'`.
+- **Headers:** `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; HSTS in production.
+  No `server` header.
+- **Container:** non-root user (10001), read-only file system, no capabilities, `no-new-privileges`, port only on
+  `127.0.0.1`.
+- **Dependencies:** `pip-audit` and `bandit` in CI; Dependabot for pip, Actions and Docker.
+- **Third-party content:** catalog names, notes and links are escaped before they become HTML; external links only
+  `http(s)`, with `rel="noopener noreferrer"`.
+- **Nothing downloaded:** the project only indexes. Videos play in the official player; books and courses open at
+  the source.
+
+## Rules
+
+The project rules (secrets, keys, Actions, community content, login, AI assistant) are in
+[SECURITY.md](../SECURITY.md). This document says what is already done; what is missing is in [TODO.md](../TODO.md).
