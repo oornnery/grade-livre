@@ -1,0 +1,14 @@
+id: ufsj-ecologia-geral
+name: Ecologia Geral (UFSJ)
+type: curso/playlist
+institution: UFSJ - Lab. Ecologia Aplicada
+area: Biologia
+topic: Ecologia e diversidade
+subject: Ecologia
+level: graduação
+url: https://www.youtube.com/playlist?list=PLrvdOq4WKtzuWSTg1-lNDSHDQ9kYEBjbK
+youtube_playlist: PLrvdOq4WKtzuWSTg1-lNDSHDQ9kYEBjbK
+verified: true
+note: Aulas remotas de ecologia geral da UFSJ, campus Sete Lagoas; cobrem parte da disciplina.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (ecologia). Playlist conferida pela API.
+added: '2026-12-02'

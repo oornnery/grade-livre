@@ -1,0 +1,14 @@
+id: usp-fitopatologia
+name: Fitopatologia (Aulas USP)
+type: curso/playlist
+institution: USP - ESALQ
+area: Biologia
+topic: Fitopatologia
+subject: Botânica
+level: graduação
+url: https://www.youtube.com/playlist?list=PLAudUnJeNg4uJNw9AD2SLIQqckfEQl4rV
+youtube_playlist: PLAudUnJeNg4uJNw9AD2SLIQqckfEQl4rV
+verified: true
+note: Disciplina de doenças de plantas da ESALQ, gravada em 2017 e dividida em partes.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02. Playlist conferida pela API.
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: usp-oceanografia
+name: Oceanografia (Aulas USP)
+type: curso/playlist
+institution: USP - Instituto Oceanográfico
+area: Biologia
+topic: Ecologia e diversidade
+subject: Ecologia
+level: graduação
+url: https://www.youtube.com/playlist?list=PLAudUnJeNg4vzd59tFSI5UXxh1IBSU5QG
+youtube_playlist: PLAudUnJeNg4vzd59tFSI5UXxh1IBSU5QG
+verified: true
+note: Curso sobre os ecossistemas marinhos, a partir do sistema bentônico.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02. Playlist conferida pela API.
+added: '2026-12-02'

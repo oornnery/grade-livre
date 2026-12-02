@@ -1,0 +1,16 @@
+id: ufes-genetica-evolutiva-albert-ditchfield
+name: Genética Evolutiva (UFES, Prof. Albert Ditchfield)
+type: curso/playlist
+institution: UFES
+professors:
+- Albert David Ditchfield
+area: Biologia
+topic: Evolução
+subject: Evolução
+level: graduação
+url: https://www.youtube.com/playlist?list=PLjJxndSBLHLOuogZvVNVvQdPbJjFPUWZo
+youtube_playlist: PLjJxndSBLHLOuogZvVNVvQdPbJjFPUWZo
+verified: true
+note: Disciplina de genética evolutiva da UFES, gravada para o ensino remoto.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (genética e evolução). Playlist conferida pela API.
+added: '2026-12-02'

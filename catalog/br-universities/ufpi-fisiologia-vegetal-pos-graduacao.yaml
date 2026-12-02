@@ -1,0 +1,16 @@
+id: ufpi-fisiologia-vegetal-pos-graduacao
+name: Fisiologia Vegetal - Pós-graduação (UFPI)
+type: curso/playlist
+institution: UFPI - Bioplant
+professors:
+- Rafael de Souza Miranda
+area: Biologia
+topic: Botânica
+subject: Botânica
+level: pós
+url: https://www.youtube.com/playlist?list=PLMqvhwkve7iQJjLP8r34rqeLvivZspt1p
+youtube_playlist: PLMqvhwkve7iQJjLP8r34rqeLvivZspt1p
+verified: true
+note: Disciplina de fisiologia vegetal do programa de pós-graduação em ciências agrárias da UFPI.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (botânica). Playlist conferida pela API.
+added: '2026-12-02'

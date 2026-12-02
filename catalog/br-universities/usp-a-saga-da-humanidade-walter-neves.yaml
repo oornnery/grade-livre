@@ -1,0 +1,16 @@
+id: usp-a-saga-da-humanidade-walter-neves
+name: A Saga da Humanidade (Aulas USP)
+type: curso/playlist
+institution: USP
+professors:
+- Walter Neves
+area: Biologia
+topic: Evolução
+subject: Evolução
+level: graduação
+url: https://www.youtube.com/playlist?list=PLAudUnJeNg4sUpVQaygeymsa8fVsZjkCb
+youtube_playlist: PLAudUnJeNg4sUpVQaygeymsa8fVsZjkCb
+verified: true
+note: Curso sobre a evolução humana, dos primatas ao Homo sapiens.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02. Playlist conferida pela API.
+added: '2026-12-02'

@@ -1,0 +1,16 @@
+id: usp-ecologia-animal-marco-mello
+name: Ecologia Animal USP (Prof. Marco Mello)
+type: curso/playlist
+institution: USP
+professors:
+- Marco Mello
+area: Biologia
+topic: Ecologia e diversidade
+subject: Ecologia
+level: graduação
+url: https://www.youtube.com/playlist?list=PLiRgbQUrfJj8k6G1qOXxNJob-DoJ_ma3e
+youtube_playlist: PLiRgbQUrfJj8k6G1qOXxNJob-DoJ_ma3e
+verified: true
+note: Videoaulas de uma disciplina de graduação em ecologia de animais da USP.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (ecologia). Playlist conferida pela API.
+added: '2026-12-02'
