@@ -162,7 +162,6 @@ input[type="checkbox"]:checked::after { content: ""; width: 8px; height: 4px; bo
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: var(--fg); box-shadow: var(--shadow) }
 a.card:hover { background: var(--surface-2) }
-.card .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted) }
 .bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden }
 .bar i { display: block; height: 100%; background: var(--brand); border-radius: 3px }
 .num { font-variant-numeric: tabular-nums }
@@ -211,8 +210,6 @@ a.card:hover { background: var(--surface-2) }
 .lcount { margin: 0; color: var(--muted); font-size: 13px }
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted) }
 .toolbar select { width: auto; height: var(--ctl-sm); font-size: 13px }
-.scroller { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin }
-.scroller .chip { flex-shrink: 0 }
 
 /* Resource page */
 .mhead { display: flex; flex-direction: column; gap: 12px }
@@ -223,7 +220,6 @@ a.card:hover { background: var(--surface-2) }
 .blocks { display: flex; flex-direction: column; gap: 16px; min-width: 0 }
 .block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; box-shadow: var(--shadow) }
 .block > header { display: flex; align-items: center; gap: 10px }
-.block > header .stepno { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; background: var(--surface-2); color: var(--fg); font: 500 12px var(--mono); flex-shrink: 0 }
 .player { max-width: 100%; padding: 28px 20px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; text-align: center }
 .player .inner { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 36ch }
 .player .play { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center }
@@ -382,7 +378,6 @@ footer.site a:hover { color: var(--fg) }
 @media (prefers-reduced-motion: no-preference) { .bar i { transition: width .3s } }
 
 /* Curriculum grid: a trail drawn as a course flowchart */
-.cgrid-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap }
 .cgrid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow) }
 .cgrid .col { scroll-snap-align: start; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
 .cgrid .col + .col { border-left: 1px solid var(--line) }
@@ -703,7 +698,7 @@ function toggleLike(id) {
   refreshLikes();
 }
 function topLiked(group) {
-  const keep = group === "all" ? () => true : group === "trails" ? id => id.startsWith("t:") : id => { const r = byId[id]; return r && group.split(",").includes(r.group); };
+  const keep = group === "trails" ? id => id.startsWith("t:") : id => { const r = byId[id]; return r && group.split(",").includes(r.group); };
   const ids = Object.keys(L.ok ? L.counts : S.likes).filter(id => likeCount(id) > 0 && keep(id)).sort((a, b) => likeCount(b) - likeCount(a)).slice(0, 5);
   if (!ids.length) return "";
   return `<div class="top5">${ids.map(id => { if (id.startsWith("t:")) { const t = D.trails.find(x => x.id === id.slice(2)); return t ? `<a href="#trail-${esc(t.id)}"><span class="nm">${esc(t.title)}</span><span class="ct">♥ ${likeCount(id)}</span></a>` : ""; } const r = byId[id]; return `<a href="#res-${esc(r.id)}"><span class="nm">${esc(r.name)}<br><span class="small muted" style="font-weight:400">${esc(inst(r) || GROUPS[r.group] || "")}</span></span><span class="ct">♥ ${likeCount(id)}</span></a>`; }).join("")}</div>`;
@@ -722,10 +717,10 @@ function streaks() {
 }
 function heatmap(weeks = 53) {
   const end = new Date(); end.setHours(12, 0, 0, 0);
-  const ini = new Date(end); ini.setDate(ini.getDate() - (weeks * 7 - 1));
-  ini.setDate(ini.getDate() - ini.getDay());
+  const start = new Date(end); start.setDate(start.getDate() - (weeks * 7 - 1));
+  start.setDate(start.getDate() - start.getDay());
   const months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-  let cols = "", labels = "", d = new Date(ini), lastMonth = -1;
+  let cols = "", labels = "", d = new Date(start), lastMonth = -1;
   for (let w = 0; d <= end; w++) {
     let col = "";
     for (let i = 0; i < 7; i++) {
@@ -1481,15 +1476,15 @@ function drawMap() {
       link.classed("dim", d => id && d.source.id !== id && d.target.id !== id);
       const box = $("#minfo"); if (!box) return;
       if (!id) { box.innerHTML = `<p class="muted small">Toque ou passe o mouse numa disciplina.</p>`; return; }
-      const d = nodes.find(n => n.id === id), viz = [...nb.get(id)].filter(x => x !== id);
+      const d = nodes.find(n => n.id === id), neighbors = [...nb.get(id)].filter(x => x !== id);
       if (d.kind === "mat") { const m = byId[d.rid]; box.innerHTML = `<h3>${esc(m.name)}</h3><p class="small muted">${esc(inst(m) || GROUPS[m.group])} · ${esc(m.area || "")}${m.topic ? " · " + esc(m.topic) : ""}</p>${tagsFor(m)}<div class="row-btns" style="margin-top:10px"><a class="btn primary small" href="#res-${esc(m.id)}">Abrir</a>${m.subject ? `<button class="btn small" data-act="map-focus" data-v="${esc(m.subject)}">Disciplina: ${esc(m.subject)}</button>` : ""}${likeBtn(m.id)}</div>`; return; }
-      if (d.kind === "hub") { box.innerHTML = `<h3>${esc(d.label)}</h3><p class="small muted">${viz.length} materiais sem disciplina específica neste tema.</p><div class="row-btns">${viz.slice(0, 14).map(v => `<button class="lnk sm" data-act="map-focus" data-v="${esc(v)}">${esc(nodes.find(n => n.id === v)?.label || v)}</button>`).join("")}</div>`; return; }
+      if (d.kind === "hub") { box.innerHTML = `<h3>${esc(d.label)}</h3><p class="small muted">${neighbors.length} materiais sem disciplina específica neste tema.</p><div class="row-btns">${neighbors.slice(0, 14).map(v => `<button class="lnk sm" data-act="map-focus" data-v="${esc(v)}">${esc(nodes.find(n => n.id === v)?.label || v)}</button>`).join("")}</div>`; return; }
       const before = Object.entries(SEQ).filter(([a, b]) => b === id).map(([a]) => a).filter(a => bySubject[a]);
       const tr = D.trails.filter(t => t.steps.some(e => byId[e.resource]?.subject === id));
       box.innerHTML = `<h3>${esc(id)}</h3><p class="small muted">${esc(d.area)} · ${d.rev} revisadas${d.n > d.rev ? ` e ${d.n - d.rev} na fila de curadoria` : ""}</p>
         <div class="row-btns"><button class="btn primary small" data-act="subject" data-v="${esc(id)}">Ver as ${d.n} opções</button>${SEQ[id] && bySubject[SEQ[id]] ? `<button class="btn small" data-act="map-focus" data-v="${esc(SEQ[id])}">Depois: ${esc(SEQ[id])}</button>` : ""}${before.map(a => `<button class="btn small" data-act="map-focus" data-v="${esc(a)}">Antes: ${esc(a)}</button>`).join("")}</div>
         ${tr.length ? `<p class="small">Nas trilhas: ${tr.map(t => `<a href="#trail-${esc(t.id)}">${esc(t.title)}</a>`).join(", ")}</p>` : ""}
-        ${viz.length ? `<p class="small muted">Ligada a: ${viz.slice(0, 14).map(v => `<button class="lnk sm" data-act="map-focus" data-v="${esc(v)}">${esc(nodes.find(n => n.id === v)?.label || v)}</button>`).join("")}</p>` : ""}`;
+        ${neighbors.length ? `<p class="small muted">Ligada a: ${neighbors.slice(0, 14).map(v => `<button class="lnk sm" data-act="map-focus" data-v="${esc(v)}">${esc(nodes.find(n => n.id === v)?.label || v)}</button>`).join("")}</p>` : ""}`;
     };
     window.__mapFocus = id => { focus(id); const d = nodes.find(n => n.id === id); if (d && d.x != null) svg.transition().duration(500).call(mapZoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(1.6).translate(-d.x, -d.y)); };
     node.on("mouseenter", (e, d) => { if (!mapSel) focus(d.id); }).on("mouseleave", () => { if (!mapSel) focus(""); })
@@ -1708,14 +1703,14 @@ function viewTrail(id) {
     ${trailGrid(t)}
     <p class="cgrid-key"><span><i></i>obrigatória</span><span><i class="opt"></i>optativa</span><span><i class="done"></i>concluída</span><span><i class="pending"></i>pendente</span></p>
   </section>` : ""}
-  ${(() => { const dk = decksFor(t.steps.map(e => e.resource)), n = pend(dk); return dk.length ? `<div class="modrev" style="margin-left:0"><span>Para revisar: ${dk.length} ${dk.length === 1 ? "baralho" : "baralhos"}, ${n} ${n === 1 ? "card pendente" : "cards pendentes"}</span><a class="btn primary small" href="#review-${esc(t.id)}">Revisar agora</a></div>` : ""; })()}
+  ${(() => { const dk = decksFor(t.steps.map(e => e.resource)), n = pendingCards(dk); return dk.length ? `<div class="modrev" style="margin-left:0"><span>Para revisar: ${dk.length} ${dk.length === 1 ? "baralho" : "baralhos"}, ${n} ${n === 1 ? "card pendente" : "cards pendentes"}</span><a class="btn primary small" href="#review-${esc(t.id)}">Revisar agora</a></div>` : ""; })()}
   ${(() => { const mods = [...new Set(t.steps.map(e => e.module || ""))]; let num = 0; return mods.map((m, mi) => {
-    const et = t.steps.filter(e => (e.module || "") === m), ids = et.map(e => e.resource);
-    const { n: withResource, done: doneCount, pct } = progressOf(et, t.steps);
-    const dk = decksFor(ids), n = pend(dk);
+    const mSteps = t.steps.filter(e => (e.module || "") === m), ids = mSteps.map(e => e.resource);
+    const { n: withResource, done: doneCount, pct } = progressOf(mSteps, t.steps);
+    const dk = decksFor(ids), n = pendingCards(dk);
     return `<section class="module">
-    ${mods.length > 1 || m ? `<div class="modhead"><h2>${mods.length > 1 ? `Módulo ${mi + 1}: ` : ""}${esc(m || "Etapas")}</h2><div class="progress"><div class="lbl"><span>${withResource ? `${doneCount} de ${withResource}` : ""}${withResource && withResource < et.length ? ", " : ""}${withResource < et.length ? `${et.length - withResource} ${et.length - withResource === 1 ? "pendente" : "pendentes"}` : ""}</span><span class="num">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>` : ""}
-    <ol class="steps">${et.map(e => { const i = num++;
+    ${mods.length > 1 || m ? `<div class="modhead"><h2>${mods.length > 1 ? `Módulo ${mi + 1}: ` : ""}${esc(m || "Etapas")}</h2><div class="progress"><div class="lbl"><span>${withResource ? `${doneCount} de ${withResource}` : ""}${withResource && withResource < mSteps.length ? ", " : ""}${withResource < mSteps.length ? `${mSteps.length - withResource} ${mSteps.length - withResource === 1 ? "pendente" : "pendentes"}` : ""}</span><span class="num">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>` : ""}
+    <ol class="steps">${mSteps.map(e => { const i = num++;
       if (e.pending) return `<li class="step pending"><span class="mark" aria-hidden="true">${i + 1}</span><div class="body">
           <p class="t">${esc(e.pending)}</p>
           <p class="small"><span class="flag">pendente</span> ${esc(e.comment || "Ainda não há material no catálogo para esta etapa.")}</p>
@@ -1729,7 +1724,7 @@ function viewTrail(id) {
         <div class="body">
           <a class="t" href="#res-${esc(r.id)}">${esc(r.name)}</a>
           <p class="small muted">${esc(who(r))}</p>
-          ${tagsFor(r, { kind: false }).replace('</span><', e.required === false ? ' · opcional</span><' : '</span><')}
+          ${tagsFor(r).replace('</span><', e.required === false ? ' · opcional</span><' : '</span><')}
           ${lessonLine(r)}
           ${ap.length ? `<p class="practice">Para praticar: ${ap.map(a => `<a href="#res-${esc(a.id)}">${esc(a.name)}</a>`).join(", ")}</p>` : ""}
           ${e.comment ? `<p class="small">${esc(e.comment)}</p>` : ""}
@@ -1756,7 +1751,7 @@ function buildQueue(key, decks) {
   Q = { key, decks: decks.map(b => b.id), queue: [...due, ...fresh.slice(0, 20)], shown: false, done: 0, wrong: 0 };
 }
 const decksFor = ids => D.decks.filter(b => b.resources.some(r => ids.includes(r)));
-const pend = decks => decks.reduce((n, b) => n + deckStats(b).waiting, 0);
+const pendingCards = decks => decks.reduce((n, b) => n + deckStats(b).waiting, 0);
 function viewTrailReview(tid) {
   const [id, mod] = tid.split("--m");
   const t = D.trails.find(x => x.id === id); if (!t) return viewMissing();
@@ -1788,7 +1783,7 @@ function viewDeck(id) {
 function renderStudy() {
   const el = $("#study"); if (!el || !Q) return;
   if (!Q.queue.length) {
-    const s = { waiting: pend(D.decks.filter(b => Q.decks.includes(b.id))) };
+    const s = { waiting: pendingCards(D.decks.filter(b => Q.decks.includes(b.id))) };
     el.innerHTML = `<div class="study"><div class="flash" style="align-items:flex-start"><span class="eyebrow">Sessão concluída</span><p class="q">${Q.done ? `Você revisou ${Q.done} ${Q.done === 1 ? "card" : "cards"}.` : "Nada para revisar agora."}</p><p class="muted">${s.waiting ? `Ainda há ${s.waiting} cards novos neste baralho.` : "Os próximos cards voltam nos dias marcados."}</p><div class="row-btns">${s.waiting ? `<button class="btn primary" data-act="new-session">Continuar com os novos</button>` : ""}<a class="btn" href="#review">Outros baralhos</a></div>${Object.keys(S.activity).length ? heatmap(20) : ""}</div></div>`;
     return;
   }
@@ -2041,7 +2036,6 @@ document.addEventListener("click", e => {
     case "show": Q.shown = true; renderStudy(); $(".grades button[data-v='3']")?.focus(); break;
     case "grade": grade(+v); break;
     case "new-session": Q = null; route(); break;
-    case "hm-end": break;
     case "approve": e.preventDefault(); { const r = byId[v]; F = { mode: "material", v: { url: r.url, name: r.name, type: "Curso em vídeo (playlist)", institution: r.institution, area: r.area, language: r.language === "português" ? "Em português" : "" } }; } go("suggest"); break;
     case "report": e.preventDefault(); F = { mode: "problem", v: { material: byId[v] ? `${byId[v].name} (${byId[v].url || v})` : v } }; go("suggest"); break;
     case "propose-cards": e.preventDefault(); F = { mode: "cards", v: { material: byId[v] ? byId[v].name : "" } }; go("suggest"); break;
