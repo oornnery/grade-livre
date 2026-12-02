@@ -7,7 +7,12 @@ professors:
 area: Humanidades
 topic: Filosofia
 level: graduação
-verified: false
-note: 'Cursos gravados pelo prof. Amaro Fleck (UFMG) na pandemia: introdução à filosofia, ética e O Capital de Marx.'
-curation_note: Canal do professor com cursos gravados na pandemia; mencionado no resultado da busca, URL não capturada. Em
-  2026-12-02 o canal não foi achado pelos identificadores testados na API (sem busca); falta a URL.
+url: https://www.youtube.com/@cursolivredefilosofiapolit2220
+verified: true
+note: 'Cursos gravados pelo prof. Amaro Fleck (UFMG) no ensino remoto, em formato de podcast: introdução à filosofia (ética),
+  O Capital de Marx, liberalismo e filosofia política.'
+curation_note: 'Em 2026-12-02 o canal foi achado na busca do YouTube: "Curso Livre de Filosofia Política", cuja descrição diz
+  "Canal de Amaro Fleck, professor do Departamento de Filosofia da UFMG", criado para as aulas do ensino remoto (2020/1 Filosofia
+  Política; 2020/2 Introdução à filosofia: Ética; 2021/1 O Capital de Marx; 2021/2 O Liberalismo). Playlists: Introdução à
+  filosofia: Ética (15 aulas, PLdyzExOKeyTx6HP59yaMAv55LKTtZDuyK) e O Capital de Marx (16 aulas, PLdyzExOKeyTzUn7F35TbJ0g5sRoOflV37);
+  podem entrar como cursos à parte.'
