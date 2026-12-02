@@ -1,0 +1,17 @@
+id: devdojo-maratona-java
+name: Maratona Java Virado no Jiraya
+type: curso/playlist
+institution: DevDojo
+professors:
+- William Suane
+area: Computação
+topic: Java
+subject: Java
+level: básico
+url: https://www.youtube.com/playlist?list=PL62G310vn6nFIsOCC0H-C2infYgwm8SWW
+youtube_playlist: PL62G310vn6nFIsOCC0H-C2infYgwm8SWW
+verified: true
+note: 'Curso longo de Java: sintaxe, orientação a objetos, exceções, classes utilitárias, coleções, generics, lambdas e streams.'
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de Java. Títulos das aulas
+  conferidos pela API.
+added: '2026-12-02'

@@ -1,0 +1,18 @@
+id: isto-nao-e-filosofia-filosofia-medieval
+name: Filosofia Medieval (Isto não é Filosofia)
+type: curso/playlist
+institution: Isto não é Filosofia
+professors:
+- Vitor Lima
+area: Humanidades
+topic: Filosofia medieval
+subject: Filosofia
+level: básico
+url: https://www.youtube.com/playlist?list=PLhuwT6UtzNblmgmaRSoyX1d3-4auXsw2M
+youtube_playlist: PLhuwT6UtzNblmgmaRSoyX1d3-4auXsw2M
+verified: true
+note: Do helenismo à filosofia cristã, Agostinho, Tomás de Aquino, o problema dos universais e Ockham.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de filosofia. Alguns vídeos
+  da playlist estão privados. A UFPel tem um seminário de filosofia medieval na fila, com duas turmas misturadas. Playlist
+  conferida pela API.
+added: '2026-12-02'

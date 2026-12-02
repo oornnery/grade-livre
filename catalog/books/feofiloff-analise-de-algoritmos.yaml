@@ -1,0 +1,17 @@
+id: feofiloff-analise-de-algoritmos
+name: Análise de Algoritmos (Feofiloff)
+type: livro aberto
+institution: IME-USP (Paulo Feofiloff)
+professors:
+- Paulo Feofiloff
+area: Computação
+topic: Algoritmos
+subject: Algoritmos
+level: graduação
+url: https://www.ime.usp.br/~pf/analise_de_algoritmos/
+verified: true
+note: Aulas de análise de algoritmos que começam pela comparação assintótica de funções e pela resolução de recorrências,
+  com repositório de exercícios.
+curation_note: Página aberta em 2026-12-02 para o passo pendente da trilha de matemática para computação. Cobre notação assintótica
+  e recorrências, não um curso inteiro de matemática concreta.
+added: '2026-12-02'

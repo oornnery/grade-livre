@@ -1,0 +1,17 @@
+id: gesep-ufv-maquinas-eletricas
+name: Curso de Máquinas Elétricas (Gesep-UFV)
+type: curso/playlist
+institution: UFV - Gesep
+area: Engenharia
+topic: Engenharia elétrica
+subject: Máquinas elétricas
+level: básico
+url: https://www.youtube.com/playlist?list=PL9Q7wXUcss37IWRtNBVNuOdTjOO_x2Nh4
+youtube_playlist: PL9Q7wXUcss37IWRtNBVNuOdTjOO_x2Nh4
+verified: true
+note: Circuitos magnéticos, transformadores, motor de indução, máquinas de corrente contínua e máquinas síncronas, em nível
+  técnico.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de engenharia elétrica.
+  Canal do grupo de pesquisa em sistemas elétricos de potência da UFV; curso de nível técnico, mas cobre a ementa de graduação.
+  Playlist conferida pela API.
+added: '2026-12-02'

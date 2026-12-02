@@ -1,0 +1,15 @@
+id: hashtag-funcoes-de-janela-no-sql
+name: Funções de Janela no SQL para Análise de Dados
+type: curso/playlist
+institution: Hashtag Programação
+area: Computação
+topic: Bancos de dados e SQL
+subject: Bancos de dados
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLpdAy0tYrnKw_YW495noHiampfcj604bm
+youtube_playlist: PLpdAy0tYrnKw_YW495noHiampfcj604bm
+verified: true
+note: RANK, ROW_NUMBER, LAG e LEAD, somas acumuladas, médias móveis, NTILE e PARTITION BY.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de bancos de dados. Playlist
+  conferida pela API.
+added: '2026-12-02'

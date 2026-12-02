@@ -1,0 +1,17 @@
+id: daniel-durante-introducao-a-logica
+name: Introdução à Lógica (Daniel Durante)
+type: curso/playlist
+institution: Daniel Durante
+professors:
+- Daniel Durante
+area: Humanidades
+topic: Lógica
+subject: Lógica
+level: graduação
+url: https://www.youtube.com/playlist?list=PLSlCvr0C9eWY3xdOKodvphtANmiszeq-7
+youtube_playlist: PLSlCvr0C9eWY3xdOKodvphtANmiszeq-7
+verified: true
+note: Lógica verofuncional, tabelas de verdade e lógica de primeira ordem, com quantificadores, relações e identidade.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de filosofia. Canal do
+  professor; confirmar o vínculo com o departamento de filosofia da UFRN. Playlist conferida pela API.
+added: '2026-12-02'

@@ -1,0 +1,15 @@
+id: ladif-ufrj-fisica-experimental
+name: Física Experimental (Ladif UFRJ)
+type: curso/playlist
+institution: UFRJ - Instituto de Física (Ladif)
+area: Física
+topic: Física experimental
+subject: Física experimental
+level: graduação
+url: https://www.youtube.com/playlist?list=PLpnLVHg5g2BspI9cJvjNZXxmR4SH2BN7v
+youtube_playlist: PLpnLVHg5g2BspI9cJvjNZXxmR4SH2BN7v
+verified: true
+note: Medidas físicas, incertezas, algarismos significativos, propagação de erros, gráficos e ajuste linear.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de física básica. Canal
+  do laboratório didático do Instituto de Física da UFRJ. Playlist conferida pela API.
+added: '2026-12-02'

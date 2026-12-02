@@ -1,0 +1,15 @@
+id: programe-seu-futuro-manipulacao-de-bits-em-c
+name: Manipulação de bits em C
+type: curso/playlist
+institution: Programe seu futuro
+area: Computação
+topic: C
+subject: C
+level: básico
+url: https://www.youtube.com/playlist?list=PLqJK4Oyr5WSijCibG8mvLr-ojB1GD4OJZ
+youtube_playlist: PLqJK4Oyr5WSijCibG8mvLr-ojB1GD4OJZ
+verified: true
+note: 'Operadores bit a bit em C: deslocamentos, NOT, AND, OR e OU exclusivo.'
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de algoritmos e estruturas
+  de dados. São aulas de um curso maior de C do mesmo canal. Playlist conferida pela API.
+added: '2026-12-02'

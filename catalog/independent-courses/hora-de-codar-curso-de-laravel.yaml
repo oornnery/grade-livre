@@ -1,0 +1,17 @@
+id: hora-de-codar-curso-de-laravel
+name: Curso de Laravel
+type: curso/playlist
+institution: Matheus Battisti - Hora de Codar
+professors:
+- Matheus Battisti
+area: Computação
+topic: PHP
+subject: Desenvolvimento web
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLnDvRpP8BnewYKI1n2chQrrR4EYiJKbUG
+youtube_playlist: PLnDvRpP8BnewYKI1n2chQrrR4EYiJKbUG
+verified: true
+note: 'Laravel do zero: rotas, Blade, controllers, conexão com MySQL e migrations.'
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de PHP. Playlist conferida
+  pela API.
+added: '2026-12-02'

@@ -1,0 +1,15 @@
+id: gesep-ufv-sistemas-eletricos-de-potencia
+name: Sistemas Elétricos de Potência (Gesep-UFV)
+type: curso/playlist
+institution: UFV - Gesep
+area: Engenharia
+topic: Engenharia elétrica
+subject: Sistemas de potência
+level: graduação
+url: https://www.youtube.com/playlist?list=PL9Q7wXUcss35S0m0cUi4IHRBDQGDUMEZR
+youtube_playlist: PL9Q7wXUcss35S0m0cUi4IHRBDQGDUMEZR
+verified: true
+note: O sistema elétrico brasileiro, valores por unidade, componentes simétricas e cálculo de curto-circuito.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de engenharia elétrica.
+  Foca em curto-circuito; geração, transmissão e distribuição aparecem só na introdução. Playlist conferida pela API.
+added: '2026-12-02'

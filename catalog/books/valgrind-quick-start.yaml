@@ -1,0 +1,15 @@
+id: valgrind-quick-start
+name: The Valgrind Quick Start Guide
+type: documentação
+institution: Valgrind
+area: Computação
+topic: C
+subject: C
+level: intermediário
+language: inglês
+url: https://valgrind.org/docs/manual/quick-start.html
+verified: true
+note: Guia oficial curto para achar vazamentos e erros de memória em programas C e C++ com o Memcheck.
+curation_note: Página oficial aberta em 2026-12-02 para o passo pendente da trilha de C. A busca da API do YouTube não achou
+  material em português de canal conhecido.
+added: '2026-12-02'

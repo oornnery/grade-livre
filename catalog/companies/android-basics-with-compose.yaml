@@ -1,0 +1,15 @@
+id: android-basics-with-compose
+name: Noções básicas do Android com o Compose
+type: curso
+institution: Google (Android Developers)
+area: Computação
+topic: Kotlin
+subject: Android
+level: básico
+cost: gratuito
+url: https://developer.android.com/courses/android-basics-compose/course?hl=pt-br
+verified: true
+note: Curso oficial de apps Android com Kotlin e Jetpack Compose, em unidades com codelabs.
+curation_note: Página aberta em 2026-12-02 para o passo pendente da trilha de Kotlin. O texto tem versão em português; os
+  vídeos são em inglês.
+added: '2026-12-02'

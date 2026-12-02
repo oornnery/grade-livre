@@ -1,0 +1,19 @@
+id: eesc-usp-carpinetti-qualidade-e-planejamento-de-experimentos
+name: Controle da Qualidade e Planejamento de Experimentos (EESC-USP)
+type: curso/playlist
+institution: USP - EESC (CeTI-SC)
+professors:
+- Luiz Cesar Carpinetti
+area: Engenharia
+topic: Estatística e probabilidade
+subject: Estatística
+level: graduação
+url: https://www.youtube.com/playlist?list=PLh-VcufO5ZXHmAWTje3bVtmEHCrOxmrms
+youtube_playlist: PLh-VcufO5ZXHmAWTje3bVtmEHCrOxmrms
+verified: true
+note: Controle estatístico de processos, inspeção por amostragem, ANOVA, blocos aleatorizados e experimentos fatoriais completos
+  e fracionários.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para o passo pendente da trilha de estatística. Material
+  do professor publicado pelo CeTI-SC da USP São Carlos; não cobre amostragem de populações (survey). Playlist conferida pela
+  API.
+added: '2026-12-02'

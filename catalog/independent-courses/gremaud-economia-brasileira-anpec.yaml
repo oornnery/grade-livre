@@ -1,0 +1,18 @@
+id: gremaud-economia-brasileira-anpec
+name: Economia Brasileira (preparatório ANPEC)
+type: curso/playlist
+institution: Amaury Gremaud
+professors:
+- Amaury Patrick Gremaud
+area: Economia
+topic: Economia brasileira
+subject: Economia brasileira
+level: graduação
+url: https://www.youtube.com/playlist?list=PLjS6FkCID3JVWybnF3Bo4Nq7ssZi54G8u
+youtube_playlist: PLjS6FkCID3JVWybnF3Bo4Nq7ssZi54G8u
+verified: true
+note: História econômica do Brasil até o governo Lula, em aulas preparatórias para a prova da ANPEC.
+curation_note: Achado em 2026-12-02 ao listar pela API as playlists do canal do professor, depois de uma busca por formação
+  econômica do Brasil. Gremaud é professor da FEA-RP/USP e coautor do livro Economia Brasileira Contemporânea; confirmar que
+  o canal é o dele. Playlist conferida pela API.
+added: '2026-12-02'

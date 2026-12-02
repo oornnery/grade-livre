@@ -1,0 +1,15 @@
+id: microsoft-learn-api-web-aspnet-core
+name: Criar uma API Web com controladores do ASP.NET Core
+type: curso
+institution: Microsoft Learn
+area: Computação
+topic: C#
+subject: Desenvolvimento web
+level: intermediário
+cost: gratuito
+url: https://learn.microsoft.com/pt-br/training/modules/build-web-api-aspnet-core/
+verified: true
+note: 'Módulo oficial em português: uma API REST com controladores do ASP.NET Core e operações CRUD.'
+curation_note: Página aberta em 2026-12-02 para o passo pendente da trilha de C#. A busca da API do YouTube só achou cursos
+  em inglês ou de canais pequenos.
+added: '2026-12-02'

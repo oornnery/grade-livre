@@ -1,0 +1,15 @@
+id: programador-lhama-testes-unitarios-em-python
+name: Testes Unitários em Python
+type: curso/playlist
+institution: Programador Lhama
+area: Computação
+topic: Python
+subject: Python
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLAgbpJQADBGIicaxuo9hI5EmcK85ck5X2
+youtube_playlist: PLAgbpJQADBGIicaxuo9hI5EmcK85ck5X2
+verified: true
+note: 'Testes unitários com pytest: validações, testes de erros e mocks.'
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 para os passos pendentes de pytest nas trilhas de Python
+  e de programação do zero. Playlist conferida pela API.
+added: '2026-12-02'
