@@ -1,4 +1,5 @@
-# Build context = repository root; only the code, the interface, web/, the catalog and the uv files go in the image.
+# Build context = repository root; only the code, the interface, web/, the catalog and the uv files go in the image,
+# plus the YouTube API data in build/youtube/ when it was mapped on this machine (task videos, task youtube).
 .git
 .venv
 .env
@@ -6,7 +7,8 @@
 .ruff_cache
 .pytest_cache
 **/__pycache__
-build
+build/*
+!build/youtube
 dist
 docker
 tests

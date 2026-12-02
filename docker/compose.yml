@@ -1,15 +1,22 @@
-# Production: docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
-# The image comes from GitHub (CI publishes it on every push to main). Settings: .env at the repository root.
-# Behind a Cloudflare Tunnel or a reverse proxy pointing the domain to localhost:8003.
+# Production, from the repository root. Two ways to get the image (docs/deploy.md):
+#   published by CI:   docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
+#   built on the VPS:  docker compose -f docker/compose.yml up -d --build
+#     (with the lessons when build/youtube/ was mapped here first: uv run --env-file .env task videos)
+# A later `pull` replaces a locally built image with the published one. Settings: .env at the repository root.
+# Behind a reverse proxy (Caddy) or a Cloudflare Tunnel pointing the domain to 127.0.0.1:8003.
 name: grade-livre
 
 services:
   site:
     image: ghcr.io/oornnery/grade-livre:${TAG:-latest}
+    build: { context: .., dockerfile: docker/Dockerfile, target: prod }
     env_file: [{ path: ../.env, required: false }]
+    # the YouTube key is only for the mapping scripts on the host; the site never needs it
+    environment: { YOUTUBE_API_KEY: "" }
     ports: ["127.0.0.1:8003:8000"]
     read_only: true
     tmpfs: [/tmp]
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
     restart: unless-stopped

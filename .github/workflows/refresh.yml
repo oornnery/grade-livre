@@ -1,0 +1,53 @@
+name: refresh
+# The image with lessons: maps each catalog playlist's videos (title, duration) with the YouTube Data API and publishes
+# the prod image with them to ghcr.io/<owner>/<repository> (:latest and :sha-<commit>), as the ci workflow does.
+# The API terms allow keeping that data for 30 days, so it runs on the 1st and the 15th; scripts/build_data.py leaves
+# out anything older. The data never goes into git: it stays in the Actions cache, where the ci workflow's image job
+# finds it, so a push to main between two runs still publishes an image with lessons.
+# Needs the YOUTUBE_API_KEY repository secret (YouTube Data API v3 only). About 1,000 of the 10,000 daily units.
+on:
+  schedule: [{ cron: "23 6 1,15 * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: refresh }
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@v7
+        with: { version: "0.13.7" }
+      # the previous run's data: playlists fetched in the last 7 days are kept, the rest fetched again
+      - uses: actions/cache/restore@v4
+        with: { path: build/youtube, key: youtube-, restore-keys: youtube- }
+      - name: lessons of each playlist (YouTube Data API)
+        env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
+        run: |
+          test -n "$YOUTUBE_API_KEY" || { echo "::error::the YOUTUBE_API_KEY secret is not set"; exit 1; }
+          uv run --frozen task videos
+      - uses: actions/cache/save@v4
+        with: { path: build/youtube, key: "youtube-${{ github.run_id }}" }
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha
+      # build/youtube/ goes into the context (docker/Dockerfile.dockerignore) and the site stage builds the lessons
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: prod
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -39,9 +39,12 @@ COPY trails ./trails
 COPY decks ./decks
 COPY schema ./schema
 COPY scripts ./scripts
-# Built without YouTube API data: build/ is in Dockerfile.dockerignore and CI has no API key, so the image has
-# no "aguardando revisão" queue, no video counts and no lesson lists; everything else works (docs/deploy.md).
-# build/ here only holds the catalog export the validation writes, removed after.
+# YouTube API data, only when build/youtube/ is in the context (Dockerfile.dockerignore lets in only that part of
+# build/): `task videos` and `task youtube` on the VPS, or the refresh workflow. It brings the lesson lists, the video
+# counts and the "aguardando revisão" queue; without it the image has none of the three and the rest works. The
+# pattern matches nothing when the folder is missing, and the build goes on. build_data.py leaves out entries older
+# than the 30 days the API terms allow. build/ is removed after: the data stays only in the generated dist/ files.
+COPY buil[d]/youtub[e] ./build/youtube/
 RUN python -m app build && rm -rf build
 
 # Astro 7 needs Node 22.23.4 or newer
@@ -56,6 +59,8 @@ COPY web ./
 # the build reads the app's CSS from site/index.html and the catalog from ../dist/data.json
 COPY site/index.html /srv/site/index.html
 COPY --from=site /srv/dist/data.json /srv/dist/data.json
+# the lessons of each resource, only when the site stage had YouTube data
+COPY --from=site /srv/dist/videos.jso[n] /srv/dist/
 RUN npm run build
 
 FROM base AS prod
