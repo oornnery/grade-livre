@@ -1,0 +1,14 @@
+id: impa-mestrado-analise-complexa
+name: 'Programa de Mestrado: Análise Complexa'
+type: curso/playlist
+institution: IMPA
+area: Matemática
+topic: Cálculo e análise
+subject: Análise complexa
+level: pós
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTTylP9Rl5GGSYv9kkBgYKZl
+youtube_playlist: PLo4jXE-LdDTTylP9Rl5GGSYv9kkBgYKZl
+verified: true
+note: Curso de análise complexa do mestrado do IMPA.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02.
+added: '2026-12-02'

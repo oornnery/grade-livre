@@ -1,0 +1,14 @@
+id: impa-doutorado-analise-funcional-2023
+name: 'Programa de Doutorado: Análise Funcional (2023)'
+type: curso/playlist
+institution: IMPA
+area: Matemática
+topic: Cálculo e análise
+subject: Análise funcional
+level: pós
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTTT2PceC9t0StGzLNIdGfFg
+youtube_playlist: PLo4jXE-LdDTTT2PceC9t0StGzLNIdGfFg
+verified: true
+note: Curso de análise funcional do doutorado do IMPA.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02.
+added: '2026-12-02'
