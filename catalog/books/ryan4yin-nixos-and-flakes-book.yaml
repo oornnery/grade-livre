@@ -1,0 +1,12 @@
+id: ryan4yin-nixos-and-flakes-book
+name: ryan4yin/nixos-and-flakes-book
+type: livro aberto
+institution: GitHub · ryan4yin
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+license: CC-BY-SA-4.0
+url: https://github.com/ryan4yin/nixos-and-flakes-book
+github: ryan4yin/nixos-and-flakes-book
+verified: true
+note: Livro aberto sobre NixOS e Flakes para iniciantes.

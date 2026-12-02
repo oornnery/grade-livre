@@ -1,0 +1,10 @@
+id: avamec
+name: AVAMEC
+type: plataforma MOOC
+institution: MEC
+area: Educação
+language: português
+free_certificate: true
+url: https://avamec.mec.gov.br
+verified: true
+note: Ambiente virtual do MEC com cursos gratuitos e certificado digital, voltados sobretudo a educadores.

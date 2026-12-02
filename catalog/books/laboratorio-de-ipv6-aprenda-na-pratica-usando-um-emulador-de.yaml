@@ -1,0 +1,17 @@
+id: laboratorio-de-ipv6-aprenda-na-pratica-usando-um-emulador-de
+name: 'Laboratório de IPv6: aprenda na prática usando um emulador de redes'
+type: livro aberto
+institution: NIC.br / IPv6.br (Novatec)
+professors:
+- Antonio Marcos Moreiras
+- Rodrigo Regis dos Santos
+- Alexandre Yukio Harano
+- Edwin Santos Cordeiro
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: português
+url: https://cgi.br/media/docs/publicacoes/1/livro-lab-ipv6-nicbr.pdf
+verified: true
+note: Livro gratuito (CC BY-NC-SA 4.0) com roteiros práticos de IPv6 no emulador CORE, incluindo roteamento e transição.

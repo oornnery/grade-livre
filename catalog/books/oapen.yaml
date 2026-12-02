@@ -1,0 +1,12 @@
+id: oapen
+name: OAPEN
+type: repositório de livros
+institution: OAPEN Foundation
+area: Multidisciplinar
+language: multilíngue
+license: em geral CC BY, mas há títulos com ND
+url: https://www.oapen.org
+verified: true
+note: Repositório de livros acadêmicos de acesso aberto.
+curation_note: URL exata não apareceu nos resultados de busca (apenas o nome foi confirmado). Link abriu na conferência automática
+  de 2026-12-02.

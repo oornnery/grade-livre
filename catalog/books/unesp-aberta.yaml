@@ -1,0 +1,12 @@
+id: unesp-aberta
+name: UNESP Aberta
+type: plataforma de cursos abertos
+institution: Unesp
+area: Multidisciplinar
+language: português
+free_certificate: false
+url: https://unespaberta.ead.unesp.br
+verified: true
+note: Cerca de 70 cursos livres com conteúdo de disciplinas da Unesp, sem tutoria nem certificado.
+curation_note: URL exata não apareceu nos resultados de busca (apenas o nome foi confirmado). Link abriu na conferência automática
+  de 2026-12-02.

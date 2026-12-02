@@ -1,0 +1,10 @@
+id: educapes
+name: eduCAPES
+type: repositório de objetos educacionais
+institution: CAPES
+area: Multidisciplinar
+language: português
+license: varia por item (verificar cada registro)
+url: https://educapes.capes.gov.br
+verified: true
+curation_note: Repositório de recursos educacionais (livros, vídeos, apostilas) depositados por instituições e terceiros.

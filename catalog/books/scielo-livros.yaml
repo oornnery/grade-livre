@@ -1,0 +1,9 @@
+id: scielo-livros
+name: SciELO Livros
+type: repositório de livros
+institution: SciELO / editoras universitárias
+area: Multidisciplinar
+language: português
+url: https://books.scielo.org
+verified: true
+note: Indexa livros de editoras como Fiocruz, EDUFBA, Unesp e EdUFSCar; filtrar apenas os de acesso aberto.

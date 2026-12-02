@@ -1,0 +1,17 @@
+id: software-defined-networks-a-systems-approach
+name: 'Software-Defined Networks: A Systems Approach'
+type: livro aberto
+institution: Systems Approach
+professors:
+- Larry Peterson
+- Carmelo Cascone
+- Bruce Davie
+area: Computação
+topic: Redes
+subject: Redes
+level: avançado
+language: inglês
+url: https://sdn.systemsapproach.org
+verified: true
+note: Livro aberto sobre a pilha completa de SDN com software livre e P4, com exercícios práticos no GitHub.
+curation_note: Link abriu na conferência automática de 2026-12-02.

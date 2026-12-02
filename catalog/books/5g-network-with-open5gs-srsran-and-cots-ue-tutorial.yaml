@@ -1,0 +1,12 @@
+id: 5g-network-with-open5gs-srsran-and-cots-ue-tutorial
+name: 5G Network with Open5GS, srsRAN and COTS UE (tutorial)
+type: repositório de estudo
+institution: 5G-MAG
+area: Engenharia
+topic: Telecomunicações
+subject: Telecomunicações
+level: avançado
+language: inglês
+url: https://hub.5g-mag.com/Getting-Started/pages/3gpp-ran-and-core-platforms/tutorials/5gnetwork.html
+verified: true
+note: Tutorial passo a passo para montar uma rede 5G de laboratório com núcleo Open5GS, RAN srsRAN e celular comercial.

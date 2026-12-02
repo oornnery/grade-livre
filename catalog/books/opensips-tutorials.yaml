@@ -1,0 +1,12 @@
+id: opensips-tutorials
+name: OpenSIPS — Tutorials
+type: livro aberto
+institution: Projeto OpenSIPS
+area: Computação
+topic: Redes
+subject: VoIP
+level: avançado
+language: inglês
+url: https://opensips.org/Documentation/Tutorials
+verified: true
+note: 'Tutoriais oficiais do OpenSIPS: instalação, roteamento dinâmico com failover, integração com FreeSWITCH, SIPREC e segurança.'

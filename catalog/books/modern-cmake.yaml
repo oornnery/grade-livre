@@ -1,0 +1,14 @@
+id: modern-cmake
+name: An Introduction to Modern CMake
+type: livro aberto
+institution: CLIUtils
+area: Computação
+topic: C++
+level: intermediário
+language: inglês
+url: https://cliutils.gitlab.io/modern-cmake/
+verified: true
+note: Como organizar e compilar projetos C e C++ com CMake.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:603. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

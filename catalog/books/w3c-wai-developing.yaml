@@ -1,0 +1,15 @@
+id: w3c-wai-developing
+name: Developing for Web Accessibility
+type: guia
+institution: W3C WAI
+area: Computação
+topic: Web
+subject: Desenvolvimento web
+level: básico
+language: inglês
+url: https://www.w3.org/WAI/tips/developing/
+verified: true
+note: Dicas oficiais do W3C para escrever páginas acessíveis.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-en.md:1932. Link não aberto na conferência:
+  verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

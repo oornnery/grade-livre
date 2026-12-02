@@ -1,0 +1,16 @@
+id: computer-networks-a-systems-approach-livro-aberto
+name: 'Computer Networks: A Systems Approach (livro aberto)'
+type: livro aberto
+institution: Systems Approach
+professors:
+- Larry Peterson
+- Bruce Davie
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: inglês
+url: https://github.com/SystemsApproach/book
+verified: true
+note: Livro clássico de redes em CC BY 4.0, com versão online em book.systemsapproach.org.
+github: SystemsApproach/book

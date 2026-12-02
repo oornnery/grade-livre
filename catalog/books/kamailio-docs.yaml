@@ -1,0 +1,12 @@
+id: kamailio-docs
+name: kamailio-docs
+type: repositório de estudo
+institution: Projeto Kamailio (GitHub)
+area: Computação
+topic: Redes
+subject: VoIP
+level: avançado
+language: inglês
+url: https://www.github.com/kamailio/kamailio-docs
+verified: true
+note: Repositório de tutoriais e documentação do Kamailio (linguagem de roteamento SIP, módulos).

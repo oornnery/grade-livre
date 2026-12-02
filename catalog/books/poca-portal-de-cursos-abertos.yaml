@@ -1,0 +1,10 @@
+id: poca-portal-de-cursos-abertos
+name: PoCA – Portal de Cursos Abertos
+type: plataforma MOOC
+institution: UFSCar
+area: Multidisciplinar
+language: português
+free_certificate: true
+url: https://poca.ufscar.br
+verified: true
+note: Mais de 120 cursos abertos com certificação gratuita (aprovação com 75% de acertos).

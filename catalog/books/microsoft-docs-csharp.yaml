@@ -1,0 +1,11 @@
+id: microsoft-docs-csharp
+name: Documentação do C#
+type: documentação
+institution: Microsoft
+area: Computação
+topic: C#
+level: básico
+url: https://docs.microsoft.com/pt-br/dotnet/csharp/
+verified: true
+note: Tutoriais e referência oficiais, em português.
+curation_note: 'Link não aberto na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'

@@ -1,0 +1,14 @@
+id: effective-go
+name: Effective Go
+type: documentação
+institution: Go (oficial)
+area: Computação
+topic: Go
+level: intermediário
+language: inglês
+url: https://golang.org/doc/effective_go.html
+verified: true
+note: Como escrever Go idiomático, incluindo goroutines e channels.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:828. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

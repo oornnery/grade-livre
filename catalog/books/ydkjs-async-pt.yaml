@@ -1,0 +1,14 @@
+id: ydkjs-async-pt
+name: 'You Don''t Know JS: Async & Performance (tradução)'
+type: livro aberto
+institution: Kyle Simpson (tradução)
+area: Computação
+topic: JavaScript
+subject: Desenvolvimento web
+level: intermediário
+url: https://github.com/cezaraugusto/You-Dont-Know-JS/blob/portuguese-translation/async%20&%20performance/README.md
+verified: true
+note: Callbacks, promises, generators e async em JavaScript.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-pt_BR.md:277. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

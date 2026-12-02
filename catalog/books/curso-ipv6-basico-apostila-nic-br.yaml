@@ -1,0 +1,13 @@
+id: curso-ipv6-basico-apostila-nic-br
+name: Curso IPv6 Básico (apostila) — NIC.br
+type: livro aberto
+institution: NIC.br / CEPTRO.br (IPv6.br)
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: português
+url: https://ipv6.nic.br/media/arquivo/ipv6/file/48/IPv6-apostila.pdf
+verified: true
+note: Apostila oficial do curso básico de IPv6 do NIC.br (endereçamento, ICMPv6, autoconfiguração, roteamento e transição);
+  o NIC.br também oferece o curso a distância.

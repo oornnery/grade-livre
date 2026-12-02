@@ -1,0 +1,12 @@
+id: aprenda-mais
+name: Aprenda Mais
+type: plataforma MOOC
+institution: MEC / Rede Federal (IFs)
+area: Educação
+language: português
+free_certificate: true
+url: https://aprendamais.mec.gov.br
+verified: true
+note: Reúne MOOCs dos institutos federais com certificado, instituída pelo MEC em 2021.
+curation_note: URL exata não apareceu nos resultados de busca (apenas o nome foi confirmado). Link abriu na conferência automática
+  de 2026-12-02.

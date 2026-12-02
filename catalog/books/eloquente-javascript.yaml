@@ -1,0 +1,14 @@
+id: eloquente-javascript
+name: Eloquente JavaScript
+type: livro aberto
+institution: Marijn Haverbeke (tradução)
+area: Computação
+topic: JavaScript
+subject: Desenvolvimento web
+level: básico
+url: https://github.com/braziljs/eloquente-javascript
+verified: true
+note: Livro de JavaScript traduzido, da linguagem ao código assíncrono.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-pt_BR.md:272. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

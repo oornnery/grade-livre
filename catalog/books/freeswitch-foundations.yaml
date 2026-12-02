@@ -1,0 +1,12 @@
+id: freeswitch-foundations
+name: FreeSWITCH Foundations
+type: livro aberto
+institution: SignalWire / projeto FreeSWITCH
+area: Computação
+topic: Redes
+subject: VoIP
+level: intermediário
+language: inglês
+url: https://developer.signalwire.com/freeswitch/foundations/
+verified: true
+note: Guia oficial em capítulos que leva de uma instalação básica do FreeSWITCH até um PBX funcional.

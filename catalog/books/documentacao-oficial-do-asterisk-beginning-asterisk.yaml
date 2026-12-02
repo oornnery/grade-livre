@@ -1,0 +1,12 @@
+id: documentacao-oficial-do-asterisk-beginning-asterisk
+name: Documentação oficial do Asterisk — Beginning Asterisk
+type: livro aberto
+institution: Sangoma / projeto Asterisk
+area: Computação
+topic: Redes
+subject: VoIP
+level: iniciante
+language: inglês
+url: https://docs.asterisk.org/Getting-Started/Beginning-Asterisk/
+verified: true
+note: Guia oficial de primeiros passos do Asterisk (instalação, configuração, canais PJSIP e dialplan).

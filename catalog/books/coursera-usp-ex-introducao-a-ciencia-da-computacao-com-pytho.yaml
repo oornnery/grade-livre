@@ -1,0 +1,13 @@
+id: coursera-usp-ex-introducao-a-ciencia-da-computacao-com-pytho
+name: 'Coursera – USP (ex.: Introdução à Ciência da Computação com Python)'
+type: cursos MOOC
+institution: USP (via Coursera)
+area: Computação
+topic: Python
+language: português
+license: conteúdo proprietário do Coursera
+free_certificate: false
+url: https://www.coursera.org/learn/ciencia-computacao-python-conceitos
+verified: true
+curation_note: Cursos da USP em português; a opção de auditar gratuitamente não pôde ser confirmada na página (aparece como
+  incluso no Coursera Plus) e o certificado é pago.

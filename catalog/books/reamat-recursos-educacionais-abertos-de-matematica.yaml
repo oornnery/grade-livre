@@ -1,0 +1,9 @@
+id: reamat-recursos-educacionais-abertos-de-matematica
+name: REAMAT – Recursos Educacionais Abertos de Matemática
+type: livros colaborativos
+institution: UFRGS
+area: Matemática
+language: português
+url: https://www.ufrgs.br/reamat/CalculoNumerico
+verified: true
+note: Livro colaborativo de Cálculo Numérico em versões Python, Octave e Scilab, com fontes no GitHub.

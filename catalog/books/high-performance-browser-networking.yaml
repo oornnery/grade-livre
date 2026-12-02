@@ -1,0 +1,14 @@
+id: high-performance-browser-networking
+name: High Performance Browser Networking
+type: livro aberto
+institution: O'Reilly (edição online gratuita)
+professors:
+- Ilya Grigorik
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: inglês
+url: https://hpbn.co/
+verified: true
+note: Livro online gratuito (CC BY-NC-ND) sobre TCP, UDP, TLS, HTTP/2, redes móveis e WebRTC no navegador.

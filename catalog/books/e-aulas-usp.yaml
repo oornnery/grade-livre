@@ -1,0 +1,12 @@
+id: e-aulas-usp
+name: e-Aulas USP
+type: portal de videoaulas
+institution: USP
+area: Multidisciplinar
+language: português
+free_certificate: false
+url: https://eaulas.usp.br
+verified: false
+note: Videoaulas de disciplinas da USP gratuitas e sem cadastro, sem certificado.
+curation_note: URL exata não apareceu nos resultados de busca (apenas o nome foi confirmado). Não abriu na conferência de
+  2026-12-02 (servidor sem resposta); tentar de novo.

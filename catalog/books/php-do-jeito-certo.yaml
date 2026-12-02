@@ -1,0 +1,14 @@
+id: php-do-jeito-certo
+name: 'PHP: The Right Way'
+type: livro aberto
+institution: Comunidade PHP
+area: Computação
+topic: PHP
+level: intermediário
+url: https://phptherightway.com/
+verified: true
+note: 'Boas práticas de PHP: padrões, dependências, segurança e testes. Tem traduções, entre elas a brasileira.'
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-pt_BR.md:408. Link não aberto
+  na conferência: verificar. br.phptherightway.com não abriu em 2026-12-02; o site principal, sim.'
+language: inglês
+added: '2026-12-02'

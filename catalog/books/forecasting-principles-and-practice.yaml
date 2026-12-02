@@ -1,0 +1,15 @@
+id: forecasting-principles-and-practice
+name: 'Forecasting: Principles and Practice'
+type: livro aberto
+institution: Hyndman e Athanasopoulos
+area: Computação
+topic: IA e dados
+subject: Estatística
+level: intermediário
+language: inglês
+url: https://otexts.com/fpp3/
+verified: true
+note: Previsão com séries temporais, com exemplos em R.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:2252. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

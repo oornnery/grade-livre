@@ -1,0 +1,10 @@
+id: mooc-do-ifes
+name: MOOC do Ifes
+type: plataforma MOOC
+institution: Ifes (Cefor)
+area: Multidisciplinar
+language: português
+free_certificate: true
+url: https://mooc.cefor.ifes.edu.br
+verified: true
+note: Cursos de até 60h sem tutoria nem seleção, com certificado para quem atinge 60% de aproveitamento.

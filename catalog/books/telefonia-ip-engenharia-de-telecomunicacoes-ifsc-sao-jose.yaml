@@ -1,0 +1,15 @@
+id: telefonia-ip-engenharia-de-telecomunicacoes-ifsc-sao-jose
+name: Telefonia IP — Engenharia de Telecomunicações IFSC São José
+type: curso
+institution: IFSC — Câmpus São José
+professors:
+- Fernando Rodrigues Santos
+area: Computação
+topic: Redes
+subject: VoIP
+level: intermediário
+language: português
+url: https://wiki.sj.ifsc.edu.br/images/9/90/Aula_00_-_Apresenta%c3%a7%c3%a3o.pdf
+verified: true
+note: Aulas em slides da disciplina Telefonia IP (introdução à telefonia, cenários VoIP, protocolos e implantação com software
+  livre) hospedadas na wiki do IFSC.

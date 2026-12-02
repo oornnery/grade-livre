@@ -1,0 +1,14 @@
+id: cybrary
+name: Cybrary
+type: plataforma MOOC
+institution: Cybrary
+area: Computação
+topic: Segurança
+subject: Segurança
+level: iniciante
+language: inglês
+cost: gratuito com parte paga
+url: https://www.cybrary.it/
+verified: true
+note: Cursos de segurança e hacking ético, com uma parte do catálogo aberta para conta gratuita.
+curation_note: Conferir o que ainda é gratuito; o plano pago mudou várias vezes. Link abriu na conferência automática de 2026-12-02.

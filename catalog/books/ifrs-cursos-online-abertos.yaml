@@ -1,0 +1,10 @@
+id: ifrs-cursos-online-abertos
+name: IFRS – cursos online abertos
+type: plataforma MOOC
+institution: IFRS
+area: Multidisciplinar
+language: português
+free_certificate: true
+url: https://moodle.ifrs.edu.br
+verified: true
+note: Mais de 400 cursos autoinstrucionais gratuitos com certificado, com início imediato.

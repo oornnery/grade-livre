@@ -1,0 +1,14 @@
+id: computer-networking-principles-protocols-and-practice-cnp3
+name: 'Computer Networking: Principles, Protocols and Practice (CNP3)'
+type: livro aberto
+institution: UCLouvain
+professors:
+- Olivier Bonaventure
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: inglês
+url: https://inl.info.ucl.ac.be/CNP3.html
+verified: true
+note: 'Livro aberto (CC BY) com princípios e protocolos reais: IPv6, BGP, RIP, OSPF, TCP, Ethernet e WiFi.'

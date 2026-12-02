@@ -1,0 +1,13 @@
+id: veduca
+name: Veduca
+type: plataforma MOOC
+institution: Veduca (parceria com USP e outras)
+area: Multidisciplinar
+language: português
+license: conteúdo proprietário
+free_certificate: false
+url: https://veduca.org
+verified: true
+note: Cursos gratuitos com professores da USP; certificado opcional e pago (cerca de R$ 50 a R$ 60).
+curation_note: URL exata não apareceu nos resultados de busca (apenas o nome foi confirmado). Link abriu na conferência automática
+  de 2026-12-02.

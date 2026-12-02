@@ -1,0 +1,11 @@
+id: escola-virtual-da-fundacao-bradesco
+name: Escola Virtual da Fundação Bradesco
+type: plataforma MOOC
+institution: Fundação Bradesco
+area: Computação
+language: português
+license: conteúdo proprietário
+free_certificate: true
+url: https://www.ev.org.br
+verified: true
+note: Cursos gratuitos com certificado para quem atinge 70% de aproveitamento (dado de fontes secundárias).

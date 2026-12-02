@@ -1,0 +1,14 @@
+id: feofiloff-projeto-de-algoritmos
+name: Projeto de Algoritmos (em C)
+type: livro aberto
+institution: IME-USP (Paulo Feofiloff)
+area: Computação
+topic: Algoritmos
+subject: Algoritmos
+level: intermediário
+url: https://www.ime.usp.br/~pf/algoritmos/
+verified: true
+note: Recursão, ordenação, busca e estruturas de dados, com exercícios em C.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-pt_BR.md:134. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

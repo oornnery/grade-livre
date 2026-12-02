@@ -1,0 +1,17 @@
+id: asterisk-the-future-of-telephony-edicao-aberta
+name: 'Asterisk: The Future of Telephony (edição aberta)'
+type: livro aberto
+institution: O'Reilly / Asterisk Documentation Project
+professors:
+- Jim Van Meggelen
+- Jared Smith
+- Leif Madsen
+area: Computação
+topic: Redes
+subject: VoIP
+level: intermediário
+language: inglês
+url: https://freetechbooks.com/asterisk-the-future-of-telephony-t376.html
+verified: true
+note: Livro de Asterisk publicado em Creative Commons (BY-NC-ND), base clássica de PBX IP, dialplan e SIP; versões antigas
+  do Asterisk.

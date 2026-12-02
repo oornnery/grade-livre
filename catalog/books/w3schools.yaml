@@ -1,0 +1,17 @@
+id: w3schools
+name: W3Schools
+type: tutorial
+institution: W3Schools
+area: Computação
+topic: Web
+subject: Desenvolvimento web
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://www.w3schools.com/
+note: Tutoriais e referência de HTML, CSS, JavaScript, SQL e Python com exemplos para editar no navegador. O certificado é
+  pago.
+verified: true
+curation_note: 'Visto no reel https://www.instagram.com/reel/DbyU6wSO8mq/ (ruim, bom, melhor por assunto), enviado em 2/12/2026.
+  Link oficial não aberto na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

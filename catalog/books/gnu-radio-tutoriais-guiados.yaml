@@ -1,0 +1,12 @@
+id: gnu-radio-tutoriais-guiados
+name: GNU Radio — tutoriais guiados
+type: repositório de estudo
+institution: Projeto GNU Radio
+area: Engenharia
+topic: Telecomunicações
+subject: Telecomunicações
+level: intermediário
+language: inglês
+url: https://wiki.gnuradio.org/index.php/Newbie_Guide_to_GNU_Radio
+verified: true
+note: Trilha oficial de tutoriais para iniciantes (flowgraphs, blocos Python, modulação e demodulação) da ferramenta de SDR.

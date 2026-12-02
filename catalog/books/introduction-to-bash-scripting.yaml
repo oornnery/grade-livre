@@ -1,0 +1,16 @@
+id: introduction-to-bash-scripting
+name: Introduction to Bash Scripting
+type: livro aberto
+institution: Bobby Iliev
+area: Computação
+topic: Linux
+subject: Linux
+level: básico
+language: inglês
+license: MIT
+url: https://github.com/bobbyiliev/introduction-to-bash-scripting
+github: bobbyiliev/introduction-to-bash-scripting
+verified: true
+note: 'E-book gratuito de shell script: variáveis, condicionais, laços, funções e scripts do dia a dia.'
+curation_note: Das estrelas do GitHub do Fabio (2/12/2026).
+added: '2026-12-02'

@@ -1,0 +1,12 @@
+id: kamailio-getting-started-tutorials
+name: Kamailio — Getting Started tutorials
+type: livro aberto
+institution: Projeto Kamailio
+area: Computação
+topic: Redes
+subject: VoIP
+level: avançado
+language: inglês
+url: https://www.kamailio.org/wiki/tutorials/getting-started/main
+verified: true
+note: Coletânea oficial de guias e links para entender e implantar o proxy SIP Kamailio.

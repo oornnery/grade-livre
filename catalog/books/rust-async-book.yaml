@@ -1,0 +1,14 @@
+id: rust-async-book
+name: Asynchronous Programming in Rust
+type: livro aberto
+institution: Rust (oficial)
+area: Computação
+topic: Rust
+level: avançado
+language: inglês
+url: https://rust-lang.github.io/async-book
+verified: true
+note: 'Programação assíncrona em Rust: futures, async/await e executores.'
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:2396. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

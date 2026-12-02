@@ -1,0 +1,14 @@
+id: kotlin-docs
+name: Documentação oficial do Kotlin
+type: documentação
+institution: JetBrains
+area: Computação
+topic: Kotlin
+level: básico
+language: inglês
+url: https://kotlinlang.org/docs/reference/
+verified: true
+note: Referência e tutoriais oficiais da linguagem.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:1470. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

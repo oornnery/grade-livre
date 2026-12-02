@@ -1,0 +1,14 @@
+id: coursera-unicamp
+name: Coursera – Unicamp
+type: cursos MOOC
+institution: Unicamp (via Coursera)
+area: Multidisciplinar
+language: português
+license: conteúdo proprietário do Coursera
+free_certificate: false
+url: https://www.coursera.org/unicamp
+verified: true
+note: Cursos da Unicamp acessíveis como ouvinte sem custo, com certificado pago e possibilidade de auxílio financeiro.
+curation_note: 'Cursos da Unicamp acessíveis como ouvinte sem custo, com certificado pago e possibilidade de auxílio financeiro
+  (fonte: Catraca Livre). URL exata não apareceu nos resultados de busca (apenas o nome foi confirmado). Link abriu na conferência
+  automática de 2026-12-02.'

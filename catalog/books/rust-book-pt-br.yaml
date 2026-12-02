@@ -1,0 +1,10 @@
+id: rust-book-pt-br
+name: A Linguagem de Programação Rust (tradução brasileira)
+type: curso
+institution: Comunidade Rust Brasil
+area: Computação
+topic: Programação
+subject: Programação
+url: https://rust-br.github.io/rust-book-pt-br/
+verified: true
+note: Tradução para o português do livro oficial de Rust.

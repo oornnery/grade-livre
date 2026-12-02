@@ -1,0 +1,14 @@
+id: digital-communications-and-signal-processing-livro-aberto
+name: Digital Communications and Signal Processing (livro aberto)
+type: livro aberto
+institution: UFPA
+professors:
+- Aldebaro Klautau
+area: Engenharia
+topic: Telecomunicações
+subject: Telecomunicações
+level: avançado
+language: inglês
+url: https://aldebaro.ufpa.br/
+verified: true
+note: Livro gratuito de professor da UFPA que une PDS e comunicações digitais com código em Python/Matlab/Octave.

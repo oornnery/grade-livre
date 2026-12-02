@@ -1,0 +1,14 @@
+id: go-por-exemplo
+name: Go por Exemplo
+type: livro aberto
+institution: Comunidade Go Brasil
+area: Computação
+topic: Go
+level: básico
+url: https://goporexemplo.golangbr.org
+verified: true
+note: Go explicado em programas curtos comentados, em português.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-pt_BR.md:228. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'
+featured: true

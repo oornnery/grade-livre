@@ -1,0 +1,14 @@
+id: webrtc-for-the-curious
+name: WebRTC for the Curious
+type: livro aberto
+institution: Comunidade WebRTC
+professors:
+- Sean DuBois
+area: Computação
+topic: Redes
+subject: VoIP
+level: intermediário
+language: inglês
+url: https://webrtcforthecurious.com/
+verified: true
+note: 'Livro aberto (CC0) escrito por implementadores sobre os protocolos do WebRTC: ICE, DTLS, SRTP, SCTP e SDP.'

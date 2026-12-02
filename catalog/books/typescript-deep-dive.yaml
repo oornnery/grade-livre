@@ -1,0 +1,15 @@
+id: typescript-deep-dive
+name: TypeScript Deep Dive
+type: livro aberto
+institution: Basarat Ali Syed
+area: Computação
+topic: TypeScript
+subject: Desenvolvimento web
+level: avançado
+language: inglês
+url: https://basarat.gitbooks.io/typescript/
+verified: true
+note: Tipos avançados, genéricos e o sistema de tipos a fundo.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:2670. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

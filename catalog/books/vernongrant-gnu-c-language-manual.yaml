@@ -1,0 +1,13 @@
+id: vernongrant-gnu-c-language-manual
+name: VernonGrant/gnu-c-language-manual
+type: livro aberto
+institution: GitHub · VernonGrant
+area: Computação
+topic: Programação
+subject: C
+language: inglês
+license: GPL-3.0
+url: https://github.com/VernonGrant/gnu-c-language-manual
+github: VernonGrant/gnu-c-language-manual
+verified: true
+note: A tradução em português está no curso da Mente Binária. Espelho do manual da linguagem GNU C, de Richard Stallman.

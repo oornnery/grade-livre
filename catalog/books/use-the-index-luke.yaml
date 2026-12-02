@@ -1,0 +1,15 @@
+id: use-the-index-luke
+name: Use The Index, Luke!
+type: livro aberto
+institution: Markus Winand
+area: Computação
+topic: Bancos de dados
+subject: Bancos de dados
+level: intermediário
+language: inglês
+url: https://use-the-index-luke.com
+verified: true
+note: 'Desempenho de consultas SQL: índices e planos de execução.'
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:2569. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

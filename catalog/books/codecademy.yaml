@@ -1,0 +1,16 @@
+id: codecademy
+name: Codecademy
+type: plataforma de cursos
+institution: Codecademy
+area: Computação
+topic: Programação
+subject: Programação
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://www.codecademy.com/
+note: Cursos interativos de programação no navegador. Os cursos básicos são gratuitos; projetos e trilhas completas são pagos.
+verified: true
+curation_note: 'Visto no reel https://www.instagram.com/reel/DbyU6wSO8mq/ (ruim, bom, melhor por assunto), enviado em 2/12/2026.
+  Link oficial não aberto na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

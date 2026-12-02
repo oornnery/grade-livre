@@ -1,0 +1,14 @@
+id: ime-usp-introducao-computacao-com-java
+name: Introdução à Ciência da Computação com Java e Orientação a Objetos
+type: livro aberto
+institution: IME-USP (Goldman, Kon e Silva)
+area: Computação
+topic: Java
+subject: Java
+level: básico
+url: http://ccsl.ime.usp.br/files/publications/files/2008/intro-java-cc.pdf
+verified: false
+note: Livro de introdução à computação usando Java, do IME-USP.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-pt_BR.md:261. Link não aberto
+  na conferência: verificar. Não abriu na conferência de 2026-12-02 (servidor sem resposta); tentar de novo.'
+added: '2026-12-02'
