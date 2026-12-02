@@ -517,6 +517,20 @@ details > summary.lnk::-webkit-details-marker { display: none }
 .ai-q { align-self: flex-end; max-width: 85%; background: var(--surface-2); border-radius: 12px; padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere }
 .ai-a { display: flex; flex-direction: column; gap: 8px; line-height: 1.6; overflow-wrap: anywhere }
 .genout { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2) }
+.sheet { display: flex; flex-direction: column; gap: 12px }
+.sheet header { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between }
+.sheet h3 { margin: 0; font-size: 20px; line-height: 1.25; flex: 1 1 220px }
+.sidea { margin: 0; flex: 1 1 220px; padding: 10px 12px; border: 1px dashed var(--edge); border-radius: 8px; background: var(--surface); font-size: 14px; display: flex; flex-direction: column; gap: 2px }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px }
+.sbox { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.sbox h4 { margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; color: var(--muted) }
+.sbox ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45 }
+.sbox pre { margin: 0; padding: 8px 10px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font: 12.5px/1.5 var(--mono); overflow-x: auto }
+.sbox pre code { background: none; color: inherit; padding: 0; border: 0; font: inherit }
+.scheck ul { list-style: none; padding-left: 0 }
+.scheck li { display: flex; gap: 6px; align-items: flex-start }
+.scheck li svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--brand) }
+.stip { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--brand-soft); color: var(--brand-ink); font-size: 14px; display: flex; flex-direction: column; gap: 2px }
 .mmap ul { list-style: none; margin: 0; padding-left: 20px; border-left: 1px solid var(--edge); display: flex; flex-direction: column; gap: 6px }
 .mmap > ul { padding-left: 0; border-left: 0 }
 .mmap li { display: flex; flex-direction: column; gap: 6px }
@@ -903,8 +917,8 @@ function viewLesson(rid, vid) {
 }
 /* Things the AI writes about a lesson (notes, summary, mind map…), shown on the page and kept in the notes if wanted */
 // same texts as TASKS in app/ai.py
-const AI_TASKS = {"notes": "Escreva anotações de estudo desta aula para o aluno guardar: os tópicos que o título, o curso e as aulas vizinhas indicam, em lista com subitens curtos, uma definição de uma frase para cada conceito e um exemplo pequeno quando ajudar. Junte o que o aluno já anotou. Termine com uma linha \"Conferir na aula:\" com o que depende do que o professor mostrou. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "summary": "Resuma em 5 a 8 tópicos curtos o que esta aula deve cobrir, pelo título, pelo curso, pelas aulas vizinhas e pelas anotações do aluno. Uma frase por tópico. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "mindmap": "Faça um mapa mental desta aula. Responda só com uma lista em Markdown, com dois espaços de recuo por nível: o tema da aula no primeiro item, de 3 a 6 ramos abaixo dele e até 4 subitens por ramo, cada item com até seis palavras. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "exercises": "Proponha 4 exercícios sobre o assunto desta aula, do mais fácil ao mais difícil, numerados. Depois de cada um, uma linha \"Resposta:\" com a solução curta. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "glossary": "Liste de 6 a 10 termos do assunto desta aula, em ordem alfabética, cada um como \"**termo**: definição de uma frase\". Responda só com isso, sem introdução e sem oferecer mais ajuda no fim."};
-const GEN_TASKS = [["notes", "Anotações"], ["summary", "Resumo"], ["mindmap", "Mapa mental"], ["exercises", "Exercícios"], ["glossary", "Glossário"]];
+const AI_TASKS = {"notes": "Escreva anotações de estudo desta aula para o aluno guardar: os tópicos que o título, o curso e as aulas vizinhas indicam, em lista com subitens curtos, uma definição de uma frase para cada conceito e um exemplo pequeno quando ajudar. Junte o que o aluno já anotou. Termine com uma linha \"Conferir na aula:\" com o que depende do que o professor mostrou. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "summary": "Resuma em 5 a 8 tópicos curtos o que esta aula deve cobrir, pelo título, pelo curso, pelas aulas vizinhas e pelas anotações do aluno. Uma frase por tópico. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "mindmap": "Faça um mapa mental desta aula. Responda só com uma lista em Markdown, com dois espaços de recuo por nível: o tema da aula no primeiro item, de 3 a 6 ramos abaixo dele e até 4 subitens por ramo, cada item com até seis palavras. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "exercises": "Proponha 4 exercícios sobre o assunto desta aula, do mais fácil ao mais difícil, numerados. Depois de cada um, uma linha \"Resposta:\" com a solução curta. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "glossary": "Liste de 6 a 10 termos do assunto desta aula, em ordem alfabética, cada um como \"**termo**: definição de uma frase\". Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "sheet": "Faça uma folha de revisão visual desta aula, em Markdown, exatamente neste formato: a primeira linha com \"# \" e o assunto da aula; uma linha com \"> \" e a ideia central em uma frase; de 4 a 6 blocos, cada um com \"## \", o número e o nome do bloco, e de 2 a 4 itens \"- \" de até oito palavras; se a aula for técnica, um bloco \"## Comandos\" com um bloco de código de até 5 linhas; um bloco \"## Verificação\" com 3 itens \"- \" do que conferir; e a última linha com \"! \" e uma dica rápida de uma frase. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim."};
+const GEN_TASKS = [["notes", "Anotações"], ["summary", "Resumo"], ["sheet", "Folha de revisão"], ["mindmap", "Mapa mental"], ["exercises", "Exercícios"], ["glossary", "Glossário"]];
 const LG = { vid: "", task: "", text: "", busy: false, err: "", ctl: null };
 function lessonGen(vid) {
   const g = LG.vid === vid && LG.task ? LG : null, label = g ? GEN_TASKS.find(x => x[0] === g.task)[1] : "";
@@ -915,8 +929,35 @@ function lessonGen(vid) {
       <div class="row-btns">${g.busy ? `<button type="button" class="btn small" data-act="gen-stop">Parar</button>` : `${g.text ? `<button type="button" class="btn small primary" data-act="gen-keep" data-v="${esc(vid)}">Salvar nas anotações</button><button type="button" class="btn small" data-act="gen-copy">Copiar</button>` : ""}<button type="button" class="btn small" data-act="gen-close">Fechar</button>`}</div></div>` : ""}
     <p class="small muted">A IA escreve a partir do título da aula, do curso, das aulas vizinhas e das suas anotações, não do vídeo. Confira na aula.</p>`;
 }
-const genRender = g => g.task === "mindmap" ? mindmap(g.text) : md(g.text);
+const genRender = g => g.task === "mindmap" ? mindmap(g.text) : g.task === "sheet" ? sheet(g.text) : md(g.text);
 const redrawGen = () => { const el = $("#lgen"), p = aiPage(); if (el && p.lesson) el.innerHTML = lessonGen(p.lesson); };
+/* A revision sheet, as the AI writes it ("# subject", "> central idea", "## n. block" with items or code, "! tip"),
+   drawn as a card grid; it reads the text as it streams in */
+function sheet(text) {
+  let title = "", idea = "", tip = "", cur = null, code = false;
+  const boxes = [], item = x => fmt(x.replace(/\*\*/g, ""));
+  for (const raw of String(text || "").split("\n")) {
+    const line = raw.trim();
+    if (line.startsWith("```")) { code = !code; if (code && cur) cur.code = []; continue; }
+    if (code) { if (cur) cur.code.push(raw); continue; }
+    if (!line) continue;
+    if (/^# /.test(line)) title = line.slice(2);
+    else if (/^> /.test(line)) idea = line.slice(2);
+    else if (/^! /.test(line)) tip = line.slice(2);
+    else if (/^##\s/.test(line)) boxes.push(cur = { name: line.replace(/^##\s+/, ""), items: [], code: null });
+    else if (cur && /^[-*•]\s/.test(line)) cur.items.push(line.replace(/^[-*•]\s+(\[[ x]\]\s*)?/, ""));
+  }
+  if (!title && !boxes.length) return md(text);
+  const box = b => {
+    const check = /^verifica/i.test(norm(b.name));
+    return `<section class="sbox${check ? " scheck" : ""}"><h4>${esc(b.name)}</h4>${b.code ? `<pre><code>${esc(b.code.join("\n"))}</code></pre>` : ""}${b.items.length ? `<ul>${b.items.map(x => `<li>${check ? icon("check") : ""}<span>${item(x)}</span></li>`).join("")}</ul>` : ""}</section>`;
+  };
+  return `<div class="sheet">
+    <header>${title ? `<h3>${esc(title)}</h3>` : ""}${idea ? `<p class="sidea"><b>Ideia central</b>${item(idea)}</p>` : ""}</header>
+    <div class="sgrid">${boxes.map(box).join("")}</div>
+    ${tip ? `<p class="stip"><b>Dica rápida</b>${item(tip)}</p>` : ""}
+  </div>`;
+}
 /* An indented Markdown list as a tree: the lesson in the middle, branches below */
 function mindmap(text) {
   const items = String(text || "").split("\n").filter(l => !/^\s*```/.test(l))

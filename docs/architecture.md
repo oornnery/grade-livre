@@ -68,7 +68,7 @@ app/
   ai.py          the study assistant: resolves the page ids in dist/data.json, adds matching catalog items,
                  asks OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) and streams the text; read-only tools
                  (search_catalog, get_trail, get_resource) run here, up to 3 rounds; fixed lesson tasks (TASKS: notes, summary,
-                 mind map, exercises, glossary; the browser sends only the key, no tools, no reasoning); lesson cards as JSON
+                 revision sheet, mind map, exercises, glossary; the browser sends only the key, no tools, no reasoning); lesson cards as JSON
                  (/api/cards, checked by clean_cards); per-address limits
   __main__.py    python -m app serve [--reload] | build
 site/index.html  the whole interface; also published as an artifact

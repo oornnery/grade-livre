@@ -75,8 +75,8 @@ Os controles usam três alturas: 32, 36 e 40 px.
   badges de idioma e "Conferido".
 - **Página da aula** (`#lesson-<material>~<vídeo>`): player no topo (o player do YouTube sem cookies no site; um card
   "Assistir no YouTube" dentro do artifact, que bloqueia iframes), título, anterior / "Marcar como vista" / próxima,
-  anotações salvas enquanto você digita, "Gerar com IA" (anotações, resumo, mapa
-  mental desenhado em árvore, exercícios, glossário; aparecem na página e vão para as anotações se a pessoa quiser; "Me
+  anotações salvas enquanto você digita, "Gerar com IA" (anotações, resumo, folha
+  de revisão desenhada em cartões com ideia central, blocos, comandos, lista de verificação e dica, mapa mental desenhado em árvore, exercícios, glossário; aparecem na página e vão para as anotações se a pessoa quiser; "Me
   teste" e "Perguntar" abrem o assistente), os cards da aula (a IA pode
   rascunhar alguns; a pessoa tira o que estiver errado e salva em "Meus cards", um baralho guardado no navegador) e as aulas do curso ao lado
   (embaixo no celular). A página do curso abre com um card "Continuar: aula N"; a playlist vira só um link.

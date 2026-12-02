@@ -63,6 +63,11 @@ TASKS = {
     "exercises": "Proponha 4 exercícios sobre o assunto desta aula, do mais fácil ao mais difícil, numerados. Depois "
     'de cada um, uma linha "Resposta:" com a solução curta.',
     "glossary": 'Liste de 6 a 10 termos do assunto desta aula, em ordem alfabética, cada um como "**termo**: definição de uma frase".',
+    "sheet": 'Faça uma folha de revisão visual desta aula, em Markdown, exatamente neste formato: a primeira linha com "# " e '
+    'o assunto da aula; uma linha com "> " e a ideia central em uma frase; de 4 a 6 blocos, cada um com "## ", o número e o '
+    'nome do bloco, e de 2 a 4 itens "- " de até oito palavras; se a aula for técnica, um bloco "## Comandos" com um bloco de '
+    'código de até 5 linhas; um bloco "## Verificação" com 3 itens "- " do que conferir; e a última linha com "! " e uma '
+    "dica rápida de uma frase.",
 }
 
 # answer with the thing itself: no preface about what is missing, no offer at the end
