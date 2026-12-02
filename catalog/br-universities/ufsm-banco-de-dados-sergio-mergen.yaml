@@ -1,0 +1,11 @@
+id: ufsm-banco-de-dados-sergio-mergen
+name: Banco de Dados - Sérgio Mergen
+type: curso/playlist
+institution: UFSM
+professors:
+- Sérgio Mergen
+area: Computação
+topic: Bancos de dados e SQL
+level: graduação
+verified: false
+curation_note: 'De memória: canal com disciplinas de banco de dados e implementação de SGBD; não confirmado na busca.'

@@ -1,0 +1,16 @@
+id: fisica-i-aulas-usp
+name: Física I (Aulas USP)
+type: curso/playlist
+institution: USP - Instituto de Física
+professors:
+- Marcelo Martinelli
+area: Física
+topic: Mecânica
+level: graduação
+url: https://www.youtube.com/playlist?list=PLAudUnJeNg4vmlyuv__uBgdOkzw4VSrcJ
+youtube_playlist: PLAudUnJeNg4vmlyuv__uBgdOkzw4VSrcJ
+practice:
+- phet
+verified: true
+note: Disciplina gravada em 2017 pelo Canal USP.
+featured: true

@@ -1,0 +1,15 @@
+id: minicurso-asterisk-voip
+name: Minicurso Asterisk (VoIP)
+type: curso
+institution: IFRN
+professors:
+- Filipe Raulino
+area: Computação
+topic: Redes
+subject: VoIP
+level: iniciante
+language: português
+url: https://docentes.ifrn.edu.br/filiperaulino/disciplinas/minicurso-asterisk/Voip_Asterisk_aula1.pdf/
+verified: true
+note: 'Slides de minicurso em 2 aulas: arquitetura do Asterisk (canais SIP/IAX/H.323), instalação, configuração em /etc/asterisk
+  e primeiro dialplan.'

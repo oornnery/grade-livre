@@ -1,0 +1,12 @@
+id: impa-programa-de-mestrado-algebra-i-2022
+name: 'Programa de Mestrado: Álgebra I (2022)'
+type: curso/playlist
+institution: IMPA
+professors:
+- Eduardo Esteves
+area: Matemática
+level: pós
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTQZkLuqXx5ey9-VD-BTGbdS
+youtube_playlist: PLo4jXE-LdDTQZkLuqXx5ey9-VD-BTGbdS
+verified: true
+note: Curso regular do mestrado do IMPA.

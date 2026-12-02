@@ -1,0 +1,15 @@
+id: calculo-i-aulas-usp
+name: Cálculo I (Aulas USP)
+type: curso/playlist
+institution: USP
+area: Matemática
+topic: Cálculo e análise
+level: graduação
+url: https://www.youtube.com/playlist?list=PLAudUnJeNg4tr-aiNyYCXE46L3qEZ2Nzx
+youtube_playlist: PLAudUnJeNg4tr-aiNyYCXE46L3qEZ2Nzx
+practice:
+- geogebra
+- desmos
+verified: true
+note: Disciplina de Cálculo I gravada e publicada no Canal USP.
+featured: true

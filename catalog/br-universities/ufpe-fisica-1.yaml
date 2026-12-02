@@ -1,0 +1,12 @@
+id: ufpe-fisica-1
+name: UFPE - Física 1
+type: curso/playlist
+institution: UFPE - Depto. de Física
+professors:
+- Mauro Copelli
+area: Física
+level: graduação
+url: https://www.youtube.com/playlist?list=PLFSnHaVpgmiGN_0jUOA4pliJCtR4XCIJ_
+youtube_playlist: PLFSnHaVpgmiGN_0jUOA4pliJCtR4XCIJ_
+verified: true
+note: Curso completo de mecânica introdutória em formato screencast.

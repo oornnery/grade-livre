@@ -1,0 +1,14 @@
+id: ita-tdd-coursera
+name: TDD – Desenvolvimento de Software Guiado por Testes
+type: curso
+institution: ITA (Coursera)
+area: Computação
+topic: Engenharia de software
+subject: Engenharia de software
+level: intermediário
+url: https://www.coursera.org/learn/tdd-desenvolvimento-de-software-guiado-por-testes
+verified: true
+note: Testes de unidade e TDD com Java e JUnit.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:250. Link não aberto na conferência:
+  verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: inf01040-introducao-a-programacao-ufrgs
+name: INF01040 - Introdução à Programação (UFRGS)
+type: curso/playlist
+institution: UFRGS - Instituto de Informática
+area: Computação
+topic: Programação
+level: graduação
+url: https://www.youtube.com/playlist?list=PLmpmbdMLo9UBPudIqXsPuSjynMkiA_LQQ
+youtube_playlist: PLmpmbdMLo9UBPudIqXsPuSjynMkiA_LQQ
+practice:
+- beecrowd
+- python-tutor
+verified: true
+note: Disciplina introdutória de programação do INF-UFRGS.

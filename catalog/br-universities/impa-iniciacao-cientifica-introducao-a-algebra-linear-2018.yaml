@@ -1,0 +1,13 @@
+id: impa-iniciacao-cientifica-introducao-a-algebra-linear-2018
+name: 'IMPA - Iniciação Científica: Introdução à Álgebra Linear (2018)'
+type: curso/playlist
+institution: IMPA
+professors:
+- Jorge Passamani Zubelli
+area: Matemática
+topic: Álgebra linear
+level: graduação
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTSE0DFoq4es_iMvjlCeG8pP
+youtube_playlist: PLo4jXE-LdDTSE0DFoq4es_iMvjlCeG8pP
+verified: true
+note: Espaços vetoriais, bases, dimensão, transformações lineares, núcleo e imagem; Programa de Iniciação Científica do IMPA.

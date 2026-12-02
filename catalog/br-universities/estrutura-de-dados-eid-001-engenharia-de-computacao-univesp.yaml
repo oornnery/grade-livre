@@ -1,0 +1,15 @@
+id: estrutura-de-dados-eid-001-engenharia-de-computacao-univesp
+name: Estrutura de Dados (EID-001) - Engenharia de Computação Univesp
+type: curso/playlist
+institution: UNIVESP
+professors:
+- Luciano Antonio Digiampietri
+- Norton Trevisan Roman
+area: Computação
+topic: IA e dados
+level: graduação
+url: https://www.youtube.com/playlist?list=PLxI8Can9yAHf8k8LrUePyj0y3lLpigGcl
+youtube_playlist: PLxI8Can9yAHf8k8LrUePyj0y3lLpigGcl
+verified: true
+note: Disciplina completa de Estrutura de Dados do 9º bimestre.
+curation_note: Disciplina completa de Estrutura de Dados do 9º bimestre (listas, árvores, busca).

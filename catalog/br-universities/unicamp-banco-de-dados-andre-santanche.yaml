@@ -1,0 +1,11 @@
+id: unicamp-banco-de-dados-andre-santanche
+name: Banco de Dados - André Santanchè
+type: curso/playlist
+institution: Unicamp - Instituto de Computação
+professors:
+- André Santanchè
+area: Computação
+topic: Bancos de dados e SQL
+level: graduação
+verified: false
+curation_note: 'De memória: aulas de banco de dados e POO publicadas pelo professor; não confirmado na busca.'

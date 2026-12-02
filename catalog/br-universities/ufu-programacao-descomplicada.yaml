@@ -1,0 +1,12 @@
+id: ufu-programacao-descomplicada
+name: Programação Descomplicada
+type: canal
+institution: UFU
+professors:
+- André Backes
+area: Computação
+topic: IA e dados
+level: básico/graduação
+url: https://www.youtube.com/@progdescomplicada/playlists
+verified: true
+note: Linguagem C e Estrutura de Dados em C (mais de 100 aulas), além de C++, Python e MATLAB.

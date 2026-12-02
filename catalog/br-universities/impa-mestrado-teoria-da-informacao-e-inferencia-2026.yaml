@@ -1,0 +1,13 @@
+id: impa-mestrado-teoria-da-informacao-e-inferencia-2026
+name: 'Mestrado: Teoria da Informação e Inferência (2026)'
+type: curso/playlist
+institution: IMPA
+professors:
+- Lucas Nissenbaum
+area: Matemática
+topic: Estatística e probabilidade
+level: pós
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTTMnu7sUCjXSHTXR3iIngbM
+youtube_playlist: PLo4jXE-LdDTTMnu7sUCjXSHTXR3iIngbM
+verified: true
+note: Entropia, compressão de dados, capacidade de canal; curso em andamento/recente.

@@ -1,0 +1,13 @@
+id: impa-programa-de-mestrado-combinatoria-i-2019
+name: 'Programa de Mestrado: Combinatória I (2019)'
+type: curso/playlist
+institution: IMPA
+professors:
+- Robert Morris
+area: Matemática
+topic: Matemática discreta
+level: pós
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTSkmHd3xNGhcObfWXvpwmCL
+youtube_playlist: PLo4jXE-LdDTSkmHd3xNGhcObfWXvpwmCL
+verified: true
+note: Sperner, Erdős-Ko-Rado, Kruskal-Katona etc.

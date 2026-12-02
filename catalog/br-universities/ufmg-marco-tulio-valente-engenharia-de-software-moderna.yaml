@@ -1,0 +1,13 @@
+id: ufmg-marco-tulio-valente-engenharia-de-software-moderna
+name: Marco Tulio Valente - Engenharia de Software Moderna
+type: canal
+institution: UFMG - DCC
+professors:
+- Marco Tulio Valente
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: graduação
+url: https://www.youtube.com/@mtvalente/videos
+verified: true
+note: Aulas capítulo a capítulo do livro Engenharia de Software Moderna (requisitos, processos, UML, padrões, arquitetura,
+  testes, refactoring, DevOps).

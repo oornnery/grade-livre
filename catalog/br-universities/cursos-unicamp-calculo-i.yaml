@@ -1,0 +1,13 @@
+id: cursos-unicamp-calculo-i
+name: 'Cursos Unicamp: Cálculo I'
+type: curso/playlist
+institution: Unicamp (via Univesp TV)
+professors:
+- Renato Pedrosa
+area: Matemática
+topic: Cálculo e análise
+level: graduação
+url: https://www.youtube.com/playlist?list=PL2D9B691A704C6F7B
+youtube_playlist: PL2D9B691A704C6F7B
+verified: true
+note: Curso regular de Cálculo I do IMECC gravado em sala (1º sem. 2012); funções, limites, derivadas e integrais.

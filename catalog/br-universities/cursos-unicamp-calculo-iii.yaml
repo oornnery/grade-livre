@@ -1,0 +1,11 @@
+id: cursos-unicamp-calculo-iii
+name: 'Cursos Unicamp: Cálculo III'
+type: curso/playlist
+institution: Unicamp (via Univesp TV)
+area: Matemática
+topic: Cálculo e análise
+level: graduação
+url: https://www.youtube.com/playlist?list=PLFBA21F349930F92F
+youtube_playlist: PLFBA21F349930F92F
+verified: true
+note: Séries numéricas e de funções, equações diferenciais ordinárias.

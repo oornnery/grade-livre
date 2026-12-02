@@ -1,0 +1,13 @@
+id: impa-programa-de-mestrado-equacoes-diferenciais-parciais
+name: 'IMPA - Programa de Mestrado: Equações Diferenciais Parciais'
+type: curso/playlist
+institution: IMPA
+professors:
+- Emanuel Carneiro
+area: Matemática
+topic: Equações diferenciais
+level: pós
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTQZiRS7tEx-5hALcQFLthCS
+youtube_playlist: PLo4jXE-LdDTQZiRS7tEx-5hALcQFLthCS
+verified: true
+note: 'Curso de EDP do mestrado do IMPA (pré-requisitos: Análise no Rn e Medida e Integração).'
