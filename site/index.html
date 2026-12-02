@@ -1868,7 +1868,7 @@ function reposResults() {
     (curricula.length ? `<section><h2 style="font-size:26px">Currículos e roadmaps</h2></section>${sectionList(curricula, "topic")}` : "") +
     (studied.length ? `<section><h2 style="font-size:26px">Para estudar e praticar</h2></section>${sectionList(studied, "topic")}` : "");
 }
-const PLATFORM_GROUPS = { "practice": "Para praticar", "certifications": "Certificações gratuitas e baratas", "companies": "Empresas e fundações", "books": "Livros e plataformas de cursos" };
+const PLATFORM_GROUPS = { "certifications": "Certificações gratuitas e baratas", "practice": "Para praticar", "companies": "Empresas e fundações", "books": "Livros e plataformas de cursos" };
 const platformBase = () => D.resources.filter(r => PLATFORM_GROUPS[r.group]);
 function viewPlatforms() {
   return `
