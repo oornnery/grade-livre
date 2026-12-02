@@ -1,0 +1,11 @@
+id: rasbt-llms-from-scratch
+name: rasbt/LLMs-from-scratch
+type: repositório de estudo
+institution: GitHub · rasbt
+area: Computação
+topic: IA e dados
+language: inglês
+url: https://github.com/rasbt/LLMs-from-scratch
+github: rasbt/LLMs-from-scratch
+verified: true
+note: Código do livro que constrói um modelo de linguagem passo a passo em PyTorch.

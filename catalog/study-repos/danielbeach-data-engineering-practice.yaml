@@ -1,0 +1,12 @@
+id: danielbeach-data-engineering-practice
+name: danielbeach/data-engineering-practice
+type: repositório de estudo
+institution: GitHub · danielbeach
+area: Computação
+topic: Bancos de dados e SQL
+language: inglês
+url: https://github.com/danielbeach/data-engineering-practice
+github: danielbeach/data-engineering-practice
+verified: true
+curation_note: 'Dez exercícios práticos de engenharia de dados, do iniciante ao avançado: download de arquivos, web scraping,
+  PySpark, DuckDB, Polars e qualidade de dados.'

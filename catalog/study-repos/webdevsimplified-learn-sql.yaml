@@ -1,0 +1,14 @@
+id: webdevsimplified-learn-sql
+name: WebDevSimplified/Learn-SQL
+type: repositório de estudo
+institution: GitHub · WebDevSimplified
+area: Computação
+topic: Bancos de dados e SQL
+language: inglês
+url: https://github.com/WebDevSimplified/Learn-SQL
+github: WebDevSimplified/Learn-SQL
+practice:
+- sqlbolt
+- sql-murder-mystery
+verified: true
+note: Exercícios de SQL que acompanham o curso em vídeo do Web Dev Simplified.

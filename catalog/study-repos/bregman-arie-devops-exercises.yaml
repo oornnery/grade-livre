@@ -1,0 +1,13 @@
+id: bregman-arie-devops-exercises
+name: bregman-arie/devops-exercises
+type: repositório de estudo
+institution: GitHub · bregman-arie
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+url: https://github.com/bregman-arie/devops-exercises
+github: bregman-arie/devops-exercises
+practice:
+- sadservers
+verified: true
+note: Perguntas e exercícios de Linux, redes, nuvem, Docker e Kubernetes.

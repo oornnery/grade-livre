@@ -1,0 +1,12 @@
+id: roadmap-sh-developer-roadmap
+name: roadmap.sh (developer-roadmap)
+type: site + repositório de roadmaps
+institution: roadmap.sh (Kamran Ahmed)
+area: Computação
+topic: Currículos completos
+language: inglês
+url: https://github.com/nilbuild/developer-roadmap
+github: nilbuild/developer-roadmap
+verified: true
+note: Roadmaps interativos; o repositório kamranahmedse/developer-roadmap agora redireciona para nilbuild/developer-roadmap;
+  site em https://roadmap.sh.

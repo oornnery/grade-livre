@@ -1,0 +1,11 @@
+id: anthropics-courses
+name: anthropics/courses
+type: repositório de estudo
+institution: GitHub · anthropics
+area: Computação
+topic: IA e dados
+language: inglês
+url: https://github.com/anthropics/courses
+github: anthropics/courses
+verified: true
+curation_note: Cursos oficiais da Anthropic sobre a API, prompts e uso de ferramentas.

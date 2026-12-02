@@ -1,0 +1,11 @@
+id: kelseyhightower-kubernetes-the-hard-way
+name: kelseyhightower/kubernetes-the-hard-way
+type: repositório de estudo
+institution: GitHub · kelseyhightower
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+url: https://github.com/kelseyhightower/kubernetes-the-hard-way
+github: kelseyhightower/kubernetes-the-hard-way
+verified: true
+note: Montar um cluster Kubernetes na mão para entender cada peça.

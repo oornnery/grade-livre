@@ -1,0 +1,13 @@
+id: datatalksclub-data-engineering-zoomcamp
+name: DataTalksClub/data-engineering-zoomcamp
+type: repositório de estudo
+institution: GitHub · DataTalksClub
+area: Computação
+topic: Bancos de dados e SQL
+language: inglês
+url: https://github.com/DataTalksClub/data-engineering-zoomcamp
+github: DataTalksClub/data-engineering-zoomcamp
+practice:
+- danielbeach-data-engineering-practice
+verified: true
+note: Curso gratuito de engenharia de dados, com aulas em vídeo e projetos.

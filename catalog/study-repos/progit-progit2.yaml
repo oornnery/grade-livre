@@ -1,0 +1,14 @@
+id: progit-progit2
+name: progit/progit2
+type: repositório de estudo
+institution: GitHub · progit
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+url: https://github.com/progit/progit2
+github: progit/progit2
+practice:
+- learn-git-branching
+- oh-my-git
+verified: true
+note: Livro Pro Git, segunda edição, com o texto aberto.

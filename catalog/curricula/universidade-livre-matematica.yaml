@@ -1,0 +1,12 @@
+id: universidade-livre-matematica
+name: Universidade Livre, currículo de Matemática
+type: repositório GitHub (currículo)
+institution: Universidade Brasileira Livre (UBL)
+area: Matemática
+topic: Currículos completos
+language: português
+license: MIT
+url: https://github.com/Universidade-Livre/matematica
+github: Universidade-Livre/matematica
+verified: true
+note: Currículo autodidata de Matemática com aulas em português (playlists do YouTube e cursos da Univesp).

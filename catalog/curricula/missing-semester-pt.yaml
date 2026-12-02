@@ -1,0 +1,12 @@
+id: missing-semester-pt
+name: missing-semester-pt
+type: repositório GitHub + site (tradução)
+institution: comunidade (fork do curso do MIT)
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: português
+license: CC BY-NC-SA 4.0
+url: https://github.com/missing-semester-pt/missing-semester-pt.github.io
+github: missing-semester-pt/missing-semester-pt.github.io
+verified: true
+curation_note: Tradução para português do Missing Semester; completude da tradução não verificada.

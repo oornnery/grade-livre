@@ -1,0 +1,14 @@
+id: orange-cyberdefense-ocd-mindmaps
+name: Mapas mentais de pentest da Orange Cyberdefense
+type: repositório de estudo
+institution: GitHub · Orange Cyberdefense
+area: Computação
+topic: Segurança
+subject: Segurança
+level: avançado
+language: inglês
+license: GPL-3.0
+url: https://orange-cyberdefense.github.io/ocd-mindmaps/
+github: Orange-Cyberdefense/ocd-mindmaps
+verified: true
+note: Mapas mentais de ataque, o mais conhecido sobre Active Directory, ligando cada etapa às ferramentas e comandos.

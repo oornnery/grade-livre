@@ -1,0 +1,12 @@
+id: alura-techguide
+name: alura/techguide
+type: repositório GitHub + site (trilhas)
+institution: Alura
+area: Computação
+topic: Currículos completos
+language: português
+license: MIT
+url: https://github.com/alura/techguide
+github: alura/techguide
+verified: true
+note: Guias de carreira em formato T open-source, publicados em https://techguide.sh.

@@ -1,0 +1,13 @@
+id: miconda-sip-resources
+name: miconda/sip-resources
+type: repositório de estudo
+institution: GitHub · miconda
+area: Computação
+topic: Redes
+subject: VoIP
+language: inglês
+license: GPL-2.0
+url: https://github.com/miconda/sip-resources
+github: miconda/sip-resources
+verified: true
+note: 'Coletânea de recursos para estudar o protocolo SIP: RFCs, ferramentas e implementações.'

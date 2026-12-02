@@ -1,0 +1,11 @@
+id: rust-lang-rustlings
+name: rust-lang/rustlings
+type: repositório de estudo
+institution: GitHub · rust-lang
+area: Computação
+topic: Programação
+language: inglês
+url: https://github.com/rust-lang/rustlings
+github: rust-lang/rustlings
+verified: true
+note: Pequenos exercícios para aprender a ler e escrever Rust.

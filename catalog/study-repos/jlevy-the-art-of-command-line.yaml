@@ -1,0 +1,15 @@
+id: jlevy-the-art-of-command-line
+name: jlevy/the-art-of-command-line
+type: repositório de estudo
+institution: GitHub · jlevy
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+url: https://github.com/jlevy/the-art-of-command-line
+github: jlevy/the-art-of-command-line
+practice:
+- overthewire-bandit
+- command-challenge
+- bashcrawl
+verified: true
+note: Guia de uma página para dominar a linha de comando.

@@ -1,0 +1,12 @@
+id: microsoft-ml-for-beginners
+name: microsoft/ML-For-Beginners
+type: repositório GitHub (currículo)
+institution: Microsoft
+area: Computação
+topic: Currículos completos
+language: inglês (com tradução pt-BR)
+license: MIT
+url: https://github.com/microsoft/ML-For-Beginners
+github: microsoft/ML-For-Beginners
+verified: true
+note: Currículo de ML clássico em 26 lições com tradução automática assistida em translations/pt-BR.

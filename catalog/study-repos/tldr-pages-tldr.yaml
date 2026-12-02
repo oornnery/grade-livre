@@ -1,0 +1,12 @@
+id: tldr-pages-tldr
+name: tldr-pages/tldr
+type: repositório de estudo
+institution: GitHub · tldr-pages
+area: Computação
+topic: Linux, ferramentas e DevOps
+subject: Linux
+language: vários idiomas
+url: https://github.com/tldr-pages/tldr
+github: tldr-pages/tldr
+verified: true
+note: Folhas de consulta colaborativas de comandos de terminal, com versão em português.

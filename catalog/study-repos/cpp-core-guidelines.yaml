@@ -1,0 +1,14 @@
+id: cpp-core-guidelines
+name: C++ Core Guidelines
+type: guia
+institution: isocpp
+area: Computação
+topic: C++
+level: avançado
+language: inglês
+url: https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md
+verified: true
+note: Regras de uso de C++ moderno, de Stroustrup e Sutter.
+curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-langs.md:527. Link não aberto
+  na conferência: verificar. Link abriu na conferência automática de 2026-12-02.'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: orange-cyberdefense-goad
+name: GOAD, Game of Active Directory
+type: laboratório
+institution: GitHub · Orange Cyberdefense
+area: Computação
+topic: Segurança
+subject: Segurança
+level: avançado
+language: inglês
+license: GPL-3.0
+url: https://github.com/Orange-Cyberdefense/GOAD
+github: Orange-Cyberdefense/GOAD
+verified: true
+note: Monta na sua máquina um domínio Active Directory vulnerável, com vários servidores, para treinar ataques e defesa.

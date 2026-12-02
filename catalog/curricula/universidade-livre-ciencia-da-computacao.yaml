@@ -1,0 +1,12 @@
+id: universidade-livre-ciencia-da-computacao
+name: Universidade Livre, currículo de Ciência da Computação
+type: repositório GitHub (currículo)
+institution: Universidade Brasileira Livre (UBL)
+area: Computação
+topic: Currículos completos
+language: português
+license: MIT
+url: https://github.com/Universidade-Livre/ciencia-da-computacao
+github: Universidade-Livre/ciencia-da-computacao
+verified: true
+note: Currículo autodidata de Ciência da Computação em português inspirado no OSSU.
