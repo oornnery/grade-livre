@@ -26,6 +26,7 @@ Platforms with a paid part get in with `cost: gratuito com parte paga`, and the 
 | `practice` | exercises, online judges, CTFs, simulators, games |
 | `books` | open books, documentation and course platforms |
 | `social` | social media profiles that give study tips |
+| `certifications` | certifications with an exam that is free or cheap, with free official study material |
 
 ## Fields
 
@@ -40,6 +41,7 @@ The accepted fields are in `schema/resource.schema.json`. Keys are in English; t
 | `topic` | a wider grouping; it groups complements |
 | `language`, `translation` | the original language and what exists in Portuguese: dubbing, official captions, automatic captions |
 | `translation_checked_at` | date the captions were checked through the API; valid for 30 days |
+| `exam_cost`, `exam_checked_at` | for a certification: the exam price as shown on the site ("gratuito", "US$ 99") and the date it was checked on the official page; the site shows both, since prices and free-exam programs change |
 | `verified` | `true` when someone confirmed that the link opens and is the right resource |
 | `note` | shown on the site: what the resource covers, in one or two sentences |
 | `curation_note` | internal: open questions, where the suggestion came from, what is left to check |
