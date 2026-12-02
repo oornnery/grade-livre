@@ -2,7 +2,7 @@
 
 [English](../development.md) · Português
 
-Precisa do [uv](https://docs.astral.sh/uv/). O uv instala o Python certo (3.14) sozinho.
+Precisa do [uv](https://docs.astral.sh/uv/). O uv instala o Python certo (3.15) sozinho.
 
 ```bash
 uv sync
