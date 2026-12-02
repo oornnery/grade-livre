@@ -1,0 +1,16 @@
+id: iq-usp-fisico-quimica-1-thiago-correra
+name: 'Físico-Química 1: Termodinâmica e Cinética (IQ-USP)'
+type: curso/playlist
+institution: USP - Instituto de Química
+professors:
+- Thiago Carita Correra
+area: Química
+topic: Físico-química
+subject: Físico-química
+level: graduação
+url: https://www.youtube.com/playlist?list=PLzQLCv40WYLUwcibtkkp4AfNM5CoUnFQ2
+youtube_playlist: PLzQLCv40WYLUwcibtkkp4AfNM5CoUnFQ2
+verified: true
+note: Físico-química I e cinética química do Instituto de Química da USP, de gases a termodinâmica.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (físico-química). Playlist conferida pela API.
+added: '2026-12-02'
