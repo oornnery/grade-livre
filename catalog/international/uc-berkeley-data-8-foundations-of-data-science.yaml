@@ -1,0 +1,18 @@
+id: uc-berkeley-data-8-foundations-of-data-science
+name: UC Berkeley Data 8 – Foundations of Data Science
+type: curso
+institution: UC Berkeley
+professors:
+- John DeNero
+- Ani Adhikari
+- Swupnil Sahai
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+translation: legenda automática
+url: https://www.youtube.com/@Data8Berkeley/playlists
+verified: true
+note: Edição de 2020.
+curation_note: Introdução à ciência de dados com Python e inferência por reamostragem; canal oficial, mas não achei uma única
+  playlist de aulas.

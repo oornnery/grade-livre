@@ -1,0 +1,18 @@
+id: stanford-cs25-transformers-united
+name: Stanford CS25 – Transformers United
+type: curso/playlist
+institution: Stanford University
+professors:
+- Div Garg
+- Steven Feng
+area: Computação
+topic: IA e dados
+level: pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://web.stanford.edu/class/cs25/
+youtube_playlist: PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM
+verified: true
+note: Curso em formato de palestras de pesquisadores convidados sobre Transformers e suas aplicações (LLMs, visão, biologia,
+  robótica); a playlist única reúne todas as edições (V1 a V5). Edição de 2025.

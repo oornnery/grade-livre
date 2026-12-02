@@ -1,0 +1,16 @@
+id: cmu-10-601-introduction-to-machine-learning
+name: CMU 10-601 Introduction to Machine Learning
+type: curso
+institution: Carnegie Mellon University
+professors:
+- Tom Mitchell
+- Maria-Florina Balcan
+area: Computação
+topic: IA e dados
+level: graduação/pós
+language: inglês
+translation: legenda automática
+url: https://www.cs.cmu.edu/~ninamf/courses/601sp15/index.html
+verified: true
+note: Aprendizado de máquina com Tom Mitchell; as aulas estão no YouTube, mas não achei a URL de uma playlist, então ficou
+  a página do curso. Edição de 2015.

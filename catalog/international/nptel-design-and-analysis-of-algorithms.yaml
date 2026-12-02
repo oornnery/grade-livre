@@ -1,0 +1,16 @@
+id: nptel-design-and-analysis-of-algorithms
+name: NPTEL Design and Analysis of Algorithms
+type: curso/playlist
+institution: NPTEL / Chennai Mathematical Institute
+professors:
+- Madhavan Mukund
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ1YxqcmBjCdK9oX1m-JDEx2
+youtube_playlist: PLEAYkSg4uSQ1YxqcmBjCdK9oX1m-JDEx2
+verified: true
+note: Projeto e análise de algoritmos (grafos, guloso, divisão e conquista, programação dinâmica). Edição de 2015.

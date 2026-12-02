@@ -1,0 +1,18 @@
+id: nptel-introduction-to-advanced-computer-architecture-iit-guwahati
+name: NPTEL Introduction to Advanced Computer Architecture (IIT Guwahati)
+type: curso/playlist
+institution: NPTEL (IIT Guwahati)
+professors:
+- John Jose
+area: Computação
+topic: Arquitetura e sistemas
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ3dmkbCah82ek0KJnpz_DxL
+youtube_playlist: PLEAYkSg4uSQ3dmkbCah82ek0KJnpz_DxL
+verified: true
+curation_note: Cópia publicada por terceiros (canal Rahul Madhavan), não pelo canal oficial da NPTEL; falta achar a playlist
+  oficial.
+note: Arquitetura de computadores avançada em 32 aulas.

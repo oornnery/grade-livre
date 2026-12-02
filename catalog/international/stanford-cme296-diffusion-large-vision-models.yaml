@@ -1,0 +1,18 @@
+id: stanford-cme296-diffusion-large-vision-models
+name: Stanford CME296 – Diffusion & Large Vision Models
+type: curso/playlist
+institution: Stanford University
+professors:
+- Afshine Amidi
+- Shervine Amidi
+area: Computação
+topic: IA e dados
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rNdy8rt2rZ4T2xM0OjADnfu
+youtube_playlist: PLoROMvodv4rNdy8rt2rZ4T2xM0OjADnfu
+verified: true
+note: 'Modelos de difusão e grandes modelos de visão: geração de imagens, flow matching, modelos visão-linguagem e técnicas
+  de treinamento. Edição de 2026.'

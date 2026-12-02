@@ -1,0 +1,16 @@
+id: nptel-linear-algebra-iit-madras
+name: NPTEL Linear Algebra (IIT Madras)
+type: curso/playlist
+institution: NPTEL / IIT Madras
+professors:
+- K. C. Sivakumar
+area: Matemática
+topic: Álgebra linear
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQ2vsW_hmyvVfO4GYWaaPp7
+youtube_playlist: PLbMVogVj5nJQ2vsW_hmyvVfO4GYWaaPp7
+verified: true
+note: Álgebra linear teórica (espaços vetoriais, transformações, autovalores) no canal nptelhrd. Edição de 2012.

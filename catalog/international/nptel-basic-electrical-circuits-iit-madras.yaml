@@ -1,0 +1,15 @@
+id: nptel-basic-electrical-circuits-iit-madras
+name: NPTEL Basic Electrical Circuits (IIT Madras)
+type: curso/playlist
+institution: NPTEL / IIT Madras
+professors:
+- Nagendra Krishnapura
+area: Engenharia
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRaU59wJO58RA6UOrJTYG5q
+youtube_playlist: PLbMVogVj5nJRaU59wJO58RA6UOrJTYG5q
+verified: true
+note: Análise de circuitos elétricos para início de engenharia elétrica. Edição de 2013.

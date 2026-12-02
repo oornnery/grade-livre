@@ -1,0 +1,16 @@
+id: nptel-introduction-to-machine-learning-iit-madras
+name: NPTEL Introduction to Machine Learning (IIT Madras)
+type: curso/playlist
+institution: NPTEL / IIT Madras
+professors:
+- Balaraman Ravindran
+area: Computação
+topic: IA e dados
+level: graduação/pós
+language: inglês
+translation: sem tradução
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLrpK1inhO61W5Y5zw6QIq7-lXl-7YUw-g
+youtube_playlist: PLrpK1inhO61W5Y5zw6QIq7-lXl-7YUw-g
+verified: true
+note: Aprendizado de máquina introdutório para fim de graduação e pós. Edição de 2016.

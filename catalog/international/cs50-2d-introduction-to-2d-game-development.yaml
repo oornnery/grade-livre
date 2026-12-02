@@ -1,0 +1,17 @@
+id: cs50-2d-introduction-to-2d-game-development
+name: CS50 2D – Introduction to 2D Game Development
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- Colton Ogden
+- David J. Malan
+area: Computação
+topic: Programação
+level: graduação
+language: inglês
+translation: legenda automática
+url: https://cs50.harvard.edu/games/
+youtube_playlist: PLhQjrBD2T380FZyaKIkZYuZWe2B1UHilA
+verified: true
+note: Desenvolvimento de jogos 2D em Lua com LÖVE (Pong, Flappy Bird, Breakout, Match-3, Mario, Zelda), versão nova do CS50
+  Games; a edição de 2018, com parte 3D em Unity, tem a playlist PLhQjrBD2T383Vx9-4vJYFsJbvZ_D17Qzh. Edição de 2026.

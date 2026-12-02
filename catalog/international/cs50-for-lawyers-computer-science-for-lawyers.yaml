@@ -1,0 +1,18 @@
+id: cs50-for-lawyers-computer-science-for-lawyers
+name: CS50 for Lawyers – Computer Science for Lawyers
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- David J. Malan
+- Doug Lloyd
+area: Direito
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs50.harvard.edu/law/2019
+youtube_playlist: PLhQjrBD2T380CIOjHCjIAugO3ryncp6IW
+verified: true
+note: Variante do CS50 para advogados e estudantes de direito, com algoritmos, programação, privacidade, cibersegurança e
+  desafios na fronteira entre direito e tecnologia; existe uma versão de 2025 com foco em IA, voltada a alunos da Harvard
+  Law School (cs50.harvard.edu/hls). Edição de 2019.

@@ -1,0 +1,17 @@
+id: stanford-cs229m-machine-learning-theory
+name: Stanford CS229M – Machine Learning Theory
+type: curso/playlist
+institution: Stanford University
+professors:
+- Tengyu Ma
+area: Computação
+topic: IA e dados
+level: pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rP8nAmISxFINlGKSK4rbLKh
+youtube_playlist: PLoROMvodv4rP8nAmISxFINlGKSK4rbLKh
+verified: true
+note: 'Teoria do aprendizado de máquina: generalização, complexidade de Rademacher, kernels, deep learning teórico e otimização
+  não convexa. Edição de 2021.'

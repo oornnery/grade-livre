@@ -1,0 +1,18 @@
+id: cs50w-web-programming-with-python-and-javascript
+name: CS50W – Web Programming with Python and JavaScript
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- Brian Yu
+- David J. Malan
+area: Computação
+topic: Bancos de dados e SQL
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs50.harvard.edu/web/2020/
+youtube_playlist: PLhQjrBD2T380xvFSUmToMMzERZ3qB5Ueu
+verified: true
+note: Desenvolvimento de aplicações web com HTML, CSS, Git, Python/Django, SQL, JavaScript, interfaces, testes, CI/CD e escalabilidade.
+  Edição de 2020.

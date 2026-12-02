@@ -1,0 +1,17 @@
+id: yale-econ-159-game-theory
+name: Yale ECON 159 Game Theory
+type: curso/playlist
+institution: Yale University (Open Yale Courses)
+professors:
+- Ben Polak
+area: Economia
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL6EF60E1027E1A10B
+youtube_playlist: PL6EF60E1027E1A10B
+verified: true
+note: Edição de 2007.
+curation_note: Teoria dos jogos introdutória (dominância, equilíbrio de Nash, indução reversa), muito citada como referência
+  didática.

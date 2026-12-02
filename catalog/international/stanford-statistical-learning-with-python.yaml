@@ -1,0 +1,19 @@
+id: stanford-statistical-learning-with-python
+name: Stanford – Statistical Learning with Python
+type: curso/playlist
+institution: Stanford University
+professors:
+- Trevor Hastie
+- Robert Tibshirani
+- Jonathan Taylor
+area: Matemática
+topic: Estatística e probabilidade
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rPP6braWoRt5UCXYZ71GZIQ
+youtube_playlist: PLoROMvodv4rPP6braWoRt5UCXYZ71GZIQ
+verified: true
+note: Aprendizado estatístico supervisionado e não supervisionado (regressão, classificação, reamostragem, árvores, SVM, deep
+  learning e agrupamento), baseado no livro ISLP. Edição de 2023.

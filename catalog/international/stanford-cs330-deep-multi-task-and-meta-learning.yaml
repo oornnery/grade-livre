@@ -1,0 +1,17 @@
+id: stanford-cs330-deep-multi-task-and-meta-learning
+name: Stanford CS330 – Deep Multi-Task and Meta Learning
+type: curso/playlist
+institution: Stanford University
+professors:
+- Chelsea Finn
+area: Computação
+topic: IA e dados
+level: pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs330.stanford.edu/
+youtube_playlist: PLoROMvodv4rNjRoawgt72BBNwL2V7doGI
+verified: true
+note: Aprendizado multitarefa, transferência, meta-aprendizado e adaptação rápida, incluindo aplicações em RL; a edição de
+  2019 tem a playlist PLoROMvodv4rMC6zfYmnD7UG3LVvwaITY5. Edição de 2022.

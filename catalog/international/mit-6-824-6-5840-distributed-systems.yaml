@@ -1,0 +1,14 @@
+id: mit-6-824-6-5840-distributed-systems
+name: MIT 6.824 / 6.5840 Distributed Systems
+type: curso (vídeo-aulas + laboratórios)
+institution: MIT
+area: Computação
+topic: Arquitetura e sistemas
+language: inglês
+translation: não confirmada
+free_certificate: false
+url: https://pdos.csail.mit.edu/6.824/
+verified: true
+note: Curso de pós-graduação em sistemas distribuídos com labs em Go; renumerado para 6.5840.
+curation_note: URL exata não apareceu nos resultados de busca (apenas o nome foi confirmado). Link abriu na conferência automática
+  de 2026-12-02.

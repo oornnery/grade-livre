@@ -1,0 +1,15 @@
+id: uc-berkeley-cs-61b-data-structures
+name: UC Berkeley CS 61B – Data Structures
+type: curso
+institution: UC Berkeley
+professors:
+- Josh Hug
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+translation: legenda automática
+url: https://www.youtube.com/@cs61b/playlists
+verified: true
+note: Estruturas de dados em Java; o canal oficial deixa muitos vídeos como não listados (acesso pelo site de cada semestre),
+  e não achei playlist oficial. Edição de 2024.

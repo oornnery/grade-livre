@@ -1,0 +1,14 @@
+id: high-performance-switching-and-routing-nptel
+name: High Performance Switching and Routing (NPTEL)
+type: curso
+institution: NPTEL
+area: Computação
+topic: Redes
+subject: Redes
+level: avançado
+language: inglês
+translation: não confirmada
+url: https://onlinecourses.nptel.ac.in/noc24_cs11/preview
+verified: true
+note: Comutação e roteamento de alto desempenho (lookup de endereço IP, arquiteturas de roteadores) com semana de SDN e laboratórios
+  em Mininet.

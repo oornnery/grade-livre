@@ -1,0 +1,16 @@
+id: stanford-ee364a-convex-optimization-i
+name: Stanford EE364A – Convex Optimization I
+type: curso/playlist
+institution: Stanford University
+professors:
+- Stephen Boyd
+area: Matemática
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rMJqxxviPa4AmDClvcbHi6h
+youtube_playlist: PLoROMvodv4rMJqxxviPa4AmDClvcbHi6h
+verified: true
+note: Conjuntos e funções convexas, problemas de otimização convexa, dualidade e aplicações em estatística, controle, finanças
+  e aprendizado de máquina. Edição de 2023.

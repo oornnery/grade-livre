@@ -1,0 +1,16 @@
+id: software-defined-networking-coursera
+name: Software Defined Networking (Coursera)
+type: curso
+institution: University of Chicago — Coursera
+professors:
+- Nick Feamster
+area: Computação
+topic: Redes
+subject: Redes
+level: avançado
+language: inglês
+translation: não confirmada
+url: https://www.coursera.org/learn/sdn
+verified: true
+note: 'Curso clássico de SDN (8 módulos: história, planos de controle e dados, OpenFlow, P4, data planes programáveis); verificar
+  modo ouvinte.'

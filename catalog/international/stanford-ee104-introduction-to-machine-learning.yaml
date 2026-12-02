@@ -1,0 +1,17 @@
+id: stanford-ee104-introduction-to-machine-learning
+name: Stanford EE104 – Introduction to Machine Learning
+type: curso/playlist
+institution: Stanford University
+professors:
+- Stephen Boyd
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rN_Uy7_wmS051_q1d6akXmK
+youtube_playlist: PLoROMvodv4rN_Uy7_wmS051_q1d6akXmK
+verified: true
+note: 'Introdução ao aprendizado de máquina pela ótica de mínimos quadrados e otimização: regressão, classificação, regularização,
+  features e validação. Edição de 2020.'

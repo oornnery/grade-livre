@@ -1,0 +1,18 @@
+id: uc-berkeley-cs-188-introduction-to-artificial-intelligence
+name: UC Berkeley CS 188 – Introduction to Artificial Intelligence
+type: curso/playlist
+institution: UC Berkeley
+professors:
+- Cameron Allen
+- Michael K. Cohen
+area: Computação
+topic: Redes
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv
+youtube_playlist: PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv
+verified: true
+note: IA clássica, com a lista da primavera de 2024.
+curation_note: IA clássica (busca, MDPs, aprendizado por reforço, redes bayesianas), com a lista da primavera de 2024.

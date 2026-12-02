@@ -1,0 +1,18 @@
+id: 3blue1brown-essence-of-linear-algebra
+name: 3Blue1Brown – Essence of Linear Algebra
+type: curso/playlist
+institution: 3Blue1Brown
+professors:
+- Grant Sanderson
+area: Matemática
+topic: Álgebra linear
+level: básico
+language: inglês
+translation: legenda oficial
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+youtube_playlist: PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+verified: true
+note: Série visual que dá intuição geométrica a vetores, matrizes, determinantes e autovetores; bom complemento a 18.06. Edição
+  de 2016.
+featured: true

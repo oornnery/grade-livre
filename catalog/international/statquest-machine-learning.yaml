@@ -1,0 +1,17 @@
+id: statquest-machine-learning
+name: StatQuest – Machine Learning
+type: curso/playlist
+institution: StatQuest
+professors:
+- Josh Starmer
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+translation: legenda oficial
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF
+youtube_playlist: PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF
+verified: true
+note: Algoritmos de aprendizado de máquina (regressão, árvores, SVM, boosting) explicados de forma visual e gradual. Edição
+  de 2019.

@@ -1,0 +1,15 @@
+id: analog-communication-nptel
+name: Analog Communication (NPTEL)
+type: curso
+institution: IIT Kharagpur — NPTEL
+professors:
+- Goutam Das
+area: Engenharia
+topic: Telecomunicações
+subject: Telecomunicações
+level: iniciante
+language: inglês
+translation: não confirmada
+url: https://nptel.ac.in/courses/117105143
+verified: true
+note: 'Curso de 12 semanas: Fourier, AM, SSB/VSB, FM/PM, amostragem, PCM e ruído passa-faixa.'

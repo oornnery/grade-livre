@@ -1,0 +1,16 @@
+id: uc-berkeley-cs-285-deep-reinforcement-learning
+name: UC Berkeley CS 285 – Deep Reinforcement Learning
+type: curso/playlist
+institution: UC Berkeley
+professors:
+- Sergey Levine
+area: Computação
+topic: IA e dados
+level: pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL_iWQOsE6TfVYGEGiAOMaOzzv41Jfm_Ps
+youtube_playlist: PL_iWQOsE6TfVYGEGiAOMaOzzv41Jfm_Ps
+verified: true
+note: Aprendizado por reforço profundo com Sergey Levine; também há listas de 2020 e 2021. Edição de 2023.

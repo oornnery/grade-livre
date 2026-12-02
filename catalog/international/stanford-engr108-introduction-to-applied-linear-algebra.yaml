@@ -1,0 +1,17 @@
+id: stanford-engr108-introduction-to-applied-linear-algebra
+name: Stanford ENGR108 – Introduction to Applied Linear Algebra
+type: curso/playlist
+institution: Stanford University
+professors:
+- Stephen Boyd
+area: Matemática
+topic: Álgebra linear
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rMz-WbFQtNUsUElIh2cPmN9
+youtube_playlist: PLoROMvodv4rMz-WbFQtNUsUElIh2cPmN9
+verified: true
+note: Álgebra linear aplicada (vetores, matrizes e mínimos quadrados), com aplicações em ciência de dados, controle e aprendizado
+  de máquina. Edição de 2020.

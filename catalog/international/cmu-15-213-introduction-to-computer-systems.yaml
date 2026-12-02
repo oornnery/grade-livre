@@ -1,0 +1,19 @@
+id: cmu-15-213-introduction-to-computer-systems
+name: CMU 15-213 Introduction to Computer Systems
+type: curso/playlist
+institution: Carnegie Mellon University
+professors:
+- Randal E. Bryant
+- David R. O'Hallaron
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLMDSb3PWPnvhsmuSZ5R7c1JY2kaSdYYdh
+youtube_playlist: PLMDSb3PWPnvhsmuSZ5R7c1JY2kaSdYYdh
+verified: true
+curation_note: O curso do livro CS:APP (representação de dados, assembly, memória, ligação, concorrência); a lista é recópia
+  de terceiros, e o original fica no Panopto da CMU.
+note: Edição de 2015.

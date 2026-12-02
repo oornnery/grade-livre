@@ -1,0 +1,17 @@
+id: stanford-cs224r-deep-reinforcement-learning
+name: Stanford CS224R – Deep Reinforcement Learning
+type: curso/playlist
+institution: Stanford University
+professors:
+- Chelsea Finn
+area: Computação
+topic: IA e dados
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs224r.stanford.edu/
+youtube_playlist: PLoROMvodv4rPwxE0ONYRa_itZFdaKCylL
+verified: true
+note: 'Aprendizado por reforço profundo: imitação, gradiente de política, actor-critic, RL baseado em modelo, RL offline e
+  pós-treinamento de LLMs, com aplicações em robótica. Edição de 2025.'

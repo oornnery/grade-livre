@@ -1,0 +1,17 @@
+id: stanford-cs329h-machine-learning-from-human-preferences
+name: Stanford CS329H – Machine Learning from Human Preferences
+type: curso/playlist
+institution: Stanford University
+professors:
+- Sanmi Koyejo
+area: Computação
+topic: IA e dados
+level: pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rNm525zyAObP4al43WAifZz
+youtube_playlist: PLoROMvodv4rNm525zyAObP4al43WAifZz
+verified: true
+note: 'Aprendizado a partir de preferências humanas: modelos de escolha, modelagem de recompensa, RLHF, DPO e alinhamento
+  de modelos. Edição de 2024.'

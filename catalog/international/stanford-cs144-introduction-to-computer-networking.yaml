@@ -1,0 +1,18 @@
+id: stanford-cs144-introduction-to-computer-networking
+name: Stanford CS144 – Introduction to Computer Networking
+type: curso/playlist
+institution: Stanford University
+professors:
+- Nick McKeown
+- Philip Levis
+area: Computação
+topic: Redes
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN
+youtube_playlist: PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN
+verified: true
+curation_note: 'Redes de computadores: camadas da internet, TCP/IP, roteamento, controle de congestionamento, segurança e
+  aplicações; a playlist não é do canal @stanfordonline (gravação do MOOC de 2013).'

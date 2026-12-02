@@ -1,0 +1,17 @@
+id: mit-6-034-artificial-intelligence
+name: MIT 6.034 Artificial Intelligence
+type: curso/playlist
+institution: MIT
+professors:
+- Patrick Winston
+area: Computação
+topic: Redes
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi
+youtube_playlist: PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi
+verified: true
+note: Edição de 2010. IA clássica, com Patrick Winston.
+curation_note: IA clássica (busca, restrições, aprendizado, redes neurais) com a didática conceitual de Winston.

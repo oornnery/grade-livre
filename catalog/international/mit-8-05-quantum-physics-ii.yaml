@@ -1,0 +1,16 @@
+id: mit-8-05-quantum-physics-ii
+name: MIT 8.05 Quantum Physics II
+type: curso/playlist
+institution: MIT
+professors:
+- Barton Zwiebach
+area: Física
+topic: Física moderna
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60QlYNsy52fctVBOlk-4lYx
+youtube_playlist: PLUl4u3cNGP60QlYNsy52fctVBOlk-4lYx
+verified: true
+note: Continuação de 8.04 (espaços vetoriais, operadores, momento angular e spin), com 26 aulas em vídeo. Edição de 2013.

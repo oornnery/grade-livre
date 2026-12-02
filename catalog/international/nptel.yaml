@@ -1,0 +1,11 @@
+id: nptel
+name: NPTEL
+type: plataforma de cursos abertos
+institution: IITs / IISc (Índia)
+area: Engenharia
+language: inglês
+translation: não confirmada
+free_certificate: false
+url: https://nptel.ac.in
+verified: true
+note: Cursos gratuitos dos IITs; o certificado exige prova presencial paga (cerca de Rs 1000).

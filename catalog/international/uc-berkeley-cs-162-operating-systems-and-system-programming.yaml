@@ -1,0 +1,16 @@
+id: uc-berkeley-cs-162-operating-systems-and-system-programming
+name: UC Berkeley CS 162 – Operating Systems and System Programming
+type: curso/playlist
+institution: UC Berkeley
+professors:
+- John Kubiatowicz
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLggtecHMfYHA7j2rF7nZFgnepu_uPuYws
+youtube_playlist: PLggtecHMfYHA7j2rF7nZFgnepu_uPuYws
+verified: true
+note: Sistemas operacionais com Kubiatowicz; a lista é do outono de 2010, arquivada do iTunes U, então é antiga.

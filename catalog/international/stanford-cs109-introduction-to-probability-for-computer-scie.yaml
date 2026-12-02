@@ -1,0 +1,17 @@
+id: stanford-cs109-introduction-to-probability-for-computer-scie
+name: Stanford CS109 – Introduction to Probability for Computer Scientists
+type: curso/playlist
+institution: Stanford University
+professors:
+- Chris Piech
+area: Matemática
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg
+youtube_playlist: PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg
+verified: true
+note: Edição de 2022.
+curation_note: 'Probabilidade para computação: combinatória, variáveis aleatórias, distribuições, inferência, estimação de
+  parâmetros e fundamentos de aprendizado de máquina.'

@@ -1,0 +1,19 @@
+id: mit-6-046j-design-and-analysis-of-algorithms
+name: MIT 6.046J Design and Analysis of Algorithms
+type: curso/playlist
+institution: MIT
+professors:
+- Erik Demaine
+- Srinivas Devadas
+- Nancy Lynch
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLUl4u3cNGP6317WaSNfmCvGym2ucw3oGp
+youtube_playlist: PLUl4u3cNGP6317WaSNfmCvGym2ucw3oGp
+verified: true
+note: Continuação de 6.006, com algoritmos avançados, programação linear, aproximação e algoritmos distribuídos. Edição de
+  2015.

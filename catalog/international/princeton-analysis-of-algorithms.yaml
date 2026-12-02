@@ -1,0 +1,15 @@
+id: princeton-analysis-of-algorithms
+name: Princeton Analysis of Algorithms
+type: curso
+institution: Princeton University (Coursera)
+professors:
+- Robert Sedgewick
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: graduação/pós
+language: inglês
+translation: não confirmada
+url: https://www.coursera.org/learn/analysis-of-algorithms
+verified: true
+note: Análise matemática precisa de algoritmos (recorrências, funções geratrizes, assintótica); gratuito no Coursera. Edição
+  de 2013.

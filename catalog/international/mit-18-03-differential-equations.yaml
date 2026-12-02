@@ -1,0 +1,17 @@
+id: mit-18-03-differential-equations
+name: MIT 18.03 Differential Equations
+type: curso/playlist
+institution: MIT
+professors:
+- Arthur Mattuck
+area: Matemática
+topic: Equações diferenciais
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLEC88901EBADDD980
+youtube_playlist: PLEC88901EBADDD980
+verified: true
+note: Curso clássico de EDOs (primeira ordem, segunda ordem, Laplace, sistemas); a aula 18 da lista é de 2010, com outros
+  professores. Edição de 2006.

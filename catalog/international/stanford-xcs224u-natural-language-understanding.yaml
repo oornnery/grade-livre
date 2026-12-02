@@ -1,0 +1,18 @@
+id: stanford-xcs224u-natural-language-understanding
+name: Stanford XCS224U – Natural Language Understanding
+type: curso/playlist
+institution: Stanford University
+professors:
+- Christopher Potts
+area: Computação
+topic: IA e dados
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rOwvldxftJTmoR3kRcWkJBp
+youtube_playlist: PLoROMvodv4rOwvldxftJTmoR3kRcWkJBp
+verified: true
+note: 'Compreensão de linguagem natural: modelos contextuais, recuperação de informação, aprendizado em contexto, análise
+  de sentimentos e avaliação; edições anteriores do CS224U têm as playlists PLoROMvodv4rPt5D0zs3YhbWSZA8Q_DyiJ e PLoROMvodv4rObpMCir6rNNUlFAn56Js20
+  (2019). Edição de 2023.'

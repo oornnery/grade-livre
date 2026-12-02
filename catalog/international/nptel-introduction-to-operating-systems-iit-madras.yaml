@@ -1,0 +1,17 @@
+id: nptel-introduction-to-operating-systems-iit-madras
+name: NPTEL Introduction to Operating Systems (IIT Madras)
+type: curso/playlist
+institution: NPTEL / IIT Madras
+professors:
+- Chester Rebeiro
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2PAch478muxnoeTNz_QeUJ
+youtube_playlist: PLEAYkSg4uSQ2PAch478muxnoeTNz_QeUJ
+verified: true
+note: Edição de 2018. Sistemas operacionais com base no xv6.
+curation_note: Sistemas operacionais com base no xv6 (processos, memória virtual, escalonamento, sincronização).

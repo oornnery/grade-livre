@@ -1,0 +1,18 @@
+id: mlcourse-ai
+name: mlcourse.ai – Open Machine Learning Course
+type: curso (aulas + notas)
+institution: OpenDataScience (Yury Kashnitsky)
+area: Computação
+topic: IA e dados
+subject: Machine learning
+level: intermediário
+language: inglês
+url: https://mlcourse.ai/book/index.html
+verified: true
+note: Machine learning com Python, do Pandas ao gradient boosting. Cada tópico tem artigo, videoaula e tarefa com solução.
+curation_note: Endereço e tópicos vistos num vídeo de @softwarewithnick enviado em 2/12/2026 (análise exploratória com Pandas,
+  visualização, classificação e regressão linear, engenharia de atributos, gradient boosting).
+via:
+- softwarewithnick
+added: '2026-12-02'
+featured: true

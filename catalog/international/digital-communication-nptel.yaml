@@ -1,0 +1,15 @@
+id: digital-communication-nptel
+name: Digital Communication (NPTEL)
+type: curso
+institution: IIT Bombay — NPTEL
+professors:
+- Bikash Kumar Dey
+area: Engenharia
+topic: Telecomunicações
+subject: Telecomunicações
+level: intermediário
+language: inglês
+translation: não confirmada
+url: https://nptel.ac.in/courses/117101051/
+verified: true
+note: Amostragem, quantização, PCM e modulação delta, modulações digitais, probabilidade de erro e OFDM.

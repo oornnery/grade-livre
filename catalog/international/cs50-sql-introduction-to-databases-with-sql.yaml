@@ -1,0 +1,18 @@
+id: cs50-sql-introduction-to-databases-with-sql
+name: CS50 SQL – Introduction to Databases with SQL
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- Carter Zenke
+- David J. Malan
+area: Computação
+topic: Bancos de dados e SQL
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs50.harvard.edu/sql/2024/
+youtube_playlist: PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0
+verified: true
+note: 'Bancos de dados relacionais com SQL: consultas, relacionamentos, modelagem, escrita de dados, visões, otimização e
+  escala (SQLite, MySQL e PostgreSQL). Edição de 2024.'

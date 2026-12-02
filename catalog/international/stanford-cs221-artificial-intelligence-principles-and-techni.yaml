@@ -1,0 +1,18 @@
+id: stanford-cs221-artificial-intelligence-principles-and-techni
+name: 'Stanford CS221 – Artificial Intelligence: Principles and Techniques'
+type: curso/playlist
+institution: Stanford University
+professors:
+- Percy Liang
+area: Computação
+topic: Redes
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://stanford-cs221.github.io/autumn2025/
+youtube_playlist: PLoROMvodv4rMeDqwS1yFl3j3sR_-MQNEN
+verified: true
+note: Edição de 2025.
+curation_note: 'Princípios de IA: busca, MDPs, jogos, restrições, redes bayesianas, lógica e aprendizado de máquina; as edições
+  de 2019 (PLoROMvodv4rO1NB9TD4iUZ3qghGEGtqNX) e 2021 (PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2) também estão completas.'

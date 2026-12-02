@@ -1,0 +1,18 @@
+id: stanford-cs149-parallel-computing
+name: Stanford CS149 – Parallel Computing
+type: curso/playlist
+institution: Stanford University
+professors:
+- Kayvon Fatahalian
+- Kunle Olukotun
+area: Computação
+topic: Arquitetura e sistemas
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rMp7MTFr4hQsDEcX7Bx6Odp
+youtube_playlist: PLoROMvodv4rMp7MTFr4hQsDEcX7Bx6Odp
+verified: true
+note: 'Computação paralela: processadores multicore, SIMD, GPUs e CUDA, sincronização, coerência de cache, modelos de programação
+  paralela e hardware especializado. Edição de 2023.'

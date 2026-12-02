@@ -1,0 +1,17 @@
+id: stanford-ee274-data-compression-theory-and-applications
+name: 'Stanford EE274 – Data Compression: Theory and Applications'
+type: curso/playlist
+institution: Stanford University
+professors:
+- Tsachy Weissman
+- Shubham Chandak
+area: Engenharia
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rPj4uhbgUAaEKwNNak8xgkz
+youtube_playlist: PLoROMvodv4rPj4uhbgUAaEKwNNak8xgkz
+verified: true
+note: 'Compressão de dados sem e com perdas: entropia, códigos de Huffman e aritméticos, LZ, quantização, teoria taxa-distorção
+  e compressão de imagens e vídeo. Edição de 2023.'

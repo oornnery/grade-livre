@@ -1,0 +1,14 @@
+id: stanford-cs231n-deep-learning-for-computer-vision
+name: Stanford CS231n – Deep Learning for Computer Vision
+type: curso (vídeo-aulas + notas)
+institution: Stanford
+area: Computação
+topic: Redes
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+free_certificate: false
+url: https://cs231n.stanford.edu/
+youtube_playlist: PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16
+verified: true
+note: Curso de redes convolucionais e visão computacional; gravações públicas de 2017 no YouTube.

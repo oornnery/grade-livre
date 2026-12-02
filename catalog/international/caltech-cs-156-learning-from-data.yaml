@@ -1,0 +1,16 @@
+id: caltech-cs-156-learning-from-data
+name: Caltech CS 156 Learning from Data
+type: curso/playlist
+institution: Caltech
+professors:
+- Yaser Abu-Mostafa
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+translation: legenda oficial
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLD63A284B7615313A
+youtube_playlist: PLD63A284B7615313A
+verified: true
+note: Teoria do aprendizado de máquina (VC, viés-variância, regularização, SVM) em 18 aulas. Edição de 2012.

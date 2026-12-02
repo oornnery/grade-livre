@@ -1,0 +1,17 @@
+id: uc-berkeley-cs-61c-great-ideas-in-computer-architecture
+name: UC Berkeley CS 61C – Great Ideas in Computer Architecture
+type: curso/playlist
+institution: UC Berkeley
+professors:
+- Dan Garcia
+- Borivoje Nikolic
+area: Computação
+topic: Programação
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL0j-r-omG7i0-mnsxN5T4UcVS1Di0isqf
+youtube_playlist: PL0j-r-omG7i0-mnsxN5T4UcVS1Di0isqf
+verified: true
+note: Estruturas de máquina (C, RISC-V, cache, paralelismo), com a lista de aulas do outono de 2020.

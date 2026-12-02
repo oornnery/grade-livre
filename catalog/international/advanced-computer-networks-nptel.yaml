@@ -1,0 +1,16 @@
+id: advanced-computer-networks-nptel
+name: Advanced Computer Networks (NPTEL)
+type: curso
+institution: IIT Indore / IIT Gandhinagar — NPTEL
+professors:
+- Neminath Hubballi
+- Sameer G. Kulkarni
+area: Computação
+topic: Redes
+subject: Redes
+level: avançado
+language: inglês
+translation: não confirmada
+url: https://onlinecourses.nptel.ac.in/noc25_cs02/preview
+verified: true
+note: Curso de 12 semanas com SDN, OpenFlow, virtualização de redes e redes programáveis.

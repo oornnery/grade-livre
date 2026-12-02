@@ -1,0 +1,17 @@
+id: stanford-cs224w-machine-learning-with-graphs
+name: Stanford CS224W – Machine Learning with Graphs
+type: curso/playlist
+institution: Stanford University
+professors:
+- Jure Leskovec
+area: Computação
+topic: Redes
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://web.stanford.edu/class/cs224w
+youtube_playlist: PLoROMvodv4rPLKxIpqhjhPgdQy7imNkDn
+verified: true
+note: 'Aprendizado de máquina em grafos: embeddings de nós, redes neurais de grafos (GNNs), grafos de conhecimento e aplicações;
+  há uma segunda playlist do curso publicada em 2023 (PLoROMvodv4rOP-ImU-O1rYRg2RFxomvFp). Edição de 2021.'

@@ -1,0 +1,17 @@
+id: cs50p-introduction-to-programming-with-python
+name: CS50P – Introduction to Programming with Python
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- David J. Malan
+area: Computação
+topic: Python
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs50.harvard.edu/python/2022/
+youtube_playlist: PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V
+verified: true
+note: 'Programação em Python do zero: funções, condicionais, laços, exceções, bibliotecas, testes, arquivos, expressões regulares
+  e orientação a objetos. Edição de 2022.'

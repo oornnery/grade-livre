@@ -1,0 +1,15 @@
+id: princeton-analytic-combinatorics
+name: Princeton Analytic Combinatorics
+type: curso
+institution: Princeton University (Coursera)
+professors:
+- Robert Sedgewick
+area: Matemática
+topic: Matemática discreta
+level: graduação/pós
+language: inglês
+translation: não confirmada
+url: https://www.coursera.org/learn/analytic-combinatorics/
+verified: true
+note: Combinatória analítica e funções geratrizes, baseada no livro de Flajolet e Sedgewick; gratuito no Coursera. Edição
+  de 2013.

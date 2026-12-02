@@ -1,0 +1,17 @@
+id: cs50t-understanding-technology
+name: CS50T – Understanding Technology
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- David J. Malan
+area: Computação
+topic: Segurança
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLhQjrBD2T382p8amnvUp1rws1p7n7gJ2p
+youtube_playlist: PLhQjrBD2T382p8amnvUp1rws1p7n7gJ2p
+verified: true
+note: 'Tecnologia para quem não se considera da área: hardware, internet, multimídia, segurança, programação e desenvolvimento
+  web (curso arquivado). Edição de 2017.'

@@ -1,0 +1,17 @@
+id: cs50-beyond
+name: CS50 Beyond
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- Brian Yu
+area: Computação
+topic: Bancos de dados e SQL
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLhQjrBD2T381Q6R1jRxgXknYO7VuTYPBI
+youtube_playlist: PLhQjrBD2T381Q6R1jRxgXknYO7VuTYPBI
+verified: true
+note: Continuação intensiva do CS50 sobre desenvolvimento web moderno (HTML, CSS, JavaScript, React, SQL, segurança e escalabilidade).
+  Edição de 2019.

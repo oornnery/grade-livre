@@ -1,0 +1,16 @@
+id: stanford-aa228v-cs238v-validation-of-safety-critical-systems
+name: Stanford AA228V/CS238V – Validation of Safety Critical Systems
+type: curso/playlist
+institution: Stanford University
+professors:
+- Sydney Katz
+area: Engenharia
+level: pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLoROMvodv4rOq1LMLI8U7djzDb8--xpaC
+youtube_playlist: PLoROMvodv4rOq1LMLI8U7djzDb8--xpaC
+verified: true
+note: 'Validação de sistemas críticos de segurança: modelagem, especificação, falsificação, análise de falhas, verificação
+  formal e explicabilidade. Edição de 2025.'

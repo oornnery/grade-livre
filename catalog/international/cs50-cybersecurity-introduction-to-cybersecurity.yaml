@@ -1,0 +1,17 @@
+id: cs50-cybersecurity-introduction-to-cybersecurity
+name: CS50 Cybersecurity – Introduction to Cybersecurity
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- David J. Malan
+area: Computação
+topic: Segurança
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs50.harvard.edu/cybersecurity/2023/
+youtube_playlist: PLhQjrBD2T383Cqo5I1oRrbC1EKRAKGKUE
+verified: true
+note: Segurança de contas, dados, sistemas e software e preservação da privacidade, para públicos técnicos e não técnicos.
+  Edição de 2023.

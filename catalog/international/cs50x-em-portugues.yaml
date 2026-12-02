@@ -1,0 +1,16 @@
+id: cs50x-em-portugues
+name: CS50x em Português
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- David J. Malan
+area: Computação
+topic: Programação
+level: graduação
+language: português
+translation: dublado
+url: https://www.youtube.com/playlist?list=PLXSX209johrU
+youtube_playlist: PLXSX209johrU
+verified: true
+note: Aulas do CS50x dubladas em português, publicadas no canal oficial do CS50.
+featured: true

@@ -1,0 +1,16 @@
+id: cornell-cs-3110-data-structures-and-functional-programming-o
+name: Cornell CS 3110 Data Structures and Functional Programming (OCaml)
+type: curso/playlist
+institution: Cornell University
+professors:
+- Michael Clarkson
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLre5AT9JnKShBOPeuiD9b-I4XROIJhkIU
+youtube_playlist: PLre5AT9JnKShBOPeuiD9b-I4XROIJhkIU
+verified: true
+note: 'Vídeos curtos que acompanham o livro aberto ''OCaml Programming: Correct + Efficient + Beautiful''. Edição de 2021.'

@@ -1,0 +1,16 @@
+id: stanford-cs236-deep-generative-models
+name: Stanford CS236 – Deep Generative Models
+type: curso/playlist
+institution: Stanford University
+professors:
+- Stefano Ermon
+area: Computação
+level: pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://deepgenerativemodels.github.io/
+youtube_playlist: PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8
+verified: true
+note: 'Modelos generativos profundos: autorregressivos, VAEs, fluxos normalizantes, GANs, modelos baseados em energia e de
+  difusão. Edição de 2023.'

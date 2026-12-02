@@ -1,0 +1,15 @@
+id: stanford-cs224n-nlp-with-deep-learning
+name: Stanford CS224N – NLP with Deep Learning
+type: curso (vídeo-aulas + notas)
+institution: Stanford
+area: Computação
+topic: IA e dados
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+free_certificate: false
+url: https://web.stanford.edu/class/cs224n/
+youtube_playlist: PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D
+verified: true
+curation_note: Curso de processamento de linguagem natural; edições arquivadas com vídeos (2017, 2019, 2021) confirmadas em
+  web.stanford.edu/class/archive/cs/cs224n/.

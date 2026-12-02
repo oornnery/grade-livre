@@ -1,0 +1,16 @@
+id: computer-networks-and-internet-protocol-nptel
+name: Computer Networks and Internet Protocol (NPTEL)
+type: curso
+institution: IIT Kharagpur — NPTEL
+professors:
+- Soumya Kanti Ghosh
+- Sandip Chakraborty
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: inglês
+translation: não confirmada
+url: https://nptel.ac.in/courses/106105183
+verified: true
+note: Curso de 12 semanas sobre a pilha TCP/IP de cima para baixo, incluindo roteamento e redes de próxima geração.

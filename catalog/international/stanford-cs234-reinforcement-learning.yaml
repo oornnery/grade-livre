@@ -1,0 +1,18 @@
+id: stanford-cs234-reinforcement-learning
+name: Stanford CS234 – Reinforcement Learning
+type: curso/playlist
+institution: Stanford University
+professors:
+- Emma Brunskill
+area: Computação
+topic: IA e dados
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs234.stanford.edu/
+youtube_playlist: PLoROMvodv4rN4wG6Nk6sNpTEbuOSosZdX
+verified: true
+note: Edição de 2024.
+curation_note: 'Aprendizado por reforço: MDPs, avaliação e controle de políticas, aproximação de funções, gradiente de política,
+  exploração, RL offline e RLHF; a edição de inverno de 2019 tem a playlist PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u.'

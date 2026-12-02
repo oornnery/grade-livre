@@ -1,0 +1,16 @@
+id: nptel-compiler-design-iisc
+name: NPTEL Compiler Design (IISc)
+type: curso/playlist
+institution: NPTEL / IISc Bangalore
+professors:
+- Y. N. Srikant
+area: Computação
+topic: Teoria da computação
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL3690D679B876DE6A
+youtube_playlist: PL3690D679B876DE6A
+verified: true
+note: Compiladores, da análise léxica à geração de código e otimização, no canal nptelhrd. Edição de 2012.

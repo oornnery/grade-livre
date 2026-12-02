@@ -1,0 +1,16 @@
+id: cmu-11-785-introduction-to-deep-learning
+name: CMU 11-785 Introduction to Deep Learning
+type: curso/playlist
+institution: Carnegie Mellon University
+professors:
+- Bhiksha Raj
+area: Computação
+topic: IA e dados
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLp-0K3kfddPxUJzAW0KxNNjGiK_hISFas
+youtube_playlist: PLp-0K3kfddPxUJzAW0KxNNjGiK_hISFas
+verified: true
+note: Aprendizado profundo da teoria aos transformers; o canal publica uma lista nova a cada semestre. Edição de 2024.

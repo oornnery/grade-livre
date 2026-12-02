@@ -1,0 +1,17 @@
+id: computer-networking-a-top-down-approach-video-lectures
+name: 'Computer Networking: a Top-Down Approach — video lectures'
+type: curso
+institution: UMass Amherst
+professors:
+- Jim Kurose
+- Keith Ross
+area: Computação
+topic: Redes
+subject: Redes
+level: iniciante
+language: inglês
+translation: não confirmada
+url: https://www.youtube.com/playlist?list=PL1ya5dD_M8uX-BLUF1FEvUNsYWQL5_l0O
+youtube_playlist: PL1ya5dD_M8uX-BLUF1FEvUNsYWQL5_l0O
+verified: true
+note: Videoaulas oficiais dos autores do livro clássico de redes, capítulo a capítulo (sendo atualizadas da 8ª para a 9ª edição).

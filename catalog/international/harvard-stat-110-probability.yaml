@@ -1,0 +1,16 @@
+id: harvard-stat-110-probability
+name: Harvard Stat 110 Probability
+type: curso/playlist
+institution: Harvard University
+professors:
+- Joe Blitzstein
+area: Matemática
+topic: Estatística e probabilidade
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo
+youtube_playlist: PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo
+verified: true
+note: Um dos cursos de probabilidade mais recomendados, com livro e exercícios resolvidos gratuitos. Edição de 2013.

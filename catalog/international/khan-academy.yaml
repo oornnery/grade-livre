@@ -1,0 +1,11 @@
+id: khan-academy
+name: Khan Academy
+type: plataforma de aulas e exercícios
+institution: Khan Academy (apoio Fundação Lemann no Brasil)
+area: Matemática
+language: português / inglês
+translation: dublado
+free_certificate: false
+url: https://pt.khanacademy.org
+verified: true
+note: Versão brasileira oficial mantida desde 2012 com apoio da Fundação Lemann e alinhada à BNCC.

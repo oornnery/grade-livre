@@ -1,0 +1,18 @@
+id: cs50-r-introduction-to-programming-with-r
+name: CS50 R – Introduction to Programming with R
+type: curso/playlist
+institution: Harvard (CS50)
+professors:
+- Carter Zenke
+- David J. Malan
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs50.harvard.edu/r/2024/
+youtube_playlist: PLhQjrBD2T382yfNp_-xzX244d-O9W6YmD
+verified: true
+note: 'Edição de 2024. Programação em R para análise de dados: representar, transformar, organizar e visualizar dados, além
+  de testar e empacotar programas.'

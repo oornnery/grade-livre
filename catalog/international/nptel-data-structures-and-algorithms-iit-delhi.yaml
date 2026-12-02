@@ -1,0 +1,16 @@
+id: nptel-data-structures-and-algorithms-iit-delhi
+name: NPTEL Data Structures and Algorithms (IIT Delhi)
+type: curso/playlist
+institution: NPTEL / IIT Delhi
+professors:
+- Naveen Garg
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLBF3763AF2E1C572F
+youtube_playlist: PLBF3763AF2E1C572F
+verified: true
+note: Curso-âncora de estruturas de dados do NPTEL. Edição de 2008.

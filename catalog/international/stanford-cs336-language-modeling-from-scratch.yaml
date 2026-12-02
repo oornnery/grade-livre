@@ -1,0 +1,18 @@
+id: stanford-cs336-language-modeling-from-scratch
+name: Stanford CS336 – Language Modeling from Scratch
+type: curso/playlist
+institution: Stanford University
+professors:
+- Percy Liang
+- Tatsunori Hashimoto
+area: Computação
+topic: IA e dados
+level: pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs336.stanford.edu/
+youtube_playlist: PLoROMvodv4rMqXOcazWaTUHhq-yembLCV
+verified: true
+note: 'Construção de um modelo de linguagem do zero: tokenização, arquitetura Transformer, treinamento, GPUs e kernels, paralelismo,
+  leis de escala, dados e alinhamento; a edição de 2025 tem a playlist PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_. Edição de 2026.'

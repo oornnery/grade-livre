@@ -1,0 +1,14 @@
+id: stanford-cs229-machine-learning
+name: Stanford CS229 – Machine Learning
+type: curso (vídeo-aulas + notas)
+institution: Stanford
+area: Computação
+topic: IA e dados
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+free_certificate: false
+url: https://cs229.stanford.edu/
+youtube_playlist: PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU
+verified: true
+note: Curso de aprendizado de máquina (Andrew Ng, gravações de 2018 no YouTube da Stanford Online).

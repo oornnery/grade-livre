@@ -1,0 +1,18 @@
+id: stanford-cs230-deep-learning
+name: Stanford CS230 – Deep Learning
+type: curso/playlist
+institution: Stanford University
+professors:
+- Andrew Ng
+- Kian Katanforoosh
+area: Computação
+topic: Redes
+level: graduação/pós
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://cs230.stanford.edu/
+youtube_playlist: PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X
+verified: true
+note: Fundamentos de deep learning e de projetos práticos de redes neurais, com estratégia de ML e casos de aplicação; a edição
+  de outono de 2018 tem a playlist PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb. Edição de 2025.

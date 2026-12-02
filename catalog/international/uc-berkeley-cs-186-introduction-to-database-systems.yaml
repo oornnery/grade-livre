@@ -1,0 +1,15 @@
+id: uc-berkeley-cs-186-introduction-to-database-systems
+name: UC Berkeley CS 186 – Introduction to Database Systems
+type: curso/playlist
+institution: UC Berkeley
+area: Computação
+topic: Bancos de dados e SQL
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLYp4IGUhNFmw8USiYMJvCUjZe79fvyYge
+youtube_playlist: PLYp4IGUhNFmw8USiYMJvCUjZe79fvyYge
+verified: true
+note: Bancos de dados (SQL, armazenamento, índices, transações, recuperação); a lista não é oficial, e o canal departamental
+  CS186Berkeley tem os vídeos. Edição de 2020.

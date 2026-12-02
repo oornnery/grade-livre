@@ -1,0 +1,16 @@
+id: mit-18-404j-theory-of-computation
+name: MIT 18.404J Theory of Computation
+type: curso/playlist
+institution: MIT
+professors:
+- Michael Sipser
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
+url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60_JNv2MmK3wkOt9syvfQWY
+youtube_playlist: PLUl4u3cNGP60_JNv2MmK3wkOt9syvfQWY
+verified: true
+note: Autômatos, computabilidade e complexidade dados pelo autor do livro-texto clássico da área. Edição de 2020.
