@@ -1,0 +1,406 @@
+id: curso-em-video-algoritmos-e-logica-de-programacao
+title: Algoritmos e lógica, aula a aula
+description: Cartões de cada aula do curso de Algoritmos do Curso em Vídeo, com VisuALG. Cada cartão entra na revisão quando
+  a aula é marcada como vista.
+resources:
+- curso-em-video-algoritmos-e-logica-de-programacao
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: cev-alg-a01-01
+  video: 8mei6uVttho
+  front: O que é um algoritmo?
+  back: Uma sequência finita de passos, em ordem, para resolver um problema ou fazer uma tarefa.
+  tags:
+  - logica
+  - algoritmos
+  source: Aula 1 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a01-02
+  video: 8mei6uVttho
+  front: Por que uma receita de bolo é um algoritmo?
+  back: Tem passos finitos e em ordem que levam dos ingredientes (entrada) ao bolo pronto (saída).
+  tags:
+  - logica
+  - algoritmos
+  source: Aula 1 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a01-03
+  video: 8mei6uVttho
+  front: O que é lógica de programação?
+  back: Organizar o raciocínio em passos que um computador consiga seguir, antes e independente da linguagem.
+  tags:
+  - logica
+  - algoritmos
+  source: Aula 1 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a02-01
+  video: M2Af7gkbbro
+  front: O que é Portugol?
+  back: Um pseudocódigo com comandos em português, para treinar lógica sem a sintaxe de uma linguagem real. O VisuALG executa
+    esse código.
+  tags:
+  - logica
+  - visualg
+  source: Aula 2 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a02-02
+  video: M2Af7gkbbro
+  front: Qual a estrutura de um algoritmo no VisuALG?
+  back: '`algoritmo "nome"`, `var` com as variáveis, `inicio`, os comandos e `fimalgoritmo`.'
+  tags:
+  - logica
+  - visualg
+  source: Aula 2 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a02-03
+  video: M2Af7gkbbro
+  front: Quais são os tipos primitivos do VisuALG?
+  back: '`inteiro`, `real`, `caractere` e `logico`.'
+  tags:
+  - logica
+  - visualg
+  source: Aula 2 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a02-04
+  video: M2Af7gkbbro
+  front: Como atribuir e mostrar um valor no VisuALG?
+  back: '`msg <- "Olá"` atribui; `escreva(msg)` mostra; `escreval` mostra e pula linha.'
+  tags:
+  - logica
+  - visualg
+  source: Aula 2 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a03-01
+  video: RDrfZ-7WE8c
+  front: Como ler um valor digitado no VisuALG?
+  back: '`leia(n)`: o que a pessoa digita vai para a variável `n`.'
+  tags:
+  - logica
+  - operadores
+  source: Aula 3 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a03-02
+  video: RDrfZ-7WE8c
+  front: Quais os operadores aritméticos do VisuALG?
+  back: '`+`, `-`, `*`, `/`, `\` (divisão inteira), `%` ou `mod` (resto) e `^` (potência).'
+  tags:
+  - logica
+  - operadores
+  source: Aula 3 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a03-03
+  video: RDrfZ-7WE8c
+  front: Qual a ordem de precedência dos operadores aritméticos?
+  back: 1º `()`; 2º `^`; 3º `*`, `/`, `\` e `%`; 4º `+` e `-`.
+  tags:
+  - logica
+  - operadores
+  source: Aula 3 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a03-04
+  video: RDrfZ-7WE8c
+  front: Quanto valem `7 \ 2` e `7 % 2`?
+  back: '`3` (divisão inteira) e `1` (resto).'
+  tags:
+  - logica
+  - operadores
+  source: Aula 3 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a04-01
+  video: Ig4QZNpVZYs
+  front: Quais os operadores relacionais do VisuALG?
+  back: '`>`, `<`, `>=`, `<=`, `=` (igual) e `<>` (diferente). O resultado é verdadeiro ou falso.'
+  tags:
+  - logica
+  - operadores
+  source: Aula 4 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a04-02
+  video: Ig4QZNpVZYs
+  front: Quando `e` e `ou` dão verdadeiro?
+  back: '`a e b` só é verdadeiro se os dois forem; `a ou b` é verdadeiro se pelo menos um for.'
+  tags:
+  - logica
+  - operadores
+  source: Aula 4 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a04-03
+  video: Ig4QZNpVZYs
+  front: O que faz `nao` e qual a ordem dos operadores lógicos?
+  back: '`nao` inverte o valor. Ordem: `nao`, depois `e`, depois `ou`. Antes de todos vêm os aritméticos e os relacionais.'
+  tags:
+  - logica
+  - operadores
+  source: Aula 4 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a04-04
+  video: Ig4QZNpVZYs
+  front: Quanto vale `(5 > 2) e (3 = 4)`?
+  back: 'Falso: a primeira parte é verdadeira, mas a segunda é falsa.'
+  tags:
+  - logica
+  - operadores
+  source: Aula 4 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a05-01
+  video: GrPkuk1ezyo
+  front: O que é o Scratch?
+  back: Uma linguagem visual do MIT em que se programa encaixando blocos. É gratuito e roda no navegador.
+  tags:
+  - logica
+  - scratch
+  source: Aula 5 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a05-02
+  video: GrPkuk1ezyo
+  front: Por que no Scratch não há erro de sintaxe?
+  back: Os blocos só se encaixam onde cabem, então o foco fica na lógica, não na escrita dos comandos.
+  tags:
+  - logica
+  - scratch
+  source: Aula 5 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a05-03
+  video: GrPkuk1ezyo
+  front: Onde começa o código de um ator (sprite) no Scratch?
+  back: Num bloco de evento, como o da bandeira verde. Cada ator tem seus próprios scripts.
+  tags:
+  - logica
+  - scratch
+  source: Aula 5 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a06-01
+  video: v2nCgGSVCeE
+  front: Quais as três partes de um algoritmo sequencial típico?
+  back: Entrada (`leia`), processamento (cálculos e atribuições) e saída (`escreva`).
+  tags:
+  - logica
+  - algoritmos
+  source: Aula 6 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a06-02
+  video: v2nCgGSVCeE
+  front: O que é teste de mesa?
+  back: Executar o algoritmo à mão, anotando o valor de cada variável a cada passo, para conferir o resultado e achar erros.
+  tags:
+  - logica
+  - algoritmos
+  source: Aula 6 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a07-01
+  video: _g05aHdBAEY
+  front: Como é a condicional simples no VisuALG?
+  back: '`se cond entao` ... `fimse`. O bloco só roda se a condição for verdadeira.'
+  tags:
+  - logica
+  - condicionais
+  source: Aula 7 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a07-02
+  video: _g05aHdBAEY
+  front: Como é a condicional composta no VisuALG?
+  back: '`se cond entao` ... `senao` ... `fimse`. Roda um bloco ou o outro, nunca os dois.'
+  tags:
+  - logica
+  - condicionais
+  source: Aula 7 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a07-03
+  video: _g05aHdBAEY
+  front: Que símbolo de fluxograma representa uma decisão?
+  back: O losango, com uma saída para verdadeiro e outra para falso.
+  tags:
+  - logica
+  - condicionais
+  source: Aula 7 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a08-01
+  video: 7gGFHzqh4d8
+  front: O que é uma condicional aninhada?
+  back: Um `se` dentro de outro (em geral no `senao`), para escolher entre mais de dois caminhos.
+  tags:
+  - logica
+  - condicionais
+  source: Aula 8 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a08-02
+  video: 7gGFHzqh4d8
+  front: Como é a estrutura de escolha múltipla no VisuALG?
+  back: '`escolha var`, um `caso valor` para cada opção, `outrocaso` para o resto e `fimescolha`.'
+  tags:
+  - logica
+  - condicionais
+  source: Aula 8 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a08-03
+  video: 7gGFHzqh4d8
+  front: Quando usar `escolha` em vez de `se` aninhado?
+  back: Quando uma mesma variável é comparada com valores fixos, como a opção de um menu. Para faixas e condições compostas,
+    use `se`.
+  tags:
+  - logica
+  - condicionais
+  source: Aula 8 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a09-01
+  video: U5PnCt58Q68
+  front: Como funciona o `enquanto` no VisuALG?
+  back: '`enquanto cond faca` ... `fimenquanto`. Testa antes de cada volta; se começar falsa, o bloco não roda nenhuma vez.'
+  tags:
+  - logica
+  - repeticao
+  source: Aula 9 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a09-02
+  video: U5PnCt58Q68
+  front: O que causa um laço infinito?
+  back: Nada dentro do bloco tornar a condição falsa, como esquecer `c <- c + 1`.
+  tags:
+  - logica
+  - repeticao
+  source: Aula 9 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a09-03
+  video: U5PnCt58Q68
+  front: Qual a diferença entre contador e acumulador?
+  back: O contador soma um valor fixo a cada volta (`c <- c + 1`); o acumulador soma valores variáveis (`s <- s + n`).
+  tags:
+  - logica
+  - repeticao
+  source: Aula 9 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a10-01
+  video: fP49L1i_-HU
+  front: Como funciona o `repita` no VisuALG?
+  back: '`repita` ... `ate cond`. Testa no fim, então roda pelo menos uma vez, e para quando a condição fica verdadeira.'
+  tags:
+  - logica
+  - repeticao
+  source: Aula 10 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a10-02
+  video: fP49L1i_-HU
+  front: Qual a diferença entre `enquanto` e `repita`?
+  back: '`enquanto` testa no início e repete enquanto a condição é verdadeira; `repita` testa no fim e repete até ela ficar
+    verdadeira.'
+  tags:
+  - logica
+  - repeticao
+  source: Aula 10 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a10-03
+  video: fP49L1i_-HU
+  front: Para que o `repita` costuma servir?
+  back: Para pedir algo ao menos uma vez e repetir se for inválido, como validar uma entrada ou mostrar um menu.
+  tags:
+  - logica
+  - repeticao
+  source: Aula 10 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a11-01
+  video: WJQz20i7CyI
+  front: Como é o laço `para` no VisuALG?
+  back: '`para c de 1 ate 10 passo 1 faca` ... `fimpara`. A variável `c` muda sozinha a cada volta.'
+  tags:
+  - logica
+  - repeticao
+  source: Aula 11 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a11-02
+  video: WJQz20i7CyI
+  front: Como contar de 10 até 1 com `para`?
+  back: '`para c de 10 ate 1 passo -1 faca` ... `fimpara`.'
+  tags:
+  - logica
+  - repeticao
+  source: Aula 11 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a11-03
+  video: WJQz20i7CyI
+  front: Quando preferir `para` a `enquanto`?
+  back: Quando o número de repetições é conhecido antes de o laço começar.
+  tags:
+  - logica
+  - repeticao
+  source: Aula 11 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a12-01
+  video: KoNehy7rn8U
+  front: O que é um procedimento?
+  back: Um bloco de código com nome, que roda quando é chamado e não devolve valor.
+  tags:
+  - logica
+  - subrotinas
+  source: Aula 12 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a12-02
+  video: KoNehy7rn8U
+  front: Como se declara um procedimento no VisuALG?
+  back: '`procedimento Nome(x: inteiro)`, `inicio` ... `fimprocedimento`, entre o `var` e o `inicio` do algoritmo.'
+  tags:
+  - logica
+  - subrotinas
+  source: Aula 12 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a12-03
+  video: KoNehy7rn8U
+  front: Qual a diferença entre passagem por valor e por referência?
+  back: Por valor, o subprograma recebe uma cópia. Por referência (`var` antes do parâmetro), as mudanças valem na variável
+    original.
+  tags:
+  - logica
+  - subrotinas
+  source: Aula 12 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a12-04
+  video: KoNehy7rn8U
+  front: Qual a diferença entre variável global e local?
+  back: A global é declarada no `var` do algoritmo e vale em todo lugar; a local é declarada no subprograma e só existe nele.
+  tags:
+  - logica
+  - subrotinas
+  source: Aula 12 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a13-01
+  video: -nNx7e8GzHQ
+  front: Qual a diferença entre função e procedimento?
+  back: A função devolve um valor com `retorne`; o procedimento não devolve nada.
+  tags:
+  - logica
+  - subrotinas
+  source: Aula 13 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a13-02
+  video: -nNx7e8GzHQ
+  front: Como se declara uma função no VisuALG?
+  back: '`funcao Soma(a, b: inteiro): inteiro`, `inicio`, `retorne a + b`, `fimfuncao`. O tipo depois dos `:` é o do retorno.'
+  tags:
+  - logica
+  - subrotinas
+  source: Aula 13 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a13-03
+  video: -nNx7e8GzHQ
+  front: O que é uma função recursiva?
+  back: Uma função que chama a si mesma. Precisa de um caso base que pare as chamadas, como `fatorial(1) = 1`.
+  tags:
+  - logica
+  - subrotinas
+  source: Aula 13 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a14-01
+  video: j9473xQ39vY
+  front: O que é um vetor?
+  back: 'Uma variável composta homogênea: guarda vários valores do mesmo tipo, acessados por índice.'
+  tags:
+  - logica
+  - vetores
+  source: Aula 14 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a14-02
+  video: j9473xQ39vY
+  front: Como declarar e usar um vetor no VisuALG?
+  back: '`v: vetor[1..10] de inteiro` declara; `v[3] <- 5` guarda na posição 3.'
+  tags:
+  - logica
+  - vetores
+  source: Aula 14 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a14-03
+  video: j9473xQ39vY
+  front: Como ler todos os elementos de um vetor de 10 posições?
+  back: '`para i de 1 ate 10 faca` com `leia(v[i])` dentro, e `fimpara`.'
+  tags:
+  - logica
+  - vetores
+  source: Aula 14 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a15-01
+  video: hkE9WrjpAAk
+  front: O que é uma matriz?
+  back: 'Uma variável composta homogênea de duas dimensões: valores do mesmo tipo em linhas e colunas.'
+  tags:
+  - logica
+  - matrizes
+  source: Aula 15 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a15-02
+  video: hkE9WrjpAAk
+  front: Como declarar e usar uma matriz 3x3 no VisuALG?
+  back: '`m: vetor[1..3, 1..3] de inteiro`; `m[2, 3]` é a linha 2, coluna 3.'
+  tags:
+  - logica
+  - matrizes
+  source: Aula 15 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a15-03
+  video: hkE9WrjpAAk
+  front: Como percorrer todos os elementos de uma matriz?
+  back: 'Com dois `para` aninhados: o de fora percorre as linhas e o de dentro, as colunas.'
+  tags:
+  - logica
+  - matrizes
+  source: Aula 15 do Curso em Vídeo Algoritmos e Lógica de Programação
+- id: cev-alg-a15-04
+  video: hkE9WrjpAAk
+  front: Quais elementos formam a diagonal principal?
+  back: 'Os de linha igual à coluna: `m[l, c]` com `l = c`.'
+  tags:
+  - logica
+  - matrizes
+  source: Aula 15 do Curso em Vídeo Algoritmos e Lógica de Programação
