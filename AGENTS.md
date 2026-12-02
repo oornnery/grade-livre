@@ -92,5 +92,6 @@ detects the artifact through `window.claude` and falls back to links where ifram
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `build:`, `ci:`, `chore:`, `refactor:`, `style:`, and
   `data:` for the catalog, trails and decks), in English, one topic each.
 - Each commit bumps `version` in `pyproject.toml`, runs `uv lock` and gets an annotated tag `vX.Y.Z`
-  (`git tag -a vX.Y.Z -m "<commit subject>"`). Push the branch and the tags together.
+  (`git tag -a vX.Y.Z -m "<commit subject>"`). Push the branch and the tags together. Where tags can't be pushed
+  (cloud sessions push only working branches), `.github/workflows/tags.yml` creates them once the commits reach `main`.
 - Commit or push only when asked.

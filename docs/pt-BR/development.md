@@ -97,6 +97,12 @@ que `web/dist/` existe.
 
 As versões estão fixadas exatamente em `web/package.json` e `web/package-lock.json`.
 
+## Versões e tags
+
+Cada commit sobe a `version` do `pyproject.toml` (veja o [AGENTS.md](../../AGENTS.md)). O workflow `tags` cria a tag
+anotada `vX.Y.Z` de cada versão que chega ao `main`, então as tags existem mesmo para commits feitos onde não dá para
+enviar tags. Para marcar versões antigas, rode à mão: Actions → tags → Run workflow.
+
 ## Renomear o projeto
 
 ```bash
