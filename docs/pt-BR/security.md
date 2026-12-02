@@ -7,6 +7,10 @@ O que está implementado hoje.
 - **Nenhum segredo no repositório.** A única chave é a da YouTube Data API, usada só pelos scripts e lida de
   `YOUTUBE_API_KEY`. Ela nunca vai para o site, o catálogo, a imagem ou o navegador. `.env` está no `.gitignore` e no
   `.dockerignore`, e um teste falha se algo com cara de chave aparecer no catálogo.
+- **Chave do provedor de IA.** `OPENROUTER_API_KEY` fica no servidor; o navegador só chama `/api/ask` no próprio site
+  (`connect-src 'self'`). O servidor resolve sozinho os ids de material, aula e trilha, limita o tamanho da pergunta,
+  das anotações e do histórico, e limita cada endereço a 8 perguntas por minuto e 80 por dia. Sem chave, o endpoint
+  responde 503. Defina um limite de gasto mensal na chave do OpenRouter.
 - **CSP estrita.** Nenhum script ou estilo inline no HTML servido: o build separa os blocos em arquivos, e as páginas
   estáticas de `web/` não têm script e linkam o CSS (`tests/test_web.py` confere). Scripts só do próprio site e de
   três fontes externas exatas: o d3 7.8.5 no cdnjs, a IFrame API do YouTube (`/iframe_api`) e o script do widget que

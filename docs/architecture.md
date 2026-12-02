@@ -25,6 +25,7 @@ app/build.py: site/index.html ──► dist/index.html + dist/assets/app.<hash>
 visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
                                                               ├─ headers: CSP, HSTS, nosniff, COOP
                                                               ├─ /healthz
+                                                              ├─ POST /api/ask ──► OpenRouter (model from env), streamed back
                                                               └─ dist/  (the app at /, the static pages, assets, JSON)
 ```
 
@@ -63,7 +64,9 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
 app/
   build.py       generates dist/: validates, runs scripts/build_data.py, splits CSS and JS out of site/index.html,
                  copies the static pages from web/dist/
-  main.py        create_app(): files from dist/, security headers, /healthz, rebuild in dev
+  main.py        create_app(): files from dist/, security headers, /healthz, /api/ask, rebuild in dev
+  ai.py          the study assistant: resolves the page ids in dist/data.json, adds matching catalog items,
+                 asks OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) and streams the text; per-address limits
   __main__.py    python -m app serve [--reload] | build
 site/index.html  the whole interface; also published as an artifact
 web/             Astro: the static pages (src/pages/), their layout and the catalog index (src/lib/catalog.ts)

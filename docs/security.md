@@ -7,6 +7,10 @@ What is implemented today.
 - **No secrets in the repository.** The only key is the YouTube Data API key, used only by the scripts, read from
   `YOUTUBE_API_KEY`. It never goes to the site, the catalog, the image or the browser. `.env` is in `.gitignore` and in
   `.dockerignore`, and a test fails if something that looks like a key shows up in the catalog.
+- **AI provider key.** `OPENROUTER_API_KEY` stays on the server; the browser calls only `/api/ask` on the site
+  (`connect-src 'self'`). The server resolves resource, lesson and trail ids itself, caps the question, the notes and
+  the history, and limits each address to 8 questions a minute and 80 a day. Without a key the endpoint answers 503.
+  Set a monthly spending limit on the OpenRouter key.
 - **Strict CSP.** No inline script or style in the served HTML: the build splits the blocks into files, and the
   static pages of `web/` have no script and link their CSS (`tests/test_web.py` checks). Scripts only from the site
   itself and three exact external sources: d3 7.8.5 on cdnjs, YouTube's IFrame API (`/iframe_api`) and the widget
