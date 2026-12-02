@@ -731,7 +731,7 @@ function heatmap(weeks = 53) {
     for (let i = 0; i < 7; i++) {
       const k = todayISO(d), n = S.activity[k] || 0, future = d > end;
       const level = future ? -1 : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4;
-      col += `<i class="hm${level}" title="${future ? "" : `${n} ${n === 1 ? "atividade" : "atividades"} em ${d.toLocaleDateString("pt-BR")}`}"></i>`;
+      col += `<i class="hm${level}" title="${future ? "" : esc(`${n} ${n === 1 ? "atividade" : "atividades"} em ${d.toLocaleDateString("pt-BR")}`)}"></i>`;
       if (i === 0 && d.getMonth() !== lastMonth) { labels += `<span style="grid-column:${w + 1}">${months[d.getMonth()]}</span>`; lastMonth = d.getMonth(); }
       d.setDate(d.getDate() + 1);
     }
@@ -1820,13 +1820,25 @@ async function exportFile() {
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   toast("Arquivo baixado. Se nada aconteceu, use a opção de texto.");
 }
+/* An imported progress file is untrusted: keep only the known fields, with the right types */
+function cleanState(st) {
+  const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {};
+  const pick = (x, ok, map = v => v) => Object.fromEntries(Object.entries(obj(x)).filter(([, v]) => ok(v)).map(([k, v]) => [k, map(v)]));
+  const date = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v), num = v => Number.isFinite(+v);
+  const strs = x => Array.isArray(x) ? x.filter(v => typeof v === "string") : [];
+  const card = v => ({ ivl: +v.ivl || 0, ease: +v.ease || 2.5, reps: +v.reps || 0, due: +v.due || 0 });
+  return {
+    status: pick(st.status, v => v in STATUS), saved: strs(st.saved), recent: strs(st.recent).slice(0, 12),
+    cards: Object.fromEntries(Object.entries(obj(st.cards)).map(([d, cs]) => [d, pick(cs, v => obj(v) === v, card)])),
+    activity: pick(st.activity, num, Number), likes: pick(st.likes, v => v === true),
+    watched: pick(st.watched, date), notes: pick(st.notes, v => typeof v?.t === "string", v => ({ t: v.t.slice(0, 20000), at: date(v.at) ? v.at : "" })),
+  };
+}
 function importState(text) {
   let d; try { d = JSON.parse(text); } catch (e) { return "O texto não é um progresso válido."; }
   const st = d && d.app === "grade-livre" && d.state;
   if (!st || typeof st !== "object" || typeof st.status !== "object" || !Array.isArray(st.saved)) return "O arquivo não é um progresso do Grade Livre.";
-  S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, ...st };
-  if (!S.watched || typeof S.watched !== "object" || Array.isArray(S.watched)) S.watched = {};
-  if (!S.notes || typeof S.notes !== "object" || Array.isArray(S.notes)) S.notes = {}; save(); route(); toast("Progresso carregado"); return "";
+  S = cleanState(st); save(); route(); toast("Progresso carregado"); return "";
 }
 function viewMine() {
   const savedTrails = S.saved.map(id => D.trails.find(t => t.id === id)).filter(Boolean);
