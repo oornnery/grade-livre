@@ -55,6 +55,10 @@ steps:
 - resource: matheus-leal-automatizando-redes-com-python
   module: Equipamentos e automação
   required: true
+- resource: bora-para-pratica-infraestrutura-redes-cisco
+  module: Equipamentos e automação
+  required: false
+  comment: Cisco na prática, do Packet Tracer ao rack.
 - resource: cisco-packet-tracer
   required: false
   comment: Para praticar configuração de roteadores e switches.
@@ -89,6 +93,18 @@ steps:
   module: VoIP e telecom
   required: true
   comment: Montando uma central telefônica com Asterisk.
+- resource: sippulse-curso-sip
+  module: VoIP e telecom
+  required: true
+  comment: 'O SIP em detalhe: registro, chamada e mídia.'
+- resource: telefonia-voip-e-redes-asterisk-freepbx
+  module: VoIP e telecom
+  required: false
+  comment: Asterisk com FreePBX, a interface mais usada em empresas.
+- resource: gilson-just-wireshark-para-voip
+  module: VoIP e telecom
+  required: false
+  comment: Para depurar chamadas que não completam ou ficam sem áudio.
 - resource: prof-asterisk-aulas-asterisk
   module: VoIP e telecom
   required: false
@@ -105,6 +121,10 @@ steps:
   module: VoIP e telecom
   required: false
   comment: Para quem vai trabalhar com servidores SIP.
+- resource: univesp-tecnologias-de-comunicacao-de-dados
+  module: VoIP e telecom
+  required: false
+  comment: Transmissão de dados, da disciplina da Univesp.
 - resource: analise-de-sinais-e-sistemas-matemateca
   module: VoIP e telecom
   required: false

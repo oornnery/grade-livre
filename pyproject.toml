@@ -1,6 +1,6 @@
 [project]
 name = "grade-livre"
-version = "0.5.6"
+version = "0.5.7"
 description = "Open catalog of university courses, organized by subject and into study trails"
 requires-python = ">=3.13"
 dependencies = [
