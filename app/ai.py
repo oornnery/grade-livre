@@ -71,6 +71,10 @@ TASKS = {
 }
 
 TASKS |= {
+    "cheatsheet": "Faça uma folha de comandos desta aula. Responda só em Markdown, neste formato: a primeira linha com "
+    '"# " e o assunto; de 8 a 15 linhas "comando | o que faz | exemplo", sem cabeçalho de tabela; um bloco "## Fluxo" '
+    'com 3 a 5 itens "- " na ordem em que se usa; e um bloco "## Dicas" com 3 itens "- ". Se a aula não tiver comandos, '
+    "use no lugar os termos, fórmulas ou funções principais.",
     "skills": "Faça um mapa de habilidades para quem quer trabalhar com o que esta trilha ensina, como uma lousa de "
     '"o que dominar". Responda só com uma lista em Markdown, com dois espaços de recuo por nível: no primeiro item, o '
     "objetivo (o cargo ou a área); abaixo dele, 2 ou 3 grupos (como Fundamentos e Operação); em cada grupo, de 2 a 4 "

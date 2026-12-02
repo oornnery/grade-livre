@@ -76,8 +76,8 @@ Controls use three heights: 32, 36 and 40 px.
   "Conferido" badges.
 - **Lesson page** (`#lesson-<resource>~<video>`): player on top (the privacy-enhanced YouTube player on the site; a
   "Assistir no YouTube" card inside the artifact, where iframes are blocked), title, previous / "Marcar como vista" /
-  next, notes saved as you type, "Gerar com IA" (notes, summary, a revision sheet drawn
-  as a card grid with the central idea, blocks, commands, a checklist and a tip, mind map drawn as a tree, exercises, glossary; shown on the page, saved into the notes on request; "Me teste" and "Perguntar" open the
+  next, notes saved as you type, "Gerar com IA" (notes, summary, a command sheet (table of
+  command, what it does and example, plus flow and tips), a revision sheet drawn as a card grid with the central idea, blocks, commands, a checklist and a tip, mind map drawn as a tree, exercises, glossary; shown on the page, saved into the notes on request; "Me teste" and "Perguntar" open the
   assistant), the lesson's cards (the AI can draft some; the person removes
   what is wrong and saves them in "Meus cards", a deck kept in the browser), and the course's lessons on
   the side (below on a phone). The course page opens with a "Continuar: aula N" card; the playlist is only a link.
