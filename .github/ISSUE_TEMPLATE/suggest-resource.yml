@@ -1,0 +1,73 @@
+name: Indicar material
+description: Sugira um curso, canal, repositório, livro ou plataforma gratuito para o catálogo
+title: "[Indicação] "
+labels: ["indicação"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: Página oficial do material (playlist ou canal do YouTube, repositório no GitHub, site do livro)
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Nome do material
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo
+      options:
+        - Curso em vídeo (playlist)
+        - Canal
+        - Repositório de estudo
+        - Currículo ou roadmap
+        - Livro aberto
+        - Plataforma de cursos
+    validations:
+      required: true
+  - type: input
+    id: institution
+    attributes:
+      label: Instituição e professor
+      placeholder: "Ex.: UFMG, Prof. Fulana de Tal"
+  - type: input
+    id: area
+    attributes:
+      label: Área ou tema
+      placeholder: "Ex.: Matemática, Direito, Python"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Idioma e tradução
+      options:
+        - Em português
+        - Estrangeiro, dublado em português
+        - Estrangeiro, com legenda oficial em português
+        - Estrangeiro, só legenda automática
+        - Estrangeiro, sem tradução
+        - Não sei
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Por que vale a pena?
+      description: O que o material cobre e para quem serve
+    validations:
+      required: true
+  - type: checkboxes
+    id: criteria
+    attributes:
+      label: Critérios
+      options:
+        - label: É gratuito e foi publicado pelo próprio autor ou instituição
+          required: true
+        - label: Procurei e não encontrei este material no catálogo
+          required: true

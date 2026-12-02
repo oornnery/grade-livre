@@ -1,0 +1,34 @@
+name: Propor cards de revisão
+description: Sugira cards novos ou corrija cards existentes de um baralho
+title: "[Cards] "
+labels: ["cards"]
+body:
+  - type: input
+    id: resource
+    attributes:
+      label: Material ou baralho
+      description: Curso, repositório ou baralho a que os cards se referem
+    validations:
+      required: true
+  - type: textarea
+    id: cards
+    attributes:
+      label: Cards
+      description: Uma pergunta e uma resposta por card. Escreva com suas palavras; não copie trechos de aulas ou livros.
+      placeholder: |
+        Frente: ...
+        Verso: ...
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Onde conferir
+      description: Aula, capítulo ou página em que a informação pode ser verificada
+  - type: checkboxes
+    id: criteria
+    attributes:
+      label: Critérios
+      options:
+        - label: Escrevi os cards com minhas palavras e conferi as respostas
+          required: true

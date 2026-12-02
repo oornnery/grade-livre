@@ -1,0 +1,31 @@
+name: Reportar problema
+description: Link quebrado, vídeo removido, dado errado ou material que não deveria estar aqui
+title: "[Problema] "
+labels: ["problema"]
+body:
+  - type: input
+    id: resource
+    attributes:
+      label: Material
+      description: Nome ou link do item no catálogo
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo de problema
+      options:
+        - Link quebrado ou vídeo removido
+        - Informação errada (área, professor, instituição, tradução)
+        - Aulas fora de ordem ou curso incompleto
+        - Material deixou de ser gratuito
+        - Sou o autor e quero a retirada
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalhes
+    validations:
+      required: true

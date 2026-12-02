@@ -1,0 +1,36 @@
+name: Ajustar ou propor trilha
+description: Sugira mudança em uma trilha existente ou proponha uma nova
+title: "[Trilha] "
+labels: ["trilha"]
+body:
+  - type: input
+    id: trail
+    attributes:
+      label: Trilha
+      description: Nome da trilha existente, ou o título da nova
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: O que você propõe?
+      options:
+        - Adicionar uma etapa
+        - Remover ou trocar uma etapa
+        - Mudar a ordem
+        - Corrigir pré-requisitos
+        - Criar uma trilha nova
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Descreva a mudança e liste os materiais na ordem sugerida, com links
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Justificativa
+      description: Por que essa ordem ou esse material funciona melhor
