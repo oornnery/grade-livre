@@ -95,7 +95,8 @@
       "pattern": "^https?://"
     },
     "youtube_playlist": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^(PL|UU|OL|FL|RD)[A-Za-z0-9_-]+$"
     },
     "skip": {
       "type": "array",
