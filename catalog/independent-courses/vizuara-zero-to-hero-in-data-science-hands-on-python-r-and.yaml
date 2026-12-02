@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZShO5Sv5eEFbqqQlIc9kZEPK
 youtube_playlist: PLPTV0NXA_ZShO5Sv5eEFbqqQlIc9kZEPK
 verified: true
-note: Aulas de Zero To Hero in Data Science, do canal Vizuara.
+note: 'Primeiras aulas de uma série de ciência de dados: motivação, Python básico, estruturas de dados, projetos de jogo e
+  de web scraper e desafios de programação. Inclui uma aula de outro curso, de Git, e não chega a R e SQL.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

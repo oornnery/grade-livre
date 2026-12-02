@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3yFXHH9hUnBU-FL2nss63il
 youtube_playlist: PLmsFUfdnGr3yFXHH9hUnBU-FL2nss63il
 verified: true
-note: Aulas de Ten Tuesdays to Azure Fundamentals (AZ-900), do Microsoft Reactor.
+note: 'Preparação para o exame AZ-900: computação em nuvem e tipos de serviço, blocos básicos do Azure, rede, computação,
+  armazenamento, identidade, custos, governança, gerenciamento e monitoramento.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

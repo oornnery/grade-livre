@@ -7,6 +7,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3xW76PdxpyPSPi6SCVbLihD
 youtube_playlist: PLmsFUfdnGr3xW76PdxpyPSPi6SCVbLihD
 verified: true
-note: Aulas de fluêncIA, do Microsoft Reactor.
+note: 'Módulos sobre IA no trabalho: conceitos de IA e machine learning, IA generativa, Copilot Chat e Copilot no Outlook,
+  Teams, Word, Excel e PowerPoint, uso ético, engenharia de prompts e criação de agentes no Copilot Studio.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

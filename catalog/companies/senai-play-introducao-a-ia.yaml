@@ -9,6 +9,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinG_HPOO3TN2M8KPITVhKj91
 youtube_playlist: PLPli_KFbLinG_HPOO3TN2M8KPITVhKj91
 verified: true
-note: Aulas de Introdução à IA, do SENAI.
+note: 'Panorama da inteligência artificial: agentes, busca e planejamento, incerteza, aprendizado de máquina, redes neurais,
+  PLN, visão computacional, robótica e ética. A playlist está fora de ordem; siga a numeração das aulas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

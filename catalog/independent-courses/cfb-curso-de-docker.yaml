@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUghdJDl3jbRYDr4FJ5y2o8-
 youtube_playlist: PLx4x_zx8csUghdJDl3jbRYDr4FJ5y2o8-
 verified: true
-note: Aulas de Docker, do canal CFBCursos.
+note: 'Docker: instalação, imagens e contêineres, docker run, portas, tags, Dockerfile com CMD e ENTRYPOINT, bind mounts e
+  volumes, redes, Docker Compose, variáveis de ambiente e imagens para Python e Node.js, com um projeto final.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

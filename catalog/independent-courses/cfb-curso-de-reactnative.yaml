@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUgyDN7j9L7gykBjxByM_etD
 youtube_playlist: PLx4x_zx8csUgyDN7j9L7gykBjxByM_etD
 verified: true
-note: Aulas de ReactNative, do canal CFBCursos.
+note: 'Apps com React Native: ambiente no Windows, componentes funcionais e de classe, estilos e Flexbox, props e state, componentes
+  de interface, uma calculadora, AsyncStorage, geolocalização, Fetch API e geração do APK. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

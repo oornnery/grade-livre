@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbA_nmwPvjxVUr4XucYUrYXi
 youtube_playlist: PLWhiA_CuQkbA_nmwPvjxVUr4XucYUrYXi
 verified: true
-note: Aulas de Redis, do canal Filipe Morelli Developer.
+note: 'Redis comando a comando: instalação e configuração, chaves e expiração, strings, hashes, listas, conjuntos e conjuntos
+  ordenados, publish/subscribe e transações.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

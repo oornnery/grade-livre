@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhKFaIEC-3ODcoHUEqXjG73
 youtube_playlist: PLx4x_zx8csUhKFaIEC-3ODcoHUEqXjG73
 verified: true
-note: Aulas de Android Studio, do canal CFBCursos.
+note: 'Apps Android no Android Studio: instalação e emulador, telas e layouts, eventos de clique, Toast e AlertDialog, intents
+  e passagem de parâmetros, menus, ciclo de vida, componentes de interface, WebView e um app de agenda com geração do APK.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

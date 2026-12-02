@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSiLI0ZfZYbHM2FPHKIuMW6K
 youtube_playlist: PLPTV0NXA_ZSiLI0ZfZYbHM2FPHKIuMW6K
 verified: true
-note: Aulas de Foundations for Machine Learning, do canal Vizuara.
+note: 'Base para machine learning: álgebra linear, probabilidade e estatística, cálculo e otimização com gradiente, e Python
+  com NumPy, Pandas, scikit-learn e bibliotecas de deep learning.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

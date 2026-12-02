@@ -7,7 +7,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUgWBTvA-fluHV970SzDJRBw
 youtube_playlist: PLx4x_zx8csUgWBTvA-fluHV970SzDJRBw
 verified: true
-note: Aulas de Arduino, do canal CFBCursos.
+note: 'Arduino na prática: protoboard e lei de Ohm, portas digitais e analógicas, PWM, LEDs RGB, sensores de luz, temperatura
+  e som, motores DC com ponte H, displays, relés, módulos de radiofrequência e controle pelo celular.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

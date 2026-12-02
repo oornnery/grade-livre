@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLIivdWyY5sqJOQJCXW_aYEqwfyi6bu1gC
 youtube_playlist: PLIivdWyY5sqJOQJCXW_aYEqwfyi6bu1gC
 verified: true
-note: Aulas de Google Cloud Technical Guides for Startups, do Google Cloud.
+note: 'Guias técnicos do Google Cloud para startups: Cloud Run, GKE, Compute Engine, rede, Cloud SQL, Firebase, CI/CD, BigQuery,
+  Dataflow, Vertex AI, Apigee e arquiteturas por setor.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

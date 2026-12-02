@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOspHqNVtKACfjqfEwR3iKz1gJILKj5Tn
 youtube_playlist: PLOspHqNVtKACfjqfEwR3iKz1gJILKj5Tn
 verified: true
-note: Aulas de Cloud Security Explained, do canal IBM Technology.
+note: 'Explicações curtas de segurança: EDR, SIEM e XDR, malware e ransomware, zero trust, PKI, gestão da superfície de ataque,
+  CSPM, computação confidencial, segredos, contêineres, DevSecOps e DDoS. Alguns vídeos apresentam produtos da IBM.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

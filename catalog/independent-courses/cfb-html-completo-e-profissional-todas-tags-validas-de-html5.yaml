@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUiVHRDO_7qhOaeNrrQ5uU8c
 youtube_playlist: PLx4x_zx8csUiVHRDO_7qhOaeNrrQ5uU8c
 verified: true
-note: Aulas de HTML Completo e Profissional, todas tags válidas de HTML5, do canal CFBCursos.
+note: As tags do HTML5 em ordem alfabética, uma por aula, incluindo formulários e tabelas, seguidas de projetos de página
+  (menus, janela modal, slideshow, filtros de imagem) e aulas de canvas.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

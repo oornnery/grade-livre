@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNoaPtUltTB5NCFh0S9g8YEk
 youtube_playlist: PLucm8g_ezqNoaPtUltTB5NCFh0S9g8YEk
 verified: true
-note: Aulas de Windows Server 2008 R2, do canal Bóson Treinamentos.
+note: 'Administração do Windows Server 2008 R2: instalação, Active Directory, usuários, grupos e OUs, DHCP, DNS, IIS, servidor
+  de arquivos e permissões, GPOs, cotas, impressão, firewall, backup, FTP e Server Core.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

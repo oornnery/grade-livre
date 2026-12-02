@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNpe5zCBEAFm-UmQY8vWfAIy
 youtube_playlist: PLucm8g_ezqNpe5zCBEAFm-UmQY8vWfAIy
 verified: true
-note: Aulas de Bancos de Dados com SQL Server 2022, do canal Bóson Treinamentos.
+note: 'SQL com SQL Server 2022: instalação com SSMS, bancos e tabelas, restrições, INSERT, SELECT com filtros e ordenação,
+  UPDATE e DELETE, agregação e GROUP BY, JOINs, views, subconsultas, funções, procedimentos, triggers e backup.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

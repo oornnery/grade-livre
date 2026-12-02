@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUjczg1qPHavU1vw1IkBcm40
 youtube_playlist: PLx4x_zx8csUjczg1qPHavU1vw1IkBcm40
 verified: true
-note: Aulas de C++, do canal CFBCursos.
+note: 'C++ para iniciantes: variáveis, decisões e laços, arrays, funções, ponteiros, listas, POO e herança, containers e bibliotecas
+  padrão. A segunda parte usa o Qt Creator para programas com interface, banco de dados e um sistema de estoque e vendas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

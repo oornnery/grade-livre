@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLlTOxyyipgzQf208ftCz9KDUMr6XYcv1j
 youtube_playlist: PLlTOxyyipgzQf208ftCz9KDUMr6XYcv1j
 verified: true
-note: Aulas de Botânica, do Instituto de Biociências da USP.
+note: 'Vídeos de divulgação do departamento de Botânica: entrevistas do Projeto Memória com professores e vídeos curtos sobre
+  algas, herbários e costões rochosos; não é uma disciplina.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

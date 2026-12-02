@@ -9,6 +9,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinGdIH0z_-GZqZ976nRDmx9n
 youtube_playlist: PLPli_KFbLinGdIH0z_-GZqZ976nRDmx9n
 verified: true
-note: Aulas de Conceitos Básicos de Eletricidade, do SENAI.
+note: 'Eletricidade básica: tipos e associação de resistores, lei de Ohm, potência, leis de Kirchhoff, análise de malhas e
+  nodal, multímetro e segurança. A playlist está fora de ordem; siga a numeração das aulas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

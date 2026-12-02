@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dk_fmrqfUjH6Ud6S5NYMaj1
 youtube_playlist: PLHz_AreHm4dk_fmrqfUjH6Ud6S5NYMaj1
 verified: true
-note: Aulas de Segurança da Informação, módulo 03, do canal Curso em Vídeo.
+note: 'Segurança em redes domésticas e backup: equipamentos de rede, configuração de Wi-Fi, redes móveis e públicas, tipos
+  de backup, onde guardar e como recuperar arquivos, e ransomware.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

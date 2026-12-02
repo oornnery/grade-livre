@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUj3IbPQ4_X5jis_SkCol3eC
 youtube_playlist: PLx4x_zx8csUj3IbPQ4_X5jis_SkCol3eC
 verified: true
-note: Aulas de Javascript, do canal CFBCursos.
+note: 'JavaScript no navegador: variáveis, decisões, arrays, laços, funções, manipulação do DOM, timers, localStorage e jogos
+  como forca, jogo da velha e pong. Depois vêm ES6, classes e prototype, métodos de array e uma série sobre canvas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

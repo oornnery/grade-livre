@@ -8,7 +8,9 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNpYL-z-lutCuBplhx9aqkdd
 youtube_playlist: PLucm8g_ezqNpYL-z-lutCuBplhx9aqkdd
 verified: true
-note: Aulas de Lógica de Programação, do canal Bóson Treinamentos.
+note: 'Lógica de programação com português estruturado e VisuAlg: algoritmos e fluxogramas, variáveis e tipos, operadores,
+  entrada e saída, decisões e laços, vetores, ordenação e pesquisa, matrizes, procedimentos, funções, strings e recursividade,
+  com exercícios.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZShcDr-5FQ_i1cwXsoSTx81U
 youtube_playlist: PLPTV0NXA_ZShcDr-5FQ_i1cwXsoSTx81U
 verified: true
-note: Aulas de SQL MasterClass Series, do canal Vizuara.
+note: 'SQL com PostgreSQL: introdução a bancos de dados, instalação do PostgreSQL e pgAdmin, comandos básicos, JOIN e ranking,
+  conexão com Python e R e um projeto de sistema de biblioteca. A playlist está em ordem inversa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

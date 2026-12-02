@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOU2XLYxmsILVnjfBvtTWZC4YiHBwz-4l
 youtube_playlist: PLOU2XLYxmsILVnjfBvtTWZC4YiHBwz-4l
 verified: true
-note: Aulas de Getting Started with MediaPipe for Web, do Google.
+note: 'Uma tarefa do MediaPipe por episódio, no navegador: detecção de objetos, segmentação, gestos, mãos, pose e rosto, classificação
+  de imagem, áudio e texto, e embeddings. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

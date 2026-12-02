@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNpUSDVykGDhI0rt0zMTNeHX
 youtube_playlist: PLucm8g_ezqNpUSDVykGDhI0rt0zMTNeHX
 verified: true
-note: Aulas de Desenvolvimento Web, do canal Bóson Treinamentos.
+note: Coletânea de vídeos de HTML, CSS, JavaScript, PHP com MySQL e Bootstrap, além de conceitos como API, JSON e frameworks.
+  As aulas de cada curso estão fora de ordem.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

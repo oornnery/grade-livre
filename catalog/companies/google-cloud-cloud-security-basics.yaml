@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLIivdWyY5sqLO-4ePY-A2yROgONOA6Cz4
 youtube_playlist: PLIivdWyY5sqLO-4ePY-A2yROgONOA6Cz4
 verified: true
-note: Aulas de Cloud Security Basics, do Google Cloud.
+note: 'Segurança no Google Cloud: riscos de acesso, de dados e de plataforma, IAM e contas de serviço, segurança do hardware
+  e uso de logs e auditoria para detectar incidentes.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

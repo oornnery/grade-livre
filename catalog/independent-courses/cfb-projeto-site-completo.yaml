@@ -7,7 +7,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhuE4WHAwvRQbTeQC5lemiA
 youtube_playlist: PLx4x_zx8csUhuE4WHAwvRQbTeQC5lemiA
 verified: true
-note: Aulas de Projeto Site Completo, do canal CFBCursos.
+note: 'Construção de um site de venda de veículos: layout com slider, login com banco de dados, painel de gerenciamento, cadastro
+  de colaboradores, marcas, modelos e carros com MySQL, envio de fotos, paginação e janela modal.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

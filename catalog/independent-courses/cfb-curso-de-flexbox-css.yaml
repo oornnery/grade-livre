@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhDWtEa-AtDAgSSmLObBVaz
 youtube_playlist: PLx4x_zx8csUhDWtEa-AtDAgSSmLObBVaz
 verified: true
-note: Aulas de FlexBox CSS, do canal CFBCursos.
+note: 'Uma propriedade do Flexbox por aula: display flex, direção, quebra de linha, alinhamento nos dois eixos, crescimento,
+  base, encolhimento, ordem e align-self.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

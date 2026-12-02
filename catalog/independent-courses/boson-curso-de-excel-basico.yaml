@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNqzHTwBNsHLVGJBONTnWHgk
 youtube_playlist: PLucm8g_ezqNqzHTwBNsHLVGJBONTnWHgk
 verified: true
-note: Aulas de Excel, do canal Bóson Treinamentos.
+note: 'Excel 2013: criar e salvar arquivos, área de transferência, formatação de fonte, alinhamento e número, formatação condicional,
+  datas e horas, e funções de texto e de arredondamento.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

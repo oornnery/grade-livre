@@ -9,7 +9,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTSqe2QpiYKs4VMcIYvZiiLe
 youtube_playlist: PLo4jXE-LdDTSqe2QpiYKs4VMcIYvZiiLe
 verified: true
-note: Aulas de Geometria Riemanniana, do IMPA.
+note: 'Geometria riemanniana: conexões, geodésicas, curvatura, campos de Jacobi, imersões isométricas, segunda variação, teoremas
+  de comparação (Rauch, Bishop-Gromov, Toponogov) e índice de Morse. Pede variedades diferenciáveis.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

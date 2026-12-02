@@ -9,6 +9,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinHy2Ltq50DSwSXpJpN-pvkU
 youtube_playlist: PLPli_KFbLinHy2Ltq50DSwSXpJpN-pvkU
 verified: true
-note: Aulas de Fundamentos de Inteligência Artificial, do SENAI.
+note: 'Bases da inteligência artificial vindas de outras áreas: filosofia, matemática, economia, neurociência, psicologia,
+  linguística, engenharia da computação e teoria do controle.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

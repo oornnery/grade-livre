@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUgB4R1dDXke4uKMq-IrSr4B
 youtube_playlist: PLx4x_zx8csUgB4R1dDXke4uKMq-IrSr4B
 verified: true
-note: Aulas de PHP, do canal CFBCursos.
+note: 'PHP: variáveis e constantes, arrays, decisões e laços, formulários, funções, datas, include, sessões, orientação a
+  objetos, envio de e-mail, MySQL com cadastro e sistema de login, e arquivos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

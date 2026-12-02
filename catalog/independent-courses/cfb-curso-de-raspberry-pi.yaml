@@ -7,7 +7,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUj1PvvXekoDwuUyL0pljiU1
 youtube_playlist: PLx4x_zx8csUj1PvvXekoDwuUyL0pljiU1
 verified: true
-note: Aulas de Raspberry Pi, do canal CFBCursos.
+note: 'Raspberry Pi: instalação do Raspbian, terminal, APT e SSH, controle da GPIO com Node-RED e com Python, um semáforo
+  e comunicação por MQTT.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

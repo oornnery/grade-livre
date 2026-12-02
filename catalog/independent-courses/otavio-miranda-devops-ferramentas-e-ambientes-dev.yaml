@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLbIBj8vQhvm3G-YyLTfF4eaomt1xPKqIS
 youtube_playlist: PLbIBj8vQhvm3G-YyLTfF4eaomt1xPKqIS
 verified: true
-note: Aulas de DevOps, Ferramentas e Ambientes Dev, do canal Otávio Miranda.
+note: 'Vídeos independentes sobre ambiente de desenvolvimento e servidores: terminal, NeoVim e tmux, SSH e túneis, VPN com
+  WireGuard, Docker em produção e Swarm, observabilidade com Grafana e segurança no GitHub Actions.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

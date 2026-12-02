@@ -8,6 +8,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbD_LQVWuC7aeAvGNI8FEZSv
 youtube_playlist: PLWhiA_CuQkbD_LQVWuC7aeAvGNI8FEZSv
 verified: true
-note: Aulas de Koajs, do canal Filipe Morelli Developer.
+note: 'Back-end com Koa.js: instalação, geradores, rotas, request e response, tratamento de erros, templates, arquivos estáticos,
+  formulários e upload, cookies e sessão, compressão e um CRUD. Pede JavaScript e Node.js.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

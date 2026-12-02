@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLlTOxyyipgzSkN6U38Wo-fyBiFw00WJV1
 youtube_playlist: PLlTOxyyipgzSkN6U38Wo-fyBiFw00WJV1
 verified: true
-note: Aulas de Genética e Biologia Evolutiva, do Instituto de Biociências da USP.
+note: 'Palestras e seminários do departamento de Genética e Biologia Evolutiva: história da genética, genética médica e diagnóstico,
+  evolução e filosofia da biologia, ensino de genética e memória do departamento; não é uma disciplina.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhuVgWfy7keQQAy7t1J35TR
 youtube_playlist: PLx4x_zx8csUhuVgWfy7keQQAy7t1J35TR
 verified: true
-note: Aulas de Python, do canal CFBCursos.
+note: 'Python: tipos, strings, listas, tuplas e dicionários, decisões e laços, funções e lambdas, POO e herança, módulos,
+  JSON, expressões regulares, arquivos, SQLite, interfaces gráficas com Tkinter, PDF com ReportLab e urllib.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3yoVDWpYT4x_xNMuiFeL2_C
 youtube_playlist: PLmsFUfdnGr3yoVDWpYT4x_xNMuiFeL2_C
 verified: true
-note: Aulas de Python + AI, do Microsoft Reactor.
+note: 'IA generativa com Python: LLMs, embeddings vetoriais, RAG, modelos de visão, saídas estruturadas, chamada de ferramentas,
+  qualidade e segurança, agentes e MCP. A playlist tem duas edições da série.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNp1dRhmdrzMBBbttUNm74Ii
 youtube_playlist: PLucm8g_ezqNp1dRhmdrzMBBbttUNm74Ii
 verified: true
-note: Aulas de Microsoft Excel Básico, do canal Bóson Treinamentos.
+note: 'Excel básico: formatação de fonte, alinhamento e número, fórmulas e funções simples, formatação condicional, tabelas,
+  gráficos, modelos, funções SE, E, OU e SOMASE, números aleatórios e medidas de tendência central.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

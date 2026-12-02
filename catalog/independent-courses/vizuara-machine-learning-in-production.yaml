@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSgvSjVEzUNMvTIgOf6vs8YQ
 youtube_playlist: PLPTV0NXA_ZSgvSjVEzUNMvTIgOf6vs8YQ
 verified: true
-note: Aulas de Machine Learning in Production, do canal Vizuara.
+note: 'Machine learning em produção: casos de empresas como Duolingo, Swiggy e Blinkit, código modular, Docker, apps web de
+  ML, CI/CD, implantação e monitoramento. Pede noções de machine learning em Python.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

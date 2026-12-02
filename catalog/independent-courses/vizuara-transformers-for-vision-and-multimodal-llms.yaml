@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSgMaz0Mu-SjCPZNUjz6-6tN
 youtube_playlist: PLPTV0NXA_ZSgMaz0Mu-SjCPZNUjz6-6tN
 verified: true
-note: Aulas de Transformers for Vision and Multimodal LLMs, do canal Vizuara.
+note: 'Transformers para visão e modelos multimodais: atenção, ViT, Swin, DETR, SAM, modelos de visão e linguagem, leitura
+  de artigos, autoencoders, VAE e difusão, com código do zero. A playlist está em ordem inversa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

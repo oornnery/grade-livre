@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbAIUpoyGiCnokS224Ybvs5C
 youtube_playlist: PLWhiA_CuQkbAIUpoyGiCnokS224Ybvs5C
 verified: true
-note: Aulas de CakePHP 3, do canal Filipe Morelli Developer.
+note: 'CakePHP 3: instalação e estrutura, controllers, models e views, CRUD, rotas, autenticação, validação, logs, sessão
+  e cookies, migrations, formulários e upload, REST, paginação, internacionalização e cliente HTTP. Pede PHP.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

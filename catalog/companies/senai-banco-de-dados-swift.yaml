@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinG8Qtle3S4CNJCZZxBS7U1s
 youtube_playlist: PLPli_KFbLinG8Qtle3S4CNJCZZxBS7U1s
 verified: true
-note: Aulas de Banco de dados Swift, do SENAI.
+note: 'Banco de dados em projetos Swift: modelagem, criação de tabelas e scripts, normalização, classes de objetos, acesso
+  e manipulação de dados, conexão e transações e multiprocessamento.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

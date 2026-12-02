@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOU2XLYxmsIIAPgM8FmtEcFTXLLzmh4DK
 youtube_playlist: PLOU2XLYxmsIIAPgM8FmtEcFTXLLzmh4DK
 verified: true
-note: Aulas de Getting started with Agent Developer Kit (ADK), do Google.
+note: 'Agentes de IA com o Agent Development Kit do Google: primeiros passos, agentes multimodais e multiagente, memória,
+  segurança, A2A e MCP, com exemplos em Python, Java, Go e TypeScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

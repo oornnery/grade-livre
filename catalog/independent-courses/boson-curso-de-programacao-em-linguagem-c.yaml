@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNqzH7SM0XNjsp25AP0MN82R
 youtube_playlist: PLucm8g_ezqNqzH7SM0XNjsp25AP0MN82R
 verified: true
-note: Aulas de Programação em Linguagem C, do canal Bóson Treinamentos.
+note: 'Linguagem C com Code::Blocks: tipos e variáveis, printf e scanf, operadores, decisões e laços, funções e escopo, arrays
+  e ordenação, matrizes, arquivos de cabeçalho, ponteiros e estruturas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

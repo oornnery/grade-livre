@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLIfZMtpPYFP5orPxcOZBn5cLOu7WG8xuF
 youtube_playlist: PLIfZMtpPYFP5orPxcOZBn5cLOu7WG8xuF
 verified: true
-note: Aulas de Ghidra, do canal Mente Binária.
+note: 'Uso do Ghidra em engenharia reversa: gerenciador de projetos, listagem de código, decompilador, mapa de memória, análise
+  automática, árvore de símbolos e tipos de dados, com um exercício resolvido.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

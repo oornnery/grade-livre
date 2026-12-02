@@ -9,7 +9,8 @@ language: espanhol
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3xK3qOjNubClBlTc7NvL_EE
 youtube_playlist: PLmsFUfdnGr3xK3qOjNubClBlTc7NvL_EE
 verified: true
-note: Aulas de Chicas en IA, do Microsoft Reactor.
+note: 'Preparação para o exame AI-900, em espanhol: conceitos de nuvem, machine learning, visão computacional, processamento
+  de linguagem natural e mineração de conhecimento no Azure, com simulado.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOspHqNVtKAAm1dmyiR9WMmw1UBoOwZVj
 youtube_playlist: PLOspHqNVtKAAm1dmyiR9WMmw1UBoOwZVj
 verified: true
-note: Aulas de DevOps Explained, do canal IBM Technology.
+note: 'Explicações curtas de conceitos de DevOps: integração, entrega e implantação contínuas, testes contínuos, SRE e golden
+  signals, DevSecOps, infraestrutura como código com Terraform e Ansible, Tekton, Jenkins e GitOps.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,9 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUgop9qBqm6ReuNa3XraZBrc
 youtube_playlist: PLx4x_zx8csUgop9qBqm6ReuNa3XraZBrc
 verified: true
-note: Aulas de Bootstrap, do canal CFBCursos.
+note: 'Bootstrap: container e grid, tipografia e cores, tabelas e imagens, alertas e botões, badges, barras de progresso,
+  paginação, list groups, cards, dropdowns, collapse, navegação, utilitários flex e formulários, com uma página de exemplo
+  no fim.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

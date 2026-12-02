@@ -9,7 +9,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLQ0wGj6HHA6ZjIkr6g75XZIKFJ8CiQNsL
 youtube_playlist: PLQ0wGj6HHA6ZjIkr6g75XZIKFJ8CiQNsL
 verified: true
-note: Aulas de CCNA 2.5 Completo, do canal CK Training.
+note: 'Primeiras aulas de redes para o CCNA: tipos de rede e topologias, equipamentos, cliente, servidor e gateway, modelo
+  OSI, encapsulamento e camada de acesso.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

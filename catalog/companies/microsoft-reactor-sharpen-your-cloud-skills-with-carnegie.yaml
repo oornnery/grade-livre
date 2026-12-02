@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3w-u5pyMJm-vW4ydMmJlw2p
 youtube_playlist: PLmsFUfdnGr3w-u5pyMJm-vW4ydMmJlw2p
 verified: true
-note: Aulas de Sharpen your Cloud Skills with Carnegie Mellon University and Microsoft Learn, do Microsoft Reactor.
+note: 'Computação em nuvem com a Carnegie Mellon e o Microsoft Learn: elasticidade, automação do gerenciamento de recursos,
+  monitoramento e segurança. Cada tema tem um vídeo de introdução e uma sessão.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

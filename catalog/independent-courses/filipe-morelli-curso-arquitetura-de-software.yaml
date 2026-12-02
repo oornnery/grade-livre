@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbB4NxdrXYGrqNMpqYEfXfzH
 youtube_playlist: PLWhiA_CuQkbB4NxdrXYGrqNMpqYEfXfzH
 verified: true
-note: Aulas de Arquitetura de Software, do canal Filipe Morelli Developer.
+note: 'Introdução à engenharia de software: história, tipos de software, pilares, ciclo de vida e modelos de processo (cascata,
+  evolucionário e RUP). As aulas publicadas não chegam a tratar de arquitetura.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

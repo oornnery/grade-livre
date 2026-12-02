@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLWKjhJtqVAbk2qRZtWSzCIN38JC_NdhW5
 youtube_playlist: PLWKjhJtqVAbk2qRZtWSzCIN38JC_NdhW5
 verified: true
-note: Aulas de JavaScript Basics Course, do freeCodeCamp.
+note: 'JavaScript básico: variáveis e tipos, números e strings, funções e hoisting, comparações e condicionais, arrays e seus
+  métodos, laços, objetos, promises, timers, tratamento de erros e datas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

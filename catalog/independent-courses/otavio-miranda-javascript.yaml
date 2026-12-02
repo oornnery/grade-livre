@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLbIBj8vQhvm3CQU79ic3HAvRp8n3UkiZu
 youtube_playlist: PLbIBj8vQhvm3CQU79ic3HAvRp8n3UkiZu
 verified: true
-note: Aulas de Javascript, do canal Otávio Miranda.
+note: 'Vídeos avulsos de JavaScript e TypeScript: expressões regulares, datas, cópia de objetos, React com hooks e context,
+  Express, Knex, Strapi, GraphQL e testes com Vitest e Playwright. Não segue uma ordem de curso.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

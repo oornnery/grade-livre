@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dkYS6J9KeYgCCVpo5OXkvgE
 youtube_playlist: PLHz_AreHm4dkYS6J9KeYgCCVpo5OXkvgE
 verified: true
-note: Aulas de Segurança da Informação, módulo 01, do canal Curso em Vídeo.
+note: 'Segurança no dia a dia: riscos e cuidados nas redes sociais, proteção dos equipamentos, senhas, phishing e verificação
+  em duas etapas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

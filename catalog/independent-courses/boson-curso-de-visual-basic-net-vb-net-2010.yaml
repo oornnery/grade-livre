@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNqKvhJilZQulQJgKVIuBtnr
 youtube_playlist: PLucm8g_ezqNqKvhJilZQulQJgKVIuBtnr
 verified: true
-note: Aulas de Visual Basic .NET (VB.Net) 2010, do canal Bóson Treinamentos.
+note: 'Visual Basic .NET 2010: Visual Studio, variáveis, entrada e saída no console, operadores, manipulação de strings, decisões
+  e laços, procedimentos e funções, tratamento de erros e primeiras aplicações gráficas com WPF.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

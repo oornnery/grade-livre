@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNrkPSrXiYgGXXkK4x245cvV
 youtube_playlist: PLucm8g_ezqNrkPSrXiYgGXXkK4x245cvV
 verified: true
-note: Aulas de PHP com MySQL, do canal Bóson Treinamentos.
+note: 'PHP com MySQL: instalação do XAMPP e WAMP, sintaxe, tipos, variáveis e constantes, decisões e laços, arrays, formulários
+  HTML, conexão, cadastro e consulta no MySQL, funções e cookies.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

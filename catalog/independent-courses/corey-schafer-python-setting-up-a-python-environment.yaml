@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL-osiE80TeTt66h8cVpmbayBKlMTuS55y
 youtube_playlist: PL-osiE80TeTt66h8cVpmbayBKlMTuS55y
 verified: true
-note: Aulas de Python, do canal Corey Schafer.
+note: 'Configuração de ambiente para Python: Sublime Text, Atom, Eclipse e VS Code, Anaconda e conda, pip, virtualenv, scripts
+  de configuração e o linter Ruff.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

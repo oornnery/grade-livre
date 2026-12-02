@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbBhvPojHOPY81BmDt2eSfgI
 youtube_playlist: PLWhiA_CuQkbBhvPojHOPY81BmDt2eSfgI
 verified: true
-note: Aulas de Flask, do canal Filipe Morelli Developer.
+note: 'Flask: instalação, rotas e URLs dinâmicas, arquivos estáticos, métodos HTTP e requisições, redirecionamentos e erros,
+  templates, cookies e sessão, upload, CRUD com SQLAlchemy e uma API REST. Pede Python.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

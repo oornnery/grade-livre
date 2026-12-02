@@ -7,7 +7,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbA9EHAvdS4MSLrOtWnHv8Fz
 youtube_playlist: PLWhiA_CuQkbA9EHAvdS4MSLrOtWnHv8Fz
 verified: true
-note: Aulas de QUnit, do canal Filipe Morelli Developer.
+note: 'Testes em JavaScript com QUnit: instalação, asserções ok, equal e deepEqual, módulos e módulos aninhados, skip e only,
+  testes assíncronos, expect e callbacks. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

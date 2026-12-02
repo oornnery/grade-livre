@@ -9,7 +9,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTSZXYyPjSPCTXYGnh3VwvOd
 youtube_playlist: PLo4jXE-LdDTSZXYyPjSPCTXYGnh3VwvOd
 verified: true
-note: Aulas de Minicourses (Representation Theory, Vertex and Chiral Algebras), do IMPA.
+note: Minicursos de teoria de representações e álgebras de vértice e quirais, com Jethro van Ekeren, Anne Moreau, Reimundo
+  Heluani e Tomoyuki Arakawa.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

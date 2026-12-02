@@ -7,7 +7,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLIfZMtpPYFP6_YOrfX79YX79I5V6mS0ci
 youtube_playlist: PLIfZMtpPYFP6_YOrfX79YX79I5V6mS0ci
 verified: true
-note: Aulas de Engenharia Reversa, do canal Mente Binária.
+note: 'Vídeos avulsos de engenharia reversa e análise de malware: assembly no Linux, análise de binários PE e ELF, x64dbg,
+  OllyDbg e IDA, crackmes, unpacking, injeção de código e ferramentas. Não segue uma ordem de curso.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

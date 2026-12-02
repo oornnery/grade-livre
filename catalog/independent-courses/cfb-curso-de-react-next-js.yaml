@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhxQHo-w0xAIMrmt8WgAowL
 youtube_playlist: PLx4x_zx8csUhxQHo-w0xAIMrmt8WgAowL
 verified: true
-note: Aulas de React Next JS, do canal CFBCursos.
+note: 'React com Next.js e TypeScript: componentes e props, estilos com Tailwind, renderização condicional e de listas, links
+  e rotas, useState e useEffect, formulários, consumo de API com fetch, build e um app de cálculo de IMC. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

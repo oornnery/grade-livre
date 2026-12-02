@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLNb8WhOkH6MXt3Eqe_Sa2cZlVLRx12Qhw
 youtube_playlist: PLNb8WhOkH6MXt3Eqe_Sa2cZlVLRx12Qhw
 verified: true
-note: Aulas de Tutoriais JavaScript, do canal Senhor Programador.
+note: 'Tutoriais de JavaScript: métodos de array, depuração, var, let e const, arrow functions, promises, async/await, Fetch
+  API e JSON, com projetos de carrinho de compras, quiz, carrossel e consulta à API do GitHub.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTSWozcVdV1sPRSVIfEi-C4i
 youtube_playlist: PLo4jXE-LdDTSWozcVdV1sPRSVIfEi-C4i
 verified: true
-note: Aulas de Subvariedades e Imersões Isométricas, do IMPA.
+note: 'Subvariedades e imersões isométricas, com Luis Florit: teorema fundamental, hipersuperfícies, redução de codimensão,
+  rigidez, parametrização de Gauss e hipersuperfícies deformáveis. Pede geometria riemanniana.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

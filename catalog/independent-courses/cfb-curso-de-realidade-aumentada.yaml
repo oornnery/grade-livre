@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUgV4x0FCKIxQ1q9JAD2-MQr
 youtube_playlist: PLx4x_zx8csUgV4x0FCKIxQ1q9JAD2-MQr
 verified: true
-note: Aulas de Realidade Aumentada, do canal CFBCursos.
+note: 'Realidade aumentada e virtual: Unity com Vuforia (alvos, animações, botões virtuais, dados de API) e A-Frame com JavaScript
+  (assets, vídeos, modelos 3D, navegação), além do MindAR.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

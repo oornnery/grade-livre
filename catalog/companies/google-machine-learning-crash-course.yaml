@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOU2XLYxmsILTKLltkh859KJ9BizDvd_S
 youtube_playlist: PLOU2XLYxmsILTKLltkh859KJ9BizDvd_S
 verified: true
-note: Aulas de Machine Learning Crash Course, do Google.
+note: 'Vídeos do Machine Learning Crash Course do Google: gradiente descendente, regressão logística, classificação, generalização,
+  redes neurais e backpropagation, embeddings e fairness.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNqenmYtyuCiOeUflgRAGMTr
 youtube_playlist: PLucm8g_ezqNqenmYtyuCiOeUflgRAGMTr
 verified: true
-note: Aulas de HTML e CSS3, do canal Bóson Treinamentos.
+note: 'HTML e CSS: estrutura do documento, títulos e parágrafos, tabelas, listas, div e span, imagens e links, formulários
+  e seus controles, áudio e vídeo, seletores CSS e layouts com grid.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

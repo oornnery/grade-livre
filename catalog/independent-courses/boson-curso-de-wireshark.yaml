@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNoBnWA9vtlqQeY7Es9Hv3FY
 youtube_playlist: PLucm8g_ezqNoBnWA9vtlqQeY7Es9Hv3FY
 verified: true
-note: Aulas de Wireshark, do canal Bóson Treinamentos.
+note: 'Primeiros passos no Wireshark: instalação, interface e opções, colunas, espelhamento de porta, execução sem root no
+  Linux e filtros por endereço e protocolo.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

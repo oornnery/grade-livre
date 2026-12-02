@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUgPYODrHLlIw3ibmGBudkHr
 youtube_playlist: PLx4x_zx8csUgPYODrHLlIw3ibmGBudkHr
 verified: true
-note: Aulas de Canvas, do canal CFBCursos.
+note: 'Canvas com JavaScript: retângulos, linhas, arcos e círculos, animação, imagens e sprite sheets, controle pelo teclado,
+  texto, gradientes e transformações, com um jogo de ping-pong e a base de um jogo. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'
