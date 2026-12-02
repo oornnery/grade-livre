@@ -1,0 +1,14 @@
+id: hack-this-site
+name: Hack This Site
+type: CTF
+institution: Hack This Site
+area: Computação
+topic: Segurança
+level: básico
+language: inglês
+cost: gratuito
+url: https://www.hackthissite.org/
+verified: true
+note: Missões de hacking em sites feitos para isso, do básico a desafios realistas, com fórum da comunidade.
+curation_note: Visto num post sobre sites de prática de segurança, enviado em 2/12/2026. Abriu em 2026-12-02.
+added: '2026-12-02'

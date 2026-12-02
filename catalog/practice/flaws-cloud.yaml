@@ -1,0 +1,15 @@
+id: flaws-cloud
+name: flAWS.cloud
+type: CTF
+institution: Summit Route (Scott Piper)
+area: Computação
+topic: Segurança
+level: intermediário
+language: inglês
+cost: gratuito
+url: http://flaws.cloud/
+verified: false
+note: Fases sobre erros comuns de configuração na AWS, como buckets S3 abertos e credenciais expostas. O flaws2.cloud
+  continua do ponto de vista de quem ataca e de quem defende.
+curation_note: Visto num post sobre sites de prática de segurança, enviado em 2/12/2026. O domínio não resolveu na rede da sessão em 2026-12-02; conferir o link.
+added: '2026-12-02'

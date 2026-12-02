@@ -1,0 +1,14 @@
+id: google-xss-game
+name: XSS game
+type: jogo
+institution: Google
+area: Computação
+topic: Segurança
+level: básico
+language: inglês
+cost: gratuito
+url: https://xss-game.appspot.com/
+verified: true
+note: Seis fases para achar e explorar falhas de cross-site scripting (XSS) em páginas de exemplo.
+curation_note: Visto num post sobre sites de prática de segurança, enviado em 2/12/2026. Abriu em 2026-12-02.
+added: '2026-12-02'
