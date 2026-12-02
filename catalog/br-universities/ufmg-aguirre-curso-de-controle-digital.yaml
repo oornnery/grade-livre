@@ -1,0 +1,16 @@
+id: ufmg-aguirre-curso-de-controle-digital
+name: Curso de Controle Digital (UFMG)
+type: curso/playlist
+institution: UFMG - Depto. de Engenharia Eletrônica
+professors:
+- Luis Antonio Aguirre
+area: Engenharia
+topic: Controle e automação
+subject: Controle e automação
+level: graduação
+url: https://www.youtube.com/playlist?list=PLALrL4i0Pz6CR_YqJ3oJ8nsUpKgTiMVo5
+youtube_playlist: PLALrL4i0Pz6CR_YqJ3oJ8nsUpKgTiMVo5
+verified: true
+note: Controle digital de sistemas, no canal do professor Aguirre; vem depois do curso de controle clássico.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02.
+added: '2026-12-02'
