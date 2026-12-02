@@ -1,0 +1,17 @@
+id: matemateca-exercicios-de-calculo-1
+name: Exercícios de Cálculo 1 (Matemateca)
+type: curso/playlist
+institution: Canal Matemateca
+professors:
+- Ester Velasquez
+area: Matemática
+topic: Cálculo e análise
+subject: Cálculo I
+level: graduação
+url: https://www.youtube.com/playlist?list=PLmtT_GZAQdt90caRdH1oM-Lai9UX5jzgl
+youtube_playlist: PLmtT_GZAQdt90caRdH1oM-Lai9UX5jzgl
+verified: true
+note: Exercícios resolvidos de Cálculo 1, de limites e continuidade a derivadas, otimização e integrais.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (passo pendente de listas resolvidas da trilha de cálculo).
+  Playlist conferida pela API. Canal já presente no catálogo; não há listas resolvidas em vídeo de canais oficiais de universidades.
+added: '2026-12-02'

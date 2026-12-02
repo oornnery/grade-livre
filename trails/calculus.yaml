@@ -69,9 +69,14 @@ steps:
   module: Prática
   required: false
   comment: Exercícios com correção automática, em português.
-- pending: Listas de exercícios resolvidos de Cálculo
+- resource: matemateca-exercicios-de-calculo-1
   module: Prática
-  comment: Falta um banco aberto de listas resolvidas de Cálculo I a III, em português.
+  required: false
+  comment: Exercícios resolvidos de Cálculo I, de limites a integrais.
+- resource: pianezzer-calculo-diferencial-e-integral-exercicios-resolvidos
+  module: Prática
+  required: false
+  comment: Outra série de exercícios resolvidos, com aplicações de integrais.
 - resource: libretexts-biblioteca-em-portugues-titulos-openstax-traduzid
   module: Livros
   required: false
