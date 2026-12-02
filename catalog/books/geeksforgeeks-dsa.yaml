@@ -1,0 +1,16 @@
+id: geeksforgeeks-dsa
+name: GeeksforGeeks, estruturas de dados e algoritmos
+type: tutorial
+institution: GeeksforGeeks
+area: Computação
+topic: Algoritmos e estruturas de dados
+subject: Algoritmos
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/
+verified: true
+note: Artigos curtos sobre cada estrutura e algoritmo, com código em C++, Java e Python e exercícios. Bom para consulta;
+  os cursos com mentoria são pagos.
+curation_note: Visto num reel enviado em 2/12/2026 (visualgo, csvistool, geeksforgeeks). Páginas abriram em 2026-12-02.
+added: '2026-12-02'
