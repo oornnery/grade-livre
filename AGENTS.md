@@ -40,7 +40,6 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 | `app/build.py` | splits the CSS and JS of `site/index.html` into `dist/assets/` for the strict CSP; copies `web/dist/` in |
 | `app/main.py` | `create_app`: files from `dist/`, CSP and headers, `/healthz` |
 | `design/tokens.json` | design tokens: colors, fonts, radius, control heights (`tests/test_tokens.py`) |
-| `docs/mocks/` | approved visual mocks (the shadcn-style home) |
 | `docker/`, `.github/` | Dockerfile (dev/prod targets), compose; CI that publishes the image to GHCR |
 | `docs/` | architecture, catalog, development, deploy, design, security, decisions, market research; `docs/pt-BR/` mirrors them |
 | `TODO.md` | what was left for later, with the requirements from the product document |

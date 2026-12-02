@@ -108,12 +108,3 @@ Cada commit sobe a `version` do `pyproject.toml` (veja o [AGENTS.md](../../AGENT
 anotada `vX.Y.Z` de cada versão que chega ao `main`, então as tags existem mesmo para commits feitos onde não dá para
 enviar tags. Para marcar versões antigas, rode à mão: Actions → tags → Run workflow. Sem Actions (sem minutos de
 CI), o mesmo script funciona em qualquer clone: `bash scripts/tag_versions.sh && git push origin --tags`.
-
-## Renomear o projeto
-
-```bash
-python scripts/rename.py grade-livre "Grade Livre"
-uv lock && uv run task check
-```
-
-Muda o nome no site, nos arquivos compose, no pyproject e na documentação. Os YAML do catálogo ficam como estão.

@@ -84,7 +84,6 @@ scripts/
   check_playlists.py, check_captions.py   confirmam playlists e legendas em português
   check_links.py    links do catálogo que não abrem mais (toda semana na CI)
   export_anki.py, export_obsidian.py        um .apkg por baralho e um vault do Obsidian
-  rename.py          muda o nome do projeto
 schema/          material, trilha e baralho (JSON Schema)
 design/tokens.json   cores, fontes, raio e alturas de controles (tests/test_tokens.py mantém site/index.html igual)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml

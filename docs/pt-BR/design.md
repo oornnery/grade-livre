@@ -2,7 +2,7 @@
 
 [English](../design.md) · Português
 
-A referência é a grade curricular, desenhada com o visual do shadcn/ui: neutros discretos e uma cor por significado. O mock aprovado está em `docs/mocks/shadcn-home.html`.
+A referência é a grade curricular, desenhada com o visual do shadcn/ui: neutros discretos e uma cor por significado.
 
 ## Princípios
 

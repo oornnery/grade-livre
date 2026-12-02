@@ -2,7 +2,7 @@
 
 English · [Português](pt-BR/design.md)
 
-The reference is the curriculum grid (grade curricular), drawn with the shadcn/ui look: quiet neutrals and one color per meaning. The approved mock is in `docs/mocks/shadcn-home.html`.
+The reference is the curriculum grid (grade curricular), drawn with the shadcn/ui look: quiet neutrals and one color per meaning.
 
 ## Principles
 

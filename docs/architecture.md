@@ -80,7 +80,6 @@ scripts/
   check_playlists.py, check_captions.py   confirm playlists and Portuguese captions
   check_links.py    catalog links that no longer open (weekly in CI)
   export_anki.py, export_obsidian.py        an .apkg per deck and an Obsidian vault
-  rename.py          changes the project name
 schema/          resource, trail and deck (JSON Schema)
 design/tokens.json   colors, fonts, radius and control heights (tests/test_tokens.py keeps site/index.html in sync)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml
