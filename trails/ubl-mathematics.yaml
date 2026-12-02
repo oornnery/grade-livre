@@ -1,0 +1,99 @@
+id: ubl-mathematics
+order: 29
+title: Matemática (UBL)
+description: A formação em matemática da Universidade Livre, com aulas de USP, Unicamp, Univesp e IMPA.
+status: draft
+steps:
+- resource: como-estudar-do-jeito-certo
+  module: Técnicas de estudo, organização e aprendizagem
+  required: true
+- resource: ingredientes-basicos-para-o-calculo
+  module: Introdução ao Cálculo e a Matemática
+  required: true
+- resource: teoria-dos-conjuntos
+  module: Introdução ao Cálculo e a Matemática
+  required: true
+- resource: univesp-logica-e-matematica-discreta
+  module: Introdução ao Cálculo e a Matemática
+  required: true
+- resource: univesp-geometria-analitica
+  module: Introdução ao Cálculo e a Matemática
+  required: true
+- resource: algoritmos-e-programacao-em-python
+  module: Introdução ao Cálculo e a Matemática
+  required: true
+- resource: cursos-unicamp-calculo-i
+  module: Aprofundamento no Cálculo e Início da Física Geral
+  required: true
+- resource: univesp-projeto-e-analise-de-algoritmos
+  module: Aprofundamento no Cálculo e Início da Física Geral
+  required: true
+- resource: algebra-linear-mal-001-licenciatura-em-matematica-univesp
+  module: Aprofundamento no Cálculo e Início da Física Geral
+  required: true
+- resource: algebra-linear-avancada
+  module: Aprofundamento no Cálculo e Início da Física Geral
+  required: true
+- resource: univesp-teoria-dos-numeros
+  module: Aprofundamento no Cálculo e Início da Física Geral
+  required: true
+- resource: univesp-calculo-ii
+  module: Aprofundamento no Cálculo e Física
+  required: true
+- resource: estruturas-algebricas
+  module: Aprofundamento no Cálculo e Física
+  required: true
+- resource: instituto-de-matematica-pura-e-aplicada-equacoes-diferenciai
+  module: Aprofundamento no Cálculo e Física
+  required: true
+- resource: cursos-unicamp-fisica-geral-i
+  module: Aprofundamento no Cálculo e Física
+  required: true
+- resource: univesp-historia-da-matematica
+  module: Aprofundamento no Cálculo e Física
+  required: true
+- resource: cursos-unicamp-calculo-iii
+  module: Cálculo e Física Avançado
+  required: true
+- resource: cursos-unicamp-fisica-geral-ii
+  module: Cálculo e Física Avançado
+  required: true
+- resource: univesp-estatistica-e-probabilidade
+  module: Cálculo e Física Avançado
+  required: true
+- resource: programacao-linear
+  module: Cálculo e Física Avançado
+  required: true
+- resource: analise-na-reta
+  module: Cálculo e Física Avançado
+  required: true
+- resource: univesp-calculo-iv-metodos-matematicos
+  module: Tópicos Matemáticos
+  required: true
+- resource: introducao-a-topologia-geral
+  module: Tópicos Matemáticos
+  required: true
+- resource: calculo-com-variavel-complexa
+  module: Tópicos Matemáticos
+  required: true
+- resource: teoria-dos-grafos
+  module: Tópicos Matemáticos
+  required: true
+- resource: cursos-unicamp-fisica-geral-iii-f-328
+  module: Tópicos Matemáticos
+  required: true
+- resource: alfabetizacao-em-aneis
+  module: Teoria Avançada
+  required: true
+- resource: fisica-moderna
+  module: Teoria Avançada
+  required: true
+- resource: teoria-de-corpos
+  module: Teoria Avançada
+  required: true
+- resource: instituto-de-matematica-pura-e-aplicada-analise-complexa
+  module: Teoria Avançada
+  required: true
+- resource: equacoes-diferenciais-parciais
+  module: Teoria Avançada
+  required: true

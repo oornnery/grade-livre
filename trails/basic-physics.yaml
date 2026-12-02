@@ -1,0 +1,46 @@
+id: basic-physics
+order: 24
+title: Física básica
+description: O ciclo básico de física, com aulas brasileiras, MIT e simulações.
+status: draft
+steps:
+- resource: fisica-i-aulas-usp
+  module: Mecânica
+  required: true
+- resource: mit-8-01sc-classical-mechanics
+  module: Mecânica
+  required: false
+  comment: Outra visão da mecânica, em inglês.
+- resource: phet
+  module: Mecânica
+  required: false
+  comment: 'Prática: simulações interativas de cada tema.'
+- resource: usp-fisica-ii-escola-politecnica
+  module: Fluidos, ondas e calor
+  required: true
+- resource: curso-de-termodinamica-usp-eesc-sem0233-1s2017
+  module: Fluidos, ondas e calor
+  required: false
+- resource: cursos-unicamp-fisica-geral-iii-f-328
+  module: Eletromagnetismo
+  required: true
+- resource: mit-8-02-electricity-and-magnetism-walter-lewin
+  module: Eletromagnetismo
+  required: false
+  comment: Eletromagnetismo com Walter Lewin.
+- resource: unicamp-mecanica-quantica-i-2020
+  module: Física moderna
+  required: true
+- resource: fisica-moderna
+  module: Física moderna
+- pending: Óptica (Física IV)
+  module: Física moderna
+  comment: Falta uma disciplina de óptica física e geométrica.
+- pending: Física experimental
+  module: Laboratório
+  comment: 'Falta material de laboratório: medidas, erros e relatórios.'
+  required: false
+- resource: libretexts-biblioteca-em-portugues-titulos-openstax-traduzid
+  module: Livros
+  comment: Física universitária da OpenStax, traduzida.
+  required: false

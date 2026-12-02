@@ -1,0 +1,70 @@
+id: chemistry
+order: 40
+title: Química
+description: Química geral, orgânica, físico-química e analítica, com aulas da USP e da Univesp.
+status: draft
+steps:
+- resource: quimica-geral-e-inorganica-basica-cursos-usp-univesp-tv
+  module: Química geral
+  required: true
+- resource: quimica-geral-qqg-001-licenciatura-univesp-7-bimestre
+  module: Química geral
+  required: false
+- resource: khan-academy-brasil-quimica
+  module: Química geral
+  required: false
+  comment: Revisão de base.
+- resource: mit-5-111-principles-of-chemical-science
+  module: Química geral
+  required: false
+  comment: Em inglês.
+- resource: mit-3-091sc-introduction-to-solid-state-chemistry
+  module: Química geral
+  required: false
+  comment: Química voltada a materiais. Em inglês.
+- resource: phet
+  module: Química geral
+  required: false
+  comment: 'Prática: simulações de átomos, ligações e reações.'
+- pending: Química Orgânica I
+  module: Química orgânica
+  comment: Falta uma disciplina completa de estrutura, nomenclatura e estereoquímica.
+- resource: prof-luiz-claudio-a-barbosa-quimica-organica-canal
+  module: Química orgânica
+  required: false
+- resource: quimica-organica-ii-qqo-002-licenciatura-em-quimica-univesp
+  module: Química orgânica
+  required: true
+- resource: universidade-da-quimica-canal
+  module: Química orgânica
+  required: false
+- resource: fisico-quimica-i-qfq-001-licenciatura-em-quimica-univesp-11
+  module: Físico-química
+  required: true
+- resource: fisico-quimica-ii-qfq-002-licenciatura-em-quimica-univesp-13
+  module: Físico-química
+  required: true
+- resource: eletroquimica-fundamental-e-aplicada-aulas-ufvjm
+  module: Físico-química
+  required: false
+- pending: Química inorgânica
+  module: Química inorgânica e analítica
+  comment: Falta uma disciplina além da básica, com simetria e compostos de coordenação.
+- resource: quimica-analitica-prof-marcinho-lima
+  module: Química inorgânica e analítica
+  required: true
+- resource: ufms-instituto-de-quimica-prof-lincoln-oliveira-aulas-de-qui
+  module: Química inorgânica e analítica
+  required: false
+  comment: Analítica qualitativa e quantitativa, da UFMS.
+- pending: Química experimental
+  module: Laboratório
+  required: false
+  comment: 'Falta material de laboratório: segurança, técnicas básicas e relatórios.'
+- resource: historia-e-filosofia-da-quimica-licenciatura-em-quimica-univ
+  module: História da química
+  required: false
+- resource: libretexts-biblioteca-em-portugues-titulos-openstax-traduzid
+  module: Livros
+  required: false
+  comment: Química da OpenStax, em tradução automática.

@@ -1,0 +1,37 @@
+id: economics
+order: 25
+title: Economia
+description: Micro e macroeconomia com Khan Academy, MIT e professores da USP.
+status: draft
+steps:
+- resource: introducao-a-economia-e-a-macroeconomia-cursos-usp
+  module: Introdução
+  required: true
+- resource: khan-academy-brasil-microeconomia
+  module: Microeconomia
+  required: true
+- resource: mit-14-01-principles-of-microeconomics
+  module: Microeconomia
+  required: false
+  comment: Aprofundamento em inglês.
+- resource: khan-academy-brasil-macroeconomia
+  module: Macroeconomia
+  required: true
+- resource: mit-14-02-principles-of-macroeconomics
+  module: Macroeconomia
+  required: false
+- resource: economia-monetaria-moeda-e-bancos-aulas-usp
+  module: Moeda e bancos
+  required: true
+  comment: Com o professor João Sayad.
+- resource: econometria-um-curso-completo
+  module: Métodos
+- resource: contabilidade-do-zero-ao-avancado-curso-completo
+  module: Métodos
+  required: false
+- pending: História econômica do Brasil
+  module: Economia brasileira
+  comment: Falta uma disciplina completa de formação econômica do Brasil.
+- pending: Economia brasileira contemporânea
+  module: Economia brasileira
+  comment: Falta um curso sobre o Plano Real, inflação, política fiscal e monetária recentes.

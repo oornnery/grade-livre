@@ -1,0 +1,38 @@
+id: law
+order: 26
+title: Direito
+description: Teoria do direito e as disciplinas centrais do curso, com professores da USP e de outras faculdades.
+status: draft
+steps:
+- resource: usp-introducao-ao-estudo-do-direito-alysson-leandro-mascaro
+  module: Teoria do direito
+  required: true
+- resource: justice-what-s-the-right-thing-to-do-michael-sandel
+  module: Teoria do direito
+  required: false
+  comment: Filosofia moral e política com Michael Sandel.
+- resource: teoria-geral-do-direito-penal-i-aulas-usp
+  module: Primeiras disciplinas
+  required: true
+- resource: direito-administrativo-conceitos-fundamentais-prof-thiago-ma
+  module: Primeiras disciplinas
+  required: true
+- resource: curso-de-direito-civil-parte-geral-pessoas
+  module: Primeiras disciplinas
+- resource: direito-constitucional-prof-helio-tomaz-de-aquino-junior
+  module: Primeiras disciplinas
+- resource: aulas-tgp-e-processo-civil
+  module: Disciplinas do meio do curso
+- resource: direito-do-trabalho-prof-emerson-bruno
+  module: Disciplinas do meio do curso
+- resource: especies-tributarias-curso-completo-sistema-tributario-e-ec
+  module: Disciplinas do meio do curso
+- resource: direito-empresarial-1-teoria-da-empresa
+  module: Disciplinas do meio do curso
+- pending: Processo penal
+  module: Disciplinas do meio do curso
+  comment: Falta uma disciplina completa de processo penal.
+- pending: Direito internacional
+  module: Disciplinas do meio do curso
+  comment: Falta uma disciplina de direito internacional público.
+  required: false

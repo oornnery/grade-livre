@@ -1,0 +1,69 @@
+id: biology
+order: 41
+title: Biologia
+description: Biologia celular, bioquímica, genética, evolução, ecologia, zoologia e botânica, a base de Ciências Biológicas.
+status: draft
+steps:
+- resource: biologia-geral-bbg-001-licenciatura-univesp-6-bimestre
+  module: Biologia celular
+  required: true
+- resource: biologia-celular-com-professora-helen-santos
+  module: Biologia celular
+  required: true
+- resource: khan-academy-brasil-biologia
+  module: Biologia celular
+  required: false
+  comment: Revisão de base.
+- resource: mit-7-016-introductory-biology
+  module: Biologia celular
+  required: false
+  comment: Em inglês.
+- resource: bioquimica-bbq-001-licenciatura-em-ciencias-biologicas-unive
+  module: Bioquímica e genética
+  required: true
+- resource: bioquimica-de-macromoleculas-aulas-teoricas-ufrj-ple-2020-20
+  module: Bioquímica e genética
+  required: false
+- resource: genetica-e-biologia-molecular-bbg-501-licenciatura-em-cienci
+  module: Bioquímica e genética
+  required: true
+- resource: yale-eeb-122-principles-of-evolution-ecology-and-behavior
+  module: Evolução e ecologia
+  required: true
+  comment: Em inglês; o catálogo ainda não tem evolução em português.
+- pending: Evolução, em português
+  module: Evolução e ecologia
+  comment: Falta uma disciplina completa de biologia evolutiva em português.
+- resource: ecologia-licenciatura-em-ciencias-biologicas-univesp-13-bime
+  module: Evolução e ecologia
+  required: true
+- resource: zoologia-dos-invertebrados-licenciatura-em-ciencias-biologic
+  module: Zoologia
+  required: true
+- resource: zoologia-dos-vertebrados-licenciatura-em-ciencias-biologicas
+  module: Zoologia
+  required: true
+- resource: modulo-v-botanica
+  module: Botânica
+  required: false
+  comment: Revisão dos grandes grupos de plantas.
+- resource: morfologia-vegetal-licenciatura-em-ciencias-biologicas-unive
+  module: Botânica
+  required: true
+- resource: fisiologia-vegetal-licenciatura-em-ciencias-biologicas-unive
+  module: Botânica
+  required: true
+- pending: Microbiologia geral
+  module: Microbiologia
+  comment: O catálogo só tem microbiologia agrícola; falta a disciplina geral.
+- resource: microbiologia-agricola-ufrj-prof-caio-rachid
+  module: Microbiologia
+  required: false
+- resource: libretexts-biblioteca-em-portugues-titulos-openstax-traduzid
+  module: Microbiologia
+  required: false
+  comment: Microbiologia da OpenStax, em tradução automática.
+- resource: rosalind
+  module: Prática
+  required: false
+  comment: Problemas de bioinformática resolvidos com programação. Em inglês.

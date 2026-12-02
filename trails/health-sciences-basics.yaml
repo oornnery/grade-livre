@@ -1,0 +1,51 @@
+id: health-sciences-basics
+order: 27
+title: Bases da saúde
+description: Biologia, bioquímica, imunologia, fisiologia e patologia, a base dos cursos de saúde.
+status: draft
+steps:
+- resource: anatomia-virtual-ufmg-canal
+  module: Anatomia e histologia
+- resource: uff-humani-anatome
+  module: Anatomia e histologia
+  required: false
+- resource: tatiana-luft-aulas-de-histologia-canal
+  module: Anatomia e histologia
+- resource: khan-academy-brasil-biologia
+  module: Biologia e bioquímica
+  required: false
+  comment: Revisão de base.
+- resource: biologia-geral-bbg-001-licenciatura-univesp-6-bimestre
+  module: Biologia e bioquímica
+  required: true
+- resource: bioquimica-bbq-001-licenciatura-em-ciencias-biologicas-unive
+  module: Biologia e bioquímica
+  required: true
+- resource: genetica-e-biologia-molecular-bbg-501-licenciatura-em-cienci
+  module: Biologia e bioquímica
+  required: true
+- resource: imunologia-basica-aulas-da-disciplina
+  module: Imunologia, fisiologia e patologia
+  required: true
+- resource: aulas-de-fisiologia-graduacao-e-pos
+  module: Imunologia, fisiologia e patologia
+  required: true
+- resource: patologia-geral-fmusp
+  module: Imunologia, fisiologia e patologia
+  required: true
+- resource: farmacologia-medica
+  module: Imunologia, fisiologia e patologia
+- pending: Microbiologia e parasitologia médicas
+  module: Imunologia, fisiologia e patologia
+  comment: O catálogo só tem microbiologia agrícola; falta a de cursos de saúde.
+- resource: aulas-epidemiologia-nivel-graduacao
+  module: Saúde coletiva
+  required: true
+- resource: libretexts-biblioteca-em-portugues-titulos-openstax-traduzid
+  module: Livros
+  comment: Biologia e anatomia da OpenStax, traduzidas.
+  required: false
+- resource: editora-fiocruz-e-books-gratuitos
+  module: Livros
+  comment: E-books gratuitos da Fiocruz.
+  required: false

@@ -1,0 +1,82 @@
+id: statistics
+order: 37
+title: Estatística
+description: Estatística descritiva, probabilidade, inferência e regressão, com aulas da Univesp e cursos de Harvard e do MIT.
+status: draft
+steps:
+- resource: estatistica-engenharia-univesp-8-bimestre
+  module: Estatística descritiva
+  required: true
+- resource: khan-academy-brasil-probabilidade-e-estatistica
+  module: Estatística descritiva
+  required: false
+  comment: Revisão de base, com exercícios.
+- resource: estatistica-descritiva-basica
+  module: Estatística descritiva
+  required: false
+- resource: statquest-statistics-fundamentals
+  module: Estatística descritiva
+  required: false
+  comment: Vídeos curtos, em inglês.
+- resource: univesp-estatistica-e-probabilidade
+  module: Probabilidade
+  required: true
+- resource: probabilidade-e-estatistica-ufrgs
+  module: Probabilidade
+  required: false
+  comment: A disciplina das engenharias da UFRGS.
+- resource: probabilidade-e-estatistica
+  module: Probabilidade
+  required: false
+- resource: harvard-stat-110-probability
+  module: Probabilidade
+  required: false
+  comment: Em inglês, com livro e exercícios resolvidos gratuitos.
+- resource: mit-6-041-probabilistic-systems-analysis-and-applied-probabi
+  module: Probabilidade
+  required: false
+  comment: Em inglês.
+- resource: modelagem-e-inferencia-estatistica-univesp-profa-victoria
+  module: Inferência
+  required: true
+- resource: mit-18-650-statistics-for-applications
+  module: Inferência
+  required: false
+  comment: Em inglês.
+- resource: usp-probabilidade-e-inferencia-estatistica-mestrado
+  module: Inferência
+  required: false
+  comment: Nível de mestrado, do IME-USP.
+- pending: Amostragem e planejamento de experimentos
+  module: Inferência
+  required: false
+  comment: Falta uma disciplina de amostragem e planejamento de experimentos, em português.
+- resource: econometria-um-curso-completo
+  module: Regressão
+  required: true
+- resource: ufms-ciencias-economicas-econometria-ufms-2020-2
+  module: Regressão
+  required: false
+  comment: Regressão com R.
+- resource: estatistica-e-introducao-a-econometria
+  module: Regressão
+  required: false
+- resource: estatistica-computacional
+  module: Estatística computacional
+  required: true
+- resource: escola-virtual-gov-analise-de-dados-em-linguagem-r
+  module: Estatística computacional
+  required: false
+  comment: Análise de dados em R, com certificado.
+- resource: stanford-statistical-learning-with-python
+  module: Estatística computacional
+  required: false
+  comment: Aprendizado estatístico com Python. Em inglês.
+- resource: bioestatistica-aplicada-a-saude
+  module: Aplicações
+  required: false
+  comment: Para cursos de saúde.
+- resource: forecasting-principles-and-practice
+  module: Aplicações
+  required: false
+  comment: Séries temporais com R. Livro em inglês.

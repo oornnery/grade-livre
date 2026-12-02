@@ -1,0 +1,71 @@
+id: math-for-computing
+order: 38
+title: Matemática para computação
+description: Lógica, matemática discreta, álgebra linear, probabilidade e cálculo numérico para quem estuda computação.
+status: draft
+steps:
+- resource: boson-fundamentos-de-matematica-para-computacao
+  module: Fundamentos
+  required: true
+  comment: Bases numéricas, lógica e conjuntos.
+- resource: teoria-dos-conjuntos
+  module: Fundamentos
+  required: false
+- resource: logica-para-computacao-utfpr
+  module: Lógica
+  required: true
+- resource: matematica-discreta-ufmg-2024-2
+  module: Matemática discreta
+  required: true
+- resource: univesp-logica-e-matematica-discreta
+  module: Matemática discreta
+  required: false
+- resource: matematica-discreta
+  module: Matemática discreta
+  required: false
+- resource: mit-6-042j-mathematics-for-computer-science
+  module: Matemática discreta
+  required: false
+  comment: Em inglês.
+- resource: teoria-dos-grafos
+  module: Matemática discreta
+  required: true
+- resource: univesp-teoria-dos-numeros
+  module: Matemática discreta
+  required: false
+  comment: Base para criptografia.
+- pending: Somatórios, recorrências e análise assintótica
+  module: Matemática discreta
+  comment: Falta um curso de matemática concreta em português, a base da análise de algoritmos.
+- resource: geometria-analitica-e-algebra-linear-engenharia-univesp-3-bi
+  module: Álgebra linear
+  required: true
+- resource: algebra-linear-ufabc-prof-rodrigo
+  module: Álgebra linear
+  required: false
+- resource: 3blue1brown-essence-of-linear-algebra
+  module: Álgebra linear
+  required: false
+  comment: Intuição visual de vetores e transformações. Em inglês.
+- resource: stanford-engr108-introduction-to-applied-linear-algebra
+  module: Álgebra linear
+  required: false
+  comment: Aplicações em dados e aprendizado de máquina. Em inglês.
+- resource: probabilidade-e-estatistica
+  module: Probabilidade
+  required: true
+- resource: stanford-cs109-introduction-to-probability-for-computer-scie
+  module: Probabilidade
+  required: false
+  comment: Probabilidade para computação, em inglês.
+- resource: metodos-numericos-i
+  module: Cálculo numérico
+  required: true
+- resource: reamat-recursos-educacionais-abertos-de-matematica
+  module: Cálculo numérico
+  required: false
+  comment: Livro aberto da UFRGS, com versão em Python.
+- resource: boson-matematica-com-python
+  module: Cálculo numérico
+  required: false
+  comment: 'Prática: problemas de matemática resolvidos em Python.'

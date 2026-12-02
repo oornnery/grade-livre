@@ -1,0 +1,70 @@
+id: electrical-engineering
+order: 39
+title: Engenharia elétrica
+description: Eletricidade, circuitos, eletrônica, sinais, controle e instalações, o núcleo da engenharia elétrica.
+status: draft
+steps:
+- resource: fisica-iii-engenharia-univesp-5-bimestre
+  module: Eletricidade
+  required: true
+- resource: cursos-unicamp-fisica-geral-iii-f-328
+  module: Eletricidade
+  required: false
+- resource: mit-8-02-electricity-and-magnetism-walter-lewin
+  module: Eletricidade
+  required: false
+  comment: Em inglês.
+- resource: circuitos-eletricos-engenharia-de-computacao-univesp-9-bimes
+  module: Circuitos elétricos
+  required: true
+- resource: nptel-basic-electrical-circuits-iit-madras
+  module: Circuitos elétricos
+  required: false
+  comment: Em inglês.
+- resource: mit-6-002-circuits-and-electronics
+  module: Circuitos elétricos
+  required: false
+  comment: Em inglês.
+- resource: phet
+  module: Circuitos elétricos
+  required: false
+  comment: 'Prática: monte circuitos no simulador.'
+- resource: ufmg-elt085-circuitos-eletronicos-analogicos
+  module: Eletrônica
+  required: true
+- resource: conceitos-de-eletronica
+  module: Eletrônica
+  required: false
+- resource: eletronica-para-iniciantes
+  module: Eletrônica
+  required: false
+  comment: 'Prática: montagens com componentes.'
+- resource: circuitos-digitais
+  module: Eletrônica
+  required: true
+  comment: Eletrônica digital.
+- resource: curso-de-sinais-e-sistemas-ufpa
+  module: Sinais e controle
+  required: true
+- resource: analise-de-sinais-e-sistemas-matemateca
+  module: Sinais e controle
+  required: false
+  comment: Exercícios resolvidos, com MATLAB.
+- resource: ufmg-luis-antonio-aguirre
+  module: Sinais e controle
+  required: false
+- resource: sistemas-de-controle-ufsc-julio-elias-normey-rico
+  module: Sinais e controle
+  required: true
+- resource: eletromagnetismo-1-e-2-es203-es204-ufpe-prof-eduardo-fontana
+  module: Eletromagnetismo
+  required: true
+- resource: instalacoes-eletricas-engenharia-univesp-8-bimestre
+  module: Energia
+  required: true
+- pending: Máquinas elétricas
+  module: Energia
+  comment: Falta uma disciplina de transformadores, motores e geradores.
+- pending: Sistemas de potência
+  module: Energia
+  comment: Falta uma disciplina de geração, transmissão e distribuição de energia elétrica.

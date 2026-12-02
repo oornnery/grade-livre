@@ -1,0 +1,78 @@
+id: calculus
+order: 36
+title: Cálculo
+description: Pré-cálculo, Cálculo I, II e III e equações diferenciais, com aulas da Unicamp, da USP e da UFABC.
+status: draft
+steps:
+- resource: khan-academy-brasil-pre-calculo
+  module: Pré-cálculo
+  required: true
+  comment: Funções, trigonometria e números complexos.
+- resource: ingredientes-basicos-para-o-calculo
+  module: Pré-cálculo
+  required: false
+- resource: cursos-unicamp-calculo-i
+  module: Cálculo I
+  required: true
+- resource: calculo-i-aulas-usp
+  module: Cálculo I
+  required: false
+  comment: Outra turma completa, da USP.
+- resource: funcoes-de-uma-variavel-ufabc
+  module: Cálculo I
+  required: false
+- resource: 3blue1brown-essence-of-calculus
+  module: Cálculo I
+  required: false
+  comment: Intuição visual de derivadas e integrais. Em inglês.
+- resource: mit-18-01sc-single-variable-calculus
+  module: Cálculo I
+  required: false
+  comment: Em inglês.
+- resource: geogebra
+  module: Cálculo I
+  required: false
+  comment: 'Prática: desenhe as funções, derivadas e áreas que aparecem nas aulas.'
+- resource: fvv-funcoes-de-varias-variaveis-ufabc-1-quad-2025
+  module: Cálculo II
+  required: true
+  comment: Funções de várias variáveis.
+- resource: canal-usp-calculo-ii
+  module: Cálculo II
+  required: false
+- resource: univesp-calculo-ii
+  module: Cálculo II
+  required: false
+- resource: mit-18-02sc-multivariable-calculus
+  module: Cálculo II
+  required: false
+  comment: Em inglês.
+- resource: canal-usp-calculo-iii
+  module: Cálculo III
+  required: true
+- resource: cursos-unicamp-calculo-iii
+  module: Séries e equações diferenciais
+  required: true
+  comment: Na Unicamp, Cálculo III é séries e equações diferenciais ordinárias.
+- resource: univesp-calculo-iv-metodos-matematicos
+  module: Séries e equações diferenciais
+  required: false
+- resource: instituto-de-matematica-pura-e-aplicada-equacoes-diferenciai
+  module: Séries e equações diferenciais
+  required: false
+  comment: Mais rigoroso, do IMPA.
+- resource: mit-18-03-differential-equations
+  module: Séries e equações diferenciais
+  required: false
+  comment: Em inglês.
+- resource: khan-academy
+  module: Prática
+  required: false
+  comment: Exercícios com correção automática, em português.
+- pending: Listas de exercícios resolvidos de Cálculo
+  module: Prática
+  comment: Falta um banco aberto de listas resolvidas de Cálculo I a III, em português.
+- resource: libretexts-biblioteca-em-portugues-titulos-openstax-traduzid
+  module: Livros
+  required: false
+  comment: Cálculo da OpenStax, em tradução automática.

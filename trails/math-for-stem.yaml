@@ -1,0 +1,52 @@
+id: math-for-stem
+order: 8
+title: Matemática para exatas
+description: Pré-cálculo, cálculo, álgebra linear e análise, com aulas de universidade e ferramentas visuais.
+status: draft
+steps:
+- resource: khan-academy-brasil-pre-calculo
+  module: Cálculo I
+  required: false
+  comment: Revisão de base, se precisar.
+- resource: 3blue1brown-essence-of-calculus
+  module: Cálculo I
+  required: false
+  comment: Intuição visual antes das aulas formais.
+- resource: calculo-i-aulas-usp
+  module: Cálculo I
+  required: true
+- resource: geogebra
+  module: Cálculo I
+  required: false
+  comment: 'Prática: desenhe as funções e derivadas que aparecem nas aulas.'
+- resource: 3blue1brown-essence-of-linear-algebra
+  module: Álgebra linear
+  required: false
+  comment: Intuição visual de vetores e transformações.
+- resource: geometria-analitica-e-algebra-linear-engenharia-univesp-3-bi
+  module: Álgebra linear
+  required: true
+- resource: mit-18-06-linear-algebra-gilbert-strang
+  module: Álgebra linear
+  required: false
+  comment: O clássico de Gilbert Strang, para aprofundar.
+- resource: canal-usp-calculo-ii
+  module: Cálculo II
+- resource: cursos-unicamp-calculo-iii
+  module: Cálculo III e equações diferenciais
+  required: true
+- resource: mit-18-03-differential-equations
+  module: Cálculo III e equações diferenciais
+  required: true
+- resource: ufrj-analise-real-2016
+  module: Análise
+  required: false
+  comment: Para quem vai seguir em matemática.
+- resource: metodos-numericos-i
+  module: Análise
+  required: false
+  comment: Cálculo numérico.
+- resource: reamat-recursos-educacionais-abertos-de-matematica
+  module: Livros
+  comment: Livros colaborativos da UFRGS, com Cálculo Numérico.
+  required: false
