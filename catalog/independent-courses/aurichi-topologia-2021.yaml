@@ -1,0 +1,16 @@
+id: aurichi-topologia-2021
+name: Topologia 2021 (Prof. Leandro Aurichi)
+type: curso/playlist
+institution: Leandro Aurichi
+professors:
+- Leandro Aurichi
+area: Matemática
+topic: Topologia
+subject: Topologia
+level: graduação
+url: https://www.youtube.com/playlist?list=PLMc8j9wlQGEwsqtltFe4f5wLsStY9o2hR
+youtube_playlist: PLMc8j9wlQGEwsqtltFe4f5wLsStY9o2hR
+verified: true
+note: Curso de topologia geral em vídeos curtos, a partir de espaços topológicos e conjuntos fechados.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (topologia). Playlist conferida pela API.
+added: '2026-12-02'

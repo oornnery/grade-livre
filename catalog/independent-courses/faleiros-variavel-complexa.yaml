@@ -1,0 +1,16 @@
+id: faleiros-variavel-complexa
+name: Variável Complexa (Prof. Antonio Cândido Faleiros)
+type: curso/playlist
+institution: Antonio Cândido Faleiros
+professors:
+- Antonio Cândido Faleiros
+area: Matemática
+topic: Cálculo e análise
+subject: Análise complexa
+level: graduação
+url: https://www.youtube.com/playlist?list=PLvxHhPPYJWBNN-RGUOpiyoYerIyO2jTo0
+youtube_playlist: PLvxHhPPYJWBNN-RGUOpiyoYerIyO2jTo0
+verified: true
+note: 'Curso de variável complexa em vídeos curtos: funções analíticas, integral de linha, Cauchy, séries.'
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (análise complexa). Playlist conferida pela API.
+added: '2026-12-02'
