@@ -124,6 +124,15 @@ def test_build_data_leaves_rejected_playlists_out_of_the_queue(tmp_path, monkeyp
     assert [m["p"] for m in mapped["items"]] == ["PLkept"]
 
 
+def test_documentaries_get_no_subject_so_they_are_never_a_course_alternative(tmp_path, monkeypatch):
+    mod = b.build_data()
+    monkeypatch.setattr(mod, "YT", tmp_path / "youtube")
+    mod.main(tmp_path / "out")
+    by_id = {r["id"]: r for r in json.loads((tmp_path / "out" / "data.json").read_text(encoding="utf-8"))["resources"]}
+    assert "subject" not in by_id["python-the-documentary"]
+    assert by_id["curso-em-video-python-mundo-1"]["subject"] == "Python"
+
+
 def test_rejected_playlists_are_sorted_unique_and_not_in_the_catalog():
     mod = b.build_data()
     rows = yaml.safe_load(mod.REJECTED.read_text(encoding="utf-8"))

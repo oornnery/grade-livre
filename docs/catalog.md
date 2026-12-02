@@ -27,6 +27,7 @@ Platforms with a paid part get in with `cost: gratuito com parte paga`, and the 
 | `books` | open books, documentation and course platforms |
 | `social` | social media profiles that give study tips |
 | `certifications` | certifications with an exam that is free or cheap, with free official study material |
+| `documentaries` | documentaries and talks about languages, tools and hacker culture |
 
 ## Fields
 
@@ -57,6 +58,14 @@ profile link. Instagram does not let anyone read a profile's posts without loggi
 copy the profile: each video someone sends is watched, the resource it suggests enters the catalog with
 `via: [<perfil>]`, and the profile page shows those tips. If the video does not show the link ("comente X que eu
 mando", comment X and I will send it), the resource only gets in when the official address shows up.
+
+## Documentaries and talks
+
+Documentaries and talks go into `documentaries/`, with `type: documentário` or `type: palestra`, only when a free
+copy comes from whoever made it: the producer's channel, the film's own release, the event's site, or the Internet
+Archive with the license shown. Films that are only on paid streaming (Netflix, rentals) stay out, even when someone
+uploaded them to YouTube. They get no `subject`: a documentary about Python is not another Python course, so it never
+shows up as an alternative. `build_data.py` skips the automatic subject for this group.
 
 ## Duplicates
 

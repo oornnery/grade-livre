@@ -1,0 +1,17 @@
+id: linus-torvalds-ted-the-mind-behind-linux
+name: The mind behind Linux (Linus Torvalds)
+type: palestra
+institution: TED
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+translation: legenda oficial
+cost: gratuito
+url: https://www.ted.com/talks/linus_torvalds_the_mind_behind_linux
+verified: true
+note: Linus Torvalds conversa sobre como criou o Linux e o Git e como trabalha com a comunidade. 21 min, com legenda em português
+  no TED.
+curation_note: Página oficial do TED, conferida em 02/12/2026.
+added: '2026-12-02'
+professors:
+- Linus Torvalds

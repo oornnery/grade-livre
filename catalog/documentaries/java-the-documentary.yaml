@@ -1,0 +1,15 @@
+id: java-the-documentary
+name: The Java Story
+type: documentário
+institution: CultRepo
+area: Computação
+topic: Programação
+language: inglês
+translation: não confirmada
+cost: gratuito
+url: https://www.youtube.com/watch?v=ZqGSg4b_cZA
+verified: true
+note: Do protótipo Star7 na Sun à linguagem das empresas, com James Gosling e equipe. 1h14.
+curation_note: Do canal oficial da CultRepo (antiga Honeypot), playlist Documentaries for Developers, conferido em 02/12/2026;
+  duração da página da playlist.
+added: '2026-12-02'

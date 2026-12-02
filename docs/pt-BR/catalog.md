@@ -27,6 +27,7 @@ Plataformas com parte paga entram com `cost: gratuito com parte paga`, e a nota 
 | `books` | livros abertos, documentação e plataformas de cursos |
 | `social` | perfis em redes sociais que dão dicas de estudo |
 | `certifications` | certificações com exame gratuito ou barato e material oficial de estudo gratuito |
+| `documentaries` | documentários e palestras sobre linguagens, ferramentas e cultura hacker |
 
 ## Campos
 
@@ -57,6 +58,14 @@ link do perfil. O Instagram não deixa ler os posts de um perfil sem login, ent�
 perfil: cada vídeo enviado é assistido, o material que ele sugere entra no catálogo com `via: [<perfil>]`, e a página
 do perfil mostra essas dicas. Se o vídeo não mostra o link ("comente X que eu mando"), o material só entra quando o
 endereço oficial aparecer.
+
+## Documentários e palestras
+
+Documentários e palestras entram em `documentaries/`, com `type: documentário` ou `type: palestra`, só quando uma
+cópia gratuita vem de quem fez: o canal da produtora, o lançamento do próprio filme, o site do evento ou o Internet
+Archive com a licença indicada. Filmes que só estão em streaming pago (Netflix, aluguel) ficam de fora, mesmo que
+alguém tenha subido no YouTube. Eles não têm `subject`: um documentário sobre Python não é mais um curso de Python,
+então nunca aparece como alternativa. O `build_data.py` pula a disciplina automática deste grupo.
 
 ## Duplicatas
 
