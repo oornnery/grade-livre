@@ -1,0 +1,45 @@
+id: networking-basics
+title: 'Redes: fundamentos'
+description: Camadas, endereçamento e protocolos básicos.
+resources:
+- unesp-redes-de-computadores-2021-fabricio-breve
+- curso-em-video-redes-de-computadores
+- boson-modelo-osi-redes-de-computadores
+- boson-curso-de-redes-de-computadores
+- univesp-redes-de-computadores-eir-001-engenharia-de-computac
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: osi-layers
+  front: Quais são as sete camadas do modelo OSI, de baixo para cima?
+  back: Física, enlace, rede, transporte, sessão, apresentação e aplicação.
+- id: tcpip-layers
+  front: Quais são as camadas do modelo TCP/IP mais usado em aulas?
+  back: Enlace (ou acesso à rede), internet, transporte e aplicação.
+- id: tcp-udp
+  front: Qual a diferença principal entre TCP e UDP?
+  back: TCP é orientado a conexão e garante entrega em ordem, com retransmissão; UDP envia datagramas sem conexão e sem garantia
+    de entrega.
+- id: ip-layer
+  front: Em que camada o protocolo IP atua e qual sua função?
+  back: 'Na camada de rede (internet): endereça e roteia pacotes entre redes diferentes.'
+- id: mac
+  front: O que é um endereço MAC?
+  back: O identificador de 48 bits de uma interface de rede, usado na camada de enlace dentro da mesma rede local.
+- id: dns
+  front: Para que serve o DNS?
+  back: Traduz nomes de domínio, como exemplo.com, em endereços IP.
+- id: dhcp
+  front: O que faz o DHCP?
+  back: Atribui automaticamente endereço IP, máscara, gateway e servidores DNS aos dispositivos da rede.
+- id: mask-24
+  front: Quantos endereços de host utilizáveis tem uma rede /24 em IPv4?
+  back: '254: são 256 endereços, menos o de rede e o de broadcast.'
+- id: ports
+  front: Quais são as portas padrão de HTTP, HTTPS e SSH?
+  back: HTTP 80, HTTPS 443 e SSH 22.
+- id: router-switch
+  front: Qual a diferença entre switch e roteador?
+  back: O switch encaminha quadros dentro da mesma rede usando endereços MAC; o roteador encaminha pacotes entre redes usando
+    endereços IP.

@@ -1,0 +1,43 @@
+id: sql-basics
+title: 'SQL: fundamentos'
+description: Consultas, junções e agregações.
+resources:
+- curso-em-video-banco-de-dados-mysql
+- boson-curso-de-bancos-de-dados-com-mysql
+- unicamp-banco-de-dados-andre-santanche
+- cs50-sql-introduction-to-databases-with-sql
+- sqlbolt
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: select
+  front: Como listar nome e idade da tabela `pessoas`?
+  back: '`SELECT nome, idade FROM pessoas;`'
+- id: where
+  front: Como filtrar só quem tem 18 anos ou mais?
+  back: '`SELECT * FROM pessoas WHERE idade >= 18;`'
+- id: order
+  front: Como ordenar do mais novo para o mais velho?
+  back: '`ORDER BY idade ASC` (ou `DESC` para o contrário).'
+- id: group
+  front: Como contar quantas pessoas há em cada cidade?
+  back: '`SELECT cidade, COUNT(*) FROM pessoas GROUP BY cidade;`'
+- id: having
+  front: Qual a diferença entre `WHERE` e `HAVING`?
+  back: '`WHERE` filtra linhas antes do agrupamento; `HAVING` filtra os grupos depois do `GROUP BY`.'
+- id: inner-join
+  front: O que devolve um `INNER JOIN`?
+  back: Só as linhas que têm correspondência nas duas tabelas.
+- id: left-join
+  front: O que devolve um `LEFT JOIN`?
+  back: Todas as linhas da tabela da esquerda; quando não há correspondência, as colunas da direita vêm como `NULL`.
+- id: primary-key
+  front: O que é uma chave primária?
+  back: A coluna (ou conjunto de colunas) que identifica cada linha de forma única e não aceita nulo.
+- id: foreign-key
+  front: O que é uma chave estrangeira?
+  back: Uma coluna que referencia a chave primária de outra tabela, garantindo a integridade da relação.
+- id: 'null'
+  front: Como testar se um valor é nulo?
+  back: Com `IS NULL` ou `IS NOT NULL`. A comparação `= NULL` não funciona.

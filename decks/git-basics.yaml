@@ -1,0 +1,36 @@
+id: git-basics
+title: 'Git: fundamentos'
+description: Comandos e conceitos do dia a dia.
+resources:
+- curso-em-video-git-e-github
+- corey-schafer-git
+- the-missing-semester-of-your-cs-education
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: commit
+  front: O que é um commit?
+  back: Um registro do estado dos arquivos num momento, com autor, data e mensagem.
+- id: add
+  front: Para que serve `git add`?
+  back: Para colocar alterações na área de preparação (staging), que vai entrar no próximo commit.
+- id: branch
+  front: Como criar e mudar para um novo ramo?
+  back: '`git switch -c nome` (ou `git checkout -b nome`).'
+- id: status-log
+  front: Como ver o que mudou e o histórico?
+  back: '`git status` mostra o estado atual; `git log` mostra o histórico de commits.'
+- id: pull-push
+  front: Qual a diferença entre `git pull` e `git push`?
+  back: '`pull` traz e integra mudanças do repositório remoto; `push` envia seus commits para ele.'
+- id: merge-rebase
+  front: Qual a diferença entre merge e rebase?
+  back: O merge junta dois ramos criando um commit de junção; o rebase reaplica seus commits sobre a ponta do outro ramo,
+    deixando o histórico linear.
+- id: gitignore
+  front: Para que serve o arquivo `.gitignore`?
+  back: Para listar arquivos que o Git não deve acompanhar, como segredos e arquivos gerados.
+- id: undo
+  front: Como desfazer as alterações não commitadas de um arquivo?
+  back: '`git restore arquivo`.'

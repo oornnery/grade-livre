@@ -1,0 +1,36 @@
+id: web-basics
+title: 'Web: HTML, CSS e JavaScript'
+description: Base do desenvolvimento web.
+resources:
+- curso-em-video-html5-e-css3-modulo-1
+- otavio-miranda-curso-de-html-e-css
+- curso-em-video-javascript
+- cs50w-web-programming-with-python-and-javascript
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: html-css-js
+  front: Qual o papel de HTML, CSS e JavaScript numa página?
+  back: HTML dá a estrutura e o conteúdo, CSS a aparência e JavaScript o comportamento.
+- id: semantic
+  front: Por que usar tags semânticas como `<header>` e `<nav>`?
+  back: Elas dizem o papel de cada parte, o que ajuda leitores de tela e buscadores.
+- id: box-model
+  front: O que compõe o modelo de caixa do CSS?
+  back: Conteúdo, padding, borda e margem.
+- id: flex-grid
+  front: Quando usar flexbox e quando usar grid?
+  back: Flexbox organiza itens numa dimensão (linha ou coluna); grid organiza em duas dimensões.
+- id: let-const
+  front: Qual a diferença entre `let` e `const` em JavaScript?
+  back: '`let` permite reatribuir; `const` não permite reatribuir a variável.'
+- id: equality
+  front: Qual a diferença entre `==` e `===` em JavaScript?
+  back: '`===` compara valor e tipo; `==` converte os tipos antes de comparar.'
+- id: http-methods
+  front: Para que servem os métodos GET e POST?
+  back: GET pede dados sem alterar nada; POST envia dados para criar ou processar algo no servidor.
+- id: http-status
+  front: O que indicam os códigos HTTP 200, 404 e 500?
+  back: '200: sucesso. 404: recurso não encontrado. 500: erro no servidor.'

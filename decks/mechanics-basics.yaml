@@ -1,0 +1,35 @@
+id: mechanics-basics
+title: 'Física: mecânica'
+description: Leis de Newton, energia e movimento.
+resources:
+- fisica-i-aulas-usp
+- mit-8-01sc-classical-mechanics
+- khan-academy-brasil-fisica
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: newton1
+  front: O que diz a primeira lei de Newton?
+  back: Um corpo mantém repouso ou movimento retilíneo uniforme se a força resultante sobre ele for nula.
+- id: newton2
+  front: O que diz a segunda lei de Newton?
+  back: 'A força resultante é igual à massa vezes a aceleração: F = m·a.'
+- id: newton3
+  front: O que diz a terceira lei de Newton?
+  back: A toda ação corresponde uma reação de mesma intensidade e sentido oposto, aplicada no outro corpo.
+- id: kinetic
+  front: Qual a expressão da energia cinética?
+  back: E = m·v²/2.
+- id: potential
+  front: Qual a energia potencial gravitacional perto da superfície?
+  back: E = m·g·h.
+- id: work
+  front: O que é trabalho de uma força constante?
+  back: 'O produto da força pelo deslocamento na direção da força: W = F·d·cos θ.'
+- id: momentum
+  front: O que se conserva numa colisão sem forças externas?
+  back: O momento linear total (m·v).
+- id: uniform-acceleration
+  front: Qual a velocidade no movimento com aceleração constante?
+  back: v = v₀ + a·t.

@@ -1,0 +1,43 @@
+id: python-basics
+title: 'Python: fundamentos'
+description: Tipos, estruturas de controle e coleções.
+resources:
+- curso-em-video-python-mundo-1
+- curso-em-video-python-mundo-2
+- curso-em-video-python-mundo-3
+- boson-curso-de-programacao-com-python
+- corey-schafer-python-programming-beginner
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: types
+  front: Quais são quatro tipos básicos de Python?
+  back: '`int`, `float`, `str` e `bool`.'
+- id: list-tuple
+  front: Qual a diferença entre lista e tupla?
+  back: A lista é mutável (`[1, 2]`); a tupla é imutável (`(1, 2)`).
+- id: dict
+  front: Como se cria um dicionário e se lê uma chave?
+  back: '`d = {"nome": "Ana"}` e `d["nome"]`. Com `d.get("nome")` não dá erro se a chave não existir.'
+- id: range
+  front: O que gera `range(1, 5)`?
+  back: Os inteiros 1, 2, 3 e 4. O fim não entra.
+- id: for-while
+  front: Quando usar `for` e quando usar `while`?
+  back: '`for` percorre uma sequência conhecida; `while` repete enquanto uma condição for verdadeira.'
+- id: division
+  front: Qual a diferença entre `/`, `//` e `%`?
+  back: '`/` é a divisão real, `//` a divisão inteira e `%` o resto.'
+- id: slicing
+  front: O que devolve `"python"[1:4]`?
+  back: '`"yth"`: do índice 1 até o 3.'
+- id: function
+  front: Como se define uma função com valor padrão?
+  back: '`def saudacao(nome="mundo"): return f"Olá, {nome}"`'
+- id: list-comprehension
+  front: Como criar a lista dos quadrados de 0 a 4 numa linha?
+  back: '`[x**2 for x in range(5)]`, que resulta em `[0, 1, 4, 9, 16]`.'
+- id: exception
+  front: Como tratar um erro sem parar o programa?
+  back: Com `try:` e `except TipoDoErro:`, por exemplo `except ValueError:`.

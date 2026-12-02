@@ -1,0 +1,36 @@
+id: linear-algebra-basics
+title: 'Álgebra linear: fundamentos'
+description: Vetores, matrizes e transformações.
+resources:
+- geometria-analitica-e-algebra-linear-engenharia-univesp-3-bi
+- mit-18-06-linear-algebra-gilbert-strang
+- 3blue1brown-essence-of-linear-algebra
+- khan-academy-brasil-algebra-linear
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: matrix-product
+  front: Quando o produto AB de duas matrizes está definido?
+  back: Quando o número de colunas de A é igual ao número de linhas de B.
+- id: commutative
+  front: O produto de matrizes é comutativo?
+  back: Não. Em geral AB é diferente de BA.
+- id: zero-determinant
+  front: O que significa determinante igual a zero?
+  back: 'Que a matriz não tem inversa: suas colunas são linearmente dependentes.'
+- id: independence
+  front: O que são vetores linearmente independentes?
+  back: Nenhum deles pode ser escrito como combinação linear dos outros.
+- id: basis
+  front: O que é uma base de um espaço vetorial?
+  back: Um conjunto de vetores linearmente independentes que gera todo o espaço.
+- id: eigenvalue
+  front: O que são autovetor e autovalor de A?
+  back: Um vetor v não nulo com Av = λv; o número λ é o autovalor.
+- id: dot-product
+  front: O que indica produto escalar igual a zero?
+  back: Que os vetores são ortogonais.
+- id: rank
+  front: O que é o posto de uma matriz?
+  back: O número máximo de linhas (ou colunas) linearmente independentes.

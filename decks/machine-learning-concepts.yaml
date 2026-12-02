@@ -1,0 +1,37 @@
+id: machine-learning-concepts
+title: 'Machine learning: conceitos'
+description: Ideias centrais de aprendizado de máquina.
+resources:
+- ifsc-labsmart-curso-de-aprendizado-de-maquina
+- stanford-cs229-machine-learning
+- statquest-machine-learning
+- univesp-inteligencia-artificial-eei101-engenharia-de-computa
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: supervised
+  front: Qual a diferença entre aprendizado supervisionado e não supervisionado?
+  back: No supervisionado os exemplos têm rótulo e o modelo aprende a prevê-lo; no não supervisionado não há rótulo e o modelo
+    busca estrutura, como grupos.
+- id: overfitting
+  front: O que é overfitting?
+  back: Quando o modelo decora os dados de treino e erra em dados novos.
+- id: validation
+  front: Para que serve separar dados de validação ou teste?
+  back: Para medir o desempenho em dados que o modelo não viu no treino.
+- id: regression-classification
+  front: Qual a diferença entre regressão e classificação?
+  back: A regressão prevê um número contínuo; a classificação prevê uma categoria.
+- id: gradient
+  front: O que faz a descida do gradiente?
+  back: Ajusta os parâmetros na direção oposta ao gradiente da função de custo, para reduzi-la passo a passo.
+- id: regularization
+  front: Para que serve a regularização?
+  back: Para penalizar modelos complexos demais e reduzir o overfitting.
+- id: precision-recall
+  front: Qual a diferença entre precisão e revocação?
+  back: 'Precisão: dos que o modelo marcou como positivos, quantos são. Revocação: dos positivos reais, quantos o modelo achou.'
+- id: kmeans
+  front: O que faz o k-means?
+  back: Agrupa os dados em k grupos, atribuindo cada ponto ao centro mais próximo e recalculando os centros.

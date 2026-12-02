@@ -1,0 +1,40 @@
+id: linux-terminal-basics
+title: Terminal Linux, o básico
+description: Comandos e ideias que aparecem nos primeiros níveis dos jogos de terminal.
+resources:
+- jlevy-the-art-of-command-line
+- overthewire-bandit
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: pwd
+  front: Que comando mostra o diretório em que você está?
+  back: '`pwd` (print working directory).'
+- id: ls-hidden
+  front: Como listar também os arquivos ocultos de um diretório?
+  back: '`ls -a`. Arquivos ocultos são os que têm o nome começando com ponto.'
+- id: cat
+  front: Para que serve o comando `cat`?
+  back: Mostra o conteúdo de um ou mais arquivos na saída padrão, um depois do outro.
+- id: dash-filename
+  front: Como ler um arquivo cujo nome é só um hífen (`-`)?
+  back: 'Indicando o caminho: `cat ./-`. Sem isso, o hífen é lido como a entrada padrão.'
+- id: pipe
+  front: O que faz o operador `|` entre dois comandos?
+  back: Liga a saída padrão do comando da esquerda à entrada padrão do comando da direita.
+- id: grep
+  front: Como mostrar só as linhas de um arquivo que contêm uma palavra?
+  back: '`grep palavra arquivo`.'
+- id: redirect
+  front: Qual a diferença entre `>` e `>>` ao redirecionar a saída?
+  back: '`>` sobrescreve o arquivo de destino; `>>` acrescenta ao final dele.'
+- id: permissions
+  front: O que significam as permissões `rwxr-x---` de um arquivo?
+  back: O dono pode ler, escrever e executar; o grupo pode ler e executar; os outros não podem nada.
+- id: find-name
+  front: Como procurar, a partir do diretório atual, arquivos chamados `notas.txt`?
+  back: '`find . -name notas.txt`.'
+- id: man
+  front: Onde consultar o manual de um comando no próprio terminal?
+  back: '`man comando`. Dentro do manual, `/texto` busca e `q` sai.'

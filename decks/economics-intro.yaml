@@ -1,0 +1,37 @@
+id: economics-intro
+title: 'Economia: conceitos básicos'
+description: Micro e macroeconomia introdutórias.
+resources:
+- introducao-a-economia-e-a-macroeconomia-cursos-usp
+- khan-academy-brasil-microeconomia
+- khan-academy-brasil-macroeconomia
+- mit-14-01-principles-of-microeconomics
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: opportunity-cost
+  front: O que é custo de oportunidade?
+  back: O valor da melhor alternativa de que se abre mão ao fazer uma escolha.
+- id: law-of-demand
+  front: O que diz a lei da demanda?
+  back: Com o resto constante, quando o preço sobe a quantidade demandada cai.
+- id: equilibrium
+  front: O que é o preço de equilíbrio?
+  back: O preço em que a quantidade ofertada é igual à quantidade demandada.
+- id: elasticity
+  front: O que significa demanda elástica?
+  back: Que a quantidade demandada varia proporcionalmente mais do que o preço.
+- id: gdp
+  front: O que mede o PIB?
+  back: O valor de todos os bens e serviços finais produzidos num país em um período.
+- id: inflation
+  front: O que é inflação?
+  back: O aumento generalizado e contínuo dos preços, que reduz o poder de compra da moeda.
+- id: interest-and-inflation
+  front: Como o aumento da taxa básica de juros tende a afetar a inflação?
+  back: Encarece o crédito, reduz o consumo e o investimento e tende a baixar a inflação.
+- id: micro-macro
+  front: Qual a diferença entre micro e macroeconomia?
+  back: 'A micro estuda decisões de consumidores, empresas e mercados; a macro estuda a economia como um todo: produção, emprego,
+    inflação.'

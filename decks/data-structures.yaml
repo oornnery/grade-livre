@@ -1,0 +1,43 @@
+id: data-structures
+title: Estruturas de dados e algoritmos
+description: Custos e características das estruturas clássicas.
+resources:
+- unicamp-mc202-estruturas-de-dados
+- ufu-linguagem-c-e-estrutura-de-dados
+- aulas-sincronas-analise-e-sintese-de-algoritmos-uff-2022-1-e
+- mit-6-006-introduction-to-algorithms
+- igormcoelho-curso-estruturas-de-dados-i
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: stack-queue
+  front: Qual a diferença entre pilha e fila?
+  back: A pilha retira o último que entrou (LIFO); a fila retira o primeiro que entrou (FIFO).
+- id: binary-search
+  front: Qual o custo da busca binária e o que ela exige?
+  back: O(log n), e exige um vetor ordenado.
+- id: array-list
+  front: 'Acesso por índice: vetor ou lista ligada?'
+  back: Vetor, em O(1). Na lista ligada é preciso percorrer, em O(n).
+- id: hash
+  front: Qual o custo médio de busca numa tabela hash?
+  back: O(1) em média; no pior caso, com muitas colisões, O(n).
+- id: bst
+  front: Qual o custo de busca numa árvore binária de busca balanceada?
+  back: O(log n). Se a árvore degenerar numa lista, vira O(n).
+- id: heap
+  front: Para que serve um heap?
+  back: Para obter o menor (ou maior) elemento em O(1) e inserir ou remover em O(log n); é a base da fila de prioridade.
+- id: merge-quick
+  front: Qual o custo do merge sort e do quick sort?
+  back: 'Merge sort: O(n log n) sempre. Quick sort: O(n log n) em média e O(n²) no pior caso.'
+- id: bfs-dfs
+  front: Qual a diferença entre busca em largura e em profundidade num grafo?
+  back: A largura (BFS) visita por níveis com uma fila; a profundidade (DFS) segue um caminho até o fim com uma pilha ou recursão.
+- id: dijkstra
+  front: O que resolve o algoritmo de Dijkstra?
+  back: O menor caminho a partir de uma origem num grafo com pesos não negativos.
+- id: big-o
+  front: O que significa dizer que um algoritmo é O(n²)?
+  back: Que o tempo cresce no máximo proporcional ao quadrado do tamanho da entrada, para entradas grandes.

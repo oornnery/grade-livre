@@ -1,0 +1,36 @@
+id: calculus-1-limits-and-derivatives
+title: Cálculo I, limites e derivadas
+description: Definições e regras básicas do começo de um curso de Cálculo de uma variável.
+resources:
+- calculo-i-aulas-usp
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: continuity
+  front: Quando uma função f é contínua em um ponto a?
+  back: Quando f(a) existe, o limite de f(x) com x tendendo a a existe, e os dois são iguais.
+- id: derivative-definition
+  front: Qual é a definição da derivada de f em a?
+  back: f'(a) é o limite, com h tendendo a 0, de [f(a + h) − f(a)] / h, quando esse limite existe.
+- id: derivative-geometry
+  front: O que a derivada f'(a) representa geometricamente?
+  back: A inclinação da reta tangente ao gráfico de f no ponto (a, f(a)).
+- id: power-rule
+  front: Qual é a derivada de xⁿ?
+  back: n·xⁿ⁻¹.
+- id: product-rule
+  front: Qual é a regra do produto?
+  back: (f·g)' = f'·g + f·g'.
+- id: chain-rule
+  front: Qual é a regra da cadeia para a derivada de f(g(x))?
+  back: f'(g(x))·g'(x).
+- id: trig-derivatives
+  front: Quais são as derivadas de sen x e de cos x?
+  back: A derivada de sen x é cos x; a de cos x é −sen x.
+- id: fundamental-limit
+  front: Quanto vale o limite de (sen x)/x com x tendendo a 0?
+  back: '1.'
+- id: differentiable-continuous
+  front: Toda função derivável em um ponto é contínua nele? E a recíproca?
+  back: Sim, derivável implica contínua. A recíproca é falsa; |x| é contínua em 0 e não é derivável ali.
