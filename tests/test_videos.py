@@ -171,3 +171,14 @@ def test_schema_accepts_skip_and_card_video():
             jsonschema.validate(bad, resource)
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate({"id": "d", "title": "D", "resources": ["x"], "cards": [{**card, "video": "https://youtu.be/x"}]}, deck)
+
+
+def test_lessons_drop_the_replacement_character(tmp_path, monkeypatch):
+    mod = b.build_data()
+    (tmp_path / "videos.json").write_text(
+        json.dumps({"resources": {"x": {"fetched_at": "2026-12-01", "videos": [{"id": "v1", "t": "Aula � 2", "s": 60, "e": True}]}}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "YT", tmp_path)
+    monkeypatch.setattr(mod, "cutoff", lambda: "2026-11-01")
+    assert mod.lessons([{"id": "x"}])["x"][0][1] == "Aula  2"
