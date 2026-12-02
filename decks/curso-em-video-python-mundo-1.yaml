@@ -1,0 +1,826 @@
+id: curso-em-video-python-mundo-1
+title: Python Mundo 1, aula a aula
+description: Cartões de cada aula e exercício do Mundo 1 do Curso em Vídeo. Cada cartão entra na revisão quando a aula é marcada
+  como vista.
+resources:
+- curso-em-video-python-mundo-1
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: cev-py1-a02-01
+  video: Mp0vhMDI7fA
+  front: Quem criou o Python e quando saiu a primeira versão pública?
+  back: Guido van Rossum; a primeira versão pública saiu em 1991.
+  tags:
+  - python
+  source: Aula 2 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a02-02
+  video: Mp0vhMDI7fA
+  front: De onde vem o nome Python?
+  back: Do grupo de humor britânico Monty Python, não da cobra.
+  tags:
+  - python
+  source: Aula 2 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a02-03
+  video: Mp0vhMDI7fA
+  front: Python é compilado ou interpretado?
+  back: 'Interpretado: o interpretador (o CPython) traduz o código para bytecode e o executa na hora, sem gerar um executável
+    antes.'
+  tags:
+  - python
+  source: Aula 2 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a02-04
+  video: Mp0vhMDI7fA
+  front: Que paradigmas o Python aceita?
+  back: 'Vários: imperativo (procedural), orientado a objetos e funcional.'
+  tags:
+  - python
+  source: Aula 2 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a04-01
+  video: 31llNGKWDdo
+  front: Como mostrar um texto na tela em Python?
+  back: '`print(''Olá, Mundo!'')`. O texto vai entre aspas simples ou duplas.'
+  tags:
+  - python
+  - entrada-e-saida
+  source: Aula 4 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a04-02
+  video: 31llNGKWDdo
+  front: Como ler o que a pessoa digita?
+  back: '`nome = input(''Qual é seu nome? '')`. A mensagem aparece, e o que foi digitado volta como texto (`str`).'
+  tags:
+  - python
+  - entrada-e-saida
+  source: Aula 4 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a04-03
+  video: 31llNGKWDdo
+  front: O que mostram `print(7 + 4)` e `print('7' + '4')`?
+  back: '`11` e `74`: entre números `+` soma; entre textos, junta (concatena).'
+  tags:
+  - python
+  - entrada-e-saida
+  source: Aula 4 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a04-04
+  video: 31llNGKWDdo
+  front: Como mostrar texto e variável no mesmo `print`?
+  back: 'Separando por vírgula: `print(''Olá,'', nome)`. O `print` põe um espaço entre os itens.'
+  tags:
+  - python
+  - entrada-e-saida
+  source: Aula 4 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e002-01
+  video: FNqdV5Zb_5Q
+  front: Como ler o nome de alguém e dar boas-vindas?
+  back: '`nome = input(''Nome: '')` e depois `print(''Olá,'', nome)`.'
+  tags:
+  - python
+  - entrada-e-saida
+  source: Exercício 2 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e002-02
+  video: FNqdV5Zb_5Q
+  front: Como juntar texto e variável com `+`?
+  back: '`print(''Olá, '' + nome + ''!'')`. O `+` só junta `str` com `str`; com número dá `TypeError`.'
+  tags:
+  - python
+  - entrada-e-saida
+  source: Exercício 2 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a06-01
+  video: hdDHg1p3YVc
+  front: Quais são os quatro tipos primitivos básicos do Python?
+  back: '`int` (7), `float` (7.5), `bool` (`True`/`False`) e `str` (`''7''`).'
+  tags:
+  - python
+  - tipos
+  source: Aula 6 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a06-02
+  video: hdDHg1p3YVc
+  front: Como descobrir o tipo de um valor?
+  back: 'Com `type()`: `type(3.5)` devolve `<class ''float''>`.'
+  tags:
+  - python
+  - tipos
+  source: Aula 6 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a06-03
+  video: hdDHg1p3YVc
+  front: Como ler um número inteiro do teclado?
+  back: '`n = int(input(''Número: ''))`. Sem o `int()`, o valor fica como texto.'
+  tags:
+  - python
+  - tipos
+  source: Aula 6 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a06-04
+  video: hdDHg1p3YVc
+  front: Como colocar variáveis dentro de um texto?
+  back: 'Com `.format`: `''Soma: {}''.format(s)`, ou com f-string: `f''Soma: {s}''`.'
+  tags:
+  - python
+  - tipos
+  source: Aula 6 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e003-01
+  video: PB254Cfjlyk
+  front: Por que somar dois `input()` com 2 e 3 dá `'23'`?
+  back: '`input` devolve texto, e `+` entre textos concatena. Converta antes: `int(input())`.'
+  tags:
+  - python
+  - tipos
+  source: Exercício 3 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e003-02
+  video: PB254Cfjlyk
+  front: Como mostrar a soma de `a` e `b` numa frase?
+  back: '`print(''A soma de {} e {} é {}''.format(a, b, a + b))` ou `print(f''A soma de {a} e {b} é {a + b}'')`.'
+  tags:
+  - python
+  - tipos
+  source: Exercício 3 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e004-01
+  video: tHYxjJxtJko
+  front: Que métodos testam o conteúdo de uma string?
+  back: '`isnumeric()`, `isalpha()`, `isalnum()`, `isupper()`, `islower()`, `isspace()` e `istitle()`. Cada um devolve `True`
+    ou `False`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 4 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e004-02
+  video: tHYxjJxtJko
+  front: O que devolvem `'abc123'.isalnum()` e `'abc123'.isalpha()`?
+  back: '`True` e `False`: há letras e números, então não é só letra.'
+  tags:
+  - python
+  - strings
+  source: Exercício 4 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a07-01
+  video: Vw6gLypRKmY
+  front: Quais são os operadores aritméticos do Python?
+  back: '`+`, `-`, `*`, `/` (divisão), `**` (potência), `//` (divisão inteira) e `%` (resto).'
+  tags:
+  - python
+  - operadores
+  source: Aula 7 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a07-02
+  video: Vw6gLypRKmY
+  front: Qual a ordem de precedência dos operadores aritméticos?
+  back: 1º `()`; 2º `**`; 3º `*`, `/`, `//` e `%`; 4º `+` e `-`. No mesmo nível, da esquerda para a direita.
+  tags:
+  - python
+  - operadores
+  source: Aula 7 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a07-03
+  video: Vw6gLypRKmY
+  front: Quanto valem `7 / 2`, `7 // 2`, `7 % 2` e `2 ** 3`?
+  back: '`3.5`, `3`, `1` e `8`.'
+  tags:
+  - python
+  - operadores
+  source: Aula 7 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a07-04
+  video: Vw6gLypRKmY
+  front: Como mostrar um `float` com duas casas decimais?
+  back: '`f''{x:.2f}''` ou `''{:.2f}''.format(x)`. `3.14159` vira `3.14`.'
+  tags:
+  - python
+  - operadores
+  source: Aula 7 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e005-01
+  video: 664e0G_S9nU
+  front: Como calcular o antecessor e o sucessor de um inteiro `n`?
+  back: '`n - 1` e `n + 1`, com `n = int(input())`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 5 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e005-02
+  video: 664e0G_S9nU
+  front: Como mostrar os dois numa linha com f-string?
+  back: '`print(f''Antecessor: {n - 1}, sucessor: {n + 1}'')`. Contas podem ir dentro das chaves.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 5 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e006-01
+  video: mqcNw_dhl8I
+  front: Como calcular a raiz quadrada de `n` sem importar nada?
+  back: '`n ** (1/2)` ou `n ** 0.5`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 6 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e006-02
+  video: mqcNw_dhl8I
+  front: Por que `n ** 1/2` não é a raiz quadrada?
+  back: '`**` vem antes de `/`: a conta é `(n ** 1) / 2`, a metade de `n`. Os parênteses são necessários.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 6 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e007-01
+  video: _QfISzy0IKs
+  front: Por que `n1 + n2 / 2` não dá a média de duas notas?
+  back: 'A divisão vem antes da soma: só `n2` é dividido. O certo é `(n1 + n2) / 2`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 7 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e007-02
+  video: _QfISzy0IKs
+  front: Que conversão usar para ler notas como 7.5?
+  back: '`float(input())`. `int(''7.5'')` dá `ValueError`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 7 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e008-01
+  video: KjcdG05EAZc
+  front: Como converter uma medida em metros para cm e mm?
+  back: '`cm = m * 100` e `mm = m * 1000`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 8 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e008-02
+  video: KjcdG05EAZc
+  front: Como converter metros para km, hm e dam?
+  back: '`km = m / 1000`, `hm = m / 100` e `dam = m / 10`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 8 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e009-01
+  video: qajq3SI0QQs
+  front: Como mostrar uma linha de tabuada como `5 x 3 = 15`?
+  back: '`print(f''{n} x 3 = {n * 3}'')`.'
+  tags:
+  - python
+  - formatacao
+  source: Exercício 9 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e009-02
+  video: qajq3SI0QQs
+  front: Como reservar 2 espaços para um número no texto?
+  back: '`f''{x:2}''`. Números alinham à direita; `:<2` alinha à esquerda e `:^2` centraliza.'
+  tags:
+  - python
+  - formatacao
+  source: Exercício 9 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e010-01
+  video: xM4AX3Lp2mo
+  front: Como converter reais para dólares?
+  back: 'Divida pela cotação (reais por dólar): `dolares = reais / cotacao`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 10 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e010-02
+  video: xM4AX3Lp2mo
+  front: Com US$ 1 = R$ 5,00, quantos dólares compram R$ 20,00?
+  back: US$ 4,00 (`20 / 5`).
+  tags:
+  - python
+  - operadores
+  source: Exercício 10 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e011-01
+  video: mzSJpn9ldt4
+  front: Como calcular a área de uma parede retangular?
+  back: '`area = largura * altura`, em m² se as medidas estão em metros.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 11 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e011-02
+  video: mzSJpn9ldt4
+  front: Se 1 litro de tinta pinta 2 m², quantos litros para a parede?
+  back: '`litros = area / 2`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 11 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e012-01
+  video: 4MAmKOT9FeU
+  front: Como calcular `p`% de um valor?
+  back: '`valor * p / 100`. 5% de 200 é `200 * 5 / 100` = 10.'
+  tags:
+  - python
+  - porcentagem
+  source: Exercício 12 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e012-02
+  video: 4MAmKOT9FeU
+  front: Como calcular um preço com 5% de desconto?
+  back: '`preco - preco * 5 / 100` ou, direto, `preco * 0.95`.'
+  tags:
+  - python
+  - porcentagem
+  source: Exercício 12 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e013-01
+  video: cTkivN8XcJ0
+  front: Como calcular um salário com 15% de aumento?
+  back: '`salario * 1.15` (o mesmo que `salario + salario * 15 / 100`).'
+  tags:
+  - python
+  - porcentagem
+  source: Exercício 13 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e013-02
+  video: cTkivN8XcJ0
+  front: Por qual fator multiplicar para aumentar ou descontar `p`%?
+  back: 'Aumento: `1 + p / 100`. Desconto: `1 - p / 100`.'
+  tags:
+  - python
+  - porcentagem
+  source: Exercício 13 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e014-01
+  video: 9l_Gay8BuAw
+  front: Como converter Celsius em Fahrenheit?
+  back: '`f = c * 9 / 5 + 32`. 100 °C dá 212 °F.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 14 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e014-02
+  video: 9l_Gay8BuAw
+  front: Como converter Fahrenheit em Celsius?
+  back: '`c = (f - 32) * 5 / 9`. 32 °F dá 0 °C.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 14 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e015-01
+  video: I4NYUeetLAc
+  front: Qual o preço de um aluguel a R$ 60 por dia e R$ 0,15 por km?
+  back: '`total = dias * 60 + km * 0.15`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 15 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e015-02
+  video: I4NYUeetLAc
+  front: Por que ler dias com `int` e quilômetros com `float`?
+  back: Dias são inteiros; a distância rodada pode ter casas decimais.
+  tags:
+  - python
+  - operadores
+  source: Exercício 15 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a08-01
+  video: oOUyhGNib2Q
+  front: Qual a diferença entre `import math` e `from math import sqrt`?
+  back: Com `import math` se escreve `math.sqrt(16)`; com `from math import sqrt`, só `sqrt(16)`, e só `sqrt` é importado.
+  tags:
+  - python
+  - modulos
+  source: Aula 8 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a08-02
+  video: oOUyhGNib2Q
+  front: O que fazem `ceil`, `floor` e `trunc` do módulo `math`?
+  back: '`ceil` arredonda para cima, `floor` para baixo e `trunc` descarta a parte decimal.'
+  tags:
+  - python
+  - modulos
+  source: Aula 8 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a08-03
+  video: oOUyhGNib2Q
+  front: Como sortear um inteiro de 1 a 10?
+  back: '`import random` e `random.randint(1, 10)`. Os dois extremos podem sair.'
+  tags:
+  - python
+  - modulos
+  source: Aula 8 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a08-04
+  video: oOUyhGNib2Q
+  front: Onde ficam os pacotes que não vêm com o Python e como instalar?
+  back: No PyPI (pypi.org). Instala-se com `pip install nome-do-pacote`.
+  tags:
+  - python
+  - modulos
+  source: Aula 8 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e016-01
+  video: -iSbDpl5Jhw
+  front: Como pegar só a parte inteira de `6.127`?
+  back: '`math.trunc(6.127)` ou `int(6.127)`: dá `6`.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 16 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e016-02
+  video: -iSbDpl5Jhw
+  front: Qual a diferença entre `trunc` e `floor` em números negativos?
+  back: '`trunc(-2.5)` dá `-2` (corta a parte decimal); `floor(-2.5)` dá `-3` (arredonda para baixo).'
+  tags:
+  - python
+  - modulos
+  source: Exercício 16 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e017-01
+  video: vmPW9iWsYkY
+  front: Como calcular a hipotenusa a partir dos catetos `co` e `ca`?
+  back: '`(co ** 2 + ca ** 2) ** 0.5` ou `math.hypot(co, ca)`.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 17 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e017-02
+  video: vmPW9iWsYkY
+  front: Qual a hipotenusa de catetos 3 e 4?
+  back: '5: `3² + 4² = 25` e a raiz de 25 é 5.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 17 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e018-01
+  video: 9GvsphwW26k
+  front: Por que converter o ângulo antes de usar `math.sin`?
+  back: '`sin`, `cos` e `tan` do `math` usam radianos. `math.radians(30)` converte graus em radianos.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 18 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e018-02
+  video: 9GvsphwW26k
+  front: Quanto dá `math.sin(math.radians(30))`?
+  back: Cerca de `0.5`. Sai `0.49999999999999994` por arredondamento de ponto flutuante.
+  tags:
+  - python
+  - modulos
+  source: Exercício 18 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e019-01
+  video: _Nk02-mfB5I
+  front: Como sortear um item de uma lista?
+  back: '`random.choice(lista)`.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 19 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e019-02
+  video: _Nk02-mfB5I
+  front: Como montar uma lista com quatro nomes lidos do teclado?
+  back: 'Lendo cada um numa variável e juntando: `alunos = [a1, a2, a3, a4]`.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 19 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e020-01
+  video: OPh0nngbBSY
+  front: Como embaralhar uma lista?
+  back: '`random.shuffle(lista)`. Ela embaralha a própria lista e devolve `None`; mostre `lista` depois.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 20 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e020-02
+  video: OPh0nngbBSY
+  front: Como obter uma cópia embaralhada sem mudar a original?
+  back: '`random.sample(lista, len(lista))` devolve uma lista nova.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 20 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e021-01
+  video: 9FiEji_fzvk
+  front: Como instalar uma biblioteca externa como o pygame?
+  back: 'No terminal: `pip install pygame` (ou pelo gerenciador de pacotes da IDE).'
+  tags:
+  - python
+  - modulos
+  source: Exercício 21 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e021-02
+  video: 9FiEji_fzvk
+  front: Como tocar um MP3 com pygame?
+  back: '`pygame.mixer.init()`, `pygame.mixer.music.load(''musica.mp3'')` e `pygame.mixer.music.play()`. O programa precisa
+    continuar aberto enquanto toca.'
+  tags:
+  - python
+  - modulos
+  source: Exercício 21 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a09-01
+  video: a7DH88vk2Sk
+  front: Com `s = 'Curso em Video'`, quanto valem `s[0]`, `s[-1]` e `s[9:13]`?
+  back: '`''C''`, `''o''` e `''Vide''`. Índices começam em 0 e o fim da fatia não entra.'
+  tags:
+  - python
+  - strings
+  source: Aula 9 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a09-02
+  video: a7DH88vk2Sk
+  front: Como medir, contar e procurar dentro de uma string?
+  back: '`len(s)` dá o tamanho, `s.count(''o'')` conta, `s.find(''deo'')` dá a posição (ou -1) e `''Curso'' in s` dá `True`/`False`.'
+  tags:
+  - python
+  - strings
+  source: Aula 9 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a09-03
+  video: a7DH88vk2Sk
+  front: O que fazem `upper`, `lower`, `capitalize`, `title`, `strip` e `replace`?
+  back: 'Devolvem uma string nova: maiúsculas, minúsculas, só a 1ª letra maiúscula, cada palavra com maiúscula, sem espaços
+    nas pontas e com trechos trocados.'
+  tags:
+  - python
+  - strings
+  source: Aula 9 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a09-04
+  video: a7DH88vk2Sk
+  front: Como separar uma frase em palavras e juntar de novo?
+  back: '`s.split()` devolve a lista de palavras; `''-''.join(lista)` junta os itens com `-` entre eles.'
+  tags:
+  - python
+  - strings
+  source: Aula 9 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e022-01
+  video: EQQt-6QqXOs
+  front: Como contar as letras de um nome sem os espaços?
+  back: '`len(nome.replace('' '', ''''))`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 22 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e022-02
+  video: EQQt-6QqXOs
+  front: Como saber quantas letras tem o primeiro nome?
+  back: '`len(nome.split()[0])`, ou `nome.find('' '')`, que dá a posição do primeiro espaço.'
+  tags:
+  - python
+  - strings
+  source: Exercício 22 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e023-01
+  video: wD2aerLMBWA
+  front: Como separar unidade, dezena, centena e milhar de `n`?
+  back: '`n % 10`, `n // 10 % 10`, `n // 100 % 10` e `n // 1000 % 10`.'
+  tags:
+  - python
+  - operadores
+  source: Exercício 23 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e023-02
+  video: wD2aerLMBWA
+  front: Quais os dígitos de 1834 por essa conta?
+  back: Unidade 4, dezena 3, centena 8 e milhar 1.
+  tags:
+  - python
+  - operadores
+  source: Exercício 23 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e024-01
+  video: QroT8cZMRnc
+  front: Como saber se o nome de uma cidade começa com a palavra Santo?
+  back: '`cidade.strip().upper().split()[0] == ''SANTO''`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 24 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e024-02
+  video: QroT8cZMRnc
+  front: Por que `cidade.upper().startswith('SANTO')` pode errar?
+  back: Aceita também Santos ou Santoro, porque só olha as primeiras letras. Comparar a primeira palavra evita isso.
+  tags:
+  - python
+  - strings
+  source: Exercício 24 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e025-01
+  video: WHWGz2Dy1ZU
+  front: Como saber se um nome tem Silva?
+  back: '`''SILVA'' in nome.upper()` devolve `True` ou `False`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 25 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e025-02
+  video: WHWGz2Dy1ZU
+  front: Por que converter para maiúsculas antes do `in`?
+  back: '`in` diferencia maiúsculas de minúsculas: `''SILVA'' in ''Ana Silva''` é `False`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 25 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e025-03
+  video: WHWGz2Dy1ZU
+  front: Como aceitar só a palavra inteira, e não Silvana?
+  back: 'Procure na lista de palavras: `''SILVA'' in nome.upper().split()`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 25 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e026-01
+  video: 23UOVEetNPY
+  front: Como contar quantas vezes a letra A aparece numa frase?
+  back: '`frase.upper().count(''A'')`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 26 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e026-02
+  video: 23UOVEetNPY
+  front: Como achar a primeira e a última posição de uma letra?
+  back: '`frase.find(''A'')` e `frase.rfind(''A'')`. As posições começam em 0, e as duas dão -1 se não acharem.'
+  tags:
+  - python
+  - strings
+  source: Exercício 26 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e027-01
+  video: SifYYsXhLM8
+  front: Como pegar o primeiro e o último nome de um nome completo?
+  back: '`partes = nome.split()`, depois `partes[0]` e `partes[-1]`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 27 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e027-02
+  video: SifYYsXhLM8
+  front: O que `split()` sem argumento faz com espaços extras?
+  back: 'Separa por qualquer sequência de espaços e ignora os das pontas: `''  Ana  Maria ''.split()` dá `[''Ana'', ''Maria'']`.'
+  tags:
+  - python
+  - strings
+  source: Exercício 27 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a10-01
+  video: K10u3XIf1-Q
+  front: Como escrever um `if` com `else` em Python?
+  back: '`if cond:` com o bloco recuado abaixo; depois `else:` com o bloco que roda quando a condição é falsa.'
+  tags:
+  - python
+  - condicoes
+  source: Aula 10 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a10-02
+  video: K10u3XIf1-Q
+  front: Como o Python marca o que está dentro do `if`?
+  back: Pela indentação (em geral 4 espaços). Não há chaves nem `fimse`.
+  tags:
+  - python
+  - condicoes
+  source: Aula 10 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a10-03
+  video: K10u3XIf1-Q
+  front: Qual a diferença entre condição simples e composta?
+  back: A simples só tem `if`; a composta tem `if` e `else`, e sempre executa um dos dois blocos.
+  tags:
+  - python
+  - condicoes
+  source: Aula 10 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a10-04
+  video: K10u3XIf1-Q
+  front: Como escolher entre dois valores numa linha só?
+  back: 'Com a expressão condicional: `print(''Par'' if n % 2 == 0 else ''Ímpar'')`.'
+  tags:
+  - python
+  - condicoes
+  source: Aula 10 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e028-01
+  video: kchC5KLZSZ4
+  front: Como sortear um inteiro de 0 a 5?
+  back: '`randint(0, 5)`, de `from random import randint`. O 0 e o 5 podem sair.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 28 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e028-02
+  video: kchC5KLZSZ4
+  front: Qual a diferença entre `=` e `==`?
+  back: '`=` atribui um valor; `==` compara e devolve `True` ou `False`: `if palpite == sorteado:`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 28 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e029-01
+  video: hgJ_ETNGSj8
+  front: Como calcular a multa de R$ 7 por km/h acima de 80?
+  back: '`if v > 80:` e `multa = (v - 80) * 7`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 29 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e029-02
+  video: hgJ_ETNGSj8
+  front: Quanto é a multa a 95 km/h com essa regra?
+  back: 'R$ 105: 15 km/h acima, vezes 7.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 29 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e030-01
+  video: 4vFCzKuHOn4
+  front: Como saber se um inteiro é par?
+  back: '`n % 2 == 0`: o resto da divisão por 2 é zero.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 30 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e030-02
+  video: 4vFCzKuHOn4
+  front: Quanto vale `-3 % 2` em Python?
+  back: '`1`. O resto tem o sinal do divisor, então `n % 2 == 0` funciona também com negativos.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 30 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e031-01
+  video: PGqHyzWoagc
+  front: Como cobrar R$ 0,50/km até 200 km e R$ 0,45/km acima?
+  back: '`preco = d * 0.50 if d <= 200 else d * 0.45`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 31 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e031-02
+  video: PGqHyzWoagc
+  front: Quanto custa uma viagem de 250 km com essa regra?
+  back: R$ 112,50 (`250 * 0.45`).
+  tags:
+  - python
+  - condicoes
+  source: Exercício 31 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e032-01
+  video: cyGY_83m4Xw
+  front: Qual a regra do ano bissexto em Python?
+  back: '`(a % 4 == 0 and a % 100 != 0) or a % 400 == 0`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 32 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e032-02
+  video: cyGY_83m4Xw
+  front: 1900 e 2000 foram bissextos?
+  back: 1900 não (divisível por 100, não por 400); 2000 sim (divisível por 400).
+  tags:
+  - python
+  - condicoes
+  source: Exercício 32 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e032-03
+  video: cyGY_83m4Xw
+  front: Como pegar o ano atual?
+  back: '`from datetime import date` e `date.today().year`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 32 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e033-01
+  video: a_8FbW5oH6I
+  front: Como achar o maior e o menor de três números com funções prontas?
+  back: '`max(a, b, c)` e `min(a, b, c)`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 33 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e033-02
+  video: a_8FbW5oH6I
+  front: Como achar o maior de três números só com `if`?
+  back: '`maior = a`; `if b > maior: maior = b`; `if c > maior: maior = c`. O menor é igual, com `<`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 33 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e034-01
+  video: Sfadj_AzKHw
+  front: Como dar 10% de aumento acima de R$ 1.250 e 15% até esse valor?
+  back: '`if s > 1250: novo = s * 1.10`, `else: novo = s * 1.15`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 34 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e034-02
+  video: Sfadj_AzKHw
+  front: E numa linha só?
+  back: '`novo = s * (1.10 if s > 1250 else 1.15)`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 34 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e035-01
+  video: NZiNphKkxhg
+  front: Quando três segmentos formam um triângulo?
+  back: 'Quando cada um é menor que a soma dos outros dois: `a < b + c and b < a + c and c < a + b`.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 35 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-e035-02
+  video: NZiNphKkxhg
+  front: Segmentos de 1, 2 e 5 formam um triângulo?
+  back: 'Não: 5 não é menor que 1 + 2.'
+  tags:
+  - python
+  - condicoes
+  source: Exercício 35 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a11-01
+  video: 0hBIhkcA8O8
+  front: Como é o código ANSI que muda as cores no terminal?
+  back: '`\033[estilo;texto;fundom`, por exemplo `print(''\033[1;31;40mOlá\033[m'')`.'
+  tags:
+  - python
+  - terminal
+  source: Aula 11 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a11-02
+  video: 0hBIhkcA8O8
+  front: Quais números dão as cores de texto e de fundo?
+  back: 'Texto de 30 a 37, fundo de 40 a 47, na ordem: preto, vermelho, verde, amarelo, azul, magenta, ciano e branco.'
+  tags:
+  - python
+  - terminal
+  source: Aula 11 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a11-03
+  video: 0hBIhkcA8O8
+  front: Quais são os códigos de estilo mais usados?
+  back: 0 sem estilo, 1 negrito, 4 sublinhado e 7 inverte texto e fundo.
+  tags:
+  - python
+  - terminal
+  source: Aula 11 do Curso em Vídeo Python Mundo 1
+- id: cev-py1-a11-04
+  video: 0hBIhkcA8O8
+  front: Como voltar às cores normais do terminal?
+  back: Com `\033[m` (o mesmo que `\033[0m`).
+  tags:
+  - python
+  - terminal
+  source: Aula 11 do Curso em Vídeo Python Mundo 1
