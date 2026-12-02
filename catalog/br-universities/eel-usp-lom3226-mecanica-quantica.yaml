@@ -1,0 +1,16 @@
+id: eel-usp-lom3226-mecanica-quantica
+name: LOM3226 Mecânica Quântica (EEL-USP, 2021)
+type: curso/playlist
+institution: USP - EEL
+professors:
+- Luiz T. F. Eleno
+area: Física
+topic: Física moderna
+subject: Mecânica quântica
+level: graduação
+url: https://www.youtube.com/playlist?list=PLYNfRRNYiFCWtqO_pqo17n85SAEVPPzHA
+youtube_playlist: PLYNfRRNYiFCWtqO_pqo17n85SAEVPPzHA
+verified: true
+note: Disciplina de mecânica quântica da Escola de Engenharia de Lorena, em vídeos curtos por tópico.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (mecânica quântica). Playlist conferida pela API.
+added: '2026-12-02'

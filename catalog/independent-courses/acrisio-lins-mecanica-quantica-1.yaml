@@ -1,0 +1,16 @@
+id: acrisio-lins-mecanica-quantica-1
+name: Mecânica Quântica 1 (Prof. Acrisio Lins)
+type: curso/playlist
+institution: Prof. Acrisio Lins
+professors:
+- Acrisio Lins
+area: Física
+topic: Física moderna
+subject: Mecânica quântica
+level: graduação
+url: https://www.youtube.com/playlist?list=PLabMsAR552hXRcva4Xm4nGOS-iWLPO5ab
+youtube_playlist: PLabMsAR552hXRcva4Xm4nGOS-iWLPO5ab
+verified: true
+note: Curso de mecânica quântica de graduação baseado no livro do Griffiths, com aulas de exercícios.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (mecânica quântica). Playlist conferida pela API.
+added: '2026-12-02'
