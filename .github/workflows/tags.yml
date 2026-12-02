@@ -16,15 +16,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          prev=""
-          created=0
-          for c in $(git rev-list --reverse HEAD -- pyproject.toml); do
-            v=$(git show "$c:pyproject.toml" | sed -n 's/^version = "\(.*\)"$/\1/p')
-            if [ -z "$v" ] || [ "$v" = "$prev" ]; then continue; fi
-            prev="$v"
-            if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then continue; fi
-            git tag -a "v$v" "$c" -m "$(git log -1 --format=%s "$c")"
-            created=$((created + 1))
-          done
-          echo "$created new tags"
-          if [ "$created" -gt 0 ]; then git push origin --tags; fi
+          bash scripts/tag_versions.sh
+          git push origin --tags

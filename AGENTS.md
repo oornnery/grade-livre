@@ -96,5 +96,6 @@ detects the artifact through `window.claude` and falls back to links where ifram
   `data:` for the catalog, trails and decks), in English, one topic each.
 - Each commit bumps `version` in `pyproject.toml`, runs `uv lock` and gets an annotated tag `vX.Y.Z`
   (`git tag -a vX.Y.Z -m "<commit subject>"`). Push the branch and the tags together. Where tags can't be pushed
-  (cloud sessions push only working branches), `.github/workflows/tags.yml` creates them once the commits reach `main`.
+  (cloud sessions push only working branches), `.github/workflows/tags.yml` creates them once the commits reach `main`
+  (or `bash scripts/tag_versions.sh && git push origin --tags` from any clone).
 - Commit or push only when asked.

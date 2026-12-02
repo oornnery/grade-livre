@@ -105,7 +105,8 @@ Versions are pinned exactly in `web/package.json` and `web/package-lock.json`.
 
 Each commit bumps `version` in `pyproject.toml` (see [AGENTS.md](../AGENTS.md)). The `tags` workflow creates the
 annotated tag `vX.Y.Z` for every version that reaches `main`, so tags exist even for commits made where tags can't be
-pushed. To tag older versions, run it by hand: Actions → tags → Run workflow.
+pushed. To tag older versions, run it by hand: Actions → tags → Run workflow. Without Actions (no CI minutes),
+the same script works from any clone: `bash scripts/tag_versions.sh && git push origin --tags`.
 
 ## Rename the project
 
