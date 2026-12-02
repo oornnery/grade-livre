@@ -1,0 +1,64 @@
+[project]
+name = "grade-livre"
+version = "0.0.1"
+description = "Open catalog of university courses, organized by subject and into study trails"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pyyaml>=6.0",
+  "jsonschema>=4.18",
+]
+
+[dependency-groups]
+dev = [
+  "bandit>=1.9",
+  "genanki>=0.13",
+  "httpx>=0.27",
+  "pip-audit>=2.10",
+  "pytest>=8.3",
+  "ruff>=0.7",
+  "taskipy>=1.14",
+  "ty>=0.0.1a20",
+]
+
+[tool.ruff]
+line-length = 140
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S", "UP", "SIM"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+# the data scripts call the YouTube API by fixed https URLs and run other scripts of this repository
+"scripts/*" = ["S310", "S603", "S607", "E501", "SIM108", "B007", "E701", "E702", "S112", "S110"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning", "ignore:Using `httpx`:Warning"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
+[tool.ty.src]
+include = ["app", "tests"]
+
+[tool.taskipy.tasks]
+build = { cmd = "python -m app build", help = "validate the catalog and write the site to dist/" }
+# the Astro pages read dist/data.json, so the site is built before them and again after, to copy them into dist/
+web = { cmd = "python -m app build && npm --prefix web ci && npm --prefix web run build && python -m app build", help = "build the static pages (web/, Astro) and add them to dist/" }
+dev = { cmd = "python -m app serve --reload", help = "run the site, rebuilding it when the interface or the catalog changes" }
+validate = { cmd = "python scripts/validate.py", help = "check the catalog, trails and decks against the schemas" }
+test = { cmd = "pytest", help = "the test suite" }
+lint = { cmd = "ruff check app scripts tests", help = "lint and security rules" }
+format = { cmd = "ruff format app tests && ruff check --fix app scripts tests", help = "format the code" }
+types = { cmd = "ty check", help = "type check" }
+sec = { cmd = "bandit -c pyproject.toml -r app -q", help = "security patterns" }
+audit = { cmd = "pip-audit --strict --progress-spinner off", help = "known vulnerabilities in the installed packages" }
+check = { cmd = "task lint && task types && task sec && task validate && task test", help = "everything CI checks" }
+anki = { cmd = "python scripts/export_anki.py", help = "one .apkg per deck in build/anki/" }
+obsidian = { cmd = "python -m app build && python scripts/export_obsidian.py", help = "the Obsidian vault in build/obsidian/" }
+links = { cmd = "python scripts/check_links.py", help = "report catalog links that no longer open (--unverified, --write)" }
+youtube = { cmd = "python scripts/map_youtube.py && python scripts/check_playlists.py", help = "map the channels and check the playlists (needs YOUTUBE_API_KEY)" }

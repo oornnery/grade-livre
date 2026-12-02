@@ -1,0 +1,22 @@
+# generated: the site (dist/), YouTube API data and exports (build/)
+dist/
+build/
+*.apkg
+# environment
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# node (web/ has its own .gitignore too)
+node_modules/
+# editors and OS
+.DS_Store
+.idea/
+.vscode/
