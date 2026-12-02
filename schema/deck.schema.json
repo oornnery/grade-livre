@@ -72,6 +72,11 @@
           },
           "source": {
             "type": "string"
+          },
+          "video": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{11}$",
+            "description": "YouTube id of the lesson the card covers; the card becomes reviewable once that video is watched"
           }
         }
       }

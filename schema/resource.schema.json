@@ -97,6 +97,15 @@
     "youtube_playlist": {
       "type": "string"
     },
+    "skip": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{11}$"
+      },
+      "uniqueItems": true,
+      "description": "YouTube video ids of the playlist that the lesson list hides (intros, duplicates)"
+    },
     "github": {
       "type": "string",
       "pattern": "^[^/]+/[^/]+$"

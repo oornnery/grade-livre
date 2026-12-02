@@ -1,6 +1,6 @@
 [project]
 name = "grade-livre"
-version = "0.3.6"
+version = "0.4.0"
 description = "Open catalog of university courses, organized by subject and into study trails"
 requires-python = ">=3.13"
 dependencies = [
@@ -62,3 +62,4 @@ anki = { cmd = "python scripts/export_anki.py", help = "one .apkg per deck in bu
 obsidian = { cmd = "python -m app build && python scripts/export_obsidian.py", help = "the Obsidian vault in build/obsidian/" }
 links = { cmd = "python scripts/check_links.py", help = "report catalog links that no longer open (--unverified, --write)" }
 youtube = { cmd = "python scripts/map_youtube.py && python scripts/check_playlists.py", help = "map the channels and check the playlists (needs YOUTUBE_API_KEY)" }
+videos = { cmd = "python scripts/map_videos.py", help = "list each playlist's videos with title and duration (needs YOUTUBE_API_KEY; --trails-only, --refresh, ids)" }
