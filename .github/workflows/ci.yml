@@ -13,7 +13,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with: { version: "0.13.7" }
       - run: uv sync --frozen
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: "22", cache: npm, cache-dependency-path: web/package-lock.json }
       # the site and the static pages of web/ (Astro), so the tests also check the pages against the CSP
       - run: uv run task web
