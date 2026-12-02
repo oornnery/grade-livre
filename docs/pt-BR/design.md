@@ -72,6 +72,10 @@ Os controles usam três alturas: 32, 36 e 40 px.
 - **Carrossel** (`carousel`): quatro cards por linha no computador, dois no tablet, um e uma ponta do próximo no
   celular, com botões de anterior/próximo; badge de disciplina, nome em uma linha, instituição, nota em duas linhas,
   badges de idioma e "Conferido".
+- **Página da aula** (`#lesson-<material>~<vídeo>`): player no topo (o player do YouTube sem cookies no site; um card
+  "Assistir no YouTube" dentro do artifact, que bloqueia iframes), título, anterior / "Marcar como vista" / próxima,
+  anotações salvas enquanto você digita, perguntas à IA sobre a aula, os cards da aula e as aulas do curso ao lado
+  (embaixo no celular). A página do curso abre com um card "Continuar: aula N"; a playlist vira só um link.
 
 ## Texto
 

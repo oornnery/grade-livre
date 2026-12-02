@@ -72,6 +72,10 @@ Controls use three heights: 32, 36 and 40 px.
 - **Carousel** (`carousel`): four cards per row on a computer, two on a tablet, one and a peek of the next on a
   phone, with previous/next buttons; subject badge, name on one line, institution, two-line note, language and
   "Conferido" badges.
+- **Lesson page** (`#lesson-<resource>~<video>`): player on top (the privacy-enhanced YouTube player on the site; a
+  "Assistir no YouTube" card inside the artifact, where iframes are blocked), title, previous / "Marcar como vista" /
+  next, notes saved as you type, questions to the AI about the lesson, the lesson's cards, and the course's lessons on
+  the side (below on a phone). The course page opens with a "Continuar: aula N" card; the playlist is only a link.
 
 ## Text
 

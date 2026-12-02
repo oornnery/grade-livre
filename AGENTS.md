@@ -84,7 +84,8 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 
 The interface is also published as a claude.ai artifact for previews (`site/index.html` with `dist/data.json`,
 `dist/mapped.json` and, when present, `dist/videos.json` as files). It declares the `db` capability (collections
-`likes` and `opens`: everyone reads, each person writes only their own document), `user` and `downloads`. The app
+`likes` and `opens`: everyone reads, each person writes only their own document), `user`, `downloads` and `sample`
+(questions about a lesson; the AI sees the lesson title, the course and the notes, never the video). The app
 detects the artifact through `window.claude` and falls back to links where iframes or downloads are blocked.
 
 ## Versioning and commits

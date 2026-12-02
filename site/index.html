@@ -486,6 +486,29 @@ details > summary.lnk::-webkit-details-marker { display: none }
 .lessons .lm { font: 12px var(--mono); color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
 .lessons .lm .tag { font-family: var(--body); height: 20px }
 .lessons .chk { font-size: 13px; color: var(--muted); min-height: 0; padding-top: 1px }
+.resume { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); color: var(--fg); text-decoration: none }
+.resume:hover { border-color: var(--ring) }
+.resume .play { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none }
+.resume .rb { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 }
+.resume .rt { font-weight: 600; overflow-wrap: anywhere }
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start }
+@media (max-width: 960px) { .lesson { grid-template-columns: minmax(0, 1fr) } }
+.lmain { display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+.laside { position: sticky; top: 72px; min-width: 0 }
+@media (max-width: 960px) { .laside { position: static } }
+.laside .lessons { max-height: 60vh }
+.lplayer { aspect-ratio: 16 / 9; padding: 0; overflow: hidden }
+.lplayer.on { background: #000 }
+.lplayer iframe { width: 100%; height: 100%; border: 0; display: block }
+.lhead { display: flex; flex-direction: column; gap: 6px }
+.lhead h1 { font-size: clamp(22px, 3vw, 30px) }
+.lnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 6px }
+.lnav > :last-child { justify-self: end }
+#lnote { min-height: 140px; font-size: 15px }
+.answer { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6 }
+.answer:empty { display: none }
+.answer ul, .answer ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px }
+#aiform { margin-top: 10px }
 .lprog { display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; gap: 10px; align-items: center }
 .lprog .bar { height: 4px }
 .lprog .lnk { white-space: nowrap }
@@ -604,6 +627,7 @@ try { // progress saved before the English rename: keep statuses, recent items a
 S.activity ||= {};
 S.likes ||= {};
 S.watched ||= {}; // lessons watched: { videoId: "YYYY-MM-DD" }
+S.notes ||= {}; // lesson notes: { videoId: { t: text, at: "YYYY-MM-DD" } }
 const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.3 1.1 4.2 2.3h3C14.4 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg>`;
 const L = { counts: {}, mine: new Set(), ok: false, db: null, uid: null, queue: Promise.resolve() };
 const liked = id => L.ok ? L.mine.has(id) : !!S.likes[id];
@@ -757,7 +781,7 @@ function loadMapped() {
 /* The lessons of each playlist (videos.json, from the YouTube API): [[videoId, title, seconds, embeddable], ...].
    It loads on resource and trail pages, and on pages with trail cards once something was watched. */
 let V = null, videosP = null;
-const NEEDS_VIDEOS = h => h.startsWith("res-") || h.startsWith("trail-") || (["home", "", "trails", "mine"].includes(h) && Object.keys(S.watched).length > 0);
+const NEEDS_VIDEOS = h => h.startsWith("res-") || h.startsWith("lesson-") || h.startsWith("trail-") || (["home", "", "trails", "mine"].includes(h) && Object.keys(S.watched).length > 0);
 function loadVideos() { return videosP ||= fetch("videos.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { V = j; }); }
 const lessonsOf = id => (V && V[id]) || [];
 const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
@@ -769,16 +793,15 @@ function stepFrac(id) {
   return l.length ? l.filter(v => S.watched[v[0]]).length / l.length : 0;
 }
 /* A lesson opens in the player on this page; inside the artifact (no iframes) and for videos that do not embed, on YouTube */
-const ytWatch = (r, vid) => `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}${r.youtube_playlist ? "&list=" + encodeURIComponent(r.youtube_playlist) : ""}`;
-function lessonLink(r, v) {
-  return window.claude || v[3] === false ? `href="${esc(ytWatch(r, v[0]))}" target="_blank" rel="noopener noreferrer"` : `href="#res-${esc(r.id)}~${esc(v[0])}"`;
-}
+const ytWatch = (r, vid, i) => `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}${r.youtube_playlist ? "&list=" + encodeURIComponent(r.youtube_playlist) + (i != null ? "&index=" + (i + 1) : "") : ""}`;
+const lessonLink = (r, v) => `href="#lesson-${esc(r.id)}~${esc(v[0])}"`;
 /* The "Aulas" block: progress, next lesson and every lesson with its "vista" checkbox */
 function lessonsBlock(r, cur = "") {
   const l = lessonsOf(r.id); if (!l.length) return "";
   const seen = l.filter(v => S.watched[v[0]]), ni = l.findIndex(v => !S.watched[v[0]]), pct = Math.floor(seen.length / l.length * 100);
   const sum = list => list.reduce((n, v) => n + v[2], 0);
-  return `<section class="block" id="lessons"><header><h2>Aulas</h2></header>
+  const pl = r.youtube_playlist ? `https://www.youtube.com/playlist?list=${encodeURIComponent(r.youtube_playlist)}` : "";
+  return `<section class="block" id="lessons"><header><h2>Aulas</h2>${pl ? `<a class="lnk sm" style="margin-left:auto" href="${esc(pl)}" target="_blank" rel="noopener noreferrer">Ver playlist no YouTube</a>` : ""}</header>
     <div class="progress"><div class="lbl"><span>${seen.length} de ${l.length} aulas · ${hours(sum(seen))} de ${hours(sum(l))}</span><span class="num">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
     ${ni >= 0 ? `<div class="row-btns" style="align-items:center"><a class="btn primary small" ${lessonLink(r, l[ni])}>Próxima aula</a><span class="small muted">Aula ${ni + 1}: ${esc(l[ni][1])}</span></div>` : `<p class="small muted">Todas as aulas vistas.</p>`}
     <ol class="lessons">${l.map((v, i) => { const on = !!S.watched[v[0]], nc = cardsByVideo[v[0]];
@@ -806,6 +829,94 @@ function lessonLine(r) {
   const w = l.filter(v => S.watched[v[0]]).length, ni = l.findIndex(v => !S.watched[v[0]]), pct = Math.floor(w / l.length * 100);
   return `<div class="lprog"><span class="small muted num">${w}/${l.length} aulas</span><div class="bar"><i style="width:${pct}%"></i></div>${ni >= 0 ? `<a class="lnk sm" ${lessonLink(r, l[ni])}>${w ? "Continuar" : "Começar"}: aula ${ni + 1}</a>` : ""}</div>`;
 }
+/* ---------- Lesson page: player, previous/next, watched, notes, AI and the lesson's cards ---------- */
+const AI_ASKS = [["Resumo", "Resuma o que esta aula deve cobrir, em tópicos."], ["Conceitos", "Explique os conceitos principais desta aula com um exemplo simples."], ["Flashcards", "Faça 5 flashcards desta aula, no formato Pergunta / Resposta."], ["Me teste", "Me faça 3 perguntas sobre esta aula, uma de cada vez, e espere minha resposta."]];
+function viewLesson(rid, vid) {
+  const r = byId[rid];
+  if (!r) return viewMissing();
+  if (!V) return `<p class="loading">Carregando a aula…</p>`;
+  const l = lessonsOf(rid), i = l.findIndex(x => x[0] === vid);
+  if (i < 0) return viewMissing();
+  const v = l[i], prev = l[i - 1], next = l[i + 1], on = !!S.watched[vid], note = S.notes[vid]?.t || "";
+  const embed = !window.claude && v[3] !== false, yt = ytWatch(r, vid, i);
+  const cards = D.decks.flatMap(b => b.cards.filter(c => c.video === vid).map(c => [b, c]));
+  return `
+  <nav class="crumbs" aria-label="Caminho"><a href="#res-${esc(rid)}">${esc(r.name)}</a><span>/</span><span>Aula ${i + 1} de ${l.length}</span></nav>
+  <div class="lesson">
+    <div class="lmain">
+      <div class="player lplayer" id="player">${embed ? "" : `<div class="inner"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><a class="btn primary" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a><p class="small muted">${v[3] === false ? "Este vídeo só toca no YouTube." : "Nesta prévia o player não carrega; no site, a aula toca aqui."}</p></div>`}</div>
+      <section class="lhead">
+        <h1>${esc(v[1])}</h1>
+        <p class="who">Aula ${i + 1} de ${l.length} · <span class="num">${clock(v[2])}</span> · <a href="#res-${esc(rid)}">${esc(r.name)}</a>${inst(r) ? ` · ${esc(inst(r))}` : ""}</p>
+        <div class="lnav">
+          ${prev ? `<a class="btn small" href="#lesson-${esc(rid)}~${esc(prev[0])}">${icon("prev")}Anterior</a>` : "<span></span>"}
+          <button type="button" class="btn small${on ? "" : " primary"}" id="lwatch" data-act="lwatch" data-r="${esc(rid)}" data-v="${esc(vid)}" aria-pressed="${on}">${on ? `${icon("check")}Vista` : "Marcar como vista"}</button>
+          ${next ? `<a class="btn small" href="#lesson-${esc(rid)}~${esc(next[0])}">Próxima${icon("next")}</a>` : "<span></span>"}
+        </div>
+      </section>
+      <section class="block"><header><h2>Anotações</h2><span class="small muted" id="nsaved" style="margin-left:auto">${S.notes[vid] ? `salvas em ${esc(S.notes[vid].at)}` : ""}</span></header>
+        <textarea id="lnote" data-v="${esc(vid)}" placeholder="O que você aprendeu, dúvidas e minutos importantes (ex.: 12:30 exemplo de recursão)">${esc(note)}</textarea>
+        <p class="small muted">Ficam neste navegador e vão junto quando você baixa o progresso em Minhas trilhas.</p>
+      </section>
+      <section class="block" id="ai"><header><h2>Perguntar sobre esta aula</h2></header>
+        ${window.claude ? `<div class="chips">${AI_ASKS.map(([l2, q]) => `<button type="button" class="chip" data-act="ai-ask" data-v="${esc(q)}">${l2}</button>`).join("")}</div>
+        <form id="aiform" class="fbar"><label class="sr" for="aiq">Sua pergunta</label><input id="aiq" type="text" placeholder="Pergunte sobre o assunto desta aula" autocomplete="off"><button class="btn primary" type="submit">Perguntar</button></form>
+        <div id="aians" class="answer" aria-live="polite"></div>
+        <p class="small muted">A IA conhece o título da aula, o curso e as suas anotações, não o vídeo. Confira na aula o que o professor disse.</p>`
+        : `<p class="small muted">Tirar dúvidas, resumos e flashcards por aula com IA chegam com o plano Estudo+.</p>`}
+      </section>
+      <section class="block"><header><h2>Cards desta aula</h2></header>
+        ${cards.length ? `<p class="small">${cards.length} ${cards.length === 1 ? "card entra" : "cards entram"} na revisão ${on ? "a partir de hoje" : "quando você marcar a aula como vista"}.</p><div class="row-btns">${[...new Set(cards.map(([b]) => b))].map(b => `<a class="btn small" href="#deck-${esc(b.id)}">${esc(b.title)}</a>`).join("")}</div>`
+          : `<p class="small muted">Ainda sem cards para esta aula. <a href="#suggest" data-act="propose-cards" data-v="${esc(rid)}">Propor cards</a></p>`}
+      </section>
+    </div>
+    <aside class="laside">${lessonsBlock(r, vid)}</aside>
+  </div>`;
+}
+/* Small Markdown for AI answers: escapes first, then lists, bold, inline code and paragraphs */
+function md(text) {
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  let html = "", list = "";
+  const close = () => { if (list) { html += `</${list}>`; list = ""; } };
+  for (const raw of String(text || "").split("\n")) {
+    const line = raw.trim(), ul = line.match(/^[-*•]\s+(.*)/), ol = line.match(/^\d+[.)]\s+(.*)/);
+    if (ul || ol) { const k = ul ? "ul" : "ol"; if (list !== k) { close(); html += `<${k}>`; list = k; } html += `<li>${inline((ul || ol)[1])}</li>`; continue; }
+    close();
+    if (!line) continue;
+    const h = line.match(/^#{1,4}\s+(.*)/);
+    html += h ? `<p><b>${inline(h[1])}</b></p>` : `<p>${inline(line)}</p>`;
+  }
+  close();
+  return html;
+}
+/* Asks Claude about the lesson through the artifact's sample capability; context is the lesson, the course and the notes */
+let aiCtl = null;
+async function askLesson(rid, vid, q) {
+  const box = $("#aians"); if (!box || !q.trim()) return;
+  const sample = window.claude?.use ? await window.claude.use("sample").catch(() => null) : null;
+  if (!sample) { box.innerHTML = `<p class="small muted">A IA não está disponível aqui.</p>`; return; }
+  const r = byId[rid], l = lessonsOf(rid), i = l.findIndex(x => x[0] === vid), v = l[i], note = S.notes[vid]?.t || "";
+  const ctx = [`Curso: ${r.name}`, inst(r) && `Instituição: ${inst(r)}`, (r.professors || []).length && `Professores: ${r.professors.join(", ")}`,
+    r.subject && `Disciplina: ${r.subject}`, r.level && `Nível: ${r.level}`, r.note && `Sobre o curso: ${r.note}`,
+    `Aula ${i + 1} de ${l.length}: ${v[1]} (${clock(v[2])})`, l[i - 1] && `Aula anterior: ${l[i - 1][1]}`, l[i + 1] && `Próxima aula: ${l[i + 1][1]}`,
+    note && `Anotações do aluno sobre esta aula:\n${note}`].filter(Boolean).join("\n");
+  const rules = "Você é o tutor de um site de estudos com aulas abertas de universidades. Responda em português do Brasil, claro e direto, com exemplos curtos e listas quando ajudarem; sem tabelas. Você não assistiu ao vídeo: conhece só o título da aula, o curso e as anotações do aluno. Explique o assunto com base nisso e, quando algo depender do que o professor disse, diga para conferir na aula. Não indique sites com cópias piratas de livros ou cursos.";
+  aiCtl?.abort(); aiCtl = new AbortController();
+  box.innerHTML = `<p class="small muted">Pensando…</p>`;
+  try {
+    const res = await sample(`${rules}\n\n${ctx}\n\nPergunta do aluno: ${q}`, { signal: aiCtl.signal, cache: false, onText: ({ text }) => { box.innerHTML = md(text); } });
+    box.dataset.text = res.text;
+    box.innerHTML = md(res.text) + `<div class="row-btns"><button type="button" class="btn small" data-act="ai-note" data-v="${esc(vid)}">Copiar para as anotações</button></div>`;
+  } catch (e) {
+    if (e?.name === "AbortError" || e?.code === "aborted") return;
+    box.innerHTML = `<p class="err">${e?.code === "rate_limited" ? "Muitas perguntas seguidas. Espere um pouco e tente de novo." : e?.code === "not_granted" ? "A IA não foi liberada para esta página." : "Não deu para responder agora."}</p>`;
+  }
+}
+let noteT;
+function saveNote(vid, text) {
+  if (text.trim()) S.notes[vid] = { t: text, at: todayISO() }; else delete S.notes[vid];
+  clearTimeout(noteT); noteT = setTimeout(() => { save(); const n = $("#nsaved"); if (n) n.textContent = S.notes[vid] ? "salvas" : ""; }, 400);
+}
 /* The privacy-enhanced YouTube player; the IFrame API, when it loads, marks the lesson as watched when it ends */
 let ytApi = null;
 function ytReady() {
@@ -815,12 +926,16 @@ function ytReady() {
     const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.onerror = () => res(null); document.head.appendChild(sc);
   });
 }
+function lwatchButton(vid) {
+  const b = $("#lwatch"); if (!b) return;
+  const on = !!S.watched[vid]; b.classList.toggle("primary", !on); b.setAttribute("aria-pressed", on); b.innerHTML = on ? `${icon("check")}Vista` : "Marcar como vista";
+}
 function mountPlayer(rid, vid) {
   const box = $("#player"), v = lessonsOf(rid).find(x => x[0] === vid);
   if (!box || !v || window.claude || v[3] === false) return;
   box.classList.add("on");
   box.innerHTML = `<iframe id="ytp" title="${esc(v[1])}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&amp;rel=0&amp;playsinline=1&amp;autoplay=1&amp;origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  ytReady().then(YT => { if (YT && $("#ytp")) new YT.Player("ytp", { events: { onStateChange: e => { if (e.data === YT.PlayerState.ENDED) setWatched(rid, vid, true); } } }); });
+  ytReady().then(YT => { if (YT && $("#ytp")) new YT.Player("ytp", { events: { onStateChange: e => { if (e.data === YT.PlayerState.ENDED) { setWatched(rid, vid, true); lwatchButton(vid); const l = lessonsOf(rid), nx = l[l.findIndex(x => x[0] === vid) + 1]; toast(nx ? `Aula vista. Próxima: ${nx[1]}` : "Aula vista. Fim do curso"); } } } }); });
   const row = $("#lessons li[aria-current]"), list = $("#lessons .lessons"); if (row && list) list.scrollTop = row.offsetTop - list.offsetTop - 40;
 }
 const inst = r => (r.institution || "").replace(/^GitHub · /, "");
@@ -1205,9 +1320,9 @@ function viewMaterial(id, cur = "") {
   const host = url ? new URL(url).hostname.replace(/^www\./, "") : "";
   const plUrl = r.youtube_playlist ? "https://www.youtube.com/playlist?list=" + r.youtube_playlist : "";
   const siteExtra = plUrl && url && !/youtube\.com/.test(url) ? `<p class="small" style="text-align:center">Site do curso, com slides e exercícios: <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a></p>` : "";
-  const watchUrl = plUrl || url, l = lessonsOf(id), ci = l.findIndex(x => x[0] === cur), lv = l[ci];
-  const study = lv
-    ? `<div class="player" id="player"><div class="inner"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><a class="btn primary" href="${esc(ytWatch(r, lv[0]))}" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a></div></div><p class="small"><span class="muted">Aula ${ci + 1} de ${l.length}:</span> ${esc(lv[1])}</p>`
+  const watchUrl = plUrl || url, l = lessonsOf(id), ni = Math.max(0, l.findIndex(x => !S.watched[x[0]])), nv = l[ni];
+  const study = nv
+    ? `<a class="resume" href="#lesson-${esc(id)}~${esc(nv[0])}"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="rb"><span class="small muted">${l.some(x => S.watched[x[0]]) ? "Continuar de onde parou" : "Começar o curso"}</span><span class="rt">Aula ${ni + 1}: ${esc(nv[1])}</span><span class="small muted num">${clock(nv[2])} · ${l.length} aulas</span></span>${icon("next")}</a>`
     : (v.kind === "video" || plUrl)
     ? `<div class="player"><div class="inner"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><p class="small muted">${r.youtube_playlist ? `Playlist${r.videos ? ` com ${r.videos} vídeos` : ""}` : r.type === "canal" ? "Canal com várias disciplinas" : "Vídeo"} no canal de origem</p>${watchUrl ? `<a class="btn primary" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>` : ""}${siteExtra}</div></div>`
     : `<div class="access"><div style="min-width:0"><div class="nm" style="font-weight:600">${esc(host || "Link não informado")}</div><div class="u">${esc(url || "Ainda sem link.")}</div></div>${url ? `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${v.label}</a>` : `<a class="btn" href="#suggest" data-act="report" data-v="${esc(id)}">Reportar</a>`}</div>`;
@@ -1710,7 +1825,8 @@ function importState(text) {
   const st = d && d.app === "grade-livre" && d.state;
   if (!st || typeof st !== "object" || typeof st.status !== "object" || !Array.isArray(st.saved)) return "O arquivo não é um progresso do Grade Livre.";
   S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, ...st };
-  if (!S.watched || typeof S.watched !== "object" || Array.isArray(S.watched)) S.watched = {}; save(); route(); toast("Progresso carregado"); return "";
+  if (!S.watched || typeof S.watched !== "object" || Array.isArray(S.watched)) S.watched = {};
+  if (!S.notes || typeof S.notes !== "object" || Array.isArray(S.notes)) S.notes = {}; save(); route(); toast("Progresso carregado"); return "";
 }
 function viewMine() {
   const savedTrails = S.saved.map(id => D.trails.find(t => t.id === id)).filter(Boolean);
@@ -1846,7 +1962,9 @@ function route() {
   else if (h === "mine") html = viewMine();
   else if (h === "suggest") html = viewSuggest();
   else if (h === "about") html = viewAbout();
-  else if (h.startsWith("res-")) { const [rid, vid = ""] = h.slice(4).split("~"); html = viewMaterial(rid, vid); nav = "explore"; if (vid) after = () => mountPlayer(rid, vid); }
+  else if (h.startsWith("res-") && h.includes("~")) { location.replace("#lesson-" + h.slice(4)); return; } // old lesson links
+  else if (h.startsWith("res-")) html = viewMaterial(h.slice(4)), nav = "explore";
+  else if (h.startsWith("lesson-")) { const [rid, vid = ""] = h.slice(7).split("~"); html = viewLesson(rid, vid); nav = "explore"; after = () => mountPlayer(rid, vid); }
   else if (h.startsWith("trail-")) html = viewTrail(h.slice(6)), nav = "trails";
   else if (h.startsWith("deck-")) { html = viewDeck(h.slice(5)); nav = "review"; after = renderStudy; }
   else if (h.startsWith("review-")) { html = viewTrailReview(h.slice(7)); nav = "trails"; after = renderStudy; }
@@ -1874,8 +1992,8 @@ function toast(msg) { let t = $(".toast"); if (!t) { t = document.createElement(
 // an external link opened from a resource page counts as one person opening it
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="http"]'), h = location.hash.slice(1);
-  const id = h.slice(4).split("~")[0];
-  if (a && h.startsWith("res-") && byId[id]) logOpen(id);
+  const id = (h.startsWith("lesson-") ? h.slice(7) : h.slice(4)).split("~")[0];
+  if (a && (h.startsWith("res-") || h.startsWith("lesson-")) && byId[id]) logOpen(id);
 });
 document.addEventListener("click", e => {
   const mm = $("#moremenu"); if (mm && mm.open && !e.target.closest("#moremenu")) mm.open = false;
@@ -1888,6 +2006,9 @@ document.addEventListener("click", e => {
     case "search": e.preventDefault(); resetX(); X.q = v; go("explore"); break;
     case "like": e.preventDefault(); e.stopPropagation(); toggleLike(v); break;
     case "onb": ONB[el.dataset.k] = ONB[el.dataset.k] === v ? "" : v; document.querySelectorAll(`[data-act=onb][data-k="${el.dataset.k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ONB[el.dataset.k])); $("#startres").innerHTML = startResults(); break;
+    case "lwatch": setWatched(el.dataset.r, v, !S.watched[v]); lwatchButton(v); break;
+    case "ai-ask": { const i2 = $("#aiq"); if (i2) i2.value = v; const [rid2, vid2] = location.hash.slice(8).split("~"); askLesson(rid2, vid2, v); break; }
+    case "ai-note": { const t = $("#lnote"), a = $("#aians")?.dataset.text || ""; if (t && a) { t.value = (t.value.trim() ? t.value.trim() + "\n\n" : "") + a; saveNote(v, t.value); toast("Resposta copiada para as anotações"); } break; }
     case "car": { const c = $(".carousel"), sl = c && c.querySelector(".slide"); if (sl) c.scrollBy({ left: +v * (sl.offsetWidth + 12), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); break; }
     case "ftoggle": FOPEN = !FOPEN; el.setAttribute("aria-expanded", FOPEN); $("#" + el.getAttribute("aria-controls")).hidden = !FOPEN; break;
     case "lclear": { const h = location.hash.slice(1); LF = LS[h] = { q: "", topic: "", area: "", pt: false, cert: false, sort: "rel" }; SORT = "rel"; route(); break; }
@@ -1922,7 +2043,7 @@ document.addEventListener("click", e => {
     case "export": exportFile(); break;
     case "import-text": { const msg = importState($("#importt").value); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; break; }
     case "wipe": $("#wipe").innerHTML = `<div class="confirm"><span>Apagar trilhas salvas, status e revisões deste navegador?</span><button class="btn small" data-act="wipe-yes">Apagar</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
-    case "wipe-yes": S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {} }; save(); route(); toast("Dados apagados"); break;
+    case "wipe-yes": S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {}, notes: {} }; save(); route(); toast("Dados apagados"); break;
     case "wipe-no": route(); break;
   }
 });
@@ -1944,6 +2065,7 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("input", e => {
   const t = e.target;
+  if (t.id === "lnote") return saveNote(t.dataset.v, t.value);
   if (t.id === "xq") { X.q = t.value; X.n = 30; exploreResults(); }
   else if (t.id === "xarea") { X.area = t.value; X.topic = ""; X.n = 30; exploreFilters(); exploreResults(); }
   else if (t.id === "xtopic") { X.topic = t.value; X.n = 30; exploreResults(); }
@@ -1964,7 +2086,7 @@ document.addEventListener("input", e => {
   else if (t.form && t.form.id === "sform") { F.v[t.name] = t.value; }
 });
 document.addEventListener("change", e => {
-  if (e.target.dataset.act === "watch") return setWatched(e.target.dataset.r, e.target.dataset.v, e.target.checked);
+  if (e.target.dataset.act === "watch") { setWatched(e.target.dataset.r, e.target.dataset.v, e.target.checked); return lwatchButton(e.target.dataset.v); }
   if (e.target.id !== "importf" || !e.target.files[0]) return;
   e.target.files[0].text().then(t => { const msg = importState(t); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; });
 });
@@ -1978,6 +2100,7 @@ document.addEventListener("submit", e => {
     $("#topq").value = ""; $("#topq").blur();
     go("explore"); setTimeout(() => { const i = $("#xq"); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }, 0);
   } else if (f.id === "sform") submitSuggest(f);
+  else if (f.id === "aiform") { const [rid2, vid2] = location.hash.slice(8).split("~"); askLesson(rid2, vid2, $("#aiq").value); }
 });
 
 /* ---------- Start ---------- */
