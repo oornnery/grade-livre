@@ -13,7 +13,8 @@ imagem a partir do repositório, com as aulas mapeadas ali ([VPS sem CI](#vps-se
 ## 1. Cloudflare
 
 No Tunnel da VPS, o domínio escolhido aponta para `http://localhost:8003`. Uma regra de rate limiting no WAF
-(100 em 10 s por IP) basta enquanto o site for estático.
+(100 em 10 s por IP) basta enquanto o site for estático. Com o assistente ligado, ponha `CLIENT_IP_HEADER=cf-connecting-ip`
+no `.env`, para os limites por pessoa contarem o endereço do visitante e não um que ele escreveu.
 
 ## 2. Subir
 

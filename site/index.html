@@ -1072,7 +1072,7 @@ async function genTask(c, vid, task) {
   const paint = t => { LG.text = t; const el = $("#lgenout"); if (el && LG.ctl === ctl) el.innerHTML = genRender(LG); };
   try { paint(await aiStream(c, "", paint, ctl.signal, task)); }
   catch (e) {
-    if (e?.name !== "AbortError" && e?.code !== "aborted") LG.err = e?.code === "off" || e?.code === "not_granted" ? "A IA não está disponível aqui." : e?.code === "rate_limited" ? "Muitos pedidos agora. Tente daqui a pouco." : "A IA não respondeu. Tente de novo.";
+    if (e?.name !== "AbortError" && e?.code !== "aborted") LG.err = e?.code === "off" || e?.code === "not_granted" ? "A IA não está disponível aqui." : e?.code === "rate_limited" ? "Chegou ao limite de pedidos à IA. Tente mais tarde." : "A IA não respondeu. Tente de novo.";
   }
   if (LG.ctl === ctl) { LG.busy = false; LG.ctl = null; redrawGen(); }
 }
@@ -1114,7 +1114,7 @@ async function genCards(rid, vid) {
     GEN.cards = cleanCards(v);
     if (!GEN.cards.length) GEN.err = "O título da aula não diz o assunto. Escreva umas anotações e tente de novo.";
   } catch (e) {
-    GEN.err = e?.code === "off" || e?.code === "not_granted" ? "A IA não está disponível aqui." : e?.code === "rate_limited" ? "Muitos pedidos agora. Tente daqui a pouco." : "A IA não respondeu. Tente de novo.";
+    GEN.err = e?.code === "off" || e?.code === "not_granted" ? "A IA não está disponível aqui." : e?.code === "rate_limited" ? "Chegou ao limite de pedidos à IA. Tente mais tarde." : "A IA não respondeu. Tente de novo.";
   }
   GEN.busy = false; if (GEN.vid === vid) redrawCards();
 }
@@ -1256,7 +1256,7 @@ async function aiAsk(q) {
   const paint = t => { ans.text = t; const last = $("#aibody .ai-a:last-child"); if (last) { last.innerHTML = md(t); $("#aibody").scrollTop = $("#aibody").scrollHeight; } };
   try { paint(await aiStream(c, q, paint, ctl.signal)); }
   catch (e) {
-    if (e?.name !== "AbortError" && e?.code !== "aborted") ans.err = e?.code === "off" ? "O assistente está desligado neste servidor." : e?.code === "rate_limited" ? "Muitas perguntas seguidas. Espere um pouco." : e?.code === "not_granted" ? "A IA não foi liberada para esta página." : "Não deu para responder agora.";
+    if (e?.name !== "AbortError" && e?.code !== "aborted") ans.err = e?.code === "off" ? "O assistente está desligado neste servidor." : e?.code === "rate_limited" ? "Chegou ao limite de perguntas. Tente mais tarde." : e?.code === "not_granted" ? "A IA não foi liberada para esta página." : "Não deu para responder agora.";
   }
   ans.done = true; if (AI.ctl === ctl) AI.ctl = null; aiRender();
 }
@@ -2371,6 +2371,7 @@ function viewTerms() {
     <p>Tem direitos sobre um material e quer que ele saia do catálogo? Use <a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a>.</p>
     <h2>Respostas da IA</h2>
     <p>O assistente usa um modelo de IA. As respostas podem estar erradas ou desatualizadas e não substituem a aula, o livro ou o professor. Confira antes de confiar.</p>
+    <p>Cada pessoa tem um limite de pedidos à IA por minuto e por dia, e o site tem um limite total por dia. Quando acaba, a IA volta no dia seguinte.</p>
     <h2>Uso aceitável</h2>
     <ul>
       <li>Indicações e pedidos viram issues públicas no GitHub. Não indique cópias piratas, spam ou conteúdo ilegal.</li>
