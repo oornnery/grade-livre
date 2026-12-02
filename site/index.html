@@ -1909,11 +1909,11 @@ function reposResults() {
     (curricula.length ? `<section><h2 style="font-size:26px">Currículos e roadmaps</h2></section>${sectionList(curricula, "topic")}` : "") +
     (studied.length ? `<section><h2 style="font-size:26px">Para estudar e praticar</h2></section>${sectionList(studied, "topic")}` : "");
 }
-const PLATFORM_GROUPS = { "certifications": "Certificações gratuitas e baratas", "practice": "Para praticar", "companies": "Empresas e fundações", "books": "Livros e plataformas de cursos" };
+const PLATFORM_GROUPS = { "certifications": "Certificações", "practice": "Para praticar", "companies": "Empresas e fundações", "books": "Livros e plataformas de cursos" };
 const platformBase = () => D.resources.filter(r => PLATFORM_GROUPS[r.group]);
 function viewPlatforms() {
   return `
-  <section><h1>Plataformas</h1><p class="lead">Exercícios, jogos, juízes online, certificações gratuitas ou baratas, cursos gratuitos de empresas e livros abertos.</p>
+  <section><h1>Plataformas</h1><p class="lead">Exercícios, jogos, juízes online, certificações, cursos gratuitos de empresas e livros abertos.</p>
   ${listFinder("Buscar plataforma ou tema", topicField(platformBase()) + sortField() + checks(ptBox(), `<label class="chk"><input type="checkbox" id="lcert" ${LF.cert ? "checked" : ""}> Com certificado gratuito</label>`, `<a class="lnk sm" href="#map" data-act="map-of" data-v="platforms">Ver no mapa</a>`))}</section>
   <div id="lres">${platformsResults()}</div>
   ${topBlock("practice,companies,books", "Plataformas mais curtidas")}`;
