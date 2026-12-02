@@ -1,0 +1,16 @@
+id: ufabc-contabilidade-basica-2021
+name: Contabilidade Básica 2021 (UFABC, Prof. Ricardo Buscariolli)
+type: curso/playlist
+institution: UFABC
+professors:
+- Ricardo Buscariolli
+area: Administração
+topic: Contabilidade geral
+subject: Contabilidade
+level: graduação
+url: https://www.youtube.com/playlist?list=PLLyEzp7_YHpetvvde2Ar2Sp7O_z9g9eqb
+youtube_playlist: PLLyEzp7_YHpetvvde2Ar2Sp7O_z9g9eqb
+verified: true
+note: 'Curso de contabilidade básica por capítulos: noções, balanço e partidas dobradas.'
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (contabilidade). Playlist conferida pela API.
+added: '2026-12-02'

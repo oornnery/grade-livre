@@ -1,0 +1,17 @@
+id: salotti-contabilidade-introdutoria
+name: Contabilidade Introdutória (Prof. Bruno Salotti)
+type: curso/playlist
+institution: Canal Contabilidade Financeira
+professors:
+- Bruno Meirelles Salotti
+area: Administração
+topic: Contabilidade geral
+subject: Contabilidade
+level: graduação
+url: https://www.youtube.com/playlist?list=PLcnZx7YfR4GuQtiTQMtzq9ykP5jkdbEGd
+youtube_playlist: PLcnZx7YfR4GuQtiTQMtzq9ykP5jkdbEGd
+verified: true
+note: Curso de contabilidade introdutória, a partir do que é contabilidade e da informação contábil.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (contabilidade). Playlist conferida pela API. O canal é
+  do professor de contabilidade financeira da USP.
+added: '2026-12-02'
