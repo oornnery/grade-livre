@@ -953,11 +953,13 @@ function aiContextText(c, q) {
     const l = lessonsOf(r.id), i = l.findIndex(v => v[0] === c.lesson);
     if (i >= 0) out.push(`Aula aberta: aula ${i + 1} de ${l.length}, "${l[i][1]}".` + (c.notes ? `\nAnotações do aluno:\n${c.notes.slice(0, 2000)}` : ""));
   }
-  const words = norm(q).match(/[a-z0-9+#]{3,}/g) || [];
+  const words = (norm(q).match(/[a-z0-9+#]{3,}/g) || []).filter(w => !AI_STOP.has(w));
   const found = D.resources.filter(x => x !== r && words.some(w => norm(`${x.name} ${x.subject || ""} ${x.topic || ""}`).includes(w))).sort((a, b) => score(b) - score(a)).slice(0, 6);
   if (found.length) out.push("Materiais do catálogo que combinam:\n" + found.map(x => `- [${x.name}](#res-${x.id})${inst(x) ? `, ${inst(x)}` : ""}`).join("\n"));
   return out.join("\n\n") || "Sem contexto de página.";
 }
+// same list as STOP in app/ai.py: words that say nothing about the subject
+const AI_STOP = new Set("que quero queria estudar aprender aprendo comecar comeco onde como qual quais quem tem tenho sobre para pra com sem uma uns umas dos das nos nas pelo pela este esta isso essa esse aqui curso cursos aula aulas materia materias disciplina disciplinas material materiais livro livros gratis gratuito gratuita bom boa melhor melhores indica indique recomenda portugues ingles video videos online zero basico iniciante the and for".split(" "));
 const AI_RULES = "Você é o assistente de estudos do Grade Livre, um catálogo gratuito de aulas abertas de universidades. Responda em português do Brasil, claro e direto, com exemplos curtos e listas quando ajudarem. Quando indicar algo do catálogo, use o link em Markdown do contexto, como [Nome](#res-id). Nunca indique sites com cópias piratas. Você não assistiu aos vídeos; quando algo depender do que o professor disse, diga para conferir na aula. Se não souber, diga que não sabe.";
 async function aiStream(c, q, onText, signal) {
   const history = AI.msgs.slice(0, -2).slice(-6).map(m => ({ role: m.role, content: m.text.slice(0, 1500) }));

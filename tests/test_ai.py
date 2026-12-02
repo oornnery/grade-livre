@@ -100,3 +100,31 @@ def test_catalog_matches():
     found = ai.matches(DATA, "quero estudar cálculo")
     assert [r["id"] for r in found] == ["calc"]
     assert ai.matches(DATA, "?!") == []
+
+
+def test_matches_ignore_words_that_say_nothing_about_the_subject():
+    data = {
+        "resources": [
+            {"id": "lit", "name": "Literatura", "subject": "Literatura", "note": "Aulas em português."},
+            {"id": "net", "name": "Curso de Redes", "subject": "Redes", "note": "Do modelo OSI ao roteamento."},
+        ]
+    }
+    assert [r["id"] for r in ai.matches(data, "Quero estudar redes em português, por onde começo?")] == ["net"]
+
+
+def test_context_lists_matching_trails(tmp_path):
+    (tmp_path / "data.json").write_text(json.dumps(DATA), encoding="utf-8")
+    ai._cache.clear()
+    text = ai.context(tmp_path, {"question": "quero aprender python"})
+    assert "[Python](#trail-python)" in text
+
+
+def test_site_uses_the_same_stop_words():
+    import re
+
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    found = re.search(r'const AI_STOP = new Set\("([^"]+)"', js)
+    assert found
+    assert set(found.group(1).split()) == ai.STOP

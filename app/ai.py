@@ -66,17 +66,98 @@ def allowed(ip: str, now: float | None = None) -> bool:
     return True
 
 
+# words that say nothing about the subject ("quero estudar redes em português" is about redes)
+STOP = set(
+    [
+        "que",
+        "quero",
+        "queria",
+        "estudar",
+        "aprender",
+        "aprendo",
+        "comecar",
+        "comeco",
+        "onde",
+        "como",
+        "qual",
+        "quais",
+        "quem",
+        "tem",
+        "tenho",
+        "sobre",
+        "para",
+        "pra",
+        "com",
+        "sem",
+        "uma",
+        "uns",
+        "umas",
+        "dos",
+        "das",
+        "nos",
+        "nas",
+        "pelo",
+        "pela",
+        "este",
+        "esta",
+        "isso",
+        "essa",
+        "esse",
+        "aqui",
+        "curso",
+        "cursos",
+        "aula",
+        "aulas",
+        "materia",
+        "materias",
+        "disciplina",
+        "disciplinas",
+        "material",
+        "materiais",
+        "livro",
+        "livros",
+        "gratis",
+        "gratuito",
+        "gratuita",
+        "bom",
+        "boa",
+        "melhor",
+        "melhores",
+        "indica",
+        "indique",
+        "recomenda",
+        "portugues",
+        "ingles",
+        "video",
+        "videos",
+        "online",
+        "zero",
+        "basico",
+        "iniciante",
+        "the",
+        "and",
+        "for",
+    ]
+)
+
+
 def matches(data: dict, question: str, limit: int = 6) -> list[dict]:
-    """Catalog resources whose name, subject or topic share words with the question."""
-    words = {w for w in re.findall(r"[a-z0-9+#]{3,}", norm(question))}
+    """Catalog resources that share topic words with the question: subject and name weigh most, the note least."""
+    words = {w for w in re.findall(r"[a-z0-9+#]{3,}", norm(question)) if w not in STOP}
     if not words:
         return []
     scored = []
     for r in data.get("resources", []):
-        hay = norm(" ".join(str(r.get(k) or "") for k in ("name", "subject", "topic", "institution", "note")))
-        score = sum(3 if w in norm(r.get("name", "")) else 1 for w in words if w in hay)
-        if score:
-            scored.append((score + (2 if r.get("verified") else 0), r))
+        fields = {k: norm(str(r.get(k) or "")) for k in ("name", "subject", "topic", "institution", "note")}
+        score = sum(
+            4 * (w in fields["subject"] or w in fields["topic"])
+            + 3 * (w in fields["name"])
+            + (w in fields["institution"])
+            + 0.5 * (w in fields["note"])
+            for w in words
+        )
+        if score >= 3:
+            scored.append((score + (1 if r.get("verified") else 0), r))
     return [r for _, r in sorted(scored, key=lambda x: -x[0])[:limit]]
 
 
@@ -108,7 +189,17 @@ def context(dist: Path, body: dict) -> str:
             notes = str(body.get("notes") or "")[:MAX_NOTES].strip()
             if notes:
                 parts.append("Anotações do aluno sobre esta aula:\n" + notes)
-    found = [x for x in matches(data, str(body.get("question", ""))) if x is not r]
+    question = str(body.get("question", ""))
+    words = {w for w in re.findall(r"[a-z0-9+#]{3,}", norm(question)) if w not in STOP}
+    trails = [
+        t for t in data.get("trails", []) if t is not trail and any(w in norm(t["title"] + " " + t.get("description", "")) for w in words)
+    ]
+    if trails:
+        parts.append(
+            "Trilhas que combinam com a pergunta:\n"
+            + "\n".join(f"- [{t['title']}](#trail-{t['id']}): {t.get('description', '')}" for t in trails[:4])
+        )
+    found = [x for x in matches(data, question) if x is not r]
     if found:
         parts.append("Materiais do catálogo que combinam com a pergunta:\n" + "\n".join(describe(x) for x in found))
     return "\n\n".join(parts) or "Sem contexto de página."
