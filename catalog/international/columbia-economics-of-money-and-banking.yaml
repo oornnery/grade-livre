@@ -1,0 +1,17 @@
+id: columbia-economics-of-money-and-banking
+name: Economics of Money and Banking (Columbia)
+type: curso/playlist
+institution: Columbia University
+professors:
+- Perry Mehrling
+area: Economia
+topic: Macroeconomia
+subject: Economia monetária
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLSuwqsAnJMtwZEwkJgHZCod2xP9b7skF5
+youtube_playlist: PLSuwqsAnJMtwZEwkJgHZCod2xP9b7skF5
+verified: true
+note: MOOC de Perry Mehrling sobre moeda, bancos e o sistema de pagamentos.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02.
+added: '2026-12-02'
