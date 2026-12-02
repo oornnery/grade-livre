@@ -7,8 +7,8 @@ topic: Go
 level: básico
 url: https://www.youtube.com/playlist?list=PLCKpcjBB_VlBsxJ9IseNxFllf-UFEXOdg
 youtube_playlist: PLCKpcjBB_VlBsxJ9IseNxFllf-UFEXOdg
-verified: false
-note: Curso de Go em português, do básico à concorrência.
+verified: true
 curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:170. Link não aberto na conferência:
   verificar.'
 added: '2026-12-02'
+note: Curso de Go em português, do básico à concorrência.

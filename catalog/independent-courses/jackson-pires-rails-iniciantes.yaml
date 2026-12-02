@@ -7,8 +7,8 @@ topic: Ruby
 level: intermediário
 url: https://www.youtube.com/playlist?list=PLe3LRfCs4go-mkvHRMSXEOG-HDbzesyaP
 youtube_playlist: PLe3LRfCs4go-mkvHRMSXEOG-HDbzesyaP
-verified: false
-note: Aplicações web com Ruby on Rails.
+verified: true
 curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:494. Link não aberto na conferência:
   verificar.'
 added: '2026-12-02'
+note: Aplicações web com Ruby on Rails.

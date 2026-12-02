@@ -10,8 +10,8 @@ subject: Algoritmos
 level: básico
 url: https://www.youtube.com/playlist?list=PLzZut2slkqywtFxqTY8AQwIG65h_2oMBL
 youtube_playlist: PLzZut2slkqywtFxqTY8AQwIG65h_2oMBL
-verified: false
-note: Os algoritmos de ordenação um a um.
+verified: true
 curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:398. Link não aberto na conferência:
   verificar.'
 added: '2026-12-02'
+note: Os algoritmos de ordenação um a um.

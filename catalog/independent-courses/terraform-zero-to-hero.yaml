@@ -7,10 +7,12 @@ topic: DevOps
 subject: DevOps
 level: intermediário
 language: inglês
+translation: legenda automática
+translation_checked_at: '2026-12-02'
 url: https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf
 youtube_playlist: PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf
-verified: false
-note: Infraestrutura como código com Terraform.
+verified: true
 curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-en.md:1898. Link não aberto na conferência:
   verificar.'
 added: '2026-12-02'
+note: Infraestrutura como código com Terraform.

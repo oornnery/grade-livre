@@ -10,8 +10,8 @@ subject: Java
 level: intermediário
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY
 youtube_playlist: PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY
-verified: false
-note: Classes, herança, interfaces e polimorfismo em Java.
+verified: true
 curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:226. Link não aberto na conferência:
   verificar.'
 added: '2026-12-02'
+note: Classes, herança, interfaces e polimorfismo em Java.

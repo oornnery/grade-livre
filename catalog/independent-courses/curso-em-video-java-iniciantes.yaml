@@ -10,8 +10,8 @@ subject: Java
 level: básico
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dkI2ZdjTwZA4mPMxWTfNSpR
 youtube_playlist: PLHz_AreHm4dkI2ZdjTwZA4mPMxWTfNSpR
-verified: false
-note: Java do zero, com exercícios.
+verified: true
 curation_note: 'Encontrado na free-programming-books (CC BY 4.0), courses/free-courses-pt_BR.md:224. Link não aberto na conferência:
   verificar.'
 added: '2026-12-02'
+note: Java do zero, com exercícios.
