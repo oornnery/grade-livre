@@ -1,0 +1,14 @@
+id: explainshell
+name: explainshell
+type: ferramenta
+institution: explainshell
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+cost: gratuito
+url: https://explainshell.com/
+verified: true
+note: Cole um comando e veja o que cada opção faz, tirado das páginas de manual.
+curation_note: Visto num reel sobre prática de Linux, enviado em 2/12/2026. Complementa as tldr pages, que já estão no catálogo. Abriu em 2026-12-02.
+added: '2026-12-02'
