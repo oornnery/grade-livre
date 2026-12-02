@@ -2,9 +2,9 @@
 
 English · [Português](pt-BR/deploy.md)
 
-CI builds the image on every push to `main` and, if the checks pass, publishes it to
-`ghcr.io/oornnery/grade-livre` (tags `latest` and `sha-<commit>`). The VPS compiles nothing: it needs the
-`docker/compose.yml` from this repository and, to change something, a `.env` at the root.
+Two ways to get the image. With CI, every push to `main` builds it and, if the checks pass, publishes it to
+`ghcr.io/oornnery/grade-livre` (tags `latest` and `sha-<commit>`); the VPS only pulls it (sections 1 and 2). Without
+CI, the VPS builds it from the repository, with the lessons mapped there ([VPS without CI](#vps-without-ci)).
 
 | Service | Listens on | Writes |
 | --- | --- | --- |
@@ -27,6 +27,64 @@ curl -s http://127.0.0.1:8003/healthz       # {"ok":true,"resources":<count>}
 The container runs as user 10001, with no capabilities, with `no-new-privileges` and `/tmp` in memory. The health
 check calls `/healthz` every 30 s; it fails if the catalog was not generated.
 
+## VPS without CI
+
+The image is built on the VPS, with the YouTube data mapped there, behind Caddy with automatic HTTPS. Debian or
+Ubuntu, with Docker and the compose plugin; the domain's DNS (A and AAAA records for `gradelivre.com.br` and `www`)
+points to the VPS, and ports 80 and 443 are open.
+
+1. Code, settings and uv (for the YouTube scripts):
+
+```bash
+git clone https://github.com/oornnery/grade-livre.git ~/grade-livre && cd ~/grade-livre
+cp .env.example .env && chmod 600 .env
+nano .env    # ENVIRONMENT=production, YOUTUBE_API_KEY=<key>, and the assistant's key if used
+curl -LsSf https://astral.sh/uv/install.sh | sh && . ~/.local/bin/env
+```
+
+2. Lessons (about 1,000 of the 10,000 daily units) and, optionally, the curation queue (`task youtube`), then the image:
+
+```bash
+uv run --env-file .env task videos
+docker compose -f docker/compose.yml up -d --build
+curl -s http://127.0.0.1:8003/healthz
+```
+
+`docker/Dockerfile.dockerignore` lets `build/youtube/` into the build; without the folder the image builds the same,
+without lessons. The container never gets the YouTube key: `docker/compose.yml` blanks it.
+
+3. Caddy, which gets and renews the certificate by itself:
+
+```bash
+sudo apt install -y caddy
+sudo tee /etc/caddy/Caddyfile >/dev/null <<'CADDY'
+gradelivre.com.br {
+	reverse_proxy 127.0.0.1:8003
+}
+www.gradelivre.com.br {
+	redir https://gradelivre.com.br{uri} permanent
+}
+CADDY
+sudo systemctl reload caddy
+```
+
+4. Refresh the YouTube data on the 1st and the 15th (`crontab -e`). The API terms allow keeping it for 30 days, and a
+monthly run would leave it 31 days old in some months; `scripts/build_data.py` drops anything older anyway:
+
+```cron
+23 6 1,15 * * cd ~/grade-livre && ~/.local/bin/uv run --env-file .env task videos >> ~/refresh.log 2>&1 && docker compose -f docker/compose.yml up -d --build >> ~/refresh.log 2>&1
+```
+
+5. Update to the latest `main`:
+
+```bash
+cd ~/grade-livre && git pull && uv run --env-file .env task videos && docker compose -f docker/compose.yml up -d --build && docker image prune -f
+```
+
+The user running these needs to be in the `docker` group. The workflow `.github/workflows/refresh.yml` does the same
+in GitHub Actions (on the 1st and the 15th, or by hand), with the `YOUTUBE_API_KEY` secret, and publishes the image
+with lessons to GHCR; the data stays in the Actions cache, so the image of each push to `main` keeps the lessons.
+
 ## Update
 
 Each merge into `main` publishes a new image:
@@ -45,11 +103,12 @@ only `app/` and the merged `dist/` onto the Python base. Node and the catalog so
 `SITE_URL` (the domain in canonical URLs and the sitemap) defaults to `https://gradelivre.com.br`; for another
 domain, `docker build --build-arg SITE_URL=https://example.org …`.
 
-The image is built without YouTube API data. `build/` is excluded from the build context
-(`docker/Dockerfile.dockerignore`) and CI has no API key, so the published site has no curation queue
-("aguardando revisão"), no video counts and no lesson lists; the catalog, trails, decks and links work. Those three
-need `build/youtube/` at build time (`task youtube`, `task videos`), younger than 30 days; serving them from the
-image would mean refreshing that data in CI and letting `build/youtube/` into the context.
+The YouTube API data comes in only through `build/youtube/`, the one part of `build/` that
+`docker/Dockerfile.dockerignore` lets into the context. With it (`task videos`, `task youtube` on the machine that
+builds, or the Actions cache in CI), the site has the lesson lists, the video counts and the curation queue
+("aguardando revisão"); without it, none of the three, and the catalog, trails, decks and links work. Entries older
+than 30 days are left out by `scripts/build_data.py`, and `build/` is deleted after the site stage, so the data stays
+only in the generated `dist/` files.
 
 uvicorn trusts the proxy headers (`X-Forwarded-For`, `X-Forwarded-Proto`) from any address
 (`--forwarded-allow-ips '*'`): the proxy reaches the container through the Docker bridge, not from its 127.0.0.1.
