@@ -1,0 +1,14 @@
+id: each-usp-ach5542-bioquimica-i
+name: ACH5542 - Bioquímica I (EACH-USP)
+type: curso/playlist
+institution: USP - EACH
+area: Biologia
+topic: Bioquímica
+subject: Bioquímica
+level: graduação
+url: https://www.youtube.com/playlist?list=PLrMbBlVjH3MTUZC5As-akdvODMOy3MCiY
+youtube_playlist: PLrMbBlVjH3MTUZC5As-akdvODMOy3MCiY
+verified: true
+note: 'Primeira disciplina de bioquímica da EACH-USP: água, proteínas, enzimas e carboidratos.'
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02.
+added: '2026-12-02'
