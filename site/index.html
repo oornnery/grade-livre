@@ -1983,8 +1983,9 @@ function route() {
   else html = viewMissing();
   if (!h.startsWith("deck-") && !h.startsWith("review-")) Q = null;
   const again = () => { if ((location.hash || "#home").slice(1) === h) { const y = window.scrollY; route(); window.scrollTo(0, y); } };
-  if (!M && NEEDS_MAPPED(h)) loadMapped().then(() => M && again());
-  if (!V && NEEDS_VIDEOS(h)) loadVideos().then(again);
+  // one re-render after the lazy files arrive: a second one would restart a playing video
+  const waits = [!M && NEEDS_MAPPED(h) && loadMapped(), !V && NEEDS_VIDEOS(h) && loadVideos()].filter(Boolean);
+  if (waits.length) Promise.all(waits).then(again);
   app.innerHTML = html;
   after && after();
   document.querySelectorAll(".hmscroll").forEach(el => { el.scrollLeft = el.scrollWidth; });
