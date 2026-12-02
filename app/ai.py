@@ -93,6 +93,11 @@ TASKS |= {
     "plan": "Monte um plano de estudos de 8 a 12 semanas para esta trilha, na ordem das etapas do contexto, com 5 a 8 "
     'horas por semana. Para cada semana, uma linha "## Semana N: tema" e de 2 a 4 itens "- " com o que estudar, usando '
     'os links das etapas, como [Nome](#res-id), e uma prática. Termine com uma linha "! " e uma dica de constância.',
+    # English lessons only (the site shows the button when the course's subject is Inglês)
+    "pronunciation": "Liste de 8 a 12 palavras ou expressões em inglês do assunto desta aula que quem fala português "
+    'costuma pronunciar errado, uma por linha, assim: "- [palavra](https://youglish.com/pronounce/palavra/english): '
+    'como soa, em sílabas aproximadas, e o erro comum", com %20 no lugar dos espaços do link. Termine com uma linha "! " '
+    "e um jeito de treinar: abrir o link, ouvir três frases e repetir em voz alta.",
 }
 # tasks about a whole trail or a whole course; the others are about a lesson
 TRAIL_TASKS = {"skills", "plan", "checklist"}
