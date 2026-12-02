@@ -72,7 +72,8 @@ app/
                  que combinam, pergunta ao OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) e devolve o texto em
                  streaming; ferramentas só de leitura (search_catalog, get_trail, get_resource) rodam aqui, até 3
                  rodadas; tarefas fixas da aula (TASKS: anotações, resumo, folha de revisão, mapa mental e, para uma trilha,
-                 TRAIL_TASKS: mapa de habilidades e plano por semana; ICONS lista os ícones que o site desenha; exercícios, glossário;
+                 TRAIL_TASKS: mapa de habilidades, checklist e plano por semana, e para um curso COURSE_TASKS:
+                 resumo e plano por semana com a lista de aulas; ICONS lista os ícones que o site desenha; exercícios, glossário;
                  o navegador manda só a chave, sem ferramentas nem raciocínio); cards da aula em JSON (/api/cards, conferidos por clean_cards); limites por endereço
   __main__.py    python -m app serve [--reload] | build
 site/index.html  a interface inteira; também publicada como artifact

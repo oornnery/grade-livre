@@ -83,6 +83,8 @@ Os controles usam três alturas: 32, 36 e 40 px.
 - **Página da trilha, "Gerar com IA"**: mapa de habilidades (objetivo, grupos, áreas e habilidades, desenhado em
   árvore), checklist de 15 a 20 itens para dominar (salvo no navegador e marcado item a item) e plano de estudos por semana com links para as etapas da própria trilha. Os textos gerados podem citar um
   ícone de uma lista fixa (`[cloud]`, `[terminal]`…); o site desenha o próprio SVG, o modelo nunca escreve SVG.
+- **Página do curso, "Gerar com IA"** (cursos com aulas mapeadas): resumo do curso em partes, com as faixas de aulas, e
+  plano por semana com link para cada aula.
 - **Página do baralho**: revisão, todos os cards e "Baixar para o Anki": um arquivo de texto que o Anki importa direto
   (separado por tabulação, com o nome do baralho), para qualquer baralho, inclusive "Meus cards".
 - **Painel do assistente** (`aipanel`): "Perguntar" na barra do topo, um botão redondo acima da barra de abas no

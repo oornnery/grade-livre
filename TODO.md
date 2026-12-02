@@ -168,7 +168,7 @@ web research and deep research.
 - [x] Generated on the lesson page: notes, summary, mind map (drawn as a tree), exercises, glossary
 - [x] The same for a trail (skills map, checklist, weekly plan)
 - [x] Any deck, "Meus cards" included, downloads as a text file Anki imports as is
-- [ ] The same for a course page (course summary, study plan)
+- [x] The same for a course page (course outline, weekly plan with the lessons)
 - [x] Cards generated per lesson, checked by the person and kept in "Meus cards" in the browser
 - [ ] Per-video generation shared with everyone after curation review; generated in batch (50% off)
 - [ ] Notebook: the student's own notes and PDFs as sources, private to them
