@@ -1,0 +1,20 @@
+id: oracle-foundations-certifications
+name: Oracle Foundations (OCI e IA)
+type: certificação
+institution: Oracle
+area: Computação
+topic: IA e dados
+level: básico
+language: vários idiomas
+cost: gratuito
+exam_cost: gratuito
+exam_checked_at: '2026-12-02'
+url: https://www.oracle.com/br/education/certification/
+free_certificate: true
+note: Certificações de entrada em nuvem OCI e IA da Oracle, com trilha de estudo e exame sem custo.
+practice:
+- oracle-mylearn-oracle-university
+curation_note: Preço conferido na página oficial em 2026-12-02. A página em português anuncia treinamentos e certificações
+  Foundations gratuitos; sem data de fim publicada.
+verified: true
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: lpi-learning-materials
+name: LPI Learning Materials
+type: livro aberto
+institution: Linux Professional Institute
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: português
+cost: gratuito
+url: https://learning.lpi.org/pt/
+note: Material oficial e gratuito de preparação para Linux Essentials e LPIC-1, com lições e exercícios em português.
+curation_note: Indicado pela pesquisa de certificações em 2026-12-02; página em português abriu.
+verified: true
+added: '2026-12-02'

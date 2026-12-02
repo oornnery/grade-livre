@@ -1,0 +1,20 @@
+id: cisco-ccna
+name: Cisco CCNA
+type: certificação
+institution: Cisco
+area: Computação
+topic: Redes
+level: intermediário
+language: inglês
+cost: gratuito com parte paga
+exam_cost: US$ 300
+exam_checked_at: '2026-12-02'
+url: https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html
+note: 'A certificação de redes mais pedida em vagas: roteamento, switching, IP, segurança e automação. Não é barata; a prova
+  é em inglês ou japonês.'
+practice:
+- cisco-networking-academy-skills-for-all
+curation_note: Preço conferido na página oficial em 2026-12-02. Entrou como referência das grandes empresas, acima da faixa
+  barata.
+verified: true
+added: '2026-12-02'

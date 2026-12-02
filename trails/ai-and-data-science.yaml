@@ -78,3 +78,17 @@ steps:
   module: Livros
   comment: Textos do Akita sobre IA, em português.
   required: false
+- resource: oracle-foundations-certifications
+  module: Certificação
+  required: false
+  comment: Exame gratuito.
+- resource: databricks-fundamentals-accreditation
+  module: Certificação
+  required: false
+  comment: Credencial gratuita.
+- resource: microsoft-ai-901
+  module: Certificação
+  required: false
+- resource: aws-certified-ai-practitioner
+  module: Certificação
+  required: false

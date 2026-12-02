@@ -1,0 +1,20 @@
+id: lpi-linux-essentials
+name: LPI Linux Essentials
+type: certificação
+institution: Linux Professional Institute
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 100
+exam_checked_at: '2026-12-02'
+url: https://www.lpi.org/our-certifications/linux-essentials-overview/
+note: 'Certificação de entrada em Linux e código aberto: linha de comando, arquivos, usuários e permissões. Prova em português;
+  o material oficial é gratuito e em português.'
+practice:
+- lpi-learning-materials
+curation_note: 'Preço conferido na página oficial em 2026-12-02. Tabela de preços do LPI: o Brasil fica na faixa USD-2 (US$
+  100 no Linux Essentials).'
+verified: true
+added: '2026-12-02'

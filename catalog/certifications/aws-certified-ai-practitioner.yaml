@@ -1,0 +1,18 @@
+id: aws-certified-ai-practitioner
+name: AWS Certified AI Practitioner
+type: certificação
+institution: Amazon Web Services
+area: Computação
+topic: IA e dados
+level: básico
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 100
+exam_checked_at: '2026-12-02'
+url: https://aws.amazon.com/certification/certified-ai-practitioner/
+note: Certificação de entrada em IA, aprendizado de máquina e IA generativa na AWS. Prova em português.
+practice:
+- aws-skill-builder
+curation_note: Preço conferido na página oficial em 2026-12-02.
+verified: true
+added: '2026-12-02'

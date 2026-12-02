@@ -1,0 +1,21 @@
+id: lpi-lpic-1
+name: LPI LPIC-1
+type: certificação
+institution: Linux Professional Institute
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: intermediário
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 165 por prova
+exam_checked_at: '2026-12-02'
+url: https://www.lpi.org/our-certifications/lpic-1-overview/
+note: Certificação de administrador Linux júnior, em duas provas (101 e 102). Prova em português; o material oficial é gratuito
+  e em português.
+practice:
+- lpi-learning-materials
+- boson-curso-de-linux-basico-lpic-1
+curation_note: 'Preço conferido na página oficial em 2026-12-02. Tabela de preços do LPI, faixa USD-2 do Brasil: US$ 165 por
+  prova, duas provas.'
+verified: true
+added: '2026-12-02'

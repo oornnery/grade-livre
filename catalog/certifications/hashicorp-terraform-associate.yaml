@@ -1,0 +1,16 @@
+id: hashicorp-terraform-associate
+name: HashiCorp Terraform Associate
+type: certificação
+institution: HashiCorp
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+cost: gratuito com parte paga
+exam_cost: US$ 70,50
+exam_checked_at: '2026-12-02'
+url: https://developer.hashicorp.com/certifications/terraform-associate
+note: Certificação de infraestrutura como código com Terraform. Os tutoriais oficiais de preparação são gratuitos.
+curation_note: Preço conferido na página oficial em 2026-12-02. Mais impostos.
+verified: true
+added: '2026-12-02'

@@ -1,0 +1,18 @@
+id: freecodecamp-certifications
+name: freeCodeCamp, certificações
+type: certificação
+institution: freeCodeCamp
+area: Computação
+topic: Programação
+level: básico
+language: inglês
+cost: gratuito
+exam_cost: gratuito
+exam_checked_at: '2026-12-02'
+url: https://www.freecodecamp.org/learn
+free_certificate: true
+note: Certificações gratuitas por projetos e prova online, de web responsiva e JavaScript a Python, bancos de dados relacionais
+  e full stack.
+curation_note: Preço conferido na página oficial em 2026-12-02. Não é certificação de fabricante; vale como portfólio verificável.
+verified: true
+added: '2026-12-02'

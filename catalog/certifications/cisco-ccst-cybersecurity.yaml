@@ -1,0 +1,19 @@
+id: cisco-ccst-cybersecurity
+name: Cisco CCST Cybersecurity
+type: certificação
+institution: Cisco
+area: Computação
+topic: Segurança
+level: básico
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 125
+exam_checked_at: '2026-12-02'
+url: https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html
+note: 'Certificação de entrada em segurança da Cisco: conceitos, ameaças, redes seguras e resposta a incidentes. Prova 100-160
+  de 50 minutos, em português.'
+practice:
+- cisco-networking-academy-skills-for-all
+curation_note: Preço conferido na página oficial em 2026-12-02.
+verified: true
+added: '2026-12-02'

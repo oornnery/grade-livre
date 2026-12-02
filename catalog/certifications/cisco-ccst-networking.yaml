@@ -1,0 +1,19 @@
+id: cisco-ccst-networking
+name: Cisco CCST Networking
+type: certificação
+institution: Cisco
+area: Computação
+topic: Redes
+level: básico
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 125
+exam_checked_at: '2026-12-02'
+url: https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html
+note: 'Certificação de entrada em redes da Cisco: endereçamento, cabeamento, Wi-Fi e solução de problemas. Prova 100-150 de
+  50 minutos, em português.'
+practice:
+- cisco-networking-academy-skills-for-all
+curation_note: Preço conferido na página oficial em 2026-12-02.
+verified: true
+added: '2026-12-02'

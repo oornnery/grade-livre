@@ -1,0 +1,19 @@
+id: google-cloud-digital-leader
+name: Google Cloud Digital Leader
+type: certificação
+institution: Google Cloud
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 99
+exam_checked_at: '2026-12-02'
+url: https://cloud.google.com/learn/certification/cloud-digital-leader
+note: 'Certificação de entrada do Google Cloud: conceitos de nuvem, dados e IA para quem decide e para quem começa. Prova
+  e guia em português.'
+practice:
+- google-skills-antigo-google-cloud-skills-boost
+curation_note: Preço conferido na página oficial em 2026-12-02. Renovação US$ 60.
+verified: true
+added: '2026-12-02'

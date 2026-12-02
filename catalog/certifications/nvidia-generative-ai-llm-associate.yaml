@@ -1,0 +1,18 @@
+id: nvidia-generative-ai-llm-associate
+name: 'NVIDIA Certified Associate: Generative AI LLMs'
+type: certificação
+institution: NVIDIA
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+cost: gratuito com parte paga
+exam_cost: US$ 125
+exam_checked_at: '2026-12-02'
+url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+note: 'Certificação de entrada em modelos de linguagem: fundamentos, uso e ajuste de LLMs.'
+practice:
+- nvidia-deep-learning-institute-cursos-autoguiados
+curation_note: Preço conferido na página oficial em 2026-12-02.
+verified: true
+added: '2026-12-02'

@@ -1,0 +1,20 @@
+id: mongodb-associate-developer
+name: MongoDB Associate Developer
+type: certificação
+institution: MongoDB
+area: Computação
+topic: Bancos de dados e SQL
+level: básico
+language: inglês
+cost: gratuito com parte paga
+exam_cost: grátis para estudantes
+exam_checked_at: '2026-12-02'
+url: https://learn.mongodb.com/pages/certification-program
+note: Certificação de desenvolvimento com MongoDB. Estudantes ganham o exame ao concluir uma trilha pelo programa de estudantes;
+  para os demais é paga.
+practice:
+- mongodb-university
+curation_note: Preço conferido na página oficial em 2026-12-02. A página diz que estudantes e educadores podem ter o exame
+  grátis ao concluir uma trilha. Preço cheio não aparece na página.
+verified: true
+added: '2026-12-02'

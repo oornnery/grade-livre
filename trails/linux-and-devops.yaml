@@ -72,3 +72,22 @@ steps:
   module: Livros
   comment: E-book gratuito de shell script.
   required: false
+- resource: lpi-linux-essentials
+  module: Certificação
+  required: false
+  comment: Material oficial gratuito em português.
+- resource: lpi-lpic-1
+  module: Certificação
+  required: false
+- resource: aws-certified-cloud-practitioner
+  module: Certificação
+  required: false
+- resource: microsoft-az-900
+  module: Certificação
+  required: false
+- resource: google-cloud-digital-leader
+  module: Certificação
+  required: false
+- resource: hashicorp-terraform-associate
+  module: Certificação
+  required: false
