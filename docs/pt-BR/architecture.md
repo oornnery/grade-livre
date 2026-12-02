@@ -70,7 +70,8 @@ app/
   main.py        create_app(): arquivos de dist/, cabeçalhos de segurança, /healthz, /api/ask, rebuild em dev
   ai.py          o assistente de estudos: resolve os ids da página em dist/data.json, junta materiais do catálogo
                  que combinam, pergunta ao OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) e devolve o texto em
-                 streaming; limites por endereço
+                 streaming; ferramentas só de leitura (search_catalog, get_trail, get_resource) rodam aqui, até 3
+                 rodadas; limites por endereço
   __main__.py    python -m app serve [--reload] | build
 site/index.html  a interface inteira; também publicada como artifact
 web/             Astro: as páginas estáticas (src/pages/), o layout delas e o índice do catálogo (src/lib/catalog.ts)
@@ -84,7 +85,6 @@ scripts/
   check_playlists.py, check_captions.py   confirmam playlists e legendas em português
   check_links.py    links do catálogo que não abrem mais (toda semana na CI)
   export_anki.py, export_obsidian.py        um .apkg por baralho e um vault do Obsidian
-  rename.py          muda o nome do projeto
 schema/          material, trilha e baralho (JSON Schema)
 design/tokens.json   cores, fontes, raio e alturas de controles (tests/test_tokens.py mantém site/index.html igual)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml

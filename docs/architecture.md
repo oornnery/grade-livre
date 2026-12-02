@@ -66,7 +66,8 @@ app/
                  copies the static pages from web/dist/
   main.py        create_app(): files from dist/, security headers, /healthz, /api/ask, rebuild in dev
   ai.py          the study assistant: resolves the page ids in dist/data.json, adds matching catalog items,
-                 asks OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) and streams the text; per-address limits
+                 asks OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) and streams the text; read-only tools
+                 (search_catalog, get_trail, get_resource) run here, up to 3 rounds; per-address limits
   __main__.py    python -m app serve [--reload] | build
 site/index.html  the whole interface; also published as an artifact
 web/             Astro: the static pages (src/pages/), their layout and the catalog index (src/lib/catalog.ts)
@@ -80,7 +81,6 @@ scripts/
   check_playlists.py, check_captions.py   confirm playlists and Portuguese captions
   check_links.py    catalog links that no longer open (weekly in CI)
   export_anki.py, export_obsidian.py        an .apkg per deck and an Obsidian vault
-  rename.py          changes the project name
 schema/          resource, trail and deck (JSON Schema)
 design/tokens.json   colors, fonts, radius and control heights (tests/test_tokens.py keeps site/index.html in sync)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml

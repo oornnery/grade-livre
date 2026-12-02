@@ -7,8 +7,7 @@ English · [Português](pt-BR/decisions.md)
 - **Look:** shadcn/ui style (zinc neutrals, Geist, 1px borders), approved from a mock of the home page. Green
   stays only for brand and progress. It replaces the green Atkinson theme, which read as generic.
 - **Name:** Grade Livre. "Grade" is the curriculum grid (grade curricular); the name says what the site is: an open,
-  free university curriculum. The project was called Trilha Aberta before; progress saved in the browser under the
-  old name moves over.
+  free university curriculum. The project was called Trilha Aberta before.
 - **Stack:** Astro generates one static page per subject, trail and course from the YAML files. FastAPI keeps only
   what needs a server: Google/GitHub login, progress, likes, payment and, later, the AI agent. SQLite at first.
   Everything in one container on the VPS, as today.

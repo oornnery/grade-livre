@@ -57,8 +57,8 @@ class Security(BaseHTTPMiddleware):
         path = request.url.path
         if path.endswith(".json") or path in ("/", "/index.html"):
             response.headers["Cache-Control"] = "no-cache"
-        elif path.startswith("/assets/"):
-            # the build puts a content hash in these file names (app.<hash>.js), so a new build is a new URL
+        elif path.startswith(("/assets/", "/_astro/")):
+            # both builds put a content hash in these file names (app.<hash>.js), so a new build is a new URL
             response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
         return response
 

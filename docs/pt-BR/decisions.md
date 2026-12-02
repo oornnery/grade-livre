@@ -7,7 +7,7 @@
 - **Visual:** estilo shadcn/ui (neutros zinc, Geist, bordas de 1px), aprovado a partir de um mock da página inicial. O
   verde fica só na marca e no progresso. Ele substitui o tema verde com Atkinson, que parecia genérico.
 - **Nome:** Grade Livre. "Grade" é a grade curricular; o nome diz o que o site é: uma grade universitária aberta e
-  gratuita. Antes o projeto se chamava Trilha Aberta; o progresso salvo no navegador com o nome antigo é migrado.
+  gratuita. Antes o projeto se chamava Trilha Aberta.
 - **Stack:** o Astro gera uma página estática por disciplina, trilha e curso a partir dos arquivos YAML. O FastAPI fica
   só com o que precisa de servidor: login com Google/GitHub, progresso, curtidas, pagamento e, mais tarde, o agente de
   IA. SQLite no começo. Tudo em um único contêiner na VPS, como hoje.

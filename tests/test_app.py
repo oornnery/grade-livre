@@ -72,6 +72,14 @@ def test_assets_and_data(client, dist):
     assert client.get("/").headers["cache-control"] == "no-cache"
 
 
+def test_astro_assets_are_cached_for_long(client, dist):
+    (dist / "_astro").mkdir(exist_ok=True)
+    (dist / "_astro" / "site.Ab12Cd34.css").write_text("a{}", encoding="utf-8")
+    r = client.get("/_astro/site.Ab12Cd34.css")
+    assert r.status_code == 200
+    assert r.headers["cache-control"] == "public, max-age=31536000, immutable"
+
+
 @pytest.mark.parametrize(("environment", "hsts"), [(None, True), ("production", True), ("development", False)])
 def test_hsts_unless_development(environment, hsts, dist, monkeypatch):
     if environment is None:
