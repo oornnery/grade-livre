@@ -1,0 +1,17 @@
+id: algorithms-stanford-lagunita
+name: Algorithms - Tim Roughgarden | Stanford Lagunita
+type: curso/playlist
+institution: Stanford Lagunita
+professors:
+- Tim Roughgarden
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ37A6_NrUnTHEKp6EkAxTMa
+youtube_playlist: PLEAYkSg4uSQ37A6_NrUnTHEKp6EkAxTMa
+verified: true
+note: Aulas de Algorithms, de Stanford Lagunita.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

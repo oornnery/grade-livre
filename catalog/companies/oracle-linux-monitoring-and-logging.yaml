@@ -1,0 +1,13 @@
+id: oracle-linux-monitoring-and-logging
+name: Oracle Linux Monitoring and Logging
+type: curso/playlist
+institution: Oracle
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+url: https://www.youtube.com/playlist?list=PLKCk3OyNwIztvZa2bYeC38KC7tfCuhenZ
+youtube_playlist: PLKCk3OyNwIztvZa2bYeC38KC7tfCuhenZ
+verified: true
+note: Aulas de Oracle Linux Monitoring and Logging, da Oracle.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
+added: '2026-12-02'

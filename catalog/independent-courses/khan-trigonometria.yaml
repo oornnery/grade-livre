@@ -1,0 +1,14 @@
+id: khan-trigonometria
+name: Trigonometria
+type: curso/playlist
+institution: Khan Academy Brasil
+area: Matemática
+topic: Cálculo e análise
+language: português
+url: https://www.youtube.com/playlist?list=PLTtZUJqLYbCloavsgxHILNJlN1mSbcdrL
+youtube_playlist: PLTtZUJqLYbCloavsgxHILNJlN1mSbcdrL
+verified: true
+note: Aulas de Trigonometria, da Khan Academy.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

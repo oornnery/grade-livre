@@ -1,0 +1,15 @@
+id: oracle-cloud-ops-l100
+name: Cloud Ops L100
+type: curso/playlist
+institution: Oracle
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PLKCk3OyNwIzuCHOEBuRvaLpgGEcrJLWs2
+youtube_playlist: PLKCk3OyNwIzuCHOEBuRvaLpgGEcrJLWs2
+verified: true
+note: Aulas de Cloud Ops L100, da Oracle.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: hugging-face-course
+name: Hugging Face Course
+type: curso/playlist
+institution: Hugging Face
+area: Computação
+topic: IA e dados
+language: inglês
+url: https://www.youtube.com/playlist?list=PLo2EIpI_JMQvWfQndUesu0nPBAtZ9gP1o
+youtube_playlist: PLo2EIpI_JMQvWfQndUesu0nPBAtZ9gP1o
+verified: true
+note: Aulas de Hugging Face Course, da Hugging Face.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: desativados).'
+added: '2026-12-02'

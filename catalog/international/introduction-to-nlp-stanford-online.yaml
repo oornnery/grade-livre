@@ -1,0 +1,17 @@
+id: introduction-to-nlp-stanford-online
+name: Introduction to NLP - Chris Manning Jurafsky | Stanford Online
+type: curso/playlist
+institution: Stanford Online
+professors:
+- Chris Manning Jurafsky
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ1xx1Z58PON4UuYWLb6JexI
+youtube_playlist: PLEAYkSg4uSQ1xx1Z58PON4UuYWLb6JexI
+verified: true
+note: Aulas de Introduction to NLP, de Stanford Online.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: ufrgs-lumina-producao-cultural
+name: Produção Cultural
+type: curso/playlist
+institution: UFRGS (Lúmina)
+area: Engenharia
+topic: Engenharia de produção
+language: português
+url: https://www.youtube.com/playlist?list=PL9-BJ9guBp_Iaz8J8M7YGamsVmch57eTd
+youtube_playlist: PL9-BJ9guBp_Iaz8J8M7YGamsVmch57eTd
+verified: true
+note: Aulas de Produção Cultural, da UFRGS, na Lúmina.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

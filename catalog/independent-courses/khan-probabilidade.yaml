@@ -1,0 +1,13 @@
+id: khan-probabilidade
+name: Probabilidade
+type: curso/playlist
+institution: Khan Academy Brasil
+area: Matemática
+topic: Estatística e probabilidade
+language: português
+url: https://www.youtube.com/playlist?list=PLTtZUJqLYbClX9xzz92TDgzZsQ1Q6E8PU
+youtube_playlist: PLTtZUJqLYbClX9xzz92TDgzZsQ1Q6E8PU
+verified: true
+note: Aulas de Probabilidade, da Khan Academy.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
+added: '2026-12-02'

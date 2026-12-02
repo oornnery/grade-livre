@@ -1,0 +1,15 @@
+id: nptel-computer-sc-software-engineering
+name: Computer Sc - Software Engineering
+type: curso/playlist
+institution: NPTEL
+area: Computação
+topic: Engenharia de software
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PL8751DA481F0F0D17
+youtube_playlist: PL8751DA481F0F0D17
+verified: true
+note: Aulas de Software Engineering, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

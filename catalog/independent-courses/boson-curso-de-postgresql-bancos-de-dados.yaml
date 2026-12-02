@@ -1,0 +1,14 @@
+id: boson-curso-de-postgresql-bancos-de-dados
+name: Curso de PostgreSQL - Bancos de Dados
+type: curso/playlist
+institution: Bóson Treinamentos
+area: Computação
+topic: Bancos de dados e SQL
+language: português
+url: https://www.youtube.com/playlist?list=PLucm8g_ezqNoAkYKXN_zWupyH6hQCAwxY
+youtube_playlist: PLucm8g_ezqNoAkYKXN_zWupyH6hQCAwxY
+verified: true
+note: Aulas de PostgreSQL, do canal Bóson Treinamentos.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

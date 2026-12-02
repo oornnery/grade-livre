@@ -1,0 +1,14 @@
+id: fiocruz-aula-dengue
+name: Aula Dengue
+type: curso/playlist
+institution: Fiocruz
+area: Saúde
+topic: Epidemiologia e saúde pública
+language: português
+url: https://www.youtube.com/playlist?list=PLQ_83_lsoGE7X6V5oFtFOa5jM27XI_Eqb
+youtube_playlist: PLQ_83_lsoGE7X6V5oFtFOa5jM27XI_Eqb
+verified: true
+note: Aulas de Aula Dengue, da Fiocruz.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

@@ -8,7 +8,8 @@ Outputs (outside git, rebuilt on every publish):
 - videos.json: the lessons of each playlist (title, duration, embeddable), when build/youtube/videos.json exists
   (scripts/map_videos.py); data.json then gets the count (`vn`) and total seconds (`vs`) of each resource.
 - mapped.json: playlists from mapped channels (build/youtube/channels/) that are not in the catalog yet, with a suggested
-  area and subject. It is the curation queue: nothing in it was reviewed by a person.
+  area and subject. It is the curation queue: nothing in it was reviewed by a person. Playlists listed in
+  curation/rejected-playlists.yaml were reviewed and left out, so they stay out of it.
 
 Data from the YouTube API (titles, counts) may be kept for 30 days at most: channel files, playlists.json and
 videos.json entries older than that (by checked_at / fetched_at), or without a date, are left out with a warning.
@@ -22,11 +23,14 @@ import re
 import subprocess
 import sys
 
+import yaml
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from subjects import NEXT, subject_of
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 YT = ROOT / "build" / "youtube"
+REJECTED = ROOT / "curation" / "rejected-playlists.yaml"
 KEEP_DAYS = 30
 
 # area names are shown on the site, so they stay in Portuguese
@@ -66,6 +70,13 @@ def stale(n, what):
     if n:
         print(f"warning: left out {n} {what} older than {KEEP_DAYS} days or without a date; run the YouTube scripts again",
               file=sys.stderr)
+
+
+def rejected():
+    """Playlist ids that curation reviewed and left out of the catalog: they never go back to the queue."""
+    if not REJECTED.exists():
+        return set()
+    return {r["playlist"] for r in yaml.safe_load(REJECTED.read_text(encoding="utf-8")) or []}
 
 
 def lessons(resources):
@@ -110,7 +121,7 @@ def main(out: pathlib.Path | None = None) -> None:
         c = counts.get(r.get("youtube_playlist") or "")
         if c:
             r["videos"] = c["videos"]
-    known = {r["youtube_playlist"] for r in data["resources"] if r.get("youtube_playlist")}
+    known = {r["youtube_playlist"] for r in data["resources"] if r.get("youtube_playlist")} | rejected()
     mapped, seen, dates, old = [], set(), set(), 0
     for path in sorted((YT / "channels").glob("*.json")):
         channel = json.loads(path.read_text(encoding="utf-8"))

@@ -1,0 +1,18 @@
+id: first-course-in-pdes-iisc-nptel
+name: First Course in PDEs - Nandakumaran & Datti | IISc - NPTEL
+type: curso/playlist
+institution: IISc - NPTEL
+professors:
+- Nandakumaran
+- Datti
+area: Matemática
+topic: Equações diferenciais
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ26Vf4uHK63OXhR38q2QZK5
+youtube_playlist: PLEAYkSg4uSQ26Vf4uHK63OXhR38q2QZK5
+verified: true
+note: Aulas de First Course in PDEs, de IISc - NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

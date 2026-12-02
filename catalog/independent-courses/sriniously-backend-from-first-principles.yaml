@@ -9,7 +9,7 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1
 youtube_playlist: PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1
 verified: true
-note: Backend do zero pelos fundamentos, sem se prender a uma linguagem, em 31 aulas que vão de HTTP, rotas e validação a
-  autenticação, cache, filas, logs, configuração, segurança e escala.
+note: Backend do zero pelos fundamentos, sem se prender a uma linguagem, em aulas que vão de HTTP, rotas e validação a autenticação,
+  cache, filas, logs, configuração, segurança e escala.
 curation_note: Visto num reel sobre aprender backend de graça, enviado em 2/12/2026. Conferido pela API do YouTube em 2026-12-02.
 added: '2026-12-02'

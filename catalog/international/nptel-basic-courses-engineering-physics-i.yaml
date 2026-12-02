@@ -1,0 +1,15 @@
+id: nptel-basic-courses-engineering-physics-i
+name: Basic courses - Engineering Physics I
+type: curso/playlist
+institution: NPTEL
+area: Física
+topic: Mecânica
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQgjnHCN9L4QkINYOQomSOd
+youtube_playlist: PLbMVogVj5nJQgjnHCN9L4QkINYOQomSOd
+verified: true
+note: Aulas de Engineering Physics I, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

@@ -1,0 +1,17 @@
+id: neural-networks-university-de-sherbrooke
+name: Neural Networks - Hugo Larochelle | University De Sherbrooke
+type: curso/playlist
+institution: University De Sherbrooke
+professors:
+- Hugo Larochelle
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ39wGk8XawnlfFYvjVftvUe
+youtube_playlist: PLEAYkSg4uSQ39wGk8XawnlfFYvjVftvUe
+verified: true
+note: Aulas de Neural Networks, de University De Sherbrooke.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

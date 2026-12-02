@@ -1,0 +1,14 @@
+id: mente-binaria-curso-de-ghidra
+name: Curso de Ghidra
+type: curso/playlist
+institution: Mente Binária
+area: Computação
+topic: Segurança
+language: português
+url: https://www.youtube.com/playlist?list=PLIfZMtpPYFP5orPxcOZBn5cLOu7WG8xuF
+youtube_playlist: PLIfZMtpPYFP5orPxcOZBn5cLOu7WG8xuF
+verified: true
+note: Aulas de Ghidra, do canal Mente Binária.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

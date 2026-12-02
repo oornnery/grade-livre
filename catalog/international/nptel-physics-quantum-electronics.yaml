@@ -1,0 +1,15 @@
+id: nptel-physics-quantum-electronics
+name: Physics - Quantum Electronics
+type: curso/playlist
+institution: NPTEL
+area: Física
+topic: Física moderna
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PL641752BF0D96C2A6
+youtube_playlist: PL641752BF0D96C2A6
+verified: true
+note: Aulas de Quantum Electronics, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

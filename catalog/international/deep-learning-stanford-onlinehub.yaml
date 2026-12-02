@@ -1,0 +1,17 @@
+id: deep-learning-stanford-onlinehub
+name: Deep Learning - Andrew Ng Kian Katanforoosh | Stanford - OnlineHub
+type: curso/playlist
+institution: Stanford - OnlineHub
+professors:
+- Andrew Ng Kian Katanforoosh
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2ALJ4Vr2Svq-V9COJFxUG0
+youtube_playlist: PLEAYkSg4uSQ2ALJ4Vr2Svq-V9COJFxUG0
+verified: true
+note: Aulas de Deep Learning, de Stanford - OnlineHub.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

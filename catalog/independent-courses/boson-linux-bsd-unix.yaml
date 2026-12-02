@@ -1,0 +1,14 @@
+id: boson-linux-bsd-unix
+name: Linux, BSD, Unix
+type: curso/playlist
+institution: Bóson Treinamentos
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: português
+url: https://www.youtube.com/playlist?list=PLucm8g_ezqNrkyrU4GjSqTUHI_CWbP7rI
+youtube_playlist: PLucm8g_ezqNrkyrU4GjSqTUHI_CWbP7rI
+verified: true
+note: Aulas de Linux, BSD, Unix, do canal Bóson Treinamentos.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

@@ -1,0 +1,17 @@
+id: introduction-to-programming-in-c-iit-kanpur-nptel
+name: 'Introduction to Programming in C - Satyadev Nandakumar | IIT Kanpur: NPTEL'
+type: curso/playlist
+institution: 'IIT Kanpur: NPTEL'
+professors:
+- Satyadev Nandakumar
+area: Computação
+topic: C
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2k6GwNhpgSHodGT8wfvgwu
+youtube_playlist: PLEAYkSg4uSQ2k6GwNhpgSHodGT8wfvgwu
+verified: true
+note: 'Aulas de Introduction to Programming in C, de IIT Kanpur: NPTEL.'
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

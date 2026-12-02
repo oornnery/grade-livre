@@ -1,0 +1,13 @@
+id: microsoft-learn-dp-3001-migrate-sql-server-workload-to
+name: 'DP-3001: Migrate SQL Server workload to Azure SQL Database'
+type: curso/playlist
+institution: Microsoft Learn
+area: Computação
+topic: Bancos de dados e SQL
+language: inglês
+url: https://www.youtube.com/playlist?list=PLahhVEj9XNTe4VRTrdH0FAPBcQjQeCszV
+youtube_playlist: PLahhVEj9XNTe4VRTrdH0FAPBcQjQeCszV
+verified: true
+note: 'Aulas de DP-3001: Migrate SQL Server workload to Azure SQL Database, do Microsoft Learn.'
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: cisco-ccna-2
+name: CCNA
+type: curso/playlist
+institution: Cisco
+area: Computação
+topic: Redes
+language: inglês
+url: https://www.youtube.com/playlist?list=PL2AuQ_ZjCjsrmv8pJtpUKednVYwFBRlZH
+youtube_playlist: PL2AuQ_ZjCjsrmv8pJtpUKednVYwFBRlZH
+verified: true
+note: Aulas de CCNA, da Cisco.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

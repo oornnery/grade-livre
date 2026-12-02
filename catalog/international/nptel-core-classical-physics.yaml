@@ -1,0 +1,15 @@
+id: nptel-core-classical-physics
+name: Core - Classical Physics
+type: curso/playlist
+institution: NPTEL
+area: Física
+topic: Mecânica
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PL5E4E56893588CBA8
+youtube_playlist: PL5E4E56893588CBA8
+verified: true
+note: Aulas de Classical Physics, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

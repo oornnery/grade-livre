@@ -1,0 +1,18 @@
+id: parameterized-algorithms-iitgn-imsc-nptel
+name: Parameterized Algorithms - Neeldhara Misra, Saket Saurabh | IITGn, IMSc - NPTEL
+type: curso/playlist
+institution: IITGn, IMSc - NPTEL
+professors:
+- Neeldhara Misra
+- Saket Saurabh
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2jI2x3Bwm711Tmjj-E25Et
+youtube_playlist: PLEAYkSg4uSQ2jI2x3Bwm711Tmjj-E25Et
+verified: true
+note: Aulas de Parameterized Algorithms, de IITGn, IMSc - NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

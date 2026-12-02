@@ -1,0 +1,14 @@
+id: microsoft-reactor-python-ia-espanol
+name: Python + IA - Español
+type: curso/playlist
+institution: Microsoft Reactor
+area: Computação
+topic: IA e dados
+language: espanhol
+url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3x8zjLB1SsD2946GX3E9ktl
+youtube_playlist: PLmsFUfdnGr3x8zjLB1SsD2946GX3E9ktl
+verified: true
+note: Aulas de Python + IA, do Microsoft Reactor.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

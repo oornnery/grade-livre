@@ -1,0 +1,14 @@
+id: cfb-curso-de-php
+name: Curso de PHP
+type: curso/playlist
+institution: CFBCursos
+area: Computação
+topic: Desenvolvimento web
+language: português
+url: https://www.youtube.com/playlist?list=PLx4x_zx8csUgB4R1dDXke4uKMq-IrSr4B
+youtube_playlist: PLx4x_zx8csUgB4R1dDXke4uKMq-IrSr4B
+verified: true
+note: Aulas de PHP, do canal CFBCursos.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

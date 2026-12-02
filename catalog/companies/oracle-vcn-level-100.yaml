@@ -1,0 +1,15 @@
+id: oracle-vcn-level-100
+name: VCN Level 100
+type: curso/playlist
+institution: Oracle
+area: Computação
+topic: Redes
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PLKCk3OyNwIzvHm2E-cGrmoMes-VwanT3P
+youtube_playlist: PLKCk3OyNwIzvHm2E-cGrmoMes-VwanT3P
+verified: true
+note: Aulas de VCN Level 100, da Oracle.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

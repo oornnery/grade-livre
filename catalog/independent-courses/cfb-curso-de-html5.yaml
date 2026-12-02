@@ -1,0 +1,14 @@
+id: cfb-curso-de-html5
+name: Curso de HTML5
+type: curso/playlist
+institution: CFBCursos
+area: Computação
+topic: Desenvolvimento web
+language: português
+url: https://www.youtube.com/playlist?list=PLx4x_zx8csUgluS7H9gyb9HH7g7F2ZWSQ
+youtube_playlist: PLx4x_zx8csUgluS7H9gyb9HH7g7F2ZWSQ
+verified: true
+note: Aulas de HTML5, do canal CFBCursos.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

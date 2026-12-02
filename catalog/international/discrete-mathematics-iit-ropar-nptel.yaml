@@ -1,0 +1,17 @@
+id: discrete-mathematics-iit-ropar-nptel
+name: Discrete Mathematics - SRS Iyengar | IIT Ropar - NPTEL
+type: curso/playlist
+institution: IIT Ropar - NPTEL
+professors:
+- SRS Iyengar
+area: Matemática
+topic: Matemática discreta
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2Wfc_l4QEZUSRdx2ZcFziO
+youtube_playlist: PLEAYkSg4uSQ2Wfc_l4QEZUSRdx2ZcFziO
+verified: true
+note: Aulas de Discrete Mathematics, de IIT Ropar - NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: univesp-educacao-brasileira
+name: Educação Brasileira
+type: curso/playlist
+institution: Univesp
+area: Educação
+topic: Educação
+language: português
+url: https://www.youtube.com/playlist?list=PL6CFC7D6A0E7535C6
+youtube_playlist: PL6CFC7D6A0E7535C6
+verified: true
+note: Aulas de Educação Brasileira, da Univesp.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

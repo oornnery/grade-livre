@@ -1,0 +1,15 @@
+id: impa-programa-de-doutorado-analise-harmonica
+name: 'Programa de Doutorado: Análise Harmônica'
+type: curso/playlist
+institution: IMPA
+area: Matemática
+topic: Cálculo e análise
+level: pós
+language: português
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTTs5_ntuNGj54YQ3i9-as91
+youtube_playlist: PLo4jXE-LdDTTs5_ntuNGj54YQ3i9-as91
+verified: true
+note: Aulas de Análise Harmônica, do IMPA.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: desativados).'
+added: '2026-12-02'

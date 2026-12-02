@@ -1,0 +1,17 @@
+id: databases-standford
+name: Databases - Jennifer Widom | Standford
+type: curso/playlist
+institution: Standford
+professors:
+- Jennifer Widom
+area: Computação
+topic: Bancos de dados e SQL
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ0ML-cQSErtoTk2KrUzSZ2c
+youtube_playlist: PLEAYkSg4uSQ0ML-cQSErtoTk2KrUzSZ2c
+verified: true
+note: Aulas de Databases, de Standford.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

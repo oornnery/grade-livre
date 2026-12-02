@@ -1,0 +1,14 @@
+id: khan-algebra-2
+name: Algebra 2
+type: curso/playlist
+institution: Khan Academy Brasil
+area: Matemática
+topic: Álgebra
+language: português
+url: https://www.youtube.com/playlist?list=PLTtZUJqLYbCkDt7nSiawttJgjg7aQI_o0
+youtube_playlist: PLTtZUJqLYbCkDt7nSiawttJgjg7aQI_o0
+verified: true
+note: Aulas de Algebra 2, da Khan Academy.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

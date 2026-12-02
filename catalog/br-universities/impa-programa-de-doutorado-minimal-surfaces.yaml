@@ -1,0 +1,15 @@
+id: impa-programa-de-doutorado-minimal-surfaces
+name: 'Programa de Doutorado: Minimal Surfaces'
+type: curso/playlist
+institution: IMPA
+area: Matemática
+topic: Geometria
+level: pós
+language: português
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTQTs84J2_mD_6ordXDftlmL
+youtube_playlist: PLo4jXE-LdDTQTs84J2_mD_6ordXDftlmL
+verified: true
+note: Aulas de Minimal Surfaces, do IMPA.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: desativados).'
+added: '2026-12-02'

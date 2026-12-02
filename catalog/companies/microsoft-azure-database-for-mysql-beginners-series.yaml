@@ -1,0 +1,15 @@
+id: microsoft-azure-database-for-mysql-beginners-series
+name: Azure Database for MySQL - Beginners Series
+type: curso/playlist
+institution: Microsoft
+area: Computação
+topic: Bancos de dados e SQL
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PLlrxD0HtieHghqeFLMwaGxfxPbndt52Ap
+youtube_playlist: PLlrxD0HtieHghqeFLMwaGxfxPbndt52Ap
+verified: true
+note: Aulas de Azure Database for MySQL, da Microsoft.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

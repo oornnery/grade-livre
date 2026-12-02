@@ -42,3 +42,11 @@ def test_certifications_say_what_the_exam_costs_and_when_it_was_checked():
         r = yaml.safe_load(path.read_text(encoding="utf-8"))
         assert r.get("exam_cost") and r.get("exam_checked_at"), path.name
         assert r.get("cost"), path.name  # free study material; "gratuito com parte paga" when the exam is paid
+
+
+def test_no_youtube_view_counts_in_the_catalog():
+    """API data (views) may only be kept 30 days: it lives in build/ and in the generated files, never in git."""
+    import re
+
+    for f in ROOT.joinpath("catalog").rglob("*.yaml"):
+        assert not re.search(r"\d[\d.]* visualiza", f.read_text(encoding="utf-8")), f

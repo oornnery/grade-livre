@@ -1,0 +1,15 @@
+id: nptel-core-quantum-physics
+name: Core - Quantum Physics
+type: curso/playlist
+institution: NPTEL
+area: Física
+topic: Física moderna
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PL0F530F3BAF8C6FCC
+youtube_playlist: PL0F530F3BAF8C6FCC
+verified: true
+note: Aulas de Quantum Physics, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: ifg-curso-moodle-para-educadores
+name: 'Curso: Moodle para Educadores'
+type: curso/playlist
+institution: IFG
+area: Educação
+topic: Educação
+language: português
+url: https://www.youtube.com/playlist?list=PLz-Nrxd5jAJhJzIZDIlGBuGPDu2e-ClZK
+youtube_playlist: PLz-Nrxd5jAJhJzIZDIlGBuGPDu2e-ClZK
+verified: true
+note: Aulas de Moodle para Educadores, do IFG.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: desativados).'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: usp-serie-evolucao-humana
+name: 'Série: Evolução Humana'
+type: curso/playlist
+institution: USP
+area: Biologia
+topic: Evolução
+language: português
+url: https://www.youtube.com/playlist?list=PLAudUnJeNg4vRpJ-j54P41kEmJLpKf0CY
+youtube_playlist: PLAudUnJeNg4vRpJ-j54P41kEmJLpKf0CY
+verified: true
+note: 'Aulas de Série: Evolução Humana, da USP.'
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'
