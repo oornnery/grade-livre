@@ -1,0 +1,14 @@
+id: jadi-lpic-1-course
+name: LPIC-1 (version 500) Course
+type: curso/playlist
+institution: Jadi
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: intermediário
+language: inglês
+url: https://www.youtube.com/playlist?list=PLFOYXCPEqdNUU55Xvgst8wGTWnz_sd-cj
+youtube_playlist: PLFOYXCPEqdNUU55Xvgst8wGTWnz_sd-cj
+verified: true
+note: Curso completo das provas 101 e 102 do LPIC-1, tópico a tópico, em 83 aulas.
+curation_note: Curso de preparação gratuito, achado na pesquisa de certificações de 2026-12-02 e conferido pela API do YouTube.
+added: '2026-12-02'

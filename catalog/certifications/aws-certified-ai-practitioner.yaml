@@ -13,6 +13,7 @@ url: https://aws.amazon.com/certification/certified-ai-practitioner/
 note: Certificação de entrada em IA, aprendizado de máquina e IA generativa na AWS. Prova em português.
 practice:
 - aws-skill-builder
+- freecodecamp-aws-ai-practitioner
 curation_note: Preço conferido na página oficial em 2026-12-02.
 verified: true
 added: '2026-12-02'

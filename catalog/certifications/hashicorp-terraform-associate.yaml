@@ -14,3 +14,5 @@ note: Certificação de infraestrutura como código com Terraform. Os tutoriais 
 curation_note: Preço conferido na página oficial em 2026-12-02. Mais impostos.
 verified: true
 added: '2026-12-02'
+practice:
+- freecodecamp-terraform-associate-003

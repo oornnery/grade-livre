@@ -43,6 +43,14 @@ steps:
   module: Switching e roteamento (CCNA)
   required: false
   comment: Laboratórios guiados.
+- resource: jeremys-it-lab-ccna
+  module: Switching e roteamento (CCNA)
+  required: false
+  comment: O curso gratuito de CCNA mais usado, em inglês, atualizado para a versão 1.1.
+- resource: bora-para-pratica-ccna
+  module: Switching e roteamento (CCNA)
+  required: false
+  comment: Laboratórios de CCNA no Packet Tracer, em português.
 - resource: go-cloud-architects-ccna-training
   module: Switching e roteamento (CCNA)
   required: false

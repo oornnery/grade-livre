@@ -1,0 +1,14 @@
+id: juliano-ramos-lpic-1-102
+name: Curso LPIC-1 102-500
+type: curso/playlist
+institution: Prof. Juliano Ramos
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: intermediário
+language: português
+url: https://www.youtube.com/playlist?list=PL0IggKUxTGp3pPzlUYm2rXCfJu2efO5_p
+youtube_playlist: PL0IggKUxTGp3pPzlUYm2rXCfJu2efO5_p
+verified: true
+note: Aulas da prova 102 do LPIC-1 em português.
+curation_note: Curso de preparação gratuito, achado na pesquisa de certificações de 2026-12-02 e conferido pela API do YouTube.
+added: '2026-12-02'

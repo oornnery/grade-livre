@@ -1,0 +1,15 @@
+id: jean-diogo-aws-cloud-practitioner
+name: AWS Cloud Practitioner CLF-C02
+type: curso/playlist
+institution: Jean Diogo
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: português
+url: https://www.youtube.com/playlist?list=PLK2b5y9F1DqaTWBrcxKMdwChTOAOBiksx
+youtube_playlist: PLK2b5y9F1DqaTWBrcxKMdwChTOAOBiksx
+verified: true
+note: 'Preparação em português, em 43 aulas por tema: IAM, EC2, S3, VPC e custos.'
+curation_note: Curso de preparação gratuito, achado na pesquisa de certificações de 2026-12-02 e conferido pela API do YouTube.
+  A descrição divulga simulados pagos do autor; as aulas são gratuitas.
+added: '2026-12-02'

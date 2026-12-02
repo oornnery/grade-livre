@@ -1,0 +1,14 @@
+id: marcus-vinicius-sc-900
+name: SC-900
+type: curso/playlist
+institution: Canal Marcus Vinícius
+area: Computação
+topic: Segurança
+level: básico
+language: português
+url: https://www.youtube.com/playlist?list=PLLmKXx1axFMxbEu75Ihc1ECDSLputnvag
+youtube_playlist: PLLmKXx1axFMxbEu75Ihc1ECDSLputnvag
+verified: true
+note: Preparação para o SC-900 em português, em 12 aulas longas que cobrem todo o conteúdo da prova.
+curation_note: Curso de preparação gratuito, achado na pesquisa de certificações de 2026-12-02 e conferido pela API do YouTube.
+added: '2026-12-02'
