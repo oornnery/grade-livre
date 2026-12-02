@@ -1,5 +1,6 @@
 <title>Grade Livre</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='10' height='10' rx='3' fill='%2309090b'/%3E%3Crect x='12' width='10' height='10' rx='3' fill='%2316a34a'/%3E%3Crect y='12' width='10' height='10' rx='3' fill='%23d4d4d8'/%3E%3Crect x='12' y='12' width='10' height='10' rx='3' fill='%2309090b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
@@ -503,9 +504,29 @@ details > summary.lnk::-webkit-details-marker { display: none }
 .answer { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6 }
 .answer:empty { display: none }
 .answer ul, .answer ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px }
-#aiform { margin-top: 10px }
 .pub { white-space: nowrap }
 .fpub { margin-top: 24px }
+.aibtn { margin-left: 6px }
+.aifab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 25; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; box-shadow: var(--shadow-md); cursor: pointer }
+.aifab svg.i { width: 22px; height: 22px }
+@media (min-width: 860px) { .aifab { display: none } }
+.ai-open .aifab { display: none }
+.aipanel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line); box-shadow: var(--shadow-md); padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(12px + env(safe-area-inset-bottom, 0px)) }
+.aipanel[hidden] { display: none }
+.aipanel > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line) }
+.aipanel h2 { font-size: 16px }
+.aipanel > header .row-btns { flex-wrap: nowrap }
+.aibody { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 14px 2px }
+.ai-q { align-self: flex-end; max-width: 85%; background: var(--surface-2); border-radius: 12px; padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere }
+.ai-a { display: flex; flex-direction: column; gap: 8px; line-height: 1.6; overflow-wrap: anywhere }
+.ai-a ul, .ai-a ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px }
+.ai-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px }
+.ai-empty .chip { height: auto; min-height: var(--ctl-sm); padding: 6px 12px; line-height: 1.35; text-align: left }
+.aiform { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px }
+.aiform textarea { min-height: 64px; resize: none }
+.aiform .row-btns { justify-content: flex-end }
+.aifoot { margin-top: 6px }
+@media (min-width: 1100px) { body.ai-open { padding-right: 440px } body.ai-open .top .wrap { max-width: none } }
 .lprog { display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; gap: 10px; align-items: center }
 .lprog .bar { height: 4px }
 .lprog .lnk { white-space: nowrap }
@@ -536,6 +557,7 @@ details > summary.lnk::-webkit-details-marker { display: none }
         </div>
       </details>
       <a href="#suggest" data-nav="suggest" class="cta">Indicar</a>
+      <button type="button" class="btn small aibtn" data-act="ai-open" aria-controls="aipanel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Perguntar</button>
     </nav>
   </div>
 </header>
@@ -576,6 +598,16 @@ details > summary.lnk::-webkit-details-marker { display: none }
   <a href="#mine" data-nav="mine"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Minhas<span class="dot" id="duedot" hidden></span></a>
   <a href="#more" data-nav="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Mais</a>
 </nav>
+
+<button type="button" class="aifab" data-act="ai-open" aria-controls="aipanel" aria-label="Perguntar ao assistente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></button>
+<aside class="aipanel" id="aipanel" aria-label="Assistente de estudos" hidden>
+  <header><div><h2>Assistente</h2><p class="small muted" id="aiwhere"></p></div>
+    <span class="row-btns"><button type="button" class="btn small ghost" data-act="ai-clear">Limpar</button><button type="button" class="btn small icon" data-act="ai-close" aria-label="Fechar">✕</button></span></header>
+  <div class="aibody" id="aibody" aria-live="polite"></div>
+  <form id="aiform" class="aiform"><label class="sr" for="aiq">Sua pergunta</label><textarea id="aiq" rows="2" placeholder="Pergunte sobre um curso, uma trilha ou esta aula" maxlength="1000"></textarea>
+    <span class="row-btns"><button type="button" class="btn small" id="aistop" data-act="ai-stop" hidden>Parar</button><button class="btn primary small" type="submit">Enviar</button></span></form>
+  <p class="small muted aifoot">As respostas podem errar. Confira nas fontes.</p>
+</aside>
 
 <script>
 "use strict";
@@ -863,12 +895,9 @@ function viewLesson(rid, vid) {
         <textarea id="lnote" data-v="${esc(vid)}" placeholder="O que você aprendeu, dúvidas e minutos importantes (ex.: 12:30 exemplo de recursão)">${esc(note)}</textarea>
         <p class="small muted">Ficam neste navegador e vão junto quando você baixa o progresso em Minhas trilhas.</p>
       </section>
-      <section class="block" id="ai"><header><h2>Perguntar sobre esta aula</h2></header>
-        ${window.claude ? `<div class="chips">${AI_ASKS.map(([l2, q]) => `<button type="button" class="chip" data-act="ai-ask" data-v="${esc(q)}">${l2}</button>`).join("")}</div>
-        <form id="aiform" class="fbar"><label class="sr" for="aiq">Sua pergunta</label><input id="aiq" type="text" placeholder="Pergunte sobre o assunto desta aula" autocomplete="off"><button class="btn primary" type="submit">Perguntar</button></form>
-        <div id="aians" class="answer" aria-live="polite"></div>
-        <p class="small muted">A IA conhece o título da aula, o curso e as suas anotações, não o vídeo. Confira na aula o que o professor disse.</p>`
-        : `<p class="small muted">Tirar dúvidas, resumos e flashcards por aula com IA chegam com o plano Estudo+.</p>`}
+      <section class="block"><header><h2>Perguntar sobre esta aula</h2></header>
+        <div class="chips">${AI_ASKS.map(([l2, q]) => `<button type="button" class="chip" data-act="ai-ask" data-v="${esc(q)}">${l2}</button>`).join("")}</div>
+        <p class="small muted">As respostas abrem no assistente ao lado. Ele conhece o título da aula, o curso e as suas anotações, não o vídeo.</p>
       </section>
       <section class="block"><header><h2>Cards desta aula</h2></header>
         ${cards.length ? `<p class="small">${cards.length} ${cards.length === 1 ? "card entra" : "cards entram"} na revisão ${on ? "a partir de hoje" : "quando você marcar a aula como vista"}.</p><div class="row-btns">${[...new Set(cards.map(([b]) => b))].map(b => `<a class="btn small" href="#deck-${esc(b.id)}">${esc(b.title)}</a>`).join("")}</div>`
@@ -880,7 +909,8 @@ function viewLesson(rid, vid) {
 }
 /* Small Markdown for AI answers: escapes first, then lists, bold, inline code and paragraphs */
 function md(text) {
-  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((#[a-z0-9~_-]+|https:\/\/[^\s)"<]+)\)/g, (m, label, href) => href.startsWith("#") ? `<a href="${href}">${label}</a>` : `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`);
   let html = "", list = "";
   const close = () => { if (list) { html += `</${list}>`; list = ""; } };
   for (const raw of String(text || "").split("\n")) {
@@ -894,28 +924,84 @@ function md(text) {
   close();
   return html;
 }
-/* Asks Claude about the lesson through the artifact's sample capability; context is the lesson, the course and the notes */
-let aiCtl = null;
-async function askLesson(rid, vid, q) {
-  const box = $("#aians"); if (!box || !q.trim()) return;
-  const sample = window.claude?.use ? await window.claude.use("sample").catch(() => null) : null;
-  if (!sample) { box.innerHTML = `<p class="small muted">A IA não está disponível aqui.</p>`; return; }
-  const r = byId[rid], l = lessonsOf(rid), i = l.findIndex(x => x[0] === vid), v = l[i], note = S.notes[vid]?.t || "";
-  const ctx = [`Curso: ${r.name}`, inst(r) && `Instituição: ${inst(r)}`, (r.professors || []).length && `Professores: ${r.professors.join(", ")}`,
-    r.subject && `Disciplina: ${r.subject}`, r.level && `Nível: ${r.level}`, r.note && `Sobre o curso: ${r.note}`,
-    `Aula ${i + 1} de ${l.length}: ${v[1]} (${clock(v[2])})`, l[i - 1] && `Aula anterior: ${l[i - 1][1]}`, l[i + 1] && `Próxima aula: ${l[i + 1][1]}`,
-    note && `Anotações do aluno sobre esta aula:\n${note}`].filter(Boolean).join("\n");
-  const rules = "Você é o tutor de um site de estudos com aulas abertas de universidades. Responda em português do Brasil, claro e direto, com exemplos curtos e listas quando ajudarem; sem tabelas. Você não assistiu ao vídeo: conhece só o título da aula, o curso e as anotações do aluno. Explique o assunto com base nisso e, quando algo depender do que o professor disse, diga para conferir na aula. Não indique sites com cópias piratas de livros ou cursos.";
-  aiCtl?.abort(); aiCtl = new AbortController();
-  box.innerHTML = `<p class="small muted">Pensando…</p>`;
-  try {
-    const res = await sample(`${rules}\n\n${ctx}\n\nPergunta do aluno: ${q}`, { signal: aiCtl.signal, cache: false, onText: ({ text }) => { box.innerHTML = md(text); } });
-    box.dataset.text = res.text;
-    box.innerHTML = md(res.text) + `<div class="row-btns"><button type="button" class="btn small" data-act="ai-note" data-v="${esc(vid)}">Copiar para as anotações</button></div>`;
-  } catch (e) {
-    if (e?.name === "AbortError" || e?.code === "aborted") return;
-    box.innerHTML = `<p class="err">${e?.code === "rate_limited" ? "Muitas perguntas seguidas. Espere um pouco e tente de novo." : e?.code === "not_granted" ? "A IA não foi liberada para esta página." : "Não deu para responder agora."}</p>`;
+/* ---------- Assistant: a side panel on every page ----------
+   On the served site it asks /api/ask (app/ai.py, OpenRouter), which resolves the page ids itself.
+   Inside the claude.ai preview it asks through the artifact's sample capability with the same context built here. */
+const AI = { msgs: [], ctl: null };
+function aiPage() {
+  const h = (location.hash || "#home").slice(1); let resource = "", lesson = "", trail = "";
+  if (h.startsWith("lesson-")) [resource, lesson] = h.slice(7).split("~");
+  else if (h.startsWith("res-")) resource = h.slice(4);
+  else if (h.startsWith("trail-")) trail = h.slice(6);
+  return { resource: byId[resource] ? resource : "", lesson, trail: D?.trails.some(t => t.id === trail) ? trail : "", notes: lesson ? (S.notes[lesson]?.t || "") : "" };
+}
+function aiWhere(c) {
+  const r = byId[c.resource], l = r ? lessonsOf(r.id) : [], i = l.findIndex(v => v[0] === c.lesson), t = D?.trails.find(x => x.id === c.trail);
+  return i >= 0 ? `Aula ${i + 1}: ${l[i][1]}` : r ? r.name : t ? `Trilha ${t.title}` : "";
+}
+function aiSuggest(c) {
+  if (c.lesson) return AI_ASKS.map(x => x[1]);
+  if (c.resource) return ["Este curso serve para quem está começando?", "O que estudar antes deste curso?", "Que outros materiais complementam este?"];
+  if (c.trail) return ["Por onde eu começo nesta trilha?", "Quanto tempo leva para fazer esta trilha?", "O que vou saber fazer no fim?"];
+  return ["Quero aprender Python do zero. Por onde começo?", "Qual a diferença entre Cálculo I e Cálculo II?", "Tem curso de redes em português?"];
+}
+function aiContextText(c, q) {
+  const r = byId[c.resource], t = D.trails.find(x => x.id === c.trail), out = [];
+  if (t) out.push(`Trilha aberta: [${t.title}](#trail-${t.id}). ${t.description}`);
+  if (r) {
+    out.push(`Material aberto: [${r.name}](#res-${r.id})${inst(r) ? `, ${inst(r)}` : ""}${r.subject ? `, ${r.subject}` : ""}${r.level ? `, ${r.level}` : ""}. ${r.note || ""}`);
+    const l = lessonsOf(r.id), i = l.findIndex(v => v[0] === c.lesson);
+    if (i >= 0) out.push(`Aula aberta: aula ${i + 1} de ${l.length}, "${l[i][1]}".` + (c.notes ? `\nAnotações do aluno:\n${c.notes.slice(0, 2000)}` : ""));
   }
+  const words = norm(q).match(/[a-z0-9+#]{3,}/g) || [];
+  const found = D.resources.filter(x => x !== r && words.some(w => norm(`${x.name} ${x.subject || ""} ${x.topic || ""}`).includes(w))).sort((a, b) => score(b) - score(a)).slice(0, 6);
+  if (found.length) out.push("Materiais do catálogo que combinam:\n" + found.map(x => `- [${x.name}](#res-${x.id})${inst(x) ? `, ${inst(x)}` : ""}`).join("\n"));
+  return out.join("\n\n") || "Sem contexto de página.";
+}
+const AI_RULES = "Você é o assistente de estudos do Grade Livre, um catálogo gratuito de aulas abertas de universidades. Responda em português do Brasil, claro e direto, com exemplos curtos e listas quando ajudarem. Quando indicar algo do catálogo, use o link em Markdown do contexto, como [Nome](#res-id). Nunca indique sites com cópias piratas. Você não assistiu aos vídeos; quando algo depender do que o professor disse, diga para conferir na aula. Se não souber, diga que não sabe.";
+async function aiStream(c, q, onText, signal) {
+  const history = AI.msgs.slice(0, -2).slice(-6).map(m => ({ role: m.role, content: m.text.slice(0, 1500) }));
+  if (window.claude?.use) {
+    const sample = await window.claude.use("sample").catch(() => null);
+    if (!sample) throw { code: "off" };
+    const past = history.map(m => `${m.role === "user" ? "Aluno" : "Assistente"}: ${m.content}`).join("\n\n");
+    const res = await sample(`${AI_RULES}\n\nContexto:\n${aiContextText(c, q)}${past ? `\n\nConversa até aqui:\n${past}` : ""}\n\nPergunta do aluno: ${q}`, { signal, cache: false, onText: ({ text }) => onText(text) });
+    return res.text;
+  }
+  const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, ...c, history }), signal });
+  if (!res.ok) throw { code: res.status === 503 ? "off" : res.status === 429 ? "rate_limited" : "error" };
+  const reader = res.body.getReader(), dec = new TextDecoder(); let text = "";
+  for (;;) { const { done, value } = await reader.read(); if (done) break; text += dec.decode(value, { stream: true }); onText(text); }
+  return text;
+}
+function aiRender() {
+  const box = $("#aibody"); if (!box) return;
+  const c = aiPage(), where = aiWhere(c);
+  $("#aiwhere").textContent = where ? `Nesta página: ${where}` : "Pergunte sobre o catálogo, uma trilha ou uma aula.";
+  box.innerHTML = AI.msgs.length ? AI.msgs.map((m, i) => m.role === "user" ? `<div class="ai-q">${esc(m.text)}</div>`
+    : `<div class="ai-a">${m.text ? md(m.text) : `<p class="small muted">Pensando…</p>`}${m.err ? `<p class="err">${esc(m.err)}</p>` : ""}${m.done && c.lesson && m.text ? `<div class="row-btns"><button type="button" class="btn small" data-act="ai-note" data-v="${i}">Copiar para as anotações</button></div>` : ""}</div>`).join("")
+    : `<div class="ai-empty"><p class="small muted">Sugestões</p>${aiSuggest(c).map(q => `<button type="button" class="chip" data-act="ai-ask" data-v="${esc(q)}">${esc(q)}</button>`).join("")}</div>`;
+  box.scrollTop = box.scrollHeight;
+  $("#aistop").hidden = !AI.ctl;
+}
+function aiOpen(open = true) {
+  document.body.classList.toggle("ai-open", open);
+  $("#aipanel").hidden = !open;
+  if (open) { aiRender(); setTimeout(() => $("#aiq")?.focus(), 50); }
+}
+async function aiAsk(q) {
+  q = String(q || "").trim(); if (!q) return;
+  aiOpen(true);
+  if (AI.ctl) AI.ctl.abort();
+  const c = aiPage(), ctl = new AbortController(); AI.ctl = ctl;
+  AI.msgs.push({ role: "user", text: q }); const ans = { role: "assistant", text: "" }; AI.msgs.push(ans);
+  $("#aiq").value = ""; aiRender();
+  const paint = t => { ans.text = t; const last = $("#aibody .ai-a:last-child"); if (last) { last.innerHTML = md(t); $("#aibody").scrollTop = $("#aibody").scrollHeight; } };
+  try { paint(await aiStream(c, q, paint, ctl.signal)); }
+  catch (e) {
+    if (e?.name !== "AbortError" && e?.code !== "aborted") ans.err = e?.code === "off" ? "O assistente está desligado neste servidor." : e?.code === "rate_limited" ? "Muitas perguntas seguidas. Espere um pouco." : e?.code === "not_granted" ? "A IA não foi liberada para esta página." : "Não deu para responder agora.";
+  }
+  ans.done = true; if (AI.ctl === ctl) AI.ctl = null; aiRender();
 }
 let noteT;
 function saveNote(vid, text) {
@@ -1949,7 +2035,8 @@ function viewAbout() {
     <p>São ${D.resources.length} materiais, ${conf} com link conferido. Os outros aparecem como “não verificado”.</p>
     <h2>Esta versão</h2>
     <ul>
-      <li>Não tem login nem IA. Trilhas salvas, status e revisões ficam neste navegador.</li>
+      <li>Não tem login. Trilhas salvas, status, anotações e revisões ficam neste navegador.</li>
+      <li>O assistente de IA responde sobre o catálogo, as trilhas e cada aula. Ele não assiste aos vídeos e pode errar.</li>
       <li>Os vídeos abrem no YouTube. No site publicado, tocam na página da disciplina.</li>
       <li>Indicar gera o texto da issue para copiar. Com o repositório no ar, abre direto no GitHub.</li>
       <li>“A revisar” são playlists achadas nos canais pela API do YouTube que a curadoria ainda não viu.</li>
@@ -2069,6 +2156,7 @@ function route() {
   document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const mm = $("#moremenu"); if (mm) { mm.open = false; const inMore = !!mm.querySelector(`[data-nav="${nav}"]`); mm.querySelector("summary").toggleAttribute("aria-current", inMore); if (inMore) $(".tabbar [data-nav=more]")?.setAttribute("aria-current", "page"); }
   refreshDue();
+  if (document.body.classList.contains("ai-open") && !AI.ctl) aiRender();
   const h1 = $("h1", app); document.title = h1 && h !== "home" && h !== "" ? `${h1.textContent} · Grade Livre` : "Grade Livre";
 }
 function refreshDue() { const due = totalDue(), dot = $("#duedot"); dot.hidden = !due; dot.textContent = due > 99 ? "99+" : due; }
@@ -2097,8 +2185,12 @@ document.addEventListener("click", e => {
     case "like": e.preventDefault(); e.stopPropagation(); toggleLike(v); break;
     case "onb": ONB[el.dataset.k] = ONB[el.dataset.k] === v ? "" : v; document.querySelectorAll(`[data-act=onb][data-k="${el.dataset.k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ONB[el.dataset.k])); $("#startres").innerHTML = startResults(); break;
     case "lwatch": setWatched(el.dataset.r, v, !S.watched[v]); lwatchButton(v); break;
-    case "ai-ask": { const i2 = $("#aiq"); if (i2) i2.value = v; const [rid2, vid2] = location.hash.slice(8).split("~"); askLesson(rid2, vid2, v); break; }
-    case "ai-note": { const t = $("#lnote"), a = $("#aians")?.dataset.text || ""; if (t && a) { t.value = (t.value.trim() ? t.value.trim() + "\n\n" : "") + a; saveNote(v, t.value); toast("Resposta copiada para as anotações"); } break; }
+    case "ai-ask": aiAsk(v); break;
+    case "ai-open": aiOpen(!document.body.classList.contains("ai-open")); break;
+    case "ai-close": aiOpen(false); break;
+    case "ai-stop": AI.ctl?.abort(); break;
+    case "ai-clear": AI.ctl?.abort(); AI.msgs = []; aiRender(); break;
+    case "ai-note": { const t = $("#lnote"), a = AI.msgs[+v]?.text || "", vid = aiPage().lesson; if (t && a && vid) { t.value = (t.value.trim() ? t.value.trim() + "\n\n" : "") + a; saveNote(vid, t.value); toast("Resposta copiada para as anotações"); } break; }
     case "car": { const c = $(".carousel"), sl = c && c.querySelector(".slide"); if (sl) c.scrollBy({ left: +v * (sl.offsetWidth + 12), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); break; }
     case "ftoggle": FOPEN = !FOPEN; el.setAttribute("aria-expanded", FOPEN); $("#" + el.getAttribute("aria-controls")).hidden = !FOPEN; break;
     case "lclear": { const h = location.hash.slice(1); LF = LS[h] = { q: "", topic: "", area: "", pt: false, cert: false, sort: "rel" }; SORT = "rel"; route(); break; }
@@ -2146,6 +2238,8 @@ function grade(g) {
   refreshDue();
 }
 document.addEventListener("keydown", e => {
+  if (e.target.id === "aiq" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); aiAsk(e.target.value); return; }
+  if (e.key === "Escape" && document.body.classList.contains("ai-open")) { aiOpen(false); return; }
   if (e.target.matches("input, textarea, select")) return;
   if (e.key === "/") { e.preventDefault(); $("#topq").focus(); return; }
   if (!Q || !$("#study")) return;
@@ -2189,7 +2283,7 @@ document.addEventListener("submit", e => {
     $("#topq").value = ""; $("#topq").blur();
     go("explore"); setTimeout(() => { const i = $("#xq"); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }, 0);
   } else if (f.id === "sform") submitSuggest(f);
-  else if (f.id === "aiform") { const [rid2, vid2] = location.hash.slice(8).split("~"); askLesson(rid2, vid2, $("#aiq").value); }
+  else if (f.id === "aiform") aiAsk($("#aiq").value);
 });
 
 /* ---------- Start ---------- */

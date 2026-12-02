@@ -77,6 +77,11 @@ Os controles usam três alturas: 32, 36 e 40 px.
   "Assistir no YouTube" dentro do artifact, que bloqueia iframes), título, anterior / "Marcar como vista" / próxima,
   anotações salvas enquanto você digita, perguntas à IA sobre a aula, os cards da aula e as aulas do curso ao lado
   (embaixo no celular). A página do curso abre com um card "Continuar: aula N"; a playlist vira só um link.
+- **Painel do assistente** (`aipanel`): "Perguntar" na barra do topo, um botão redondo acima da barra de abas no
+  celular. Abre à direita (tela cheia no celular; em telas largas a página abre espaço para ele), mostra de qual
+  página está falando ("Nesta página: …"), sugestões para aquela página quando vazio, a conversa e um campo em que
+  Enter envia. As respostas chegam aos poucos; os links do catálogo nelas abrem o material. Numa aula, a resposta
+  pode ser copiada para as anotações.
 
 ## Texto
 

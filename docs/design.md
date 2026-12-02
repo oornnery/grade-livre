@@ -78,6 +78,10 @@ Controls use three heights: 32, 36 and 40 px.
   "Assistir no YouTube" card inside the artifact, where iframes are blocked), title, previous / "Marcar como vista" /
   next, notes saved as you type, questions to the AI about the lesson, the lesson's cards, and the course's lessons on
   the side (below on a phone). The course page opens with a "Continuar: aula N" card; the playlist is only a link.
+- **Assistant panel** (`aipanel`): "Perguntar" in the top bar, a round button above the tab bar on phones. Opens on
+  the right (full screen on a phone; on wide screens the page makes room for it), shows what page it is about
+  ("Nesta página: …"), suggestions for that page when empty, the conversation, and a field where Enter sends.
+  Answers stream in; catalog links in them open the resource. On a lesson, an answer can be copied to the notes.
 
 ## Text
 
