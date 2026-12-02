@@ -1,0 +1,16 @@
+id: ufpr-antropologia-e-historia
+name: Antropologia e História (UFPR, 2020)
+type: curso/playlist
+institution: UFPR
+professors:
+- Juliane Bazzo
+area: Humanidades
+topic: Antropologia
+subject: Antropologia
+level: graduação
+url: https://www.youtube.com/playlist?list=PLobe-LHB675-zBvnzLuU2j-Qe9PjNTjQc
+youtube_playlist: PLobe-LHB675-zBvnzLuU2j-Qe9PjNTjQc
+verified: true
+note: Disciplina de antropologia e história da UFPR, organizada por semana.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (antropologia). Playlist conferida pela API.
+added: '2026-12-02'

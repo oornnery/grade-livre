@@ -1,0 +1,16 @@
+id: univesp-historia-da-arte-ii
+name: História da Arte II (Univesp)
+type: curso/playlist
+institution: Unesp / Univesp
+professors:
+- José Leonardo do Nascimento
+area: Humanidades
+topic: Artes
+subject: História da arte
+level: graduação
+url: https://www.youtube.com/playlist?list=PLxI8Can9yAHcJ-wA1MpfTLDL-MZDcBJ5e
+youtube_playlist: PLxI8Can9yAHcJ-wA1MpfTLDL-MZDcBJ5e
+verified: true
+note: Segunda parte do curso de história da arte, do Instituto de Artes da Unesp.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02. Playlist conferida pela API.
+added: '2026-12-02'
