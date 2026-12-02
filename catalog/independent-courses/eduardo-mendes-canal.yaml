@@ -9,7 +9,8 @@ level: básico
 language: português
 url: https://www.youtube.com/@dunossauro
 verified: true
-note: Canal do Eduardo Mendes com a Live de Python, semanal, e cursos como o FastAPI do zero. Quase 500 vídeos sobre
-  Python e desenvolvimento de software.
-curation_note: Indicado pelo usuário em 2/12/2026; conferido pela API do YouTube. O código das lives está em dunossauro/live-de-python, já no catálogo.
+note: Canal do Eduardo Mendes com a Live de Python, semanal, e cursos como o FastAPI do zero. Vídeos sobre Python e desenvolvimento
+  de software.
+curation_note: Indicado pelo usuário em 2/12/2026; conferido pela API do YouTube. O código das lives está em dunossauro/live-de-python,
+  já no catálogo.
 added: '2026-12-02'
