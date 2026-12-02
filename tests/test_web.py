@@ -97,3 +97,44 @@ def test_anki_export_puts_one_card_per_line():
     ).stdout.splitlines()
     assert out[3] == "#deck:Grade Livre::Meu baralho"
     assert out[5] == "Uma pergunta\tlinha 1 linha 2\taula-abc"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
+def test_search_tolerates_accents_and_typos():
+    """A word found in the catalog matches only as typed; a typo matches whole catalog words within 1 or 2 edits."""
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    parts = [
+        re.search(r"^const norm = .*$", js, re.M),
+        re.search(r"^function edits\(a, b, k\) \{.*?\n\}", js, re.S | re.M),
+        re.search(r"^function fuzzy\(w, words\) \{.*?\n\}", js, re.S | re.M),
+        re.search(r"^const hayOf = .*$", js, re.M),
+        re.search(r"^const nearest = .*$", js, re.M),
+    ]
+    assert all(parts)
+    words = ["calculo", "algoritmos", "python", "fisica", "quantica", "redes", "computadores", "online", "line"]
+    queries = ["calculo", "calc", "calclo", "calclu", "algortimos", "algirtmos", "pyton", "pyt", "fisca", "lyne"]
+    script = (
+        "\n".join(p.group(0) for p in parts if p)
+        + f"""
+const W = {json.dumps(words)}, words = () => W;
+const out = Object.fromEntries({json.dumps(queries)}.map(q => [q, fuzzy(q, words)]));
+out.hay = hayOf("Física Quântica", ["Cálculo-II"]);
+out.online = nearest(fuzzy("lyne", words), hayOf("Curso online"));
+out.accents = nearest(fuzzy("quantica", words), hayOf("Física Quântica"));
+process.stdout.write(JSON.stringify(out));"""
+    )
+    out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)  # noqa: S603, S607
+    assert out["calculo"] == [["calculo", 0]]
+    assert out["calc"] == [["calc", 0]]
+    assert out["calclo"] == [["calclo", 0], [" calculo ", 1]]
+    assert out["calclu"] == [["calclu", 0]]
+    assert out["algortimos"] == [["algortimos", 0], [" algoritmos ", 1]]
+    assert out["algirtmos"] == [["algirtmos", 0], [" algoritmos ", 2]]
+    assert out["pyton"] == [["pyton", 0], [" python ", 1]]
+    assert out["pyt"] == [["pyt", 0]]
+    assert out["fisca"] == [["fisca", 0], [" fisica ", 1]]
+    assert out["hay"] == " fisica quantica calculo ii "
+    assert out["online"] == -1
+    assert out["accents"] == 0

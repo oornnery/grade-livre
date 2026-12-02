@@ -45,7 +45,8 @@ Without login, payments or ads; donations only. In order:
 - [ ] Send the sitemap to Google Search Console once the domain is live
 - [ ] Institution, professor and area pages (RF09)
 - [ ] Share image and structured course data per page (RF24)
-- [ ] Static search tolerant of accents and typos, with Pagefind or MiniSearch (RF02)
+- [x] Search tolerant of accents and typos (RF02): hand-written, against an index of the catalog's words, in explore
+  and the list pages ([architecture](docs/architecture.md))
 - [ ] Filter by institution and duration (RF03); today there are area, topic, level, translation and group
 - [x] Official YouTube player on the course page, with the list of lectures in playlist order (RF05, RF06): the
   privacy-enhanced player on the served site; in the artifact each lesson opens on YouTube
