@@ -1,0 +1,16 @@
+id: ripes
+name: Ripes
+type: simulador
+institution: Morten Petersen
+area: Computação
+topic: Arquitetura e sistemas
+level: intermediário
+language: inglês
+license: MIT
+cost: gratuito
+url: https://github.com/mortbopet/Ripes
+github: mortbopet/Ripes
+note: 'Simulador visual de processador RISC-V: escreva assembly e veja as instruções passarem pelo pipeline e pela cache.'
+verified: true
+curation_note: Repositório oficial confirmado com git ls-remote em 2026-12-02.
+added: '2026-12-02'

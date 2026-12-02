@@ -1,0 +1,17 @@
+id: logisim-evolution
+name: Logisim Evolution
+type: simulador
+institution: comunidade Logisim Evolution
+area: Computação
+topic: Arquitetura e sistemas
+level: básico
+language: vários idiomas
+license: GPL-3.0
+cost: gratuito
+url: https://github.com/logisim-evolution/logisim-evolution
+github: logisim-evolution/logisim-evolution
+note: Simulador de circuitos digitais para montar portas lógicas, flip-flops, registradores e um processador simples, muito
+  usado em disciplinas de arquitetura.
+verified: true
+curation_note: Repositório oficial confirmado com git ls-remote em 2026-12-02.
+added: '2026-12-02'
