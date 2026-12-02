@@ -1,0 +1,15 @@
+id: learn-linux-tv-linux-crash-course
+name: Linux Crash Course
+type: curso/playlist
+institution: Learn Linux TV
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PLT98CRl2KxKHKd_tH3ssq0HPrThx2hESW
+youtube_playlist: PLT98CRl2KxKHKd_tH3ssq0HPrThx2hESW
+note: Episódios curtos e independentes sobre comandos, arquivos de configuração e ferramentas do Linux, para estudar na ordem
+  que quiser.
+verified: true
+curation_note: Visto num reel "se eu começasse em cibersegurança do zero", enviado em 2/12/2026. Conferido pela API do YouTube.
+added: '2026-12-02'

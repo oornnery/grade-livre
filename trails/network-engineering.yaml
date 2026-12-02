@@ -30,9 +30,17 @@ steps:
   module: Linux e linha de comando
   required: false
   comment: 'Prática: níveis por SSH, só no terminal.'
+- resource: nicbr-cisco-ccna-introducao-as-redes
+  module: Switching e roteamento (CCNA)
+  comment: O CCNA em português, com instrutor do NIC.br e certificado gratuito; turmas todo mês.
+- resource: nicbr-cisco-ccna-switching-routing-wireless
+  module: Switching e roteamento (CCNA)
+- resource: nicbr-cisco-ccna-enterprise-networking
+  module: Switching e roteamento (CCNA)
 - resource: ck-training-ccna-ao-ccie
   module: Switching e roteamento (CCNA)
-  comment: VLANs, STP, roteamento estático, OSPF e serviços, em português.
+  required: false
+  comment: O mesmo conteúdo em vídeo, sem turma.
 - resource: cisco-packet-tracer
   module: Switching e roteamento (CCNA)
   comment: O simulador para fazer os laboratórios.
@@ -43,19 +51,39 @@ steps:
   module: Switching e roteamento (CCNA)
   required: false
   comment: Laboratórios guiados.
+- resource: jeremys-it-lab-ccna
+  module: Switching e roteamento (CCNA)
+  required: false
+  comment: O curso gratuito de CCNA mais usado, em inglês, atualizado para a versão 1.1.
+- resource: bora-para-pratica-ccna
+  module: Switching e roteamento (CCNA)
+  required: false
+  comment: Laboratórios de CCNA no Packet Tracer, em português.
 - resource: go-cloud-architects-ccna-training
   module: Switching e roteamento (CCNA)
   required: false
   comment: Curso completo de CCNA, em inglês.
+- resource: nicbr-curso-basico-ipv6-ead
+  module: Roteamento da internet e IPv6
+  comment: IPv6 do NIC.br no seu ritmo, com laboratório e certificado.
 - resource: curso-ipv6-basico-apostila-nic-br
   module: Roteamento da internet e IPv6
-  comment: IPv6 do NIC.br, com laboratório.
+  required: false
+  comment: A apostila do mesmo curso.
 - resource: minicurso-de-roteamento-ospf-e-bgp-com-emulador-core
   module: Roteamento da internet e IPv6
 - resource: boas-praticas-operacionais-para-sistemas-autonomos-bcop-modu
   module: Roteamento da internet e IPv6
   required: false
   comment: Como os provedores operam um sistema autônomo.
+- resource: rnp-esr-protocolos-de-roteamento-ip
+  module: Roteamento da internet e IPv6
+  required: false
+  comment: OSPF, IS-IS e BGP em aulas ao vivo da RNP, com certificado.
+- resource: nicbr-datacom-mpls-dmos
+  module: Roteamento da internet e IPv6
+  required: false
+  comment: MPLS, usado nas redes de provedores.
 - resource: cafe-com-redes-workbook-advanced-labs-bgp
   module: Roteamento da internet e IPv6
   required: false
@@ -66,9 +94,17 @@ steps:
 - resource: hardware-redes-brasil-seguranca
   module: Segurança de redes
   comment: Firewall, VPN e boas práticas, com prática.
+- resource: nicbr-cisco-fundamentos-de-seguranca-cibernetica
+  module: Segurança de redes
+  required: false
+  comment: 70 horas com certificado gratuito; prepara para o CCST Cybersecurity.
 - resource: matheus-leal-automatizando-redes-com-python
   module: Automação
   comment: Configurar equipamentos com Python em vez de linha por linha.
+- resource: rnp-esr-infraestrutura-agil
+  module: Automação
+  required: false
+  comment: Ansible e GitOps em português, com certificado.
 - resource: learn-linux-tv-ansible
   module: Automação
   required: false

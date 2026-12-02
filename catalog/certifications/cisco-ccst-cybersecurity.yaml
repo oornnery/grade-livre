@@ -13,6 +13,8 @@ url: https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-c
 note: 'Certificação de entrada em segurança da Cisco: conceitos, ameaças, redes seguras e resposta a incidentes. Prova 100-160
   de 50 minutos, em português.'
 practice:
+- nicbr-cisco-introducao-a-ciberseguranca
+- nicbr-cisco-fundamentos-de-seguranca-cibernetica
 - cisco-networking-academy-skills-for-all
 curation_note: Preço conferido na página oficial em 2026-12-02.
 verified: true

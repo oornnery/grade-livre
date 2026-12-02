@@ -14,6 +14,8 @@ note: 'Certificação de entrada em Linux e código aberto: linha de comando, ar
   o material oficial é gratuito e em português.'
 practice:
 - lpi-learning-materials
+- boson-lpi-linux-essentials
+- gustavo-kalau-linux-essentials
 curation_note: 'Preço conferido na página oficial em 2026-12-02. Tabela de preços do LPI: o Brasil fica na faixa USD-2 (US$
   100 no Linux Essentials).'
 verified: true

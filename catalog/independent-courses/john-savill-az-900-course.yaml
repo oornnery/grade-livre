@@ -1,0 +1,14 @@
+id: john-savill-az-900-course
+name: AZ-900 Azure Fundamentals Certification Course
+type: curso/playlist
+institution: John Savill's Technical Training
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PLlVtbbG169nED0_vMEniWBQjSoxTsBYS3
+youtube_playlist: PLlVtbbG169nED0_vMEniWBQjSoxTsBYS3
+verified: true
+note: Curso do AZ-900 em vídeos curtos, com uma revisão final atualizada em novembro de 2026.
+curation_note: Curso de preparação gratuito, achado na pesquisa de certificações de 2026-12-02 e conferido pela API do YouTube.
+added: '2026-12-02'

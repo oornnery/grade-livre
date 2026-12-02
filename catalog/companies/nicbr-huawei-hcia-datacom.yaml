@@ -1,0 +1,16 @@
+id: nicbr-huawei-hcia-datacom
+name: HCIA Datacom Huawei (NIC.br e FiberX)
+type: curso
+institution: NIC.br e FiberX
+area: Computação
+topic: Redes
+level: intermediário
+language: português
+cost: gratuito
+free_certificate: true
+url: https://cursoseventos.nic.br/curso/curso-hcia-huawei-nicbr/
+note: 'Curso de 70 horas para a certificação HCIA Datacom: modelo OSI e TCP/IP, OSPF, VLAN e STP, MPLS, ACLs e equipamentos
+  Huawei. Turmas periódicas.'
+verified: true
+curation_note: Curso gratuito do NIC.br; a página diz gratuito e cita o certificado (conferida em 2026-12-02).
+added: '2026-12-02'

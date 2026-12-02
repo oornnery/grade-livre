@@ -1,0 +1,15 @@
+id: rnp-esr-infraestrutura-agil
+name: Infraestrutura Ágil (RNP)
+type: curso
+institution: RNP, Escola Superior de Redes
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: português
+cost: gratuito
+free_certificate: true
+url: https://esr.rnp.br/curso/infraestrutura-agil/
+note: Curso gravado de 10 horas sobre Ansible e GitOps, com certificado.
+verified: true
+curation_note: A página diz gratuito e certificado; conferida em 2026-12-02.
+added: '2026-12-02'
