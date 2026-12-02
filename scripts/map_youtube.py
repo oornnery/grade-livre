@@ -115,7 +115,7 @@ def main():
     refs = sys.argv[1:] or sorted({r["url"] for r in resources if r.get("type") == "canal" and "youtube.com" in r.get("url", "")})
     OUT.mkdir(parents=True, exist_ok=True)
     for ref in refs:
-        print(f"Mapeando {ref}")
+        print(f"Mapping {ref}")
         result = map_channel(ref, known)
         if result:
             name = re.sub(r"[^a-z0-9]+", "-", result["channel"].lower()).strip("-") or result["channel_id"]
