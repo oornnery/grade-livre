@@ -2,7 +2,7 @@
 
 English · [Português](pt-BR/development.md)
 
-Needs [uv](https://docs.astral.sh/uv/). uv installs the right Python (3.14) by itself.
+Needs [uv](https://docs.astral.sh/uv/). uv installs the right Python (3.15) by itself.
 
 ```bash
 uv sync
