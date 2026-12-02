@@ -1,0 +1,12 @@
+id: oracle-mylearn-oracle-university
+name: Oracle MyLearn (Oracle University)
+type: plataforma de cursos
+institution: Oracle
+area: Computação
+topic: IA e dados
+url: https://mylearn.oracle.com/
+free_certificate: true
+cost: gratuito com parte paga
+language: vários idiomas
+verified: true
+note: Trilhas Foundations gratuitas que incluem exame de certificação sem custo (OCI, IA, Data Management).

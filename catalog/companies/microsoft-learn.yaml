@@ -1,0 +1,12 @@
+id: microsoft-learn
+name: Microsoft Learn
+type: plataforma de cursos
+institution: Microsoft
+area: Computação
+topic: IA e dados
+url: https://learn.microsoft.com/pt-br/training/
+free_certificate: false
+cost: gratuito com parte paga
+language: português
+verified: true
+note: Módulos e roteiros de aprendizagem gratuitos, boa parte em português; exames de certificação são pagos.

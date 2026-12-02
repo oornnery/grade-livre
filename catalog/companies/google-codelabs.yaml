@@ -1,0 +1,11 @@
+id: google-codelabs
+name: Google Codelabs
+type: plataforma de cursos
+institution: Google
+area: Computação
+topic: IA e dados
+url: https://codelabs.developers.google.com/
+cost: gratuito
+language: inglês
+verified: true
+note: Tutoriais práticos guiados e gratuitos; mais de mil codelabs.

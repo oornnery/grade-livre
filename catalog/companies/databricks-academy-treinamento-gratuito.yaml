@@ -1,0 +1,11 @@
+id: databricks-academy-treinamento-gratuito
+name: Databricks Academy – treinamento gratuito
+type: plataforma de cursos
+institution: Databricks
+area: Computação
+topic: IA e dados
+url: https://docs.databricks.com/aws/en/getting-started/free-training
+cost: gratuito com parte paga
+language: inglês
+verified: true
+note: Alguns cursos autoguiados gratuitos ao público; catálogo completo é para clientes e parceiros.

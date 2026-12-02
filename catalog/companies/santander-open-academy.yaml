@@ -1,0 +1,11 @@
+id: santander-open-academy
+name: Santander Open Academy
+type: plataforma de cursos
+institution: Santander
+area: Computação
+topic: IA e dados
+url: https://app.santanderopenacademy.com/
+cost: gratuito
+language: português
+verified: true
+note: Cursos de acesso livre e bolsas com seleção (Coursera, British Council, Udemy), abertos a não clientes.

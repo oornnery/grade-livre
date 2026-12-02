@@ -1,0 +1,12 @@
+id: aws-skill-builder
+name: AWS Skill Builder
+type: plataforma de cursos
+institution: Amazon Web Services
+area: Computação
+topic: IA e dados
+url: https://skillbuilder.aws/
+free_certificate: false
+cost: gratuito com parte paga
+language: português
+verified: true
+note: Mais de 500 cursos digitais gratuitos, com português entre os idiomas; labs e simulados completos ficam na assinatura.

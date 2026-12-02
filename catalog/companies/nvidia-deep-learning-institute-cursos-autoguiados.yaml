@@ -1,0 +1,11 @@
+id: nvidia-deep-learning-institute-cursos-autoguiados
+name: NVIDIA Deep Learning Institute – cursos autoguiados
+type: plataforma de cursos
+institution: NVIDIA
+area: Computação
+topic: IA e dados
+url: https://www.nvidia.com/en-us/training/online
+cost: gratuito com parte paga
+language: inglês
+verified: true
+note: 'Parte do catálogo é gratuita (ex.: introdução a CUDA, Generative AI Explained); cursos pagos a partir de US$ 30.'

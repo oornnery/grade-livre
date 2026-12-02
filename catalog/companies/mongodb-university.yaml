@@ -1,0 +1,12 @@
+id: mongodb-university
+name: MongoDB University
+type: plataforma de cursos
+institution: MongoDB
+area: Computação
+topic: IA e dados
+url: https://learn.mongodb.com/
+free_certificate: false
+cost: gratuito com parte paga
+language: vários idiomas
+verified: true
+note: Cursos autoguiados gratuitos; exame de certificação é pago (desconto ao concluir trilhas).

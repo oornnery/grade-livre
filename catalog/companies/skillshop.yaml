@@ -1,0 +1,13 @@
+id: skillshop
+name: Skillshop
+type: plataforma de cursos
+institution: Google
+area: Computação
+topic: Negócios e marketing
+url: https://skillshop.withgoogle.com/
+free_certificate: true
+cost: gratuito
+language: português
+verified: true
+note: 'Central de treinamentos do Google com cursos e certificações gratuitas de produtos (ex.: Google Ads);'
+curation_note: URL oficial não apareceu nos resultados. Link abriu na conferência automática de 2026-12-02.

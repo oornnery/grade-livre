@@ -1,0 +1,12 @@
+id: ibm-skillsbuild
+name: IBM SkillsBuild
+type: plataforma de cursos
+institution: IBM
+area: Computação
+topic: IA e dados
+url: https://skillsbuild.org/
+free_certificate: true
+cost: gratuito
+language: português
+verified: true
+note: Mais de mil cursos gratuitos com credenciais digitais, parte em português (também via CIEE e Eu Capacito).

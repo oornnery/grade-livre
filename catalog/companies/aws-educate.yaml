@@ -1,0 +1,12 @@
+id: aws-educate
+name: AWS Educate
+type: plataforma de cursos
+institution: Amazon Web Services
+area: Computação
+topic: Nuvem e DevOps
+url: https://aws.amazon.com/educate
+free_certificate: true
+cost: gratuito
+language: vários idiomas
+verified: true
+note: Programa gratuito para estudantes a partir de 13 anos, com labs e selos digitais, sem cartão de crédito.

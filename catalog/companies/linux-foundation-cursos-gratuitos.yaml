@@ -1,0 +1,11 @@
+id: linux-foundation-cursos-gratuitos
+name: Linux Foundation – cursos gratuitos
+type: plataforma de cursos
+institution: The Linux Foundation
+area: Computação
+topic: Nuvem e DevOps
+url: https://training.linuxfoundation.org/resources/free-courses/
+cost: gratuito com parte paga
+language: inglês
+verified: true
+note: 'Mais de 75 cursos completos gratuitos (ex.: LFS101); certificações são pagas.'

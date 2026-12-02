@@ -1,0 +1,12 @@
+id: salesforce-trailhead
+name: Salesforce Trailhead
+type: plataforma de cursos
+institution: Salesforce
+area: Computação
+topic: Desenvolvimento
+url: https://trailhead.salesforce.com/pt-BR/trails
+free_certificate: false
+cost: gratuito
+language: português
+verified: true
+note: Trilhas e emblemas gratuitos, com suporte a português; certificações oficiais são pagas.

@@ -1,0 +1,12 @@
+id: sap-learning
+name: SAP Learning
+type: plataforma de cursos
+institution: SAP
+area: Computação
+topic: IA e dados
+url: https://learning.sap.com/
+free_certificate: true
+cost: gratuito com parte paga
+language: vários idiomas
+verified: true
+note: Learning journeys gratuitas com selo Credly (não é certificação); antigos cursos do openSAP migraram para cá.

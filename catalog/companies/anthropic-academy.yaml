@@ -1,0 +1,12 @@
+id: anthropic-academy
+name: Anthropic Academy
+type: plataforma de cursos
+institution: Anthropic
+area: Computação
+topic: IA e dados
+url: https://anthropic.skilljar.com/
+free_certificate: true
+cost: gratuito
+language: inglês
+verified: true
+note: Cursos autoguiados gratuitos com certificado, só com cadastro por e-mail.

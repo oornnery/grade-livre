@@ -1,0 +1,11 @@
+id: escolas-conectadas
+name: Escolas Conectadas
+type: plataforma de cursos
+institution: Fundação Telefônica Vivo (ProFuturo)
+area: Computação
+topic: Educação
+url: https://escolasconectadas.org.br/
+cost: gratuito
+language: português
+verified: true
+curation_note: Plataforma de formação continuada gratuita para educadores; oferta atual não confirmada.

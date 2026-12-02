@@ -1,0 +1,13 @@
+id: apnic-academy-introduction-to-bgp-e-trilha-de-roteamento
+name: APNIC Academy — Introduction to BGP e trilha de roteamento
+type: plataforma de cursos
+institution: APNIC
+area: Computação
+topic: Redes
+subject: Redes
+level: intermediário
+language: inglês
+url: https://academy.apnic.net/en/course/introduction-to-bgp
+verified: true
+note: Cursos autoinstrucionais gratuitos (com conta) de Routing Fundamentals, IPv6 Overview e BGP, com labs em Cisco, Junos
+  e MikroTik.

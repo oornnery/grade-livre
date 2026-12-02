@@ -1,0 +1,12 @@
+id: github-skills
+name: GitHub Skills
+type: plataforma de cursos
+institution: GitHub
+area: Computação
+topic: Desenvolvimento
+url: https://skills.github.com/
+free_certificate: false
+cost: gratuito
+language: inglês
+verified: true
+note: Cursos interativos que rodam dentro de repositórios do GitHub, gratuitos em repositórios públicos.

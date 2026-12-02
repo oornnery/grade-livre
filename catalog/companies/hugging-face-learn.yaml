@@ -1,0 +1,12 @@
+id: hugging-face-learn
+name: Hugging Face Learn
+type: plataforma de cursos
+institution: Hugging Face
+area: Computação
+topic: IA e dados
+url: https://huggingface.co/learn
+free_certificate: true
+cost: gratuito
+language: inglês
+verified: true
+note: Cursos gratuitos e sem anúncios (LLM Course, Agents Course etc.); alguns emitem certificado gratuito.
