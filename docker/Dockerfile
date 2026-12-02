@@ -48,7 +48,7 @@ COPY buil[d]/youtub[e] ./build/youtube/
 RUN python -m app build && rm -rf build
 
 # Astro 7 needs Node 22.23.4 or newer
-FROM node:22-slim AS web
+FROM node:25-slim AS web
 # the domain in canonical URLs and the sitemap; empty means https://gradelivre.com.br (web/astro.config.mjs)
 ARG SITE_URL
 ENV ASTRO_TELEMETRY_DISABLED=1
