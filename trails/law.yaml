@@ -29,10 +29,10 @@ steps:
   module: Disciplinas do meio do curso
 - resource: direito-empresarial-1-teoria-da-empresa
   module: Disciplinas do meio do curso
-- pending: Processo penal
+- resource: ufal-faculdade-de-direito-de-alagoas-rosmar-rodrigues-alenca
   module: Disciplinas do meio do curso
-  comment: Falta uma disciplina completa de processo penal.
-- pending: Direito internacional
+  comment: Canal do professor, com aulas sobre o Código de Processo Penal.
+- resource: nao-confirmada-marcelo-varella-direito-internacional-publico
   module: Disciplinas do meio do curso
-  comment: Falta uma disciplina de direito internacional público.
   required: false
+  comment: Direito internacional público, organizado por temas.

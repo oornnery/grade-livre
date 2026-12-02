@@ -19,7 +19,6 @@ steps:
   module: Orientação a objetos
 - resource: php-do-jeito-certo
   module: Boas práticas
-- pending: Laravel
+- resource: hora-de-codar-curso-de-laravel
   module: Framework
-  comment: Falta um curso em português de Laravel.
   required: false

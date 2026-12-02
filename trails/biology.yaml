@@ -30,10 +30,10 @@ steps:
 - resource: yale-eeb-122-principles-of-evolution-ecology-and-behavior
   module: Evolução e ecologia
   required: true
-  comment: Em inglês; o catálogo ainda não tem evolução em português.
-- pending: Evolução, em português
+  comment: Em inglês.
+- resource: univesp-evolucao-licenciatura-em-biologia-14-bimestre
   module: Evolução e ecologia
-  comment: Falta uma disciplina completa de biologia evolutiva em português.
+  comment: Disciplina curta da Univesp.
 - resource: ecologia-licenciatura-em-ciencias-biologicas-univesp-13-bime
   module: Evolução e ecologia
   required: true

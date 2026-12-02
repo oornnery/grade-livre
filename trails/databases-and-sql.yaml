@@ -36,9 +36,8 @@ steps:
   module: Bancos de dados na universidade
   required: false
   comment: Índices e planos de execução, em inglês.
-- pending: Funções de janela (window functions)
+- resource: hashtag-funcoes-de-janela-no-sql
   module: Bancos de dados na universidade
-  comment: Falta um material em português sobre window functions.
 - resource: cmu-15-445-645-database-systems-andy-pavlo
   module: Por dentro de um banco
   required: false

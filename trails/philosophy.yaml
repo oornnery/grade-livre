@@ -4,9 +4,9 @@ title: Filosofia
 description: História da filosofia, da Grécia antiga ao século XX, e ética, com aulas da UFABC e da USP.
 status: draft
 steps:
-- pending: Introdução à filosofia
+- resource: isto-nao-e-filosofia-introducao-geral-a-filosofia-2021
   module: Introdução
-  comment: Falta uma disciplina introdutória completa de graduação, em português.
+  comment: Canal de divulgação; uma disciplina introdutória de graduação ainda falta.
 - resource: coursera-pensamento-critico-logica-e-argumentacao
   module: Introdução
   required: false
@@ -14,9 +14,9 @@ steps:
 - resource: icones-do-pensamento-classico-grego-socrates-platao-e-aristo
   module: Filosofia antiga
   required: true
-- pending: Filosofia medieval
+- resource: isto-nao-e-filosofia-filosofia-medieval
   module: Filosofia medieval
-  comment: Falta uma disciplina de filosofia medieval, de Agostinho a Ockham.
+  comment: De Agostinho a Ockham.
 - resource: flf0449-filosofia-e-historia-da-ciencia-moderna-fflch-usp
   module: Filosofia moderna
   required: true
@@ -48,6 +48,6 @@ steps:
   module: Ética e política
   required: false
   comment: Em inglês.
-- pending: Lógica
+- resource: daniel-durante-introducao-a-logica
   module: Lógica
-  comment: Falta uma disciplina de lógica formal para o curso de filosofia, em português.
+  comment: Lógica proposicional e de primeira ordem, com olhar filosófico.

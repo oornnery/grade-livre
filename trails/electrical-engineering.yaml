@@ -62,9 +62,9 @@ steps:
 - resource: instalacoes-eletricas-engenharia-univesp-8-bimestre
   module: Energia
   required: true
-- pending: Máquinas elétricas
+- resource: gesep-ufv-maquinas-eletricas
   module: Energia
-  comment: Falta uma disciplina de transformadores, motores e geradores.
-- pending: Sistemas de potência
+  comment: Transformadores, motores de indução, CC e síncronas; nível técnico.
+- resource: gesep-ufv-sistemas-eletricos-de-potencia
   module: Energia
-  comment: Falta uma disciplina de geração, transmissão e distribuição de energia elétrica.
+  comment: Foco em curto-circuito e componentes simétricas.

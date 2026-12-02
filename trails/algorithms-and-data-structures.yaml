@@ -48,10 +48,10 @@ steps:
 - resource: universidade-livre-rinha-de-algoritmos
   module: Prática
   required: false
-- pending: Operações bit a bit
+- resource: programe-seu-futuro-manipulacao-de-bits-em-c
   module: Prática
-  comment: Falta um material curto em português sobre máscaras e truques com bits.
   required: false
+  comment: Operadores bit a bit em C, em aulas curtas.
 - resource: uc-berkeley-cs-61b-data-structures
   module: Para continuar
   required: false

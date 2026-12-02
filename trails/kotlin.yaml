@@ -18,6 +18,6 @@ steps:
   module: Fundamentos
   required: false
   comment: Referência oficial, em inglês.
-- pending: Kotlin para Android
+- resource: android-basics-with-compose
   module: Android
-  comment: Falta um curso em português de apps Android com Kotlin e Jetpack Compose.
+  comment: Curso oficial do Google; texto em português, vídeos em inglês.

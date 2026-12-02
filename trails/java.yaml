@@ -27,9 +27,9 @@ steps:
 - resource: uc-berkeley-cs-61b-data-structures
   module: Estruturas de dados
   comment: Estruturas de dados em Java, em inglês.
-- pending: Coleções, exceções e streams
+- resource: devdojo-maratona-java
   module: Biblioteca padrão
-  comment: Falta material em português.
+  comment: Exceções a partir da aula 95; coleções, generics, lambdas e streams depois.
 - resource: ita-tdd-coursera
   module: Ferramentas
   comment: TDD e JUnit.

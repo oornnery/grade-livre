@@ -57,10 +57,10 @@ steps:
   module: Química inorgânica e analítica
   required: false
   comment: Analítica qualitativa e quantitativa, da UFMS.
-- pending: Química experimental
+- resource: univesp-quimica-experimental-licenciatura-em-quimica-14-bimestre
   module: Laboratório
   required: false
-  comment: 'Falta material de laboratório: segurança, técnicas básicas e relatórios.'
+  comment: Segurança no laboratório e descarte de resíduos.
 - resource: historia-e-filosofia-da-quimica-licenciatura-em-quimica-univ
   module: História da química
   required: false

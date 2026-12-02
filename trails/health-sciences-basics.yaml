@@ -35,9 +35,12 @@ steps:
   required: true
 - resource: farmacologia-medica
   module: Imunologia, fisiologia e patologia
-- pending: Microbiologia e parasitologia médicas
+- resource: univesp-microbiologia-e-imunologia-licenciatura-em-biologia-15-bimestre
   module: Imunologia, fisiologia e patologia
-  comment: O catálogo só tem microbiologia agrícola; falta a de cursos de saúde.
+  comment: Da licenciatura em biologia; ainda falta uma de curso de saúde.
+- resource: univesp-parasitologia-licenciatura-em-biologia-16-bimestre
+  module: Imunologia, fisiologia e patologia
+  required: false
 - resource: aulas-epidemiologia-nivel-graduacao
   module: Saúde coletiva
   required: true

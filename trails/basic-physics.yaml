@@ -36,10 +36,10 @@ steps:
 - resource: univesp-optica-licenciatura-em-fisica-11-bimestre
   module: Física moderna
   comment: Univesp, em português.
-- pending: Física experimental
+- resource: ladif-ufrj-fisica-experimental
   module: Laboratório
-  comment: 'Falta material de laboratório: medidas, erros e relatórios.'
   required: false
+  comment: Medidas, incertezas e ajuste linear, do laboratório didático da UFRJ.
 - resource: libretexts-biblioteca-em-portugues-titulos-openstax-traduzid
   module: Livros
   comment: Física universitária da OpenStax, traduzida.

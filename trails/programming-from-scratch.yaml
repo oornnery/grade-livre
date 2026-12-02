@@ -35,9 +35,9 @@ steps:
 - resource: pense-em-python
   module: Python
   comment: Arquivos, exceções e módulos, nos capítulos do meio.
-- pending: Testes automatizados com pytest, em português
+- resource: programador-lhama-testes-unitarios-em-python
   module: Python
-  comment: Falta um curso curto de testes para iniciantes.
+  comment: Testes com pytest e mocks, em aulas curtas.
 - resource: algoritmos-e-programacao-em-python
   module: Algoritmos
   comment: Algoritmos clássicos escritos em Python.

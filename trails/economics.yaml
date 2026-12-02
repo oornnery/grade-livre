@@ -29,9 +29,9 @@ steps:
 - resource: contabilidade-do-zero-ao-avancado-curso-completo
   module: Métodos
   required: false
-- pending: História econômica do Brasil
+- resource: gremaud-economia-brasileira-anpec
   module: Economia brasileira
-  comment: Falta uma disciplina completa de formação econômica do Brasil.
-- pending: Economia brasileira contemporânea
+  comment: Preparatório para a ANPEC, do professor da FEA-RP/USP.
+- resource: gremaud-economia-brasileira-contemporanea-2021
   module: Economia brasileira
-  comment: Falta um curso sobre o Plano Real, inflação, política fiscal e monetária recentes.
+  comment: Do PAEG ao Plano Real e aos governos FHC e Lula.

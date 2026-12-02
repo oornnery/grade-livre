@@ -34,9 +34,9 @@ steps:
   module: Matemática discreta
   required: false
   comment: Base para criptografia.
-- pending: Somatórios, recorrências e análise assintótica
+- resource: feofiloff-analise-de-algoritmos
   module: Matemática discreta
-  comment: Falta um curso de matemática concreta em português, a base da análise de algoritmos.
+  comment: Notação assintótica e recorrências, nas primeiras aulas.
 - resource: geometria-analitica-e-algebra-linear-engenharia-univesp-3-bi
   module: Álgebra linear
   required: true

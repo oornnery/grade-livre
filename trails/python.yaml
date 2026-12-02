@@ -46,9 +46,9 @@ steps:
   module: Ambiente e boas práticas
   required: false
   comment: A aula de empacotar e publicar código.
-- pending: Testes com pytest, em português
+- resource: programador-lhama-testes-unitarios-em-python
   module: Testes
-  comment: Falta um curso curto de testes para quem já sabe o básico.
+  comment: Testes com pytest e mocks, em aulas curtas.
 - resource: trekhleb-learn-python
   module: Testes
   required: false

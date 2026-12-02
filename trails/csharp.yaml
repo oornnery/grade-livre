@@ -17,7 +17,7 @@ steps:
   comment: Tutoriais oficiais em português.
 - resource: caelum-csharp-orientacao-objetos
   module: Orientação a objetos
-- pending: ASP.NET Core
+- resource: microsoft-learn-api-web-aspnet-core
   module: Web
-  comment: Falta um curso em português de APIs com ASP.NET Core.
   required: false
+  comment: Módulo oficial do Microsoft Learn, em português.

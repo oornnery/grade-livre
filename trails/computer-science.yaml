@@ -94,9 +94,9 @@ steps:
 - resource: encyclopedia-of-hci
   module: Software e dados
   comment: Em inglês; uma disciplina de IHC em português ainda falta.
-- pending: Computação e sociedade
+- resource: univesp-impactos-da-computacao-na-sociedade
   module: Software e dados
-  comment: Falta uma disciplina sobre ética, privacidade, LGPD e o impacto social da computação.
+  comment: Ética, propriedade intelectual, acessibilidade e impacto social.
 - resource: the-missing-semester-of-your-cs-education
   module: Software e dados
   required: false

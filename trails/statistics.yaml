@@ -47,10 +47,10 @@ steps:
   module: Inferência
   required: false
   comment: Nível de mestrado, do IME-USP.
-- pending: Amostragem e planejamento de experimentos
+- resource: eesc-usp-carpinetti-qualidade-e-planejamento-de-experimentos
   module: Inferência
   required: false
-  comment: Falta uma disciplina de amostragem e planejamento de experimentos, em português.
+  comment: Inspeção por amostragem e planejamento de experimentos, da EESC-USP.
 - resource: econometria-um-curso-completo
   module: Regressão
   required: true
