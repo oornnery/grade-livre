@@ -37,7 +37,7 @@ jobs:
         with: { persist-credentials: false }
       # the lessons the refresh workflow mapped (YouTube API data, kept only in the Actions cache); without them the
       # image is built without lesson lists
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         if: env.PUSH == 'true'
         with: { path: build/youtube, key: youtube-, restore-keys: youtube- }
       - uses: docker/setup-buildx-action@v3
