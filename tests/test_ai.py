@@ -147,3 +147,70 @@ def test_rules_keep_the_assistant_on_the_site():
     assert sent[0]["content"] == ai.SYSTEM
     assert "Só respondo sobre o Grade Livre e os seus estudos." in ai.SYSTEM
     assert sent[-1] == {"role": "user", "content": "Qual o placar do jogo?"}
+
+
+def test_tools_read_the_built_catalog(tmp_path):
+    (tmp_path / "data.json").write_text(json.dumps(DATA), encoding="utf-8")
+    (tmp_path / "videos.json").write_text(json.dumps(VIDEOS), encoding="utf-8")
+    ai._cache.clear()
+    found = ai.run_tool(tmp_path, "search_catalog", {"query": "python"})
+    assert "[Python](#trail-python)" in found and "[Curso de Python](#res-py1)" in found
+    assert "Módulo" not in ai.run_tool(tmp_path, "get_trail", {"id": "python"}).splitlines()[0]
+    assert "[Curso de Python](#res-py1)" in ai.run_tool(tmp_path, "get_trail", {"id": "python"})
+    lessons = ai.run_tool(tmp_path, "get_resource", {"id": "py1"})
+    assert "aula 2: [Variáveis](#lesson-py1~bbbbbbbbbbb)" in lessons
+    assert ai.run_tool(tmp_path, "get_resource", {"id": "#res-py1"}) == lessons  # the link instead of the id
+    assert ai.run_tool(tmp_path, "get_trail", {"id": "trail-python"}) != "Trilha não encontrada."
+    assert ai.run_tool(tmp_path, "get_resource", {"id": "nope"}) == "Material não encontrado."
+    assert ai.run_tool(tmp_path, "delete_everything", {}) == "Ferramenta desconhecida."
+
+
+def test_tool_calls_run_and_the_answer_streams(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    bodies = []
+
+    def handler(request):
+        bodies.append(json.loads(request.content))
+        if len(bodies) == 1:  # the model asks for the lessons, in two pieces as providers stream them
+            parts = [
+                {"tool_calls": [{"index": 0, "id": "c1", "function": {"name": "get_resource", "arguments": '{"id": '}}]},
+                {"tool_calls": [{"index": 0, "function": {"arguments": '"py1"}'}}]},
+            ]
+            lines = [f"data: {json.dumps({'choices': [{'delta': p}]})}" for p in parts]
+            return httpx.Response(200, text="\n\n".join([*lines, "data: [DONE]"]) + "\n\n")
+        return httpx.Response(200, text=sse("A aula 2 é Variáveis."))
+
+    mock_provider(monkeypatch, handler)
+    res = client.post("/api/ask", json={"question": "qual a aula 2 do curso py1?"})
+    assert res.text == "A aula 2 é Variáveis."
+    assert len(bodies) == 2 and "tools" in bodies[0]
+    call, result = bodies[1]["messages"][-2:]
+    assert call["tool_calls"][0]["function"] == {"name": "get_resource", "arguments": '{"id": "py1"}'}
+    assert result["role"] == "tool" and result["tool_call_id"] == "c1"
+    assert "#lesson-py1~bbbbbbbbbbb" in result["content"]
+
+
+def test_the_last_round_has_no_tools(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    bodies = []
+    ask_again = {"tool_calls": [{"index": 0, "id": "c", "function": {"name": "search_catalog", "arguments": '{"query": "x"}'}}]}
+
+    def handler(request):
+        bodies.append(json.loads(request.content))
+        if "tools" in bodies[-1]:
+            return httpx.Response(200, text=f"data: {json.dumps({'choices': [{'delta': ask_again}]})}\n\ndata: [DONE]\n\n")
+        return httpx.Response(200, text=sse("fim"))
+
+    mock_provider(monkeypatch, handler)
+    assert client.post("/api/ask", json={"question": "oi"}).text == "fim"
+    assert len(bodies) == ai.MAX_ROUNDS + 1
+
+
+def test_site_has_the_same_tools():
+    import re
+
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    block = js[js.index("const AI_TOOLS = [") : js.index("async function aiStream")]
+    assert re.findall(r'\{ name: "(\w+)"', block) == [t["function"]["name"] for t in ai.TOOLS]

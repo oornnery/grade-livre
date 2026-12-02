@@ -159,8 +159,9 @@ The current list: `uv run task validate` (prints every pending step with its tra
 Order: per-video lessons and progress (free) → login and synced progress → payment and supporter plan → Estudo+ →
 web research and deep research.
 
-- [ ] Chat with tools in FastAPI (Messages API tool loop): catalog search, open trail/resource, the user's progress;
-  Haiku 5.5 for questions, Sonnet 5.5 for research and generation, Opus 5.5 only for deep research
+- [x] Chat with tools in FastAPI (OpenRouter, DeepSeek): catalog search, open trail, open resource with its lessons;
+  the same tools in the artifact through `sample`
+- [ ] The user's progress as a tool (sent by the browser, only on request); Haiku 5.5 for questions, Sonnet 5.5 for research and generation, Opus 5.5 only for deep research
 - [ ] Web search and fetch with cited sources; pirate domains blocked; fetched text is data, never instructions
 - [ ] Artifacts next to the chat: mind map (markmap or Mermaid), card deck (Anki export), study guide, quiz, FAQ
 - [ ] Per-video generation shared with everyone after curation review; generated in batch (50% off)
