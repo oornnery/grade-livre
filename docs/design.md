@@ -60,14 +60,16 @@ Controls use three heights: 32, 36 and 40 px.
   player, with "12 de 40 aulas · 3 h 20 de 14 h", a bar, a "Próxima aula" (next lesson) button and the list: number,
   title, duration in Geist Mono (1:02:05, 25:00), a card count badge when cards point to the lesson, and a "vista"
   (watched) checkbox. The list scrolls inside the block after about 34 rem. On the site a lesson plays in the
-  privacy-enhanced player in the "Assistir" block; in the artifact it opens on YouTube in a new tab.
+  privacy-enhanced player in the "Assistir" block; in the artifact it opens on YouTube in a new tab. The static
+  resource page (`web/`) has the same list without progress or checkboxes: number, title, duration, each linking to
+  the lesson page in the app.
 - **Entry list**: link + one line of description, separated by a thin line.
 - **Search with filters** (`finder`): search field and "Filtros" (filters) button side by side; the panel opens below,
   closed by default, with the number of active filters on the button. The same on every list and on the Explore page.
 - **Home search**: the same block with Explore's filters (type, area, level, translation, sort, verified only).
   Filters picked there are applied when the search is sent and carry over to Explore. The area chips under the search
   were removed.
-- **Footer**: name and one sentence, catalog links, project links, maintainer (with takedown request) and the line
+- **Footer**: name and one sentence, catalog links, project links (with "Privacidade" and "Termos de uso"), maintainer (with takedown request) and the line
   saying the resources belong to their authors. Two columns on a phone, four on a computer.
 - **Carousel** (`carousel`): four cards per row on a computer, two on a tablet, one and a peek of the next on a
   phone, with previous/next buttons; subject badge, name on one line, institution, two-line note, language and

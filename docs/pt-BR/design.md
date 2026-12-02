@@ -60,14 +60,15 @@ Os controles usam três alturas: 32, 36 e 40 px.
   "12 de 40 aulas · 3 h 20 de 14 h", uma barra, o botão "Próxima aula" e a lista: número, título, duração em Geist
   Mono (1:02:05, 25:00), um selo com o número de cards quando há cards da aula, e a caixa "vista". A lista rola
   dentro do bloco depois de uns 34 rem. No site a aula toca no player de privacidade aprimorada do bloco "Assistir";
-  no artifact ela abre no YouTube, em outra aba.
+  no artifact ela abre no YouTube, em outra aba. A página estática do material (`web/`) tem a mesma lista, sem
+  progresso nem caixas: número, título e duração, cada aula com link para a página da aula no app.
 - **Lista de entradas**: link + uma linha de descrição, separados por uma linha fina.
 - **Busca com filtros** (`finder`): campo de busca e botão "Filtros" lado a lado; o painel abre embaixo, fechado por
   padrão, com o número de filtros ativos no botão. Igual em todas as listas e na página Explorar.
 - **Busca da home**: o mesmo bloco com os filtros do Explorar (tipo, área, nível, tradução, ordem, só verificados).
   Os filtros escolhidos ali são aplicados quando a busca é enviada e seguem para o Explorar. Os chips de área embaixo
   da busca foram removidos.
-- **Rodapé**: nome e uma frase, links do catálogo, links do projeto, mantenedor (com pedido de remoção) e a linha
+- **Rodapé**: nome e uma frase, links do catálogo, links do projeto (com "Privacidade" e "Termos de uso"), mantenedor (com pedido de remoção) e a linha
   dizendo que os materiais pertencem aos seus autores. Duas colunas no celular, quatro no computador.
 - **Carrossel** (`carousel`): quatro cards por linha no computador, dois no tablet, um e uma ponta do próximo no
   celular, com botões de anterior/próximo; badge de disciplina, nome em uma linha, instituição, nota em duas linhas,

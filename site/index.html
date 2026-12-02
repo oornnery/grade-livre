@@ -556,7 +556,7 @@ details > summary.lnk::-webkit-details-marker { display: none }
     </nav>
     <nav aria-label="Projeto">
       <h2>Projeto</h2>
-      <a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a>
+      <a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
     </nav>
     <div>
       <h2>Responsável</h2>
@@ -591,6 +591,8 @@ const ICONS = {
   social: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   next: '<path d="m9 18 6-6-6-6"/>', compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
   review: '<rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>', mine: '<path d="M6 3h12v18l-6-4-6 4z"/>', info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  doc: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/>',
   plus: '<path d="M5 12h14M12 5v14"/>', prev: '<path d="m15 18-6-6 6-6"/>', check: '<path d="M20 6 9 17l-5-5"/>',
 };
 const icon = (k, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
@@ -1155,6 +1157,8 @@ function viewMore() {
     ["plus", "#suggest", "Indicar material", "Sugira um curso, livro ou plataforma", null],
     ["info", "#about", "Sobre", "Como o catálogo é feito", null],
     ["books", "#sources", "Fontes e licenças", "De onde vem cada coisa", null],
+    ["shield", "#privacy", "Privacidade", "O que fica no navegador e quem recebe dados", null],
+    ["doc", "#terms", "Termos de uso", "Regras para usar o site", null],
   ].map(row).join("")}</div></section>`;
 }
 /* "Por onde começar": three questions, then the trails that fit */
@@ -1952,6 +1956,73 @@ function viewAbout() {
     </ul>
   </section>`;
 }
+/* Legal pages: they describe what the site does today; change them before login, ads or plans exist */
+const LEGAL_DATE = "02/12/2026", REPO = "https://github.com/oornnery/grade-livre";
+const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+function viewPrivacy() {
+  return `
+  <section class="prose">
+    <h1>Privacidade</h1>
+    <p class="lead">O que o Grade Livre guarda, onde fica e quem mais recebe dados quando você usa o site.</p>
+    <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
+    <h2>Sem conta</h2>
+    <p>Não existe cadastro nem login. O site não pede nome, e-mail ou documento.</p>
+    <h2>O que fica no seu navegador</h2>
+    <p>Trilhas salvas, status das disciplinas, aulas vistas, anotações, curtidas, revisões de cards e dias de estudo ficam no armazenamento local (localStorage) deste navegador. Eles não vão para o nosso servidor.</p>
+    <p>Para apagar tudo, use “Apagar meus dados” em <a href="#mine">Minhas trilhas</a>. Limpar os dados do site no navegador tem o mesmo efeito.</p>
+    <p>“Baixar progresso” salva um arquivo com esses dados no seu aparelho. “Carregar arquivo” lê o arquivo dentro do navegador, sem enviar nada.</p>
+    <h2>Cookies, estatísticas e anúncios</h2>
+    <p>O site não grava cookies e não tem ferramentas de estatística nem anúncios. Se isso mudar, esta página muda antes.</p>
+    <h2>Servidor</h2>
+    <p>Como qualquer site, o servidor recebe o endereço IP, a data e a página de cada acesso. Esses registros técnicos servem só para manter o site no ar e seguro.</p>
+    <h2>Perguntas à IA</h2>
+    <p>Quando você faz uma pergunta ao assistente, o navegador envia ao nosso servidor a pergunta, a conversa em andamento, o que está na tela (aula, curso ou trilha) e, numa aula, as suas anotações dela. O servidor repassa isso a um provedor de modelos de IA pelo OpenRouter. Nenhum dado de conta vai junto, porque não há conta.</p>
+    <p>Para limitar o número de perguntas, o servidor guarda na memória o endereço IP e a hora de cada pergunta por até um dia. Não escreva dados pessoais nas perguntas nem nas anotações.</p>
+    <h2>Serviços de terceiros</h2>
+    <ul>
+      <li>Google Fonts (fonts.googleapis.com e fonts.gstatic.com) entrega as fontes de todas as páginas e recebe o seu endereço IP.</li>
+      <li>cdnjs entrega a biblioteca d3, só na página do Mapa.</li>
+      <li>YouTube: quando uma aula toca, o site carrega o player em modo de privacidade aprimorada (youtube-nocookie.com) e o script do player (youtube.com). Títulos e durações das aulas vêm da API do YouTube. Valem os ${ext("https://www.youtube.com/t/terms", "Termos de Serviço do YouTube")} e a ${ext("https://policies.google.com/privacy", "Política de Privacidade do Google")}.</li>
+      <li>Ao abrir um material, você vai para o site original, que tem a própria política.</li>
+    </ul>
+    <h2>Prévia no claude.ai</h2>
+    <p>Na prévia publicada no claude.ai, curtidas e acessos ficam guardados pelo claude.ai na sua conta de lá, e as contagens aparecem para todos. As perguntas à IA vão ao Claude pela sua conta. Lá vale a política de privacidade da Anthropic.</p>
+    <h2>Responsável e contato</h2>
+    <p>O Grade Livre é mantido por ${ext("https://github.com/oornnery", "@oornnery")}, responsável pelos dados tratados aqui. Fale por uma ${ext(REPO + "/issues", "issue no GitHub")} ou, em assunto privado, por um ${ext(REPO + "/security/advisories/new", "relato privado")}.</p>
+    <h2>Seus direitos</h2>
+    <p>A LGPD (Lei 13.709/2018, art. 18) garante confirmar se há tratamento, acessar, corrigir, apagar e levar seus dados, saber com quem são compartilhados e revogar o consentimento.</p>
+    <p>O que fica no navegador você mesmo vê, leva e apaga em <a href="#mine">Minhas trilhas</a>. Para o resto, use o contato acima. Você também pode reclamar à ANPD, a Autoridade Nacional de Proteção de Dados.</p>
+    <p>Os registros técnicos e as fontes se baseiam no legítimo interesse (art. 7º, IX); as perguntas à IA, no seu pedido (art. 7º, V).</p>
+    <h2>Mudanças</h2>
+    <p>Login, anúncios e planos pagos ainda não existem. Antes de chegarem, esta página muda, com nova data. Veja também os <a href="#terms">Termos de uso</a>.</p>
+  </section>`;
+}
+function viewTerms() {
+  return `
+  <section class="prose">
+    <h1>Termos de uso</h1>
+    <p class="lead">As regras para usar o Grade Livre.</p>
+    <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
+    <h2>O serviço</h2>
+    <p>O Grade Livre é gratuito e não pede cadastro. Ele organiza links para aulas, livros, repositórios e plataformas publicados por outras pessoas e instituições.</p>
+    <h2>Conteúdo de terceiros</h2>
+    <p>Cada material pertence ao seu autor ou instituição. Nada é copiado para cá: o site aponta para a fonte original, e os vídeos tocam no player do YouTube.</p>
+    <p>Não garantimos que um material continue no ar, gratuito, correto ou completo. Valem o site de origem e os termos dele.</p>
+    <p>Tem direitos sobre um material e quer que ele saia do catálogo? Use <a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a>.</p>
+    <h2>Respostas da IA</h2>
+    <p>O assistente usa um modelo de IA. As respostas podem estar erradas ou desatualizadas e não substituem a aula, o livro ou o professor. Confira antes de confiar.</p>
+    <h2>Uso aceitável</h2>
+    <ul>
+      <li>Indicações e pedidos viram issues públicas no GitHub. Não indique cópias piratas, spam ou conteúdo ilegal.</li>
+      <li>Não tente derrubar, sobrecarregar ou invadir o site. Achou uma falha? Use o ${ext(REPO + "/security/advisories/new", "relato privado")}.</li>
+      <li>Não use o assistente para gerar conteúdo ilegal nem para contornar o limite de perguntas.</li>
+    </ul>
+    <h2>Sem garantia</h2>
+    <p>O site é oferecido como está, sem garantia de que fique sempre no ar. Nos limites da lei, não respondemos por conteúdo de terceiros nem por respostas da IA.</p>
+    <h2>Lei aplicável</h2>
+    <p>Valem as leis do Brasil. Mudanças nestes termos aparecem aqui, com nova data. Veja também a <a href="#privacy">Privacidade</a>.</p>
+  </section>`;
+}
 function viewMissing() {
   return `<section class="empty"><h1>Página não encontrada</h1><p>Esse endereço não existe ou o material saiu do catálogo.</p><div class="row-btns"><a class="btn primary" href="#home">Ir para o início</a><a class="btn" href="#explore">Explorar</a></div></section>`;
 }
@@ -1978,6 +2049,8 @@ function route() {
   else if (h === "mine") html = viewMine();
   else if (h === "suggest") html = viewSuggest();
   else if (h === "about") html = viewAbout();
+  else if (h === "privacy") html = viewPrivacy();
+  else if (h === "terms") html = viewTerms();
   else if (h.startsWith("res-") && h.includes("~")) { location.replace("#lesson-" + h.slice(4)); return; } // old lesson links
   else if (h.startsWith("res-")) html = viewMaterial(h.slice(4)), nav = "explore";
   else if (h.startsWith("lesson-")) { const [rid, vid = ""] = h.slice(7).split("~"); html = viewLesson(rid, vid); nav = "explore"; after = () => mountPlayer(rid, vid); }
