@@ -70,6 +70,26 @@ TASKS = {
     "dica rápida de uma frase.",
 }
 
+TASKS |= {
+    "skills": "Faça um mapa de habilidades para quem quer trabalhar com o que esta trilha ensina, como uma lousa de "
+    '"o que dominar". Responda só com uma lista em Markdown, com dois espaços de recuo por nível: no primeiro item, o '
+    "objetivo (o cargo ou a área); abaixo dele, 2 ou 3 grupos (como Fundamentos e Operação); em cada grupo, de 2 a 4 "
+    "áreas; em cada área, de 2 a 4 habilidades de até quatro palavras. Baseie-se nas etapas da trilha no contexto.",
+    "plan": "Monte um plano de estudos de 8 a 12 semanas para esta trilha, na ordem das etapas do contexto, com 5 a 8 "
+    'horas por semana. Para cada semana, uma linha "## Semana N: tema" e de 2 a 4 itens "- " com o que estudar, usando '
+    'os links das etapas, como [Nome](#res-id), e uma prática. Termine com uma linha "! " e uma dica de constância.',
+}
+# tasks about a whole trail; the others are about a lesson
+TRAIL_TASKS = {"skills", "plan"}
+# icons the site draws (TOPIC_ICONS in site/index.html): the model picks a name, never writes SVG
+ICONS = "terminal network cloud shield lock database code gear chart git server globe wifi cpu book bug key layers api container"
+ICON_HINT = (
+    " Comece o nome de cada bloco, ramo ou área com um ícone entre colchetes, escolhido desta lista: "
+    + " ".join(f"[{i}]" for i in ICONS.split())
+    + "."
+)
+for k in ("sheet", "mindmap", "skills"):
+    TASKS[k] += ICON_HINT
 # answer with the thing itself: no preface about what is missing, no offer at the end
 TASKS = {k: v + " Responda só com isso, sem introdução e sem oferecer mais ajuda no fim." for k, v in TASKS.items()}
 
@@ -295,9 +315,15 @@ def context(dist: Path, body: dict) -> str:
     parts = []
     trail = next((t for t in data.get("trails", []) if t["id"] == body.get("trail")), None)
     if trail:
-        steps = [by_id[s["resource"]]["name"] for s in trail.get("steps", []) if s.get("resource") in by_id][:25]
+        steps = []
+        for s in trail.get("steps", []):
+            if s.get("resource") in by_id:
+                extra = "" if s.get("required", True) else ", opcional"
+                steps.append(f"- [{by_id[s['resource']]['name']}](#res-{s['resource']}) — {s.get('module', '')}{extra}")
+        steps = steps[:40]
         parts.append(
-            f"Trilha aberta: [{trail['title']}](#trail-{trail['id']}). {trail.get('description', '')}\nEtapas em ordem: {'; '.join(steps)}"
+            f"Trilha aberta: [{trail['title']}](#trail-{trail['id']}). {trail.get('description', '')}\nEtapas em ordem, com o módulo:\n"
+            + "\n".join(steps)
         )
     r = by_id.get(body.get("resource") or "")
     if r:
@@ -423,7 +449,7 @@ def endpoint(dist: Path):
         if not isinstance(body, dict):
             return JSONResponse({"error": "invalid body"}, status_code=400)
         task = body.get("task")
-        if task is not None and (task not in TASKS or not body.get("lesson")):
+        if task is not None and (task not in TASKS or not body.get("trail" if task in TRAIL_TASKS else "lesson")):
             return JSONResponse({"error": "unknown task"}, status_code=400)
         if task is None and not str(body.get("question", "")).strip():
             return JSONResponse({"error": "empty question"}, status_code=400)
