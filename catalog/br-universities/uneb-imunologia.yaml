@@ -1,0 +1,14 @@
+id: uneb-imunologia
+name: Imunologia (UNEB)
+type: curso/playlist
+institution: UNEB
+area: Saúde
+topic: Imunologia
+subject: Imunologia
+level: graduação
+url: https://www.youtube.com/playlist?list=PLI3AWxkLZq3J4NRHqGhHK1DQkWIs38DI6
+youtube_playlist: PLI3AWxkLZq3J4NRHqGhHK1DQkWIs38DI6
+verified: true
+note: 'Aulas da disciplina de imunologia da UNEB: imunidade inata e adaptativa, inflamação e ensaios imunológicos.'
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (imunologia). Playlist conferida pela API.
+added: '2026-12-02'
