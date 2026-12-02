@@ -1,0 +1,14 @@
+id: univesp-geracao-de-energia
+name: Geração de Energia - Engenharia de Produção Univesp
+type: curso/playlist
+institution: Univesp
+area: Engenharia
+topic: Energia
+subject: Sistemas de potência
+level: graduação
+url: https://www.youtube.com/playlist?list=PLxI8Can9yAHfgm_GUndxEtM0divVGHf-7
+youtube_playlist: PLxI8Can9yAHfgm_GUndxEtM0divVGHf-7
+verified: true
+note: Disciplina sobre geração e armazenamento de energia e recursos energéticos distribuídos.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02. Playlist conferida pela API.
+added: '2026-12-02'

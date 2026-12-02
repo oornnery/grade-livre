@@ -1,0 +1,16 @@
+id: unicamp-em306-estatica
+name: EM306 - Estática (Unicamp)
+type: curso/playlist
+institution: Unicamp - Faculdade de Engenharia Mecânica
+professors:
+- Thales Freitas Peixoto
+area: Engenharia
+topic: Mecânica
+subject: Mecânica geral
+level: graduação
+url: https://www.youtube.com/playlist?list=PLdT2oPBOHb4skIr-FgOMwMgUoN768kGw_
+youtube_playlist: PLdT2oPBOHb4skIr-FgOMwMgUoN768kGw_
+verified: true
+note: Aulas da disciplina de estática da Faculdade de Engenharia Mecânica da Unicamp.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (mecânica geral). Playlist conferida pela API.
+added: '2026-12-02'

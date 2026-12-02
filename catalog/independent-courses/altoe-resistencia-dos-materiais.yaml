@@ -1,0 +1,16 @@
+id: altoe-resistencia-dos-materiais
+name: Resistência dos Materiais (Prof. Pablo Altoé Amorim)
+type: curso/playlist
+institution: Prof. Pablo Altoé Amorim
+professors:
+- Pablo Altoé Amorim
+area: Engenharia
+topic: Mecânica dos sólidos
+subject: Resistência dos materiais
+level: graduação
+url: https://www.youtube.com/playlist?list=PLUWG7VRpCEkYyVSmUPwiT6mcPbtORZBbT
+youtube_playlist: PLUWG7VRpCEkYyVSmUPwiT6mcPbtORZBbT
+verified: true
+note: Resistência dos materiais em aulas e exemplos resolvidos, a partir de tensão e deformação.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (resistência dos materiais). Playlist conferida pela API.
+added: '2026-12-02'

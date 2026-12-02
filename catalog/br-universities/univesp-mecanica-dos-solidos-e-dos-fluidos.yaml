@@ -1,0 +1,14 @@
+id: univesp-mecanica-dos-solidos-e-dos-fluidos
+name: Mecânica dos Sólidos e dos Fluidos - Engenharia de Computação Univesp
+type: curso/playlist
+institution: Univesp
+area: Engenharia
+topic: Mecânica dos sólidos
+subject: Resistência dos materiais
+level: graduação
+url: https://www.youtube.com/playlist?list=PLxI8Can9yAHeHSBVNmktDQ2WyBJGjE_TL
+youtube_playlist: PLxI8Can9yAHeHSBVNmktDQ2WyBJGjE_TL
+verified: true
+note: Mecânica dos sólidos (tensão, deformação, cisalhamento) e dos fluidos, da engenharia de computação da Univesp.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02. Playlist conferida pela API.
+added: '2026-12-02'
