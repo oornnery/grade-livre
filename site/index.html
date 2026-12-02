@@ -531,6 +531,10 @@ details > summary.lnk::-webkit-details-marker { display: none }
 .scheck li { display: flex; gap: 6px; align-items: flex-start }
 .scheck li svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--brand) }
 .stip { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--brand-soft); color: var(--brand-ink); font-size: 14px; display: flex; flex-direction: column; gap: 2px }
+svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; color: var(--brand) }
+.mmap.skills > ul > li > span { font-size: 16px; padding: 6px 12px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.mmap.skills > ul > li > span svg.ti { color: inherit }
+.mmap.skills > ul > li > ul > li > span { font-weight: 600; background: var(--accent-soft) }
 .mmap ul { list-style: none; margin: 0; padding-left: 20px; border-left: 1px solid var(--edge); display: flex; flex-direction: column; gap: 6px }
 .mmap > ul { padding-left: 0; border-left: 0 }
 .mmap li { display: flex; flex-direction: column; gap: 6px }
@@ -917,20 +921,55 @@ function viewLesson(rid, vid) {
 }
 /* Things the AI writes about a lesson (notes, summary, mind map…), shown on the page and kept in the notes if wanted */
 // same texts as TASKS in app/ai.py
-const AI_TASKS = {"notes": "Escreva anotações de estudo desta aula para o aluno guardar: os tópicos que o título, o curso e as aulas vizinhas indicam, em lista com subitens curtos, uma definição de uma frase para cada conceito e um exemplo pequeno quando ajudar. Junte o que o aluno já anotou. Termine com uma linha \"Conferir na aula:\" com o que depende do que o professor mostrou. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "summary": "Resuma em 5 a 8 tópicos curtos o que esta aula deve cobrir, pelo título, pelo curso, pelas aulas vizinhas e pelas anotações do aluno. Uma frase por tópico. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "mindmap": "Faça um mapa mental desta aula. Responda só com uma lista em Markdown, com dois espaços de recuo por nível: o tema da aula no primeiro item, de 3 a 6 ramos abaixo dele e até 4 subitens por ramo, cada item com até seis palavras. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "exercises": "Proponha 4 exercícios sobre o assunto desta aula, do mais fácil ao mais difícil, numerados. Depois de cada um, uma linha \"Resposta:\" com a solução curta. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "glossary": "Liste de 6 a 10 termos do assunto desta aula, em ordem alfabética, cada um como \"**termo**: definição de uma frase\". Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "sheet": "Faça uma folha de revisão visual desta aula, em Markdown, exatamente neste formato: a primeira linha com \"# \" e o assunto da aula; uma linha com \"> \" e a ideia central em uma frase; de 4 a 6 blocos, cada um com \"## \", o número e o nome do bloco, e de 2 a 4 itens \"- \" de até oito palavras; se a aula for técnica, um bloco \"## Comandos\" com um bloco de código de até 5 linhas; um bloco \"## Verificação\" com 3 itens \"- \" do que conferir; e a última linha com \"! \" e uma dica rápida de uma frase. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim."};
+const AI_TASKS = {"notes": "Escreva anotações de estudo desta aula para o aluno guardar: os tópicos que o título, o curso e as aulas vizinhas indicam, em lista com subitens curtos, uma definição de uma frase para cada conceito e um exemplo pequeno quando ajudar. Junte o que o aluno já anotou. Termine com uma linha \"Conferir na aula:\" com o que depende do que o professor mostrou. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "summary": "Resuma em 5 a 8 tópicos curtos o que esta aula deve cobrir, pelo título, pelo curso, pelas aulas vizinhas e pelas anotações do aluno. Uma frase por tópico. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "mindmap": "Faça um mapa mental desta aula. Responda só com uma lista em Markdown, com dois espaços de recuo por nível: o tema da aula no primeiro item, de 3 a 6 ramos abaixo dele e até 4 subitens por ramo, cada item com até seis palavras. Comece o nome de cada bloco, ramo ou área com um ícone entre colchetes, escolhido desta lista: [terminal] [network] [cloud] [shield] [lock] [database] [code] [gear] [chart] [git] [server] [globe] [wifi] [cpu] [book] [bug] [key] [layers] [api] [container]. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "exercises": "Proponha 4 exercícios sobre o assunto desta aula, do mais fácil ao mais difícil, numerados. Depois de cada um, uma linha \"Resposta:\" com a solução curta. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "glossary": "Liste de 6 a 10 termos do assunto desta aula, em ordem alfabética, cada um como \"**termo**: definição de uma frase\". Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "sheet": "Faça uma folha de revisão visual desta aula, em Markdown, exatamente neste formato: a primeira linha com \"# \" e o assunto da aula; uma linha com \"> \" e a ideia central em uma frase; de 4 a 6 blocos, cada um com \"## \", o número e o nome do bloco, e de 2 a 4 itens \"- \" de até oito palavras; se a aula for técnica, um bloco \"## Comandos\" com um bloco de código de até 5 linhas; um bloco \"## Verificação\" com 3 itens \"- \" do que conferir; e a última linha com \"! \" e uma dica rápida de uma frase. Comece o nome de cada bloco, ramo ou área com um ícone entre colchetes, escolhido desta lista: [terminal] [network] [cloud] [shield] [lock] [database] [code] [gear] [chart] [git] [server] [globe] [wifi] [cpu] [book] [bug] [key] [layers] [api] [container]. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "skills": "Faça um mapa de habilidades para quem quer trabalhar com o que esta trilha ensina, como uma lousa de \"o que dominar\". Responda só com uma lista em Markdown, com dois espaços de recuo por nível: no primeiro item, o objetivo (o cargo ou a área); abaixo dele, 2 ou 3 grupos (como Fundamentos e Operação); em cada grupo, de 2 a 4 áreas; em cada área, de 2 a 4 habilidades de até quatro palavras. Baseie-se nas etapas da trilha no contexto. Comece o nome de cada bloco, ramo ou área com um ícone entre colchetes, escolhido desta lista: [terminal] [network] [cloud] [shield] [lock] [database] [code] [gear] [chart] [git] [server] [globe] [wifi] [cpu] [book] [bug] [key] [layers] [api] [container]. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim.", "plan": "Monte um plano de estudos de 8 a 12 semanas para esta trilha, na ordem das etapas do contexto, com 5 a 8 horas por semana. Para cada semana, uma linha \"## Semana N: tema\" e de 2 a 4 itens \"- \" com o que estudar, usando os links das etapas, como [Nome](#res-id), e uma prática. Termine com uma linha \"! \" e uma dica de constância. Responda só com isso, sem introdução e sem oferecer mais ajuda no fim."};
 const GEN_TASKS = [["notes", "Anotações"], ["summary", "Resumo"], ["sheet", "Folha de revisão"], ["mindmap", "Mapa mental"], ["exercises", "Exercícios"], ["glossary", "Glossário"]];
+const TRAIL_GEN = [["skills", "Mapa de habilidades"], ["plan", "Plano de estudos"]];
+/* Icons the AI may name in what it writes ([cloud], [terminal]…): the site draws them, the model never writes SVG.
+   Same names as ICONS in app/ai.py */
+const TOPIC_ICONS = {
+  terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+  network: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',
+  git: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 4-9.5 5"/>',
+  server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>',
+  cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  bug: '<rect x="7" y="8" width="10" height="13" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 20l3-2M20 20l-3-2M12 12v9"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  api: '<path d="M8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/>',
+  container: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+};
+// "[cloud] Nuvem" → the cloud icon and the text; an unknown name is dropped
+const iconText = (x, f = esc) => { const m = String(x).match(/^\[([a-z]+)\]\s*/); const rest = m ? String(x).slice(m[0].length) : x;
+  return (m && TOPIC_ICONS[m[1]] ? `<svg class="i ti" viewBox="0 0 24 24" aria-hidden="true">${TOPIC_ICONS[m[1]]}</svg>` : "") + f(rest); };
 const LG = { vid: "", task: "", text: "", busy: false, err: "", ctl: null };
 function lessonGen(vid) {
-  const g = LG.vid === vid && LG.task ? LG : null, label = g ? GEN_TASKS.find(x => x[0] === g.task)[1] : "";
+  return genBlock(vid, GEN_TASKS, `<button type="button" class="chip" data-act="ai-ask" data-v="Me faça 3 perguntas sobre esta aula, uma de cada vez, e espere minha resposta.">Me teste</button><button type="button" class="chip" data-act="ai-open">Perguntar</button>`,
+    "A IA escreve a partir do título da aula, do curso, das aulas vizinhas e das suas anotações, não do vídeo. Confira na aula.", true);
+}
+const trailGen = id => genBlock("trail:" + id, TRAIL_GEN, `<button type="button" class="chip" data-act="ai-open">Perguntar</button>`,
+  "A IA monta a partir das etapas desta trilha. Confira os links antes de seguir.", false);
+function genBlock(key, tasks, chips, hint, keep) {
+  const g = LG.vid === key && LG.task ? LG : null, label = g ? [...GEN_TASKS, ...TRAIL_GEN].find(x => x[0] === g.task)[1] : "";
   return `<header><h2>Gerar com IA</h2></header>
-    <div class="chips">${GEN_TASKS.map(([k, l]) => `<button type="button" class="chip" data-act="gen-task" data-v="${k}" aria-pressed="${g?.task === k}"${g?.busy ? " disabled" : ""}>${l}</button>`).join("")}<button type="button" class="chip" data-act="ai-ask" data-v="Me faça 3 perguntas sobre esta aula, uma de cada vez, e espere minha resposta.">Me teste</button><button type="button" class="chip" data-act="ai-open">Perguntar</button></div>
+    <div class="chips">${tasks.map(([k, l]) => `<button type="button" class="chip" data-act="gen-task" data-v="${k}" aria-pressed="${g?.task === k}"${g?.busy ? " disabled" : ""}>${l}</button>`).join("")}${chips}</div>
     ${g ? `<div class="genout"><p class="small muted">${label}${g.busy ? " · gerando…" : ""}</p><div class="ai-a" id="lgenout">${genRender(g)}</div>
       ${g.err ? `<p class="small muted">${esc(g.err)}</p>` : ""}
-      <div class="row-btns">${g.busy ? `<button type="button" class="btn small" data-act="gen-stop">Parar</button>` : `${g.text ? `<button type="button" class="btn small primary" data-act="gen-keep" data-v="${esc(vid)}">Salvar nas anotações</button><button type="button" class="btn small" data-act="gen-copy">Copiar</button>` : ""}<button type="button" class="btn small" data-act="gen-close">Fechar</button>`}</div></div>` : ""}
-    <p class="small muted">A IA escreve a partir do título da aula, do curso, das aulas vizinhas e das suas anotações, não do vídeo. Confira na aula.</p>`;
+      <div class="row-btns">${g.busy ? `<button type="button" class="btn small" data-act="gen-stop">Parar</button>` : `${g.text ? `${keep ? `<button type="button" class="btn small primary" data-act="gen-keep" data-v="${esc(key)}">Salvar nas anotações</button>` : ""}<button type="button" class="btn small" data-act="gen-copy">Copiar</button>` : ""}<button type="button" class="btn small" data-act="gen-close">Fechar</button>`}</div></div>` : ""}
+    <p class="small muted">${hint}</p>`;
 }
-const genRender = g => g.task === "mindmap" ? mindmap(g.text) : g.task === "sheet" ? sheet(g.text) : md(g.text);
-const redrawGen = () => { const el = $("#lgen"), p = aiPage(); if (el && p.lesson) el.innerHTML = lessonGen(p.lesson); };
+const genRender = g => g.task === "mindmap" ? mindmap(g.text) : g.task === "skills" ? mindmap(g.text, "skills") : g.task === "sheet" ? sheet(g.text)
+  : md(g.task === "plan" ? g.text.replace(/^! /m, "**Dica:** ") : g.text);
+const redrawGen = () => { const el = $("#lgen"), p = aiPage(); if (el && p.lesson) el.innerHTML = lessonGen(p.lesson); else if (el && p.trail) el.innerHTML = trailGen(p.trail); };
 /* A revision sheet, as the AI writes it ("# subject", "> central idea", "## n. block" with items or code, "! tip"),
    drawn as a card grid; it reads the text as it streams in */
 function sheet(text) {
@@ -950,7 +989,7 @@ function sheet(text) {
   if (!title && !boxes.length) return md(text);
   const box = b => {
     const check = /^verifica/i.test(norm(b.name));
-    return `<section class="sbox${check ? " scheck" : ""}"><h4>${esc(b.name)}</h4>${b.code ? `<pre><code>${esc(b.code.join("\n"))}</code></pre>` : ""}${b.items.length ? `<ul>${b.items.map(x => `<li>${check ? icon("check") : ""}<span>${item(x)}</span></li>`).join("")}</ul>` : ""}</section>`;
+    return `<section class="sbox${check ? " scheck" : ""}"><h4>${iconText(b.name)}</h4>${b.code ? `<pre><code>${esc(b.code.join("\n"))}</code></pre>` : ""}${b.items.length ? `<ul>${b.items.map(x => `<li>${check ? icon("check") : ""}<span>${item(x)}</span></li>`).join("")}</ul>` : ""}</section>`;
   };
   return `<div class="sheet">
     <header>${title ? `<h3>${esc(title)}</h3>` : ""}${idea ? `<p class="sidea"><b>Ideia central</b>${item(idea)}</p>` : ""}</header>
@@ -959,7 +998,7 @@ function sheet(text) {
   </div>`;
 }
 /* An indented Markdown list as a tree: the lesson in the middle, branches below */
-function mindmap(text) {
+function mindmap(text, kind = "") {
   const items = String(text || "").split("\n").filter(l => !/^\s*```/.test(l))
     .map(l => [l.replace(/\t/g, "  ").match(/^ */)[0].length, l.trim().replace(/^([-*•+]|\d+[.)])\s+/, "").replace(/\*\*/g, "")]).filter(([, x]) => x);
   if (!items.length) return "";
@@ -968,16 +1007,16 @@ function mindmap(text) {
   for (const [ind, x] of items) {
     const d = Math.min(Math.round((ind - base) / 2), depth + 1);
     html += d > depth ? "<ul>" : "</li>" + "</ul></li>".repeat(depth - d);
-    html += `<li><span>${esc(x)}</span>`; depth = d;
+    html += `<li><span>${iconText(x)}</span>`; depth = d;
   }
-  return `<div class="mmap">${html}</li>${"</ul></li>".repeat(depth)}</ul></div>`;
+  return `<div class="mmap ${kind}">${html}</li>${"</ul></li>".repeat(depth)}</ul></div>`;
 }
-async function genTask(rid, vid, task) {
+async function genTask(c, vid, task) {
   if (LG.ctl) LG.ctl.abort();
   const ctl = new AbortController();
   Object.assign(LG, { vid, task, text: "", busy: true, err: "", ctl }); redrawGen();
   const paint = t => { LG.text = t; const el = $("#lgenout"); if (el && LG.ctl === ctl) el.innerHTML = genRender(LG); };
-  try { paint(await aiStream({ resource: rid, lesson: vid, notes: S.notes[vid]?.t || "" }, "", paint, ctl.signal, task)); }
+  try { paint(await aiStream(c, "", paint, ctl.signal, task)); }
   catch (e) {
     if (e?.name !== "AbortError" && e?.code !== "aborted") LG.err = e?.code === "off" || e?.code === "not_granted" ? "A IA não está disponível aqui." : e?.code === "rate_limited" ? "Muitos pedidos agora. Tente daqui a pouco." : "A IA não respondeu. Tente de novo.";
   }
@@ -1070,7 +1109,7 @@ function aiSuggest(c) {
 }
 function aiContextText(c, q) {
   const r = byId[c.resource], t = D.trails.find(x => x.id === c.trail), out = [];
-  if (t) out.push(`Trilha aberta: [${t.title}](#trail-${t.id}). ${t.description}`);
+  if (t) out.push(`Trilha aberta: [${t.title}](#trail-${t.id}). ${t.description}\nEtapas em ordem, com o módulo:\n` + t.steps.filter(e => byId[e.resource]).slice(0, 40).map(e => `- [${byId[e.resource].name}](#res-${e.resource}) — ${e.module || ""}${e.required === false ? ", opcional" : ""}`).join("\n"));
   if (r) {
     out.push(`Material aberto: [${r.name}](#res-${r.id})${inst(r) ? `, ${inst(r)}` : ""}${r.subject ? `, ${r.subject}` : ""}${r.level ? `, ${r.level}` : ""}. ${r.note || ""}`);
     const l = lessonsOf(r.id), i = l.findIndex(v => v[0] === c.lesson);
@@ -1960,6 +1999,7 @@ function viewTrail(id) {
     ${trailGrid(t)}
     <p class="cgrid-key"><span><i></i>obrigatória</span><span><i class="opt"></i>optativa</span><span><i class="done"></i>concluída</span><span><i class="pending"></i>pendente</span></p>
   </section>` : ""}
+  <section class="block" id="lgen">${trailGen(id)}</section>
   ${(() => { const dk = decksFor(t.steps.map(e => e.resource)), n = pendingCards(dk); return dk.length ? `<div class="modrev" style="margin-left:0"><span>Para revisar: ${dk.length} ${dk.length === 1 ? "baralho" : "baralhos"}, ${n} ${n === 1 ? "card pendente" : "cards pendentes"}</span><a class="btn primary small" href="#review-${esc(t.id)}">Revisar agora</a></div>` : ""; })()}
   ${(() => { const mods = [...new Set(t.steps.map(e => e.module || ""))]; let num = 0; return mods.map((m, mi) => {
     const mSteps = t.steps.filter(e => (e.module || "") === m), ids = mSteps.map(e => e.resource);
@@ -2346,7 +2386,7 @@ document.addEventListener("click", e => {
     case "onb": ONB[el.dataset.k] = ONB[el.dataset.k] === v ? "" : v; document.querySelectorAll(`[data-act=onb][data-k="${el.dataset.k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ONB[el.dataset.k])); $("#startres").innerHTML = startResults(); break;
     case "lwatch": setWatched(el.dataset.r, v, !S.watched[v]); lwatchButton(v); break;
     case "gen-cards": genCards(el.dataset.r, v); break;
-    case "gen-task": { const p = aiPage(); if (p.lesson) genTask(p.resource, p.lesson, v); break; }
+    case "gen-task": { const p = aiPage(); if (p.lesson) genTask({ resource: p.resource, lesson: p.lesson, notes: p.notes }, p.lesson, v); else if (p.trail) genTask({ trail: p.trail }, "trail:" + p.trail, v); break; }
     case "gen-stop": if (LG.ctl) LG.ctl.abort(); break;
     case "gen-close": if (LG.ctl) LG.ctl.abort(); Object.assign(LG, { vid: "", task: "", text: "", busy: false, err: "", ctl: null }); redrawGen(); break;
     case "gen-copy": navigator.clipboard?.writeText(LG.text).then(() => toast("Copiado"), () => toast("Não deu para copiar aqui")); break;

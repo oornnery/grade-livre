@@ -300,3 +300,30 @@ def test_an_empty_answer_says_so(client, monkeypatch):
     res = client.post("/api/ask", json={"task": "summary", "resource": "py1", "lesson": "bbbbbbbbbbb"})
     assert "não escreveu nada" in res.text
     assert seen["body"]["reasoning"] == {"enabled": False}
+
+
+def test_trail_tasks_need_a_trail_and_see_its_steps(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, text=sse("- Desenvolvedor Python"))
+
+    mock_provider(monkeypatch, handler)
+    assert client.post("/api/ask", json={"task": "skills", "lesson": "bbbbbbbbbbb"}).status_code == 400
+    assert client.post("/api/ask", json={"task": "plan", "trail": "python"}).status_code == 200
+    context = seen["body"]["messages"][1]["content"]
+    assert "[Curso de Python](#res-py1)" in context  # the plan links each step
+    assert seen["body"]["messages"][-1]["content"] == ai.TASKS["plan"]
+
+
+def test_site_draws_the_icons_the_model_may_name():
+    import re
+
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    block = js[js.index("const TOPIC_ICONS = {") : js.index("};", js.index("const TOPIC_ICONS = {"))]
+    assert re.findall(r"^  (\w+): '", block, re.M) == ai.ICONS.split()
+    assert all(f"[{i}]" in ai.TASKS["skills"] for i in ai.ICONS.split())
