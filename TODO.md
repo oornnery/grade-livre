@@ -3,13 +3,13 @@
 What was left for later. The RFxx codes are the requirements in the
 [product document](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb); decisions are in [docs/decisions.md](docs/decisions.md).
 
-## Before the first commit
+## Name and repository
 
-- [x] Choose the name and run `scripts/rename.py`: Grade Livre (was Trilha Aberta)
+- [x] Choose the name: Grade Livre (was Trilha Aberta)
   - Domains on 2026-12-02: gradelivre and ementaaberta available in .com.br, .org.br, .com, .org and .dev;
     campusaberto.com.br and trilhaaberta.com.br already registered (the second since 2026-10-18)
 - [ ] Register the domain
-- [ ] Create the GitHub repository
+- [x] Create the GitHub repository (oornnery/grade-livre)
 
 ## Next version: indexable pages (Astro + FastAPI)
 
@@ -17,7 +17,7 @@ What was left for later. The RFxx codes are the requirements in the
   `/subjects/` indexes, title, description, canonical and Open Graph per page, `sitemap.xml` and `robots.txt` (RF24),
   built from `dist/data.json` and served next to the single page
 - [x] Upgrade Astro to 7.4.14 (every 5.x release had open advisories); CI runs `npm audit` on `web/`
-- [ ] Long cache for `/_astro/` in `app/main.py` (the file names carry a hash), as `/assets/` already has
+- [x] Long cache for `/_astro/` in `app/main.py` (the file names carry a hash), as `/assets/` already has
 - [x] YouTube data in the published image: `build/youtube/` is let into the build context; the VPS maps it itself
   (`task videos`, cron on the 1st and 15th) and `.github/workflows/refresh.yml` does it in CI with the key as a
   secret, keeping it in the Actions cache ([deploy](docs/deploy.md))
