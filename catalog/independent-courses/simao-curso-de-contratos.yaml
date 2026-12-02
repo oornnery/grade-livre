@@ -1,0 +1,16 @@
+id: simao-curso-de-contratos
+name: Curso de Contratos (Prof. Simão, USP)
+type: curso/playlist
+institution: Professor Simão
+professors:
+- José Fernando Simão
+area: Direito
+topic: Direito civil
+subject: Direito civil
+level: graduação
+url: https://www.youtube.com/playlist?list=PLGqYyqxLzW90NB55q2kCRDqUBBnAOhqGQ
+youtube_playlist: PLGqYyqxLzW90NB55q2kCRDqUBBnAOhqGQ
+verified: true
+note: Curso de contratos, a partir da noção de contrato como negócio jurídico.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (direito civil). Playlist conferida pela API.
+added: '2026-12-02'

@@ -1,0 +1,16 @@
+id: ufmg-instituicoes-de-direito-romano
+name: Instituições de Direito Romano (UFMG)
+type: curso/playlist
+institution: UFMG - Faculdade de Direito
+professors:
+- Roberto Novaes
+area: Direito
+topic: Teoria e introdução ao direito
+subject: Introdução ao direito
+level: graduação
+url: https://www.youtube.com/playlist?list=PLbjDzT68MMXxf6RcAcscSe1aPwf5PyouX
+youtube_playlist: PLbjDzT68MMXxf6RcAcscSe1aPwf5PyouX
+verified: true
+note: Curso de instituições de direito romano, começando pela história de Roma.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (introdução ao direito). Playlist conferida pela API.
+added: '2026-12-02'

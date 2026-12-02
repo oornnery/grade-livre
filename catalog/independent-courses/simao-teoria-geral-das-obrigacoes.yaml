@@ -1,0 +1,18 @@
+id: simao-teoria-geral-das-obrigacoes
+name: Teoria Geral das Obrigações (Prof. Simão, USP)
+type: curso/playlist
+institution: Professor Simão
+professors:
+- José Fernando Simão
+area: Direito
+topic: Direito civil
+subject: Direito civil
+level: graduação
+url: https://www.youtube.com/playlist?list=PLGqYyqxLzW92OTmL7DO5fCQbTIofjlNQC
+youtube_playlist: PLGqYyqxLzW92OTmL7DO5fCQbTIofjlNQC
+skip:
+- IUVsb56wEBo
+verified: true
+note: Aulas de teoria geral das obrigações gravadas em 2020; a playlist começa pela aula mais recente.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (direito civil). Playlist conferida pela API.
+added: '2026-12-02'

@@ -1,0 +1,16 @@
+id: simao-direito-de-familia
+name: Curso de Direito de Família (Prof. Simão)
+type: curso/playlist
+institution: Professor Simão
+professors:
+- José Fernando Simão
+area: Direito
+topic: Direito civil
+subject: Direito civil
+level: graduação
+url: https://www.youtube.com/playlist?list=PLGqYyqxLzW93Cqw1ECIWyW0Hx25WVGBc8
+youtube_playlist: PLGqYyqxLzW93Cqw1ECIWyW0Hx25WVGBc8
+verified: true
+note: Curso de direito de família gravado em 2021.
+curation_note: Encontrado na busca da API do YouTube em 2026-12-02 (direito civil). Playlist conferida pela API.
+added: '2026-12-02'
