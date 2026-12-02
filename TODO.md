@@ -11,6 +11,23 @@ What was left for later. The RFxx codes are the requirements in the
 - [ ] Register the domain
 - [x] Create the GitHub repository (oornnery/grade-livre)
 
+## Launch (day 0)
+
+Without login, payments or ads; donations only. In order:
+
+- [ ] Register the domain and put its DNS on Cloudflare; the Tunnel points it to `http://localhost:8003`, with the WAF
+  rate limiting rule ([deploy](docs/deploy.md))
+- [ ] `.env` on the VPS: `ENVIRONMENT=production`, the OpenRouter key with a monthly spending limit set at OpenRouter,
+  `AI_PER_MINUTE`, `AI_PER_DAY`, `AI_DAILY_CAP`, and `CLIENT_IP_HEADER=cf-connecting-ip` (without it, behind
+  Cloudflare, the per-person limits can be dodged)
+- [ ] `#privacy`: name Cloudflare among the services that receive the IP, if the site goes through it
+- [ ] Map the lessons again (`task videos`) less than 30 days before going live
+- [ ] Repository licenses (MIT for the code, CC BY 4.0 for the data, NOTICE with the lists used), below
+- [ ] Donations: the chosen channels in the footer and on "Sobre", below
+- [ ] GitHub: secret scanning, Dependabot alerts and protection for `main`
+- [ ] After going live: `/healthz`, the response headers (CSP, HSTS), a question to the assistant and the 429 when the
+  limit runs out; then the sitemap in Google Search Console
+
 ## Next version: indexable pages (Astro + FastAPI)
 
 - [x] First step (`web/`, Astro): one static page per resource (RF04), trail and subject, `/trails/` and
@@ -101,7 +118,7 @@ before charging or adding ads.
 
 ### Ongoing security
 - [ ] Enable secret scanning, Dependabot alerts and protection for `main` on GitHub
-- [ ] Pin the Actions by SHA
+- [x] Pin the Actions by SHA (Dependabot keeps them current)
 - [ ] Database backup (once there is one) outside the VPS, with a restore test
 
 ## Support and ads

@@ -27,6 +27,7 @@ def client(tmp_path, monkeypatch):
     ai._cache.clear()
     app = FastAPI()
     app.add_api_route("/api/ask", ai.endpoint(tmp_path), methods=["POST"])
+    app.add_api_route("/api/cards", ai.cards_endpoint(tmp_path), methods=["POST"])
     return TestClient(app)
 
 
@@ -94,6 +95,45 @@ def test_limits_per_address():
     assert not ai.allowed("1.2.3.4", now=1000 + ai.PER_MINUTE)
     assert ai.allowed("1.2.3.4", now=1000 + 120)  # a minute later
     assert ai.allowed("5.6.7.8", now=1000)
+
+
+def test_limits_per_day_forget_old_addresses_and_cap_everyone(monkeypatch):
+    ai._hits.clear()
+    monkeypatch.setattr(ai, "PER_MINUTE", 1000)
+    assert all(ai.allowed("1.2.3.4", now=1000 + i) for i in range(ai.PER_DAY))
+    assert not ai.allowed("1.2.3.4", now=2000)
+    assert ai.allowed("1.2.3.4", now=1000 + 86400 + ai.PER_DAY)  # a day later
+    ai.allowed("9.9.9.9", now=1000 + 3 * 86400)
+    assert set(ai._hits) == {"9.9.9.9"}  # the idle address was dropped
+    monkeypatch.setattr(ai, "DAILY_CAP", 3)
+    assert ai.allowed("a", now=1000 + 3 * 86400) and ai.allowed("b", now=1000 + 3 * 86400)
+    assert not ai.allowed("c", now=1000 + 3 * 86400) and "c" not in ai._hits
+
+
+def test_client_address_comes_from_the_proxy_header(monkeypatch):
+    from starlette.requests import Request
+
+    def req(headers, host="10.0.0.1"):
+        raw = [(k.lower().encode(), v.encode()) for k, v in headers.items()]
+        return Request({"type": "http", "headers": raw, "client": (host, 1)})
+
+    spoof = {"X-Forwarded-For": "6.6.6.6, 1.2.3.4", "CF-Connecting-IP": "1.2.3.4"}
+    monkeypatch.delenv("CLIENT_IP_HEADER", raising=False)
+    assert ai.client_ip(req(spoof)) == "10.0.0.1"  # no header set: the connection's address
+    monkeypatch.setenv("CLIENT_IP_HEADER", "CF-Connecting-IP")
+    assert ai.client_ip(req(spoof)) == "1.2.3.4"
+    assert ai.client_ip(req({})) == "10.0.0.1"
+    assert ai.client_ip(req({"CF-Connecting-IP": "2001:db8:1:2:3:4:5:6"})) == "2001:db8:1:2::/64"
+
+
+def test_requests_from_other_sites_or_too_large_are_refused(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    for path in ("/api/ask", "/api/cards"):
+        assert client.post(path, json={"question": "oi"}, headers={"Sec-Fetch-Site": "cross-site"}).status_code == 403
+        big = {"question": "oi", "notes": "x" * (ai.MAX_BODY + 10), "resource": "r", "lesson": "l"}
+        assert client.post(path, json=big).status_code == 413
+        body = iter([b'{"question": "', b"x" * ai.MAX_BODY, b'"}'])
+        assert client.post(path, content=body).status_code == 400  # no Content-Length, still cut at MAX_BODY
 
 
 def test_catalog_matches():

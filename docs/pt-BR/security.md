@@ -9,8 +9,11 @@ O que está implementado hoje.
   `.dockerignore`, e um teste falha se algo com cara de chave aparecer no catálogo.
 - **Chave do provedor de IA.** `OPENROUTER_API_KEY` fica no servidor; o navegador só chama `/api/ask` no próprio site
   (`connect-src 'self'`). O servidor resolve sozinho os ids de material, aula e trilha, limita o tamanho da pergunta,
-  das anotações e do histórico, e limita cada endereço a 8 perguntas por minuto e 80 por dia. Sem chave, o endpoint
-  responde 503. Defina um limite de gasto mensal na chave do OpenRouter.
+  das anotações e do histórico, lê no máximo 64 KB de corpo, recusa pedidos feitos pela página de outro site
+  (`Sec-Fetch-Site`) e limita cada endereço a 8 perguntas por minuto e 60 por dia (`AI_PER_MINUTE`, `AI_PER_DAY`; IPv6
+  por /64) e todo mundo junto a 3.000 por dia (`AI_DAILY_CAP`). O endereço vem da conexão ou do cabeçalho que o proxy
+  escreve (`CLIENT_IP_HEADER=cf-connecting-ip` atrás do Cloudflare: lá o começo do `X-Forwarded-For` é o que o
+  visitante mandou). Sem chave, o endpoint responde 503. Defina um limite de gasto mensal na chave do OpenRouter.
 - **CSP estrita.** Nenhum script ou estilo inline no HTML servido: o build separa os blocos em arquivos, e as páginas
   estáticas de `web/` não têm script e linkam o CSS (`tests/test_web.py` confere). Scripts só do próprio site e de
   três fontes externas exatas: o d3 7.8.5 no cdnjs, a IFrame API do YouTube (`/iframe_api`) e o script do widget que

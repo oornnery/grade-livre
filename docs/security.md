@@ -9,8 +9,11 @@ What is implemented today.
   `.dockerignore`, and a test fails if something that looks like a key shows up in the catalog.
 - **AI provider key.** `OPENROUTER_API_KEY` stays on the server; the browser calls only `/api/ask` on the site
   (`connect-src 'self'`). The server resolves resource, lesson and trail ids itself, caps the question, the notes and
-  the history, and limits each address to 8 questions a minute and 80 a day. Without a key the endpoint answers 503.
-  Set a monthly spending limit on the OpenRouter key.
+  the history, reads at most 64 KB of body, turns away requests another site's page makes (`Sec-Fetch-Site`), and
+  limits each address to 8 questions a minute and 60 a day (`AI_PER_MINUTE`, `AI_PER_DAY`; IPv6 per /64) and everyone
+  together to 3,000 a day (`AI_DAILY_CAP`). The address comes from the connection, or from the header the proxy
+  writes (`CLIENT_IP_HEADER=cf-connecting-ip` behind Cloudflare: there the start of `X-Forwarded-For` is whatever the
+  visitor sent). Without a key the endpoint answers 503. Set a monthly spending limit on the OpenRouter key.
 - **Strict CSP.** No inline script or style in the served HTML: the build splits the blocks into files, and the
   static pages of `web/` have no script and link their CSS (`tests/test_web.py` checks). Scripts only from the site
   itself and three exact external sources: d3 7.8.5 on cdnjs, YouTube's IFrame API (`/iframe_api`) and the widget

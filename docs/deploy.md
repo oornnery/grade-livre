@@ -13,7 +13,8 @@ CI, the VPS builds it from the repository, with the lessons mapped there ([VPS w
 ## 1. Cloudflare
 
 In the VPS Tunnel, the chosen domain points to `http://localhost:8003`. A rate limiting rule in the WAF
-(100 in 10 s per IP) is enough while the site is static.
+(100 in 10 s per IP) is enough while the site is static. With the assistant on, set `CLIENT_IP_HEADER=cf-connecting-ip`
+in `.env`, so its per-person limits count the visitor's address and not one the visitor wrote.
 
 ## 2. Start
 

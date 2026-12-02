@@ -4,7 +4,9 @@ The browser never talks to the provider and never sees the key. It sends the que
 (resource, lesson, trail) and, for a lesson, the person's own notes; the server looks the ids up in the built catalog,
 adds a few catalog items that match the question and streams the model's answer back as plain text.
 
-Settings (environment): OPENROUTER_API_KEY (no key: the endpoint answers 503), OPENROUTER_MODEL (default below).
+Settings (environment): OPENROUTER_API_KEY (no key: the endpoint answers 503), OPENROUTER_MODEL (default below),
+AI_PER_MINUTE and AI_PER_DAY (per person), AI_DAILY_CAP (everyone together, so a flood can't run up the bill) and
+CLIENT_IP_HEADER (the header the proxy writes the visitor's address in, e.g. cf-connecting-ip behind Cloudflare).
 """
 
 import json
@@ -22,7 +24,10 @@ from fastapi.responses import JSONResponse, StreamingResponse
 API = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = os.environ.get("OPENROUTER_MODEL", "deepseek/deepseek-v4.1-flash")
 MAX_QUESTION, MAX_NOTES, MAX_TURN, MAX_TURNS = 1000, 2000, 1500, 6
-PER_MINUTE, PER_DAY = 8, 80
+PER_MINUTE = int(os.environ.get("AI_PER_MINUTE", 8))
+PER_DAY = int(os.environ.get("AI_PER_DAY", 60))
+DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", 3000))
+MAX_BODY = 64_000  # bytes: the question, the notes and six turns fit with room to spare
 
 # The same text is AI_RULES in site/index.html (tests/test_ai.py checks), so the artifact keeps the same scope.
 SYSTEM = """Você é o assistente de estudos do Grade Livre, um catálogo gratuito de aulas abertas de universidades, organizado \
@@ -137,16 +142,53 @@ def load(dist: Path, name: str):
     return _cache[name][1]
 
 
+def client_ip(request: Request) -> str:
+    """Who is asking. Behind Cloudflare the X-Forwarded-For list starts with whatever the visitor sent, so the
+    address comes from the header the proxy itself writes (CLIENT_IP_HEADER); IPv6 counts per /64, which one
+    connection usually holds whole."""
+    header = os.environ.get("CLIENT_IP_HEADER", "").strip().lower()
+    ip = (request.headers.get(header, "") if header else "").strip() or (request.client.host if request.client else "?")
+    return ":".join(ip.split(":")[:4]) + "::/64" if ":" in ip else ip
+
+
 def allowed(ip: str, now: float | None = None) -> bool:
-    """At most PER_MINUTE questions a minute and PER_DAY a day per address."""
+    """At most PER_MINUTE questions a minute and PER_DAY a day per address, and DAILY_CAP a day for everyone."""
     now = now or time.time()
+    for key in list(_hits):  # forget addresses idle for a day, so the table doesn't grow forever
+        while _hits[key] and now - _hits[key][0] > 86400:
+            _hits[key].popleft()
+        if not _hits[key]:
+            del _hits[key]
     q = _hits[ip]
-    while q and now - q[0] > 86400:
-        q.popleft()
-    if len(q) >= PER_DAY or sum(1 for t in q if now - t < 60) >= PER_MINUTE:
+    if len(q) >= PER_DAY or sum(1 for t in q if now - t < 60) >= PER_MINUTE or sum(map(len, _hits.values())) >= DAILY_CAP:
+        if not q:
+            del _hits[ip]
         return False
     q.append(now)
     return True
+
+
+async def read_json(request: Request):
+    """The body as JSON, read up to MAX_BODY bytes; a longer one (sent without Content-Length) is a ValueError."""
+    data = b""
+    async for chunk in request.stream():
+        data += chunk
+        if len(data) > MAX_BODY:
+            raise ValueError("body too large")
+    return json.loads(data or b"null")
+
+
+def refused(request: Request) -> JSONResponse | None:
+    """Requests the assistant turns away before reading them: from another site (a page elsewhere spending our
+    quota from its visitors' browsers), too large, or over the limits."""
+    if request.headers.get("sec-fetch-site", "same-origin") not in ("same-origin", "none"):
+        return JSONResponse({"error": "other origin"}, status_code=403)
+    try:
+        if int(request.headers.get("content-length") or 0) > MAX_BODY:
+            return JSONResponse({"error": "body too large"}, status_code=413)
+    except ValueError:
+        return JSONResponse({"error": "invalid body"}, status_code=400)
+    return None
 
 
 # words that say nothing about the subject ("quero estudar redes em português" is about redes)
@@ -480,8 +522,10 @@ def endpoint(dist: Path):
         key = os.environ.get("OPENROUTER_API_KEY", "")
         if not key:
             return JSONResponse({"error": "assistant not configured"}, status_code=503)
+        if bad := refused(request):
+            return bad
         try:
-            body = await request.json()
+            body = await read_json(request)
         except ValueError:
             return JSONResponse({"error": "invalid body"}, status_code=400)
         if not isinstance(body, dict):
@@ -491,7 +535,7 @@ def endpoint(dist: Path):
             return JSONResponse({"error": "unknown task"}, status_code=400)
         if task is None and not str(body.get("question", "")).strip():
             return JSONResponse({"error": "empty question"}, status_code=400)
-        if not allowed(request.client.host if request.client else "?"):
+        if not allowed(client_ip(request)):
             return JSONResponse({"error": "too many questions"}, status_code=429)
         payload = {
             "model": MODEL,
@@ -537,13 +581,15 @@ def cards_endpoint(dist: Path):
         key = os.environ.get("OPENROUTER_API_KEY", "")
         if not key:
             return JSONResponse({"error": "assistant not configured"}, status_code=503)
+        if bad := refused(request):
+            return bad
         try:
-            body = await request.json()
+            body = await read_json(request)
         except ValueError:
             return JSONResponse({"error": "invalid body"}, status_code=400)
         if not isinstance(body, dict) or not body.get("resource") or not body.get("lesson"):
             return JSONResponse({"error": "no lesson"}, status_code=400)
-        if not allowed(request.client.host if request.client else "?"):
+        if not allowed(client_ip(request)):
             return JSONResponse({"error": "too many questions"}, status_code=429)
         page = context(dist, {k: body.get(k) for k in ("resource", "lesson", "notes")})
         payload = {
