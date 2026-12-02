@@ -2,6 +2,8 @@
 
 import json
 import re
+import shutil
+import subprocess
 
 import pytest
 from fastapi.testclient import TestClient
@@ -76,3 +78,22 @@ def test_static_page_is_served_with_the_csp(site):
     assert r.status_code == 200 and "<title>x" in r.text
     assert "script-src 'self'" in r.headers["content-security-policy"]
     assert client.get("/trails/x", follow_redirects=False).status_code in (301, 307, 308)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
+def test_anki_export_puts_one_card_per_line():
+    """Tabs and line breaks inside a card would split it in Anki: they become spaces."""
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    fn = re.search(r"function ankiText\(b\) \{.*?\n\}", js, re.S)
+    assert fn
+    deck = {"id": "d", "title": "Meu baralho", "cards": [{"front": "Uma\tpergunta", "back": "linha 1\nlinha 2", "video": "abc"}]}
+    out = subprocess.run(  # noqa: S603
+        ["node", "-e", f"{fn.group(0)}\nprocess.stdout.write(ankiText({json.dumps(deck)}))"],  # noqa: S607
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.splitlines()
+    assert out[3] == "#deck:Grade Livre::Meu baralho"
+    assert out[5] == "Uma pergunta\tlinha 1 linha 2\taula-abc"

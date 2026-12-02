@@ -2132,6 +2132,7 @@ function viewDeck(id) {
     <details><summary class="btn small" style="display:inline-flex">Mostrar perguntas e respostas</summary>
       <div class="qa" style="margin-top:12px">${b.cards.map(c => `<div><span>${fmt(c.front)}</span><span class="muted">${fmt(c.back)}</span></div>`).join("")}</div>
     </details>
+    <div class="row-btns"><button type="button" class="btn small" data-act="anki" data-v="${esc(b.id)}">Baixar para o Anki</button></div>
     ${b.id === "mine" ? "" : `<div><a class="lnk sm" href="#suggest" data-act="propose-cards" data-v="${esc(b.resources[0] || "")}">Corrigir ou propor cards</a></div>`}
   </section>`;
 }
@@ -2162,13 +2163,19 @@ function renderStudy() {
 
 const exportText = () => JSON.stringify({ app: "grade-livre", version: 2, exported: new Date().toISOString().slice(0, 10), state: S });
 /* Download the progress: through the artifact viewer's downloads capability when there is one, else a plain link */
-async function exportFile() {
-  const filename = `grade-livre-progresso-${new Date().toISOString().slice(0, 10)}.json`, text = exportText();
+const exportFile = () => saveFile(`grade-livre-progresso-${new Date().toISOString().slice(0, 10)}.json`, exportText(), "application/json");
+async function saveFile(filename, text, type) {
   const dl = window.claude?.use ? await window.claude.use("downloads").catch(() => null) : null;
   if (dl) { try { await dl.save({ filename, data: text }); toast("Arquivo salvo"); } catch (e) { toast("Download não concluído. Use a opção de texto."); } return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = filename;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = filename;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   toast("Arquivo baixado. Se nada aconteceu, use a opção de texto.");
+}
+/* A deck as a text file Anki imports as is (File > Import): one card per line, front and back split by a tab */
+function ankiText(b) {
+  const clean = s => String(s || "").replace(/[\t\r\n]+/g, " ").trim();
+  return [`#separator:tab`, `#html:false`, `#notetype:Basic`, `#deck:Grade Livre::${clean(b.title)}`, `#tags column:3`,
+    ...b.cards.map(c => [clean(c.front), clean(c.back), clean(c.video ? `aula-${c.video}` : b.id)].join("\t"))].join("\n") + "\n";
 }
 /* An imported progress file is untrusted: keep only the known fields, with the right types */
 function cleanState(st) {
@@ -2494,6 +2501,7 @@ document.addEventListener("click", e => {
     case "copy": { const txt = $("#issue").textContent; const sel = () => { const r = document.createRange(); r.selectNodeContents($("#issue")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Texto selecionado. Copie com Ctrl+C"); };
       try { navigator.clipboard.writeText(txt).then(() => toast("Texto copiado"), sel); } catch (err) { sel(); } break; }
     case "export": exportFile(); break;
+    case "anki": { const b = D.decks.find(x => x.id === v); if (b) saveFile(`grade-livre-${b.id}.txt`, ankiText(b), "text/plain"); break; }
     case "import-text": { const msg = importState($("#importt").value); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; break; }
     case "wipe": $("#wipe").innerHTML = `<div class="confirm"><span>Apagar trilhas salvas, status e revisões deste navegador?</span><button class="btn small" data-act="wipe-yes">Apagar</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
     case "wipe-yes": S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {}, notes: {} }; save(); route(); toast("Dados apagados"); break;
