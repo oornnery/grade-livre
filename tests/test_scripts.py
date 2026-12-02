@@ -17,16 +17,26 @@ def test_check_playlists_writes_no_api_data_and_keeps_status_out_of_note(tmp_pat
     mod = load_script("check_playlists")
     monkeypatch.setattr(mod, "ROOT", tmp_path)
     (tmp_path / "catalog" / "g").mkdir(parents=True)
-    found = {"id": "found", "name": "Achado", "youtube_playlist": FOUND, "verified": False,
-             "note": "Boa. " + mod.MISSING, "curation_note": "Conferido. " + mod.MISSING}
+    found = {
+        "id": "found",
+        "name": "Achado",
+        "youtube_playlist": FOUND,
+        "verified": False,
+        "note": "Boa. " + mod.MISSING,
+        "curation_note": "Conferido. " + mod.MISSING,
+    }
     gone = {"id": "gone", "name": "Sumido", "youtube_playlist": GONE, "verified": True, "note": "Nota pública."}
     for d in (found, gone):
         (tmp_path / "catalog" / "g" / f"{d['id']}.yaml").write_text(yaml.safe_dump(d, allow_unicode=True), encoding="utf-8")
 
     def urlopen(req, timeout=None):
         assert "key=" not in req.full_url
-        item = {"id": FOUND, "status": {"privacyStatus": "public"}, "contentDetails": {"itemCount": 12},
-                "snippet": {"channelTitle": "Canal da API", "channelId": "UCapi"}}
+        item = {
+            "id": FOUND,
+            "status": {"privacyStatus": "public"},
+            "contentDetails": {"itemCount": 12},
+            "snippet": {"channelTitle": "Canal da API", "channelId": "UCapi"},
+        }
         return io.BytesIO(json.dumps({"items": [item]}).encode())
 
     monkeypatch.setattr(mod.urllib.request, "urlopen", urlopen)
