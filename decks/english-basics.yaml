@@ -1,0 +1,270 @@
+id: english-basics
+title: Inglês, o básico
+description: Alfabeto, números, ordinais, meses, dias da semana, estações, cores, horas e cumprimentos.
+resources:
+- curso-em-video-ingles-para-iniciantes-modulo-1
+- teacher-allie-curso-de-ingles-basico
+- professor-kenny-ingles-para-iniciantes
+- duolingo
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: letra-a
+  front: Como se fala a letra A em inglês?
+  back: '"ei"'
+- id: letra-e
+  front: Como se fala a letra E em inglês?
+  back: '"í"'
+- id: letra-i
+  front: Como se fala a letra I em inglês?
+  back: '"ai"'
+- id: letra-g
+  front: Como se fala a letra G em inglês?
+  back: '"dji"'
+- id: letra-j
+  front: Como se fala a letra J em inglês?
+  back: '"djei"'
+- id: letra-h
+  front: Como se fala a letra H em inglês?
+  back: '"eitch"'
+- id: letra-r
+  front: Como se fala a letra R em inglês?
+  back: '"ar"'
+- id: letra-w
+  front: Como se fala a letra W em inglês?
+  back: '"dâbliu" (double u)'
+- id: letra-y
+  front: Como se fala a letra Y em inglês?
+  back: '"uai"'
+- id: letra-z
+  front: Como se fala a letra Z em inglês?
+  back: '"zi" nos EUA, "zed" no Reino Unido'
+- id: letra-q
+  front: Como se fala a letra Q em inglês?
+  back: '"kiu"'
+- id: letra-u
+  front: Como se fala a letra U em inglês?
+  back: '"iu"'
+- id: spell
+  front: Como se pergunta "Como se escreve?" em inglês?
+  back: '"How do you spell it?" (ou "Can you spell that?")'
+- id: numero-0
+  front: Como se escreve 0 em inglês?
+  back: zero (ou "oh" em telefones)
+- id: numero-11
+  front: Como se escreve 11 em inglês?
+  back: eleven
+- id: numero-12
+  front: Como se escreve 12 em inglês?
+  back: twelve
+- id: numero-13
+  front: Como se escreve 13 em inglês?
+  back: thirteen
+- id: numero-15
+  front: Como se escreve 15 em inglês?
+  back: fifteen
+- id: numero-20
+  front: Como se escreve 20 em inglês?
+  back: twenty
+- id: numero-30
+  front: Como se escreve 30 em inglês?
+  back: thirty
+- id: numero-40
+  front: Como se escreve 40 em inglês?
+  back: forty (sem "u")
+- id: numero-50
+  front: Como se escreve 50 em inglês?
+  back: fifty
+- id: numero-80
+  front: Como se escreve 80 em inglês?
+  back: eighty
+- id: numero-100
+  front: Como se escreve 100 em inglês?
+  back: one hundred
+- id: numero-1000
+  front: Como se escreve 1.000 em inglês?
+  back: one thousand
+- id: numero-1000000
+  front: Como se escreve 1.000.000 em inglês?
+  back: one million
+- id: teen-ty
+  front: Qual a diferença de som entre thirteen e thirty?
+  back: Em thirteen a sílaba forte é a última (thir-TEEN); em thirty é a primeira (THIR-ty).
+- id: '1250'
+  front: Como se lê 1.250 em inglês?
+  back: one thousand two hundred (and) fifty — e em inglês se escreve 1,250, com vírgula.
+- id: ano
+  front: Como se lê o ano 2026 em inglês?
+  back: twenty twenty-six (ou two thousand twenty-six)
+- id: ordinal-1
+  front: Como se diz 1º (ordinal) em inglês?
+  back: first (1st)
+- id: ordinal-2
+  front: Como se diz 2º (ordinal) em inglês?
+  back: second (2nd)
+- id: ordinal-3
+  front: Como se diz 3º (ordinal) em inglês?
+  back: third (3rd)
+- id: ordinal-5
+  front: Como se diz 5º (ordinal) em inglês?
+  back: fifth (5th)
+- id: ordinal-12
+  front: Como se diz 12º (ordinal) em inglês?
+  back: twelfth (12th)
+- id: ordinal-21
+  front: Como se diz 21º (ordinal) em inglês?
+  back: twenty-first (21st)
+- id: mes-janeiro
+  front: Como se diz janeiro em inglês?
+  back: January (sempre com letra maiúscula)
+- id: mes-fevereiro
+  front: Como se diz fevereiro em inglês?
+  back: February (sempre com letra maiúscula)
+- id: mes-marco
+  front: Como se diz março em inglês?
+  back: March (sempre com letra maiúscula)
+- id: mes-abril
+  front: Como se diz abril em inglês?
+  back: April (sempre com letra maiúscula)
+- id: mes-maio
+  front: Como se diz maio em inglês?
+  back: May (sempre com letra maiúscula)
+- id: mes-junho
+  front: Como se diz junho em inglês?
+  back: June (sempre com letra maiúscula)
+- id: mes-julho
+  front: Como se diz julho em inglês?
+  back: July (sempre com letra maiúscula)
+- id: mes-agosto
+  front: Como se diz agosto em inglês?
+  back: August (sempre com letra maiúscula)
+- id: mes-setembro
+  front: Como se diz setembro em inglês?
+  back: September (sempre com letra maiúscula)
+- id: mes-outubro
+  front: Como se diz outubro em inglês?
+  back: October (sempre com letra maiúscula)
+- id: mes-novembro
+  front: Como se diz novembro em inglês?
+  back: November (sempre com letra maiúscula)
+- id: mes-dezembro
+  front: Como se diz dezembro em inglês?
+  back: December (sempre com letra maiúscula)
+- id: data
+  front: Como se diz a data 5 de março em inglês?
+  back: March 5th (EUA, "March fifth") ou 5th March (Reino Unido, "the fifth of March").
+- id: dia-segunda-feira
+  front: Como se diz segunda-feira em inglês?
+  back: Monday (com maiúscula)
+- id: dia-terca-feira
+  front: Como se diz terça-feira em inglês?
+  back: Tuesday (com maiúscula)
+- id: dia-quarta-feira
+  front: Como se diz quarta-feira em inglês?
+  back: Wednesday (com maiúscula)
+- id: dia-quinta-feira
+  front: Como se diz quinta-feira em inglês?
+  back: Thursday (com maiúscula)
+- id: dia-sexta-feira
+  front: Como se diz sexta-feira em inglês?
+  back: Friday (com maiúscula)
+- id: dia-sabado
+  front: Como se diz sábado em inglês?
+  back: Saturday (com maiúscula)
+- id: dia-domingo
+  front: Como se diz domingo em inglês?
+  back: Sunday (com maiúscula)
+- id: on-day
+  front: Qual preposição vai antes dos dias da semana?
+  back: 'on: on Monday, on Friday night.'
+- id: in-month
+  front: Qual preposição vai antes de meses e anos?
+  back: 'in: in March, in 2026.'
+- id: estacao-primavera
+  front: Como se diz primavera em inglês?
+  back: spring
+- id: estacao-verao
+  front: Como se diz verão em inglês?
+  back: summer
+- id: estacao-outono
+  front: Como se diz outono em inglês?
+  back: fall (EUA) ou autumn (Reino Unido)
+- id: estacao-inverno
+  front: Como se diz inverno em inglês?
+  back: winter
+- id: cor-vermelho
+  front: Como se diz vermelho em inglês?
+  back: red
+- id: cor-azul
+  front: Como se diz azul em inglês?
+  back: blue
+- id: cor-verde
+  front: Como se diz verde em inglês?
+  back: green
+- id: cor-amarelo
+  front: Como se diz amarelo em inglês?
+  back: yellow
+- id: cor-preto
+  front: Como se diz preto em inglês?
+  back: black
+- id: cor-branco
+  front: Como se diz branco em inglês?
+  back: white
+- id: cor-cinza
+  front: Como se diz cinza em inglês?
+  back: gray (EUA) ou grey (Reino Unido)
+- id: cor-roxo
+  front: Como se diz roxo em inglês?
+  back: purple
+- id: cor-laranja
+  front: Como se diz laranja em inglês?
+  back: orange
+- id: cor-marrom
+  front: Como se diz marrom em inglês?
+  back: brown
+- id: what-time
+  front: Como se pergunta as horas em inglês?
+  back: '"What time is it?"'
+- id: '730'
+  front: Como se diz 7:30 em inglês?
+  back: seven thirty, ou half past seven.
+- id: '315'
+  front: Como se diz 3:15 em inglês?
+  back: three fifteen, ou a quarter past three.
+- id: '845'
+  front: Como se diz 8:45 em inglês?
+  back: eight forty-five, ou a quarter to nine.
+- id: am-pm
+  front: O que significam a.m. e p.m.?
+  back: a.m. = da meia-noite ao meio-dia; p.m. = do meio-dia à meia-noite.
+- id: saudacao-bom-dia
+  front: Como se diz "Bom dia" em inglês?
+  back: Good morning
+- id: saudacao-boa-tarde
+  front: Como se diz "Boa tarde" em inglês?
+  back: Good afternoon
+- id: saudacao-boa-noite-ao-chegar
+  front: Como se diz "Boa noite (ao chegar)" em inglês?
+  back: Good evening
+- id: saudacao-boa-noite-ao-se-despedir-ou-dor
+  front: Como se diz "Boa noite (ao se despedir ou dormir)" em inglês?
+  back: Good night
+- id: saudacao-prazer-em-conhecer-voce
+  front: Como se diz "Prazer em conhecer você" em inglês?
+  back: Nice to meet you
+- id: saudacao-tudo-bem-informal
+  front: Como se diz "Tudo bem? (informal)" em inglês?
+  back: How are you? / How’s it going?
+- id: saudacao-ate-mais
+  front: Como se diz "Até mais" em inglês?
+  back: See you later
+- id: saudacao-com-licenca-desculpe
+  front: Como se diz "Com licença / Desculpe" em inglês?
+  back: Excuse me (para chamar atenção) / Sorry (para pedir desculpas)
+- id: saudacao-de-nada
+  front: Como se diz "De nada" em inglês?
+  back: You’re welcome
+- id: saudacao-pode-repetir-por-favor
+  front: Como se diz "Pode repetir, por favor?" em inglês?
+  back: Could you repeat that, please?

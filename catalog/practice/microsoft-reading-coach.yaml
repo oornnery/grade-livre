@@ -1,0 +1,17 @@
+id: microsoft-reading-coach
+name: Microsoft Reading Coach
+type: aplicativo
+institution: Microsoft
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+language: inglês
+cost: gratuito
+url: https://coach.microsoft.com/
+verified: true
+note: Você lê um texto em voz alta e ele marca as palavras que saíram erradas, com treino de cada uma. Entra com conta
+  Microsoft.
+curation_note: Conferido em 2026-12-02 em coach.microsoft.com, que diz ser gratuito e detectar a pronúncia em vários
+  sotaques do inglês.
+added: '2026-12-02'
