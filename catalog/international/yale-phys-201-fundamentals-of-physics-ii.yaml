@@ -1,0 +1,17 @@
+id: yale-phys-201-fundamentals-of-physics-ii
+name: Yale PHYS 201 Fundamentals of Physics II
+type: curso/playlist
+institution: Yale University (Open Yale Courses)
+professors:
+- Ramamurti Shankar
+area: Física
+topic: Eletromagnetismo
+subject: Eletromagnetismo
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLD07B2225BB40E582
+youtube_playlist: PLD07B2225BB40E582
+verified: true
+note: 'Continuação do PHYS 200 com Shankar: eletricidade, magnetismo, óptica e introdução à mecânica quântica.'
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02.
+added: '2026-12-02'
