@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNoY3US1ZZD8Ho-toQmCnjwd
 youtube_playlist: PLucm8g_ezqNoY3US1ZZD8Ho-toQmCnjwd
 verified: true
-note: Aulas de Eletrônica Digital, do canal Bóson Treinamentos.
+note: 'Eletrônica digital: sistemas binário, octal e hexadecimal e conversões, adição binária, BCD, complemento de dois, tabelas-verdade,
+  portas lógicas, teoremas de De Morgan, display de 7 segmentos e meio somador.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

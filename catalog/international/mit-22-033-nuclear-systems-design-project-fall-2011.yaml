@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL3C69700955EB813B
 youtube_playlist: PL3C69700955EB813B
 verified: true
-note: Aulas de 22.033 Nuclear Systems Design Project, do MIT.
+note: 'Projeto de engenharia nuclear em equipe: reatores não convencionais, calor de processo para hidrogênio e biocombustíveis,
+  método de projeto (QFD) e as apresentações dos grupos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

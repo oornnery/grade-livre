@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLWKjhJtqVAbljtmmeS0c-CEl2LdE-eR_F
 youtube_playlist: PLWKjhJtqVAbljtmmeS0c-CEl2LdE-eR_F
 verified: true
-note: Aulas de Beau teaches JavaScript, do freeCodeCamp.
+note: 'Recursos do ES6: let e const, classes, symbols, template literals, proxies, spread e rest, arrow functions, desestruturação,
+  Map e módulos com import e export.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

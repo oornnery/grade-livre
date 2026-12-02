@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLA862585F1B9ACCBD
 youtube_playlist: PLA862585F1B9ACCBD
 verified: true
-note: Aulas de Computational Fluid Dynamics, do NPTEL.
+note: Equações de conservação, discretização e análise de consistência e estabilidade, métodos para Navier-Stokes, solução
+  de sistemas lineares e multigrid, turbulência e modelos de duas equações, volumes finitos em domínios irregulares e geração
+  de malhas.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

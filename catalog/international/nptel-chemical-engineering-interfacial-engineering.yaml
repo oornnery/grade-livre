@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSDFd-zudqQUyhJI0ZNdkC-
 youtube_playlist: PLbMVogVj5nJSDFd-zudqQUyhJI0ZNdkC-
 verified: true
-note: Aulas de Interfacial Engineering, do NPTEL.
+note: Tensão superficial e interfacial, molhamento e ângulo de contato, adsorção, monocamadas e suas propriedades elétricas
+  e mecânicas, evaporação e transferência de massa através de interfaces.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

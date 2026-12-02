@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhtPMrkiGvFJVE5LX8Qat5s
 youtube_playlist: PLx4x_zx8csUhtPMrkiGvFJVE5LX8Qat5s
 verified: true
-note: Aulas de Typescript, do canal CFBCursos.
+note: 'TypeScript: ambiente e tsconfig, tipos, arrays e tuplas, enum, null e undefined, type assertion, funções e arrow functions,
+  orientação a objetos, módulos, namespaces e desestruturação. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

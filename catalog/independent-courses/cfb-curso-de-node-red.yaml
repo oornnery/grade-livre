@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhp_HTUBLl2E_Yz9EuDou60
 youtube_playlist: PLx4x_zx8csUhp_HTUBLl2E_Yz9EuDou60
 verified: true
-note: Aulas de Node-Red, do canal CFBCursos.
+note: 'Node-RED: fluxos, nó function e variáveis de contexto, nós switch, change, template, delay e trigger, APIs REST com
+  HTTP in, requisições HTTP, split e join, execução na nuvem e uma aplicação de exemplo.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

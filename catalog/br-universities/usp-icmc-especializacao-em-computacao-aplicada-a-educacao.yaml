@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLFiAN59_klOhTugkpaMPbAPvZhpRx2mvP
 youtube_playlist: PLFiAN59_klOhTugkpaMPbAPvZhpRx2mvP
 verified: true
-note: Aulas de Especialização em Computação Aplicada à Educação, do ICMC-USP.
+note: 'Encontro presencial de abertura da especialização: palestras e debates sobre educação a distância, tecnologias na educação,
+  práticas pedagógicas abertas e ensino na era digital.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

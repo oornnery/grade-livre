@@ -9,7 +9,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLp95aw034Wn_WtEmlepaDrw8FU8R5azcm
 youtube_playlist: PLp95aw034Wn_WtEmlepaDrw8FU8R5azcm
 verified: true
-note: Aulas de Python Básico, do canal Solyd Offensive Security.
+note: 'Python básico: entrada e saída, operadores e decisões, strings e listas, laços, estruturas de dados, funções, orientação
+  a objetos, arquivos, tratamento de erros, requisições web e APIs, expressões regulares e criação de uma biblioteca.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

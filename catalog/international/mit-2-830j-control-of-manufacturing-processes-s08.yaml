@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL7CF97E01FDE7C51A
 youtube_playlist: PL7CF97E01FDE7C51A
 verified: true
-note: Aulas de 2.830J, Control of Manufacturing Processes S08, do MIT.
+note: 'Variação em processos de fabricação e seu controle: modelos estatísticos, cartas de controle e capacidade de processo,
+  planejamento de experimentos, superfícies de resposta e controle por realimentação entre lotes.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

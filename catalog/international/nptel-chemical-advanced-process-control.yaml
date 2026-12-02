@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQyAnqmAcyqA6HYoEgh9BTM
 youtube_playlist: PLbMVogVj5nJQyAnqmAcyqA6HYoEgh9BTM
 verified: true
-note: Aulas de Advanced Process Control, do NPTEL.
+note: 'Controle avançado de processos: linearização de modelos, estabilidade, processos estocásticos e identificação por modelos
+  ARX e ARMAX, controle multimalha e desacoplamento, observadores e filtro de Kalman, alocação de polos, LQG e controle preditivo
+  (MPC).'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLE88643285BC70E0F
 youtube_playlist: PLE88643285BC70E0F
 verified: true
-note: Aulas de Introduction to Transportation Engineering, do NPTEL.
+note: Características do tráfego, capacidade e nível de serviço, semáforos, projeto geométrico de rodovias (distâncias de
+  visibilidade, alinhamento horizontal e vertical) e dimensionamento de pavimentos flexíveis e rígidos pelos métodos IRC e
+  AASHTO.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

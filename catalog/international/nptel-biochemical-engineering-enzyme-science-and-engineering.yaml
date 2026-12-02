@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL6639898F1137AFAA
 youtube_playlist: PL6639898F1137AFAA
 verified: true
-note: Aulas de Enzyme Science and Engineering, do NPTEL.
+note: 'Enzimologia aplicada: catálise e especificidade, cinética enzimática, efetores e inibição, efeito de pH e temperatura,
+  enzimas imobilizadas, reatores enzimáticos e transferência de massa e aplicações analíticas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

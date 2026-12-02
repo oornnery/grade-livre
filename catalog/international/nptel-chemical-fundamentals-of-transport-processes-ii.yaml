@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTebmBoysEQYT_-Q8kOZQWe
 youtube_playlist: PLbMVogVj5nJTebmBoysEQYT_-Q8kOZQWe
 verified: true
-note: Aulas de Fundamentals of Transport Processes, do NPTEL.
+note: Vetores e tensores, equações de conservação de massa, momento e energia, escoamentos viscosos e de lubrificação, escoamento
+  potencial, camada-limite, vorticidade e turbulência. Continuação de Transport Processes I.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

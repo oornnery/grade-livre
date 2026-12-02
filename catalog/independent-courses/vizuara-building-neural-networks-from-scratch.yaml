@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu
 youtube_playlist: PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu
 verified: true
-note: Aulas de Building Neural Networks from Scratch, do canal Vizuara.
+note: 'Redes neurais do zero em Python com NumPy: camadas, ativações, perda, backpropagation, otimizadores, regularização
+  e dropout, com projetos em Fashion-MNIST e California Housing. Pede Python e cálculo básico.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

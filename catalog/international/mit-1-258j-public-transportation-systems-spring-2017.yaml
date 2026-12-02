@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62AU7iNniqVoMl8C64tIOVk
 youtube_playlist: PLUl4u3cNGP62AU7iNniqVoMl8C64tIOVk
 verified: true
-note: Aulas de 1.258J Public Transportation Systems, do MIT.
+note: 'Transporte público: coleta de dados, características dos modos, planejamento de curto prazo, capacidade e custos, previsão
+  de demanda, inferência de origem e destino, programação de veículos, informação ao usuário, prioridade semafórica, confiabilidade
+  e política tarifária.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

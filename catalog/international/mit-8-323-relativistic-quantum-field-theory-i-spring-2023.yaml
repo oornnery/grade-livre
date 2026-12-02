@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61AV6bhf4mB3tCyWQrI_uU5
 youtube_playlist: PLUl4u3cNGP61AV6bhf4mB3tCyWQrI_uU5
 verified: true
-note: Aulas de 8.323 Relativistic Quantum Field Theory I, do MIT.
+note: 'Teoria quântica de campos para a pós-graduação: campos clássicos e simetrias, campos escalares, propagadores e matriz
+  S, integrais de trajetória, teoria de perturbação e diagramas de Feynman, equação de Dirac e sua quantização, campo de Maxwell,
+  QED e renormalização.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

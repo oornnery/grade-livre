@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP6152YvEOa6i6L3axPx0IkIO
 youtube_playlist: PLUl4u3cNGP6152YvEOa6i6L3axPx0IkIO
 verified: true
-note: Aulas de 10.34 Numerical Methods Applied to Chemical Engineering, do MIT.
+note: 'Métodos numéricos para engenharia química: álgebra linear numérica e SVD, equações não lineares e Newton-Raphson, homotopia,
+  otimização, EDOs, equações algébrico-diferenciais, problemas de contorno, EDPs, ajuste de modelos a dados, Monte Carlo e
+  cinética química estocástica.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

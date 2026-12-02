@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62EaLLH92E_VCN4izBKK6OE
 youtube_playlist: PLUl4u3cNGP62EaLLH92E_VCN4izBKK6OE
 verified: true
-note: Aulas de 18.S096 Matrix Calculus For Machine Learning And Beyond, do MIT.
+note: 'Cálculo diferencial com matrizes: derivadas como operadores lineares, jacobianos e produtos de Kronecker, gradientes,
+  derivadas de determinantes, inversas e autovalores, diferenciação automática direta e reversa, adjuntos de EDOs e hessianas.
+  Pede cálculo multivariável e álgebra linear.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

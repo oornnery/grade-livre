@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTA6ZeVkqHEiUup_3ccdg_C
 youtube_playlist: PLbMVogVj5nJTA6ZeVkqHEiUup_3ccdg_C
 verified: true
-note: Aulas de Computer Algorithms, do NPTEL.
+note: 'Algoritmos avançados: grafos, caminhos mínimos, árvore geradora mínima, emparelhamento e fluxo em redes, casamento
+  de padrões (KMP), aritmética de inteiros e polinômios, teorema chinês do resto, transformada discreta de Fourier, programação
+  linear, geometria computacional e aproximação.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

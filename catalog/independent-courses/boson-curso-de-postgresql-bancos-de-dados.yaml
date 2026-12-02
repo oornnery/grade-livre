@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNoAkYKXN_zWupyH6hQCAwxY
 youtube_playlist: PLucm8g_ezqNoAkYKXN_zWupyH6hQCAwxY
 verified: true
-note: Aulas de PostgreSQL, do canal Bóson Treinamentos.
+note: 'PostgreSQL: instalação, psql e pgAdmin, usuários e bancos, tipos de dados, tabelas, INSERT, SELECT, UPDATE e DELETE,
+  agregação, JOIN, views, arrays e JSON, herança de tabelas, backup, subconsultas e procedimentos armazenados.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

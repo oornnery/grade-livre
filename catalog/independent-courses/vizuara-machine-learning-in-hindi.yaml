@@ -8,7 +8,8 @@ language: hindi
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSibXLvOTmEGpUO6sjKS5vb-
 youtube_playlist: PLPTV0NXA_ZSibXLvOTmEGpUO6sjKS5vb-
 verified: true
-note: Aulas de Machine Learning in Hindi, do canal Vizuara.
+note: 'Machine learning em híndi: álgebra linear, probabilidade, estatística e cálculo para ML, regressões linear e polinomial,
+  validação cruzada, ajuste de hiperparâmetros, overfitting e regressão logística. A playlist está em ordem inversa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

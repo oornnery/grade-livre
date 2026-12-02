@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNr5TWeMpg8YopxwEOibsUB8
 youtube_playlist: PLucm8g_ezqNr5TWeMpg8YopxwEOibsUB8
 verified: true
-note: Aulas de Inteligência Artificial, do canal Bóson Treinamentos.
+note: 'Vídeos avulsos sobre IA: conceitos de machine learning, deep learning e LLMs, ChatGPT, Gemini e NotebookLM, um minicurso
+  de engenharia de prompt e debates sobre IA e trabalho; não é um curso sequencial.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

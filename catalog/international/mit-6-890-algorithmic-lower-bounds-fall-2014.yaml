@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63d33STUUBfZUpzFCVR5-PV
 youtube_playlist: PLUl4u3cNGP63d33STUUBfZUpzFCVR5-PV
 verified: true
-note: Aulas de 6.890 Algorithmic Lower Bounds, do MIT.
+note: 'Provas de dificuldade por redução: 3-partição, variantes de SAT, problemas em grafos, inaproximabilidade e PCP, complexidade
+  parametrizada e ETH, contagem, jogos e quebra-cabeças NP e PSPACE-difíceis, 3SUM e PPAD.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

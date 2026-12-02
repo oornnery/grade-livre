@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTDMhThY9xu2Tvg0u1RPuxO
 youtube_playlist: PLbMVogVj5nJTDMhThY9xu2Tvg0u1RPuxO
 verified: true
-note: Aulas de Relativistic Quantum Mechanics, do NPTEL.
+note: 'Mecânica quântica relativística: equações de Klein-Gordon e de Dirac, átomo de hidrogênio, paradoxo de Klein, grupos
+  de Lorentz e Poincaré e espinores, teoria de propagadores, fótons e simetria de calibre, espalhamento e seções de choque
+  em QED. Pede quântica e relatividade especial.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

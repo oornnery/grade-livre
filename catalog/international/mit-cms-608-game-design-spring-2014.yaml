@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63YWzCDORR965yCmHiCKF9Z
 youtube_playlist: PLUl4u3cNGP63YWzCDORR965yCmHiCKF9Z
 verified: true
-note: Aulas de CMS.608 Game Design, do MIT.
+note: 'Design de jogos de tabuleiro e cartas: mecânicas e decisões significativas, prototipagem e testes, modelo MDA, acaso
+  e informação, estética e experiência do jogador, jogos cooperativos e sociais, com palestras de designers.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

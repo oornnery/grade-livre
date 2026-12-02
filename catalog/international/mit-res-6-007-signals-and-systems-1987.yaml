@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL41692B571DD0AF9B
 youtube_playlist: PL41692B571DD0AF9B
 verified: true
-note: Aulas de RES.6.007 Signals and Systems, 1987, do MIT.
+note: 'Aulas de Alan Oppenheim: sinais e sistemas lineares invariantes no tempo, convolução, séries e transformadas de Fourier
+  contínuas e discretas, filtragem, modulação, amostragem, transformadas de Laplace e Z, filtros e realimentação.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

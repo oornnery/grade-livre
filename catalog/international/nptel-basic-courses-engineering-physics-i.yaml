@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQgjnHCN9L4QkINYOQomSOd
 youtube_playlist: PLbMVogVj5nJQgjnHCN9L4QkINYOQomSOd
 verified: true
-note: Aulas de Engineering Physics I, do NPTEL.
+note: 'Física básica para engenharia: polarização, interferência e difração da luz, ondas, ultrassom e acústica de edifícios,
+  teoria cinética dos gases, fluidos, relatividade especial e lentes.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

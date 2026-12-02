@@ -34,6 +34,12 @@ visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main
   `dist/.build`). Os nomes do CSS e do JS levam um hash do conteúdo e são servidos com `Cache-Control: immutable`;
   HTML e JSON com `no-cache`.
 - O navegador baixa o `data.json` uma vez e faz tudo no cliente: busca, filtros, mapa (d3), trilhas, revisão.
+- A busca (`qWords`, `hits` em `site/index.html`, usada no explorar e em todas as páginas de lista) ignora acentos e
+  maiúsculas. Uma palavra da busca vale como foi digitada, em qualquer parte do texto. Uma palavra de 4+ letras que não
+  aparece em nenhum lugar do catálogo vale pelas palavras inteiras do catálogo a 1 edição dela (2 a partir de 8 letras;
+  trocar duas vizinhas conta como uma), então `calclo` acha Cálculo e `pyton` acha Python; o explorar põe as palavras
+  mais próximas primeiro. As palavras distintas (~7.000) são indexadas quando uma caixa de busca recebe o foco, sem
+  biblioteca; cada tecla leva menos de 25 ms no catálogo inteiro.
 - Progresso, trilhas salvas, revisões e dias de estudo ficam no `localStorage`. Não há contas nem banco de dados.
 - Aulas: o `videos.json` (`{resource_id: [[video_id, título, segundos, incorporável], ...]}`) carrega uma vez, na
   primeira página de material ou de trilha, ou nas páginas com cards de trilha depois de alguma aula vista. As aulas

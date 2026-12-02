@@ -9,6 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJS4AsBvnp9bCw0wAovDlXPl
 youtube_playlist: PLbMVogVj5nJS4AsBvnp9bCw0wAovDlXPl
 verified: true
-note: Aulas de Advanced Numerical Analysis, do NPTEL.
+note: 'Análise numérica avançada para engenharia química: espaços vetoriais e aproximação de funções, diferenças finitas e
+  mínimos quadrados, estimação de parâmetros, sistemas lineares esparsos e métodos iterativos, condicionamento, equações não
+  lineares, EDOs com valor inicial e equações algébrico-diferenciais.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSxFihV-ec4A3z_FOGPRCo-
 youtube_playlist: PLbMVogVj5nJSxFihV-ec4A3z_FOGPRCo-
 verified: true
-note: Aulas de Real Analysis, do NPTEL.
+note: 'Análise real: conjuntos e números reais, sequências e séries, espaços métricos, continuidade e continuidade uniforme,
+  compacidade, derivação, integração, convergência uniforme e o teorema de Arzelà-Ascoli.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

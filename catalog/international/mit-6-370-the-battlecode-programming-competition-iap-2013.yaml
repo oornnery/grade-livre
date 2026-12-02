@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61vHg_yuYXydlzBs6d0KSTL
 youtube_playlist: PLUl4u3cNGP61vHg_yuYXydlzBs6d0KSTL
 verified: true
-note: Aulas de 6.370 The Battlecode Programming Competition, do MIT.
+note: 'Preparação para a competição Battlecode, em que equipes programam robôs autônomos em Java: primeiro jogador, navegação,
+  estratégias e lições do torneio.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

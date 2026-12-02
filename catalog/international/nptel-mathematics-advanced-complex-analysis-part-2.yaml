@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTSPDysVOzVPd0N1AHYqUhH
 youtube_playlist: PLbMVogVj5nJTSPDysVOzVPd0N1AHYqUhH
 verified: true
-note: Aulas de Advanced Complex Analysis, do NPTEL.
+note: Comportamento no infinito e funções meromorfas, convergência normal e métrica esférica, teoremas de Hurwitz, Arzelà-Ascoli,
+  Montel e Marty, e os teoremas de Picard e Schottky. Continuação da parte 1.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

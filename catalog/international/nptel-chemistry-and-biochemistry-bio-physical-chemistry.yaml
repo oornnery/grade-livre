@@ -9,6 +9,7 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRL9Sk6JC01sinnpcGG_RDk
 youtube_playlist: PLbMVogVj5nJRL9Sk6JC01sinnpcGG_RDk
 verified: true
-note: Aulas de Bio-physical Chemistry, do NPTEL.
+note: Estrutura de proteínas e as forças do enovelamento, termodinâmica da desnaturação, difusão e equação de Langevin, cinética
+  de enovelamento e espectroscopia aplicada a proteínas. A lista está fora de ordem.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dlT599reA1xLkbT83g2gMvI
 youtube_playlist: PLHz_AreHm4dlT599reA1xLkbT83g2gMvI
 verified: true
-note: Aulas de Segurança da Informação, módulo 02, do canal Curso em Vídeo.
+note: 'Privacidade e proteção de dados: riscos à privacidade, cuidados com e-mail, navegação e aplicativos, LGPD e ANPD, vazamentos
+  de dados, furto de identidade e o que fazer em caso de vazamento.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

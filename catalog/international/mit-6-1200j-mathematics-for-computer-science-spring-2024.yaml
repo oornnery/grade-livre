@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61VNvICqk2HXJTonnKgAc9d
 youtube_playlist: PLUl4u3cNGP61VNvICqk2HXJTonnKgAc9d
 verified: true
-note: Aulas de 6.1200J Mathematics for Computer Science, do MIT.
+note: 'Matemática discreta para computação: lógica e provas, indução, máquinas de estado, somas e assintótica, teoria dos
+  números e criptografia, grafos, relações, contagem e probabilidade até desvios grandes.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

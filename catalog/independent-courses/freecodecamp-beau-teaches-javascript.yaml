@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLWKjhJtqVAbmoiNlqLJg1gxEjEuKHHcn_
 youtube_playlist: PLWKjhJtqVAbmoiNlqLJg1gxEjEuKHHcn_
 verified: true
-note: Aulas de Beau teaches JavaScript, do freeCodeCamp.
+note: 'Todos os vídeos da série Beau teaches JavaScript: fundamentos da linguagem, ES6, DOM e APIs do navegador, jQuery e
+  estruturas de dados. A playlist está em ordem inversa; as playlists por tema da mesma série seguem uma ordem.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

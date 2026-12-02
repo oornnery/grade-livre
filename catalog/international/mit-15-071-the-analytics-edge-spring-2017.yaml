@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61Q_FSXJUGkDJs1SMj5teGq
 youtube_playlist: PLUl4u3cNGP61Q_FSXJUGkDJs1SMj5teGq
 verified: true
-note: Aulas de 15.071 The Analytics Edge, do MIT.
+note: 'Análise de dados em R com casos reais: regressão linear e logística, árvores de decisão, análise de texto, agrupamento,
+  visualização e otimização linear e inteira, aplicadas a esportes, saúde, publicidade e agendamento.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

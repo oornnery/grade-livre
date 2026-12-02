@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUjFC5WWjoNUL7LOOD7LCKRW
 youtube_playlist: PLx4x_zx8csUjFC5WWjoNUL7LOOD7LCKRW
 verified: true
-note: Aulas de Java, do canal CFBCursos.
+note: 'Java desde o primeiro programa: decisões e laços, arrays e matrizes, funções, ArrayList, exceções, strings, arquivos,
+  coleções e lambdas, com um jogo da velha. A playlist está em ordem inversa; comece pela primeira aula.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRL8ZVcaoXG_Bbw2G3NX5N9
 youtube_playlist: PLbMVogVj5nJRL8ZVcaoXG_Bbw2G3NX5N9
 verified: true
-note: Aulas de Engineering Thermodynamics, do NPTEL.
+note: 'Termodinâmica para engenharia: conceitos básicos, trabalho e calor, misturas bifásicas e tabelas de vapor, primeira
+  lei para sistemas e volumes de controle, segunda lei, entropia e ciclos termodinâmicos, com tutoriais de exercícios.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

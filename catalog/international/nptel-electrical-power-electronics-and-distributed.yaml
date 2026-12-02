@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTAcW3-MnF47B7VuNzbsMzb
 youtube_playlist: PLbMVogVj5nJTAcW3-MnF47B7VuNzbsMzb
 verified: true
-note: Aulas de Power Electronics and Distributed Generation, do NPTEL.
+note: 'Geração distribuída na rede de distribuição: armazenamento, proteção e aterramento, componentes simétricas, ilhamento
+  e anti-ilhamento, regulação de tensão, avaliação econômica e projeto de inversores conectados à rede com filtros LCL.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

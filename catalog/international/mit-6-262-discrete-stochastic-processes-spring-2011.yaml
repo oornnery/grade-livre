@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLEEF5322B331C1B98
 youtube_playlist: PLEEF5322B331C1B98
 verified: true
-note: Aulas de 6.262 Discrete Stochastic Processes, do MIT.
+note: 'Processos estocásticos discretos com Robert Gallager: revisão de probabilidade, processos de Bernoulli e Poisson, cadeias
+  de Markov finitas e enumeráveis, recompensas e programação dinâmica, renovação, passeios aleatórios e martingais. Pede probabilidade.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

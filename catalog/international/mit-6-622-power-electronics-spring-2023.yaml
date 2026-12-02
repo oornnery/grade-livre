@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0
 youtube_playlist: PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0
 verified: true
-note: Aulas de 6.622 Power Electronics, do MIT.
+note: 'Eletrônica de potência: conversores CC-CC, isolados e a capacitor chaveado, magnéticos, perdas de chaveamento, inversores
+  e retificadores, sistemas trifásicos, controle e controle por corrente, filtros de EMI, chaveamento suave, conversão ressonante
+  e acionamento de gate.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

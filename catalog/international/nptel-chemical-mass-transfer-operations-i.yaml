@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSOgW8GYe_nJ3MYfnCQ3XXM
 youtube_playlist: PLbMVogVj5nJSOgW8GYe_nJ3MYfnCQ3XXM
 verified: true
-note: Aulas de Mass Transfer Operations I, do NPTEL.
+note: Difusão molecular e lei de Fick, coeficientes de transferência de massa e teorias de interface, colunas de pratos e
+  recheadas, absorção e destilação (batelada, fracionada, refluxo mínimo, Ponchon-Savarit e multicomponente).
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

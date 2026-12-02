@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSceP2UMlDQfntawRHnFfwd
 youtube_playlist: PLbMVogVj5nJSceP2UMlDQfntawRHnFfwd
 verified: true
-note: Aulas de Advanced Geotechnical Engineering, do NPTEL.
+note: 'Geotecnia avançada: mineralogia das argilas e classificação dos solos, compactação, permeabilidade e percolação, compressibilidade
+  e adensamento, tensão-deformação e resistência, estabilidade de taludes, estruturas enterradas e modelagem física em centrífuga.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

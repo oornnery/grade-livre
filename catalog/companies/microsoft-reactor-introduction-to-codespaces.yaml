@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3wTl-NCblzcrEv2lFSX975-
 youtube_playlist: PLmsFUfdnGr3wTl-NCblzcrEv2lFSX975-
 verified: true
-note: Aulas de Introduction To Codespaces, do Microsoft Reactor.
+note: 'Uso do GitHub Codespaces: criar e rodar um ambiente, ciclo de vida, configuração com dev containers, portas, segredos,
+  dotfiles, Docker e virtualenv de Python.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

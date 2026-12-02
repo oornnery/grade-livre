@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62RGk3NhGPDaOBLH9eRmjOL
 youtube_playlist: PLUl4u3cNGP62RGk3NhGPDaOBLH9eRmjOL
 verified: true
-note: Aulas de ChemLab Boot Camp, do MIT.
+note: 'Série documental que acompanha calouros do MIT num treinamento de laboratório de química: rotina, erros, segurança
+  e trabalho em grupo. Não é uma série de aulas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

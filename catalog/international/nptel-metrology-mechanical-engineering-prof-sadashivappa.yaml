@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSZiwuh_tp50dKry8mCxzKA
 youtube_playlist: PLbMVogVj5nJSZiwuh_tp50dKry8mCxzKA
 verified: true
-note: Aulas de Mechanical Engineering, do NPTEL.
+note: 'Metrologia mecânica: erros de medição, instrumentos lineares (paquímetro, micrômetro), tolerâncias e ajustes, calibradores,
+  medidas de forma e de rugosidade, roscas e engrenagens, ângulos, interferometria, comparadores, ensaios de máquinas e máquinas
+  de medição por coordenadas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOspHqNVtKAC-_ZAGresP-i0okHe5FjcJ
 youtube_playlist: PLOspHqNVtKAC-_ZAGresP-i0okHe5FjcJ
 verified: true
-note: Aulas de Cloud Fundamentals, do canal IBM Technology.
+note: 'Explicações curtas de conceitos de nuvem: IaaS, PaaS, SaaS e FaaS, nuvem pública, híbrida e multicloud, virtualização,
+  contêineres e Kubernetes, microsserviços, serverless, DevOps e SRE, segurança e serviços como Kafka, Redis e Elasticsearch.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

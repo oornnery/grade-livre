@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSgHj4a9CE1KLSarhkjocecO
 youtube_playlist: PLPTV0NXA_ZSgHj4a9CE1KLSarhkjocecO
 verified: true
-note: Aulas de Data Structures and Algorithms in Python, do canal Vizuara.
+note: 'Estruturas de dados e algoritmos em Python com problemas do LeetCode: complexidade, arrays, strings, hash, janela deslizante,
+  ordenação, pilhas, filas, listas ligadas, recursão, busca binária e algoritmos gulosos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

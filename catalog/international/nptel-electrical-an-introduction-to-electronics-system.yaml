@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLD50A0FB75B98EDA3
 youtube_playlist: PLD50A0FB75B98EDA3
 verified: true
-note: Aulas de An Introduction to Electronics System Packaging, do NPTEL.
+note: 'Encapsulamento de eletrônicos: níveis de encapsulamento, wire bonding e flip-chip, questões elétricas e de layout,
+  projeto e fabricação de placas de circuito impresso, soldagem de componentes SMD e BGA, soldas sem chumbo e projeto térmico.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

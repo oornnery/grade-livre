@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62qauV_CpT1zKaGG_Vj5igX
 youtube_playlist: PLUl4u3cNGP62qauV_CpT1zKaGG_Vj5igX
 verified: true
-note: Aulas de 18.217 Graph Theory and Additive Combinatorics, do MIT.
+note: 'Pós-graduação com Yufei Zhao: problemas extremais em grafos, lema de regularidade de Szemerédi e remoção de triângulos,
+  grafos pseudoaleatórios, teorema de Green-Tao, limites de grafos, teorema de Roth, teorema de Freiman e o problema soma-produto.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

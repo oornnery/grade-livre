@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQNDD0LDbrX80ELV9MmGkgp
 youtube_playlist: PLbMVogVj5nJQNDD0LDbrX80ELV9MmGkgp
 verified: true
-note: Aulas de An Introduction to Explosions and Explosion Safety, do NPTEL.
+note: Choques e ondas de explosão, liberação de energia em reações químicas, teoria térmica e reações em cadeia, detonações,
+  explosões em vasos fechados e explosões físicas, dispersão atmosférica e análise de risco, com casos reais.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

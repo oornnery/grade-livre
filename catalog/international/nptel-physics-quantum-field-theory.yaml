@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQ3slQodXQ5cSEtcp4HbNFc
 youtube_playlist: PLbMVogVj5nJQ3slQodXQ5cSEtcp4HbNFc
 verified: true
-note: Aulas de Quantum Field Theory, do NPTEL.
+note: Teoria clássica de campos, quantização de campos escalares, eletromagnético e de férmions, matriz S e regras de Feynman
+  em QED, espalhamentos Compton e Møller e correções radiativas de um laço. Pede mecânica quântica e relatividade especial.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL3DFCC23FCE3C7EFB
 youtube_playlist: PL3DFCC23FCE3C7EFB
 verified: true
-note: Aulas de Applied Multivariate Analysis, do NPTEL.
+note: Distribuição normal multivariada, distribuições de Wishart e T² de Hotelling, análise de perfis, MANOVA, correlação
+  múltipla e canônica, componentes principais, agrupamento, análise discriminante e análise fatorial.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

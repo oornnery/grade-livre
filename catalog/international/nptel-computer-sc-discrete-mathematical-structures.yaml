@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL0862D1A947252D20
 youtube_playlist: PL0862D1A947252D20
 verified: true
-note: Aulas de Discrete Mathematical Structures, do NPTEL.
+note: 'Estruturas discretas para computação: lógica proposicional e de predicados, inferência e métodos de prova, conjuntos,
+  grafos e árvores, relações e ordens, funções, contagem, funções geradoras e recorrências, álgebras, autômatos finitos e
+  reticulados.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63UUkfL0onkxF6MYgVa04Fn
 youtube_playlist: PLUl4u3cNGP63UUkfL0onkxF6MYgVa04Fn
 verified: true
-note: Aulas de 15.S12 Blockchain and Money, do MIT.
+note: 'Moeda, livros-razão e Bitcoin, criptografia, consenso e contratos inteligentes, desafios técnicos e política pública,
+  e aplicações no sistema financeiro: pagamentos, bancos centrais, bolsas, ICOs, liquidação, comércio exterior e identidade
+  digital.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

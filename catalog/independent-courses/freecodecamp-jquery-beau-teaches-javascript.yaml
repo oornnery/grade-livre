@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLWKjhJtqVAbkyK9woUZUtunToLtNGoQHB
 youtube_playlist: PLWKjhJtqVAbkyK9woUZUtunToLtNGoQHB
 verified: true
-note: Aulas de jQuery, do freeCodeCamp.
+note: 'jQuery: eventos, efeitos e animações, leitura e alteração de conteúdo e atributos, inserção e remoção de elementos,
+  CSS e classes, navegação no DOM, AJAX e comparação com JavaScript puro.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQo8D9D-D6lMqh4FJbPeE_f
 youtube_playlist: PLbMVogVj5nJQo8D9D-D6lMqh4FJbPeE_f
 verified: true
-note: Aulas de Physical Applications of Stochastic Processes, do NPTEL.
+note: Distribuições de probabilidade e teorema central do limite, processos de Markov, dinâmica de Langevin e equações de
+  Itô e Fokker-Planck, espectro de ruído e resposta linear, tempos de primeira passagem, passeios aleatórios e aspectos estatísticos
+  da dinâmica determinística.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

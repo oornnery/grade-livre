@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQdGDSx243YPnNeLMBrhNE8
 youtube_playlist: PLbMVogVj5nJQdGDSx243YPnNeLMBrhNE8
 verified: true
-note: Aulas de RF Integrated Circuits, do NPTEL.
+note: 'Circuitos integrados de RF: arquiteturas de rádio e casamento de impedância, componentes passivos, estimativa de banda,
+  amplificadores, ruído, misturadores, ruído de fase em osciladores, PLL e síntese de frequência e amplificadores de potência.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

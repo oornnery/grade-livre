@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLbIBj8vQhvm2OT4MpkrsKDDVuZ_RlNzli
 youtube_playlist: PLbIBj8vQhvm2OT4MpkrsKDDVuZ_RlNzli
 verified: true
-note: Aulas de Python, do canal Otávio Miranda.
+note: 'Curso de Python seguido de vídeos avulsos do canal: sintaxe, estruturas de controle, funções, arquivos, orientação
+  a objetos, expressões regulares, logging e type hints. Os últimos vídeos tratam de IA e ferramentas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

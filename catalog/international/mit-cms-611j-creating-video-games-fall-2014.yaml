@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61V4W6yRm1Am5zI94m33dXk
 youtube_playlist: PLUl4u3cNGP61V4W6yRm1Am5zI94m33dXk
 verified: true
-note: Aulas de CMS.611J Creating Video Games, do MIT.
+note: 'Desenvolvimento de jogos em equipe: motores de jogo, métodos ágeis, testes, estética, dinâmica de equipe, narrativa
+  e escrita, divulgação e apresentações finais, com palestras de profissionais da indústria e entrevistas com professores
+  e alunos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

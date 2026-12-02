@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJS_i8vfVWJG16mPcoEKMuWT
 youtube_playlist: PLbMVogVj5nJS_i8vfVWJG16mPcoEKMuWT
 verified: true
-note: Aulas de Complex Analysis, do NPTEL.
+note: 'Análise complexa: plano complexo e sua topologia, funções analíticas e Cauchy-Riemann, integração de contorno, teorema
+  e fórmula de Cauchy, séries de potências, zeros, transformações de Möbius, singularidades e séries de Laurent, com sessões
+  de exercícios.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

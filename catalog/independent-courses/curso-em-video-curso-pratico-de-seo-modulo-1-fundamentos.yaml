@@ -9,7 +9,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dm4pBTRvBFMpSXvEoymoa90
 youtube_playlist: PLHz_AreHm4dm4pBTRvBFMpSXvEoymoa90
 verified: true
-note: Aulas de SEO, módulo 1, do canal Curso em Vídeo.
+note: 'Fundamentos de SEO: como funcionam os buscadores, fatores de ranqueamento de domínio e de página, Google Analytics,
+  Search Console e Site Kit, plugins Rank Math e Yoast e controle de rastreamento.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

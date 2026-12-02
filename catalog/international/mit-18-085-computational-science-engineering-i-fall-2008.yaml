@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLF706B428FB7BD52C
 youtube_playlist: PLF706B428FB7BD52C
 verified: true
-note: Aulas de 18.085 Computational Science & Engineering I, do MIT.
+note: 'Álgebra linear aplicada com Gilbert Strang: matrizes de diferenças, sistemas de equilíbrio e mínimos quadrados, diferenças
+  e elementos finitos, séries de Fourier e convolução, com aulas de exercícios. Pede álgebra linear e equações diferenciais.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

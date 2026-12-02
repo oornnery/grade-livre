@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSdsqPcC1J9SmCuKg5DIUwn
 youtube_playlist: PLbMVogVj5nJSdsqPcC1J9SmCuKg5DIUwn
 verified: true
-note: Aulas de Special/Select Topics in the Theory of Atomic Coll, do NPTEL.
+note: Teoria quântica de colisões (ondas parciais, teorema óptico, desvios de fase, ressonâncias), segunda quantização e Hartree-Fock,
+  e aplicações a fotoionização e excitação de átomos. Pede mecânica quântica.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

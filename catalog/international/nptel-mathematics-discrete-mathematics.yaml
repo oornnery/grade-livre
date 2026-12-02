@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQ-tIzyygzzLLxomzlbIiE4
 youtube_playlist: PLbMVogVj5nJQ-tIzyygzzLLxomzlbIiE4
 verified: true
-note: Aulas de Discrete Mathematics, do NPTEL.
+note: 'Matemática discreta: conjuntos e inclusão-exclusão, lógica e métodos de prova, indução, probabilidade e informação,
+  grafos, relações e ordens parciais, álgebra booleana, funções geradoras e recorrências.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL090DAFDD7A36E27B
 youtube_playlist: PL090DAFDD7A36E27B
 verified: true
-note: Aulas de Metallurgical-Physics of Materials, do NPTEL.
+note: 'Propriedades de materiais pela física do estado sólido: modelos de Drude e Sommerfeld, estatísticas de Maxwell-Boltzmann
+  e Fermi-Dirac, zonas de Brillouin e bandas, semicondutores, magnetismo, supercondutividade e nanomateriais.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

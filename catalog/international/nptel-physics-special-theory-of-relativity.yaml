@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQInU_xlAdGS2220biQma1x
 youtube_playlist: PLbMVogVj5nJQInU_xlAdGS2220biQma1x
 verified: true
-note: Aulas de Special Theory of Relativity, do NPTEL.
+note: 'Relatividade especial: o experimento de Michelson-Morley, transformações de Lorentz, contração do comprimento e dilatação
+  do tempo, causalidade, espaço de Minkowski e quadrivetores, colisões, efeito Doppler e transformação dos campos eletromagnéticos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

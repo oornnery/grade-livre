@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLTZYG7bZ1u6ocTMdhDwwmfjaNv134KcWn
 youtube_playlist: PLTZYG7bZ1u6ocTMdhDwwmfjaNv134KcWn
 verified: true
-note: Aulas de Google Cybersecurity Certificate, do Google.
+note: 'Segurança da informação, do certificado do Google: riscos e ameaças, redes, Linux e SQL, SIEM, firewalls, detecção
+  e resposta a incidentes e Python para segurança. Mistura aulas longas com vídeos curtos sobre carreira.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSijcbUrRZHm6BrdinLuelPs
 youtube_playlist: PLPTV0NXA_ZSijcbUrRZHm6BrdinLuelPs
 verified: true
-note: Aulas de Reasoning LLMs from Scratch, do canal Vizuara.
+note: 'Modelos de raciocínio: chain of thought, verificadores e beam search e a base de aprendizado por reforço (bandits,
+  MDPs, programação dinâmica, Monte Carlo, diferença temporal, policy gradient, TRPO e PPO), até o uso de GRPO para treinar
+  um modelo de raciocínio.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

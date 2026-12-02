@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJR_10rwYXD-X5QWLYIcfcc9
 youtube_playlist: PLbMVogVj5nJR_10rwYXD-X5QWLYIcfcc9
 verified: true
-note: Aulas de Introduction to CFD, do NPTEL.
+note: Representação de funções e derivadas no computador, equação de Laplace e métodos iterativos, equação da onda com estabilidade
+  e equação modificada, equações de Euler unidimensionais com divisão de fluxo e média de Roe, e multigrid, com demonstrações
+  em código.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

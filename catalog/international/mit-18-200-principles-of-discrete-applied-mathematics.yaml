@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61p2fXeXjNCrfNHFwyW-bl0
 youtube_playlist: PLUl4u3cNGP61p2fXeXjNCrfNHFwyW-bl0
 verified: true
-note: Aulas de 18.200 Principles of Discrete Applied Mathematics, do MIT.
+note: Contagem e funções geradoras, probabilidade e limites de cauda, aritmética modular e grupos, programação linear e dualidade,
+  jogos de soma zero, fluxo máximo, compressão de dados e códigos corretores de erros.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

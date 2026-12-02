@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLB85BDFBE784BFEB6
 youtube_playlist: PLB85BDFBE784BFEB6
 verified: true
-note: Aulas de Engineering Mechanics, do NPTEL.
+note: Estática (equilíbrio, treliças, pórticos, vigas, cabos, atrito, centroides e momentos de inércia, trabalho virtual),
+  dinâmica de partículas e corpos rígidos em 2D e 3D, impulso e momento, e vibrações livres e forçadas.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

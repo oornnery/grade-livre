@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQKk1E7OUQs_TcW_zQoaO4t
 youtube_playlist: PLbMVogVj5nJQKk1E7OUQs_TcW_zQoaO4t
 verified: true
-note: Aulas de Topics in Nonlinear Dynamics, do NPTEL.
+note: 'Dinâmica não linear: pontos críticos e variedades estáveis, dinâmica hamiltoniana, bifurcações, índice de Poincaré,
+  mapas em tempo discreto, dinâmica de grão grosso no espaço de fase e dinâmica estocástica.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

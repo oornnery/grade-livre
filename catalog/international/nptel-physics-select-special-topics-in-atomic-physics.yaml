@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQAcTv17ETSh5-GNDbAo6BM
 youtube_playlist: PLbMVogVj5nJQAcTv17ETSh5-GNDbAo6BM
 verified: true
-note: Aulas de Select/Special Topics in Atomic Physics, do NPTEL.
+note: 'Tópicos de física atômica: simetrias do átomo de hidrogênio e SO(4), momento angular, átomo de hidrogênio relativístico,
+  método de Hartree-Fock, efeitos relativísticos, colisões e espectroscopia, fotoionização e efeitos Stark e Zeeman com estrutura
+  fina e hiperfina. Pede mecânica quântica.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

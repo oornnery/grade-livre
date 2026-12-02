@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRjLrXp3kMtrIO8kZl1D1Jp
 youtube_playlist: PLbMVogVj5nJRjLrXp3kMtrIO8kZl1D1Jp
 verified: true
-note: Aulas de Condensed Matter Physics, do NPTEL.
+note: Simetria e difração em cristais, coesão, elétrons livres e condução, fônons e calor específico, dielétricos, magnetismo,
+  supercondutividade (Ginzburg-Landau, BCS, Josephson), bandas, semicondutores e defeitos, com exemplos resolvidos.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

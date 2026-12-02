@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRvq-w3zway7k3GzmUDte3a
 youtube_playlist: PLbMVogVj5nJRvq-w3zway7k3GzmUDte3a
 verified: true
-note: Aulas de Nuclear Physics Fundamentals and Application, do NPTEL.
+note: Tamanho e massa do núcleo, dêuteron e forças nucleares, modelos de camadas e coletivo, decaimentos alfa, beta e gama,
+  reações nucleares, fissão e reatores, fusão e nucleossíntese, e técnicas analíticas como Mössbauer, RBS e PIXE.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

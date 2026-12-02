@@ -9,7 +9,8 @@ language: espanhol
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3xu0oxO1xYxkPEenRIPSjKn
 youtube_playlist: PLmsFUfdnGr3xu0oxO1xYxkPEenRIPSjKn
 verified: true
-note: Aulas de Chicas en IA, do Microsoft Reactor.
+note: 'Preparação para o exame AB-900, em espanhol: Copilot e agentes de IA, administração e licenças do Copilot, proteção
+  de dados no Microsoft 365 e confiança zero.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

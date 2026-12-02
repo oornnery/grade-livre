@@ -7,7 +7,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLWKjhJtqVAbndUuYBE5sVViMIvyzp_dB1
 youtube_playlist: PLWKjhJtqVAbndUuYBE5sVViMIvyzp_dB1
 verified: true
-note: Aulas de Maths for Programmers, do freeCodeCamp.
+note: 'Matemática discreta para programadores: conjuntos e suas leis e lógica proposicional, com condicionais, quantificadores
+  e tautologias. No fim, a playlist traz cursos de álgebra e pré-cálculo.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

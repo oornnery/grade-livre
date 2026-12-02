@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL64BDFBDA2AF24F7E
 youtube_playlist: PL64BDFBDA2AF24F7E
 verified: true
-note: Aulas de 18.03SC Differential Equations, do MIT.
+note: Equações de primeira ordem e métodos numéricos, equações lineares com coeficientes constantes, oscilações e ressonância,
+  séries de Fourier, transformada de Laplace e convolução, e sistemas lineares com retratos de fase e exponencial de matriz.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

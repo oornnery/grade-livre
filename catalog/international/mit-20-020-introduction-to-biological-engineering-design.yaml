@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLBD69AAC6E4C4EF5C
 youtube_playlist: PLBD69AAC6E4C4EF5C
 verified: true
-note: Aulas de 20.020 Introduction to Biological Engineering Design, do MIT.
+note: 'Introdução ao projeto em biologia sintética: genes e circuitos genéticos, abstração em partes e dispositivos, síntese
+  de DNA, medição, crescimento celular e biossegurança, com o iGEM como referência.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

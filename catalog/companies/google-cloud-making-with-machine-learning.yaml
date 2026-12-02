@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLIivdWyY5sqLsaG5hNms0D9aZRBE7DHBb
 youtube_playlist: PLIivdWyY5sqLsaG5hNms0D9aZRBE7DHBb
 verified: true
-note: Aulas de Making With Machine Learning, do Google Cloud.
+note: 'Projetos com machine learning, um por vídeo: busca em vídeos de família, bot de moderação, jogos, PDFs em audiolivro,
+  dublagem e câmera para pets, além de uma explicação de transformers.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

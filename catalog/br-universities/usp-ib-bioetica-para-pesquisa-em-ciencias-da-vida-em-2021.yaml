@@ -7,7 +7,9 @@ language: português
 url: https://www.youtube.com/playlist?list=PLlTOxyyipgzSKcybo7hACbp5Sj2HuLp66
 youtube_playlist: PLlTOxyyipgzSKcybo7hACbp5Sj2HuLp66
 verified: true
-note: Aulas de Bioética para pesquisa em Ciências da Vida em 2021, do Instituto de Biociências da USP.
+note: 'Palestras sobre ética na pesquisa em ciências da vida: correntes da bioética, consentimento informado, boas práticas
+  e reprodutibilidade, edição genômica, LGPD, aconselhamento genético, uso de animais, meio ambiente e vacinação. Cada aula
+  tem um palestrante.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

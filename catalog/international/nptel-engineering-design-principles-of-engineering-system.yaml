@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTmS6o1I2nr7OIyX0mTjmv1
 youtube_playlist: PLbMVogVj5nJTmS6o1I2nr7OIyX0mTjmv1
 verified: true
-note: Aulas de Principles of Engineering System Design, do NPTEL.
+note: 'Projeto de sistemas de engenharia: processo de projeto e criatividade, análise de requisitos, arquiteturas funcional,
+  física, operacional e de interfaces, tolerância a falhas, integração e qualificação, modelagem gráfica e simulação e tomada
+  de decisão, com exemplos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

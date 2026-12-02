@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP619EG1wp0kT-7rDE_Az5TNd
 youtube_playlist: PLUl4u3cNGP619EG1wp0kT-7rDE_Az5TNd
 verified: true
-note: Aulas de 6.0002 Introduction to Computational Thinking and Data Science, do MIT.
+note: 'Continuação de 6.0001 em Python: otimização e modelos em grafos, pensamento estocástico, passeios aleatórios e Monte
+  Carlo, intervalos de confiança e amostragem, dados experimentais, aprendizado de máquina com agrupamento e classificação
+  e erros comuns de estatística.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

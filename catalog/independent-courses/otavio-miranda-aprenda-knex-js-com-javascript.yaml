@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLbIBj8vQhvm1Qd_APMoozlwHDczjqQaUF
 youtube_playlist: PLbIBj8vQhvm1Qd_APMoozlwHDczjqQaUF
 verified: true
-note: Aulas de Aprenda Knex.js com JavaScript, do canal Otávio Miranda.
+note: Knex.js, construtor de consultas SQL para Node.js que funciona com Postgres, MySQL, MariaDB e SQLite. Os títulos das
+  aulas não indicam o tema de cada uma.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

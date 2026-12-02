@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL8C6BE63DA137DD01
 youtube_playlist: PL8C6BE63DA137DD01
 verified: true
-note: Aulas de 16.660 Introduction to Lean Six Sigma Methods, do MIT.
+note: 'Introdução a Lean e Six Sigma: princípios do pensamento enxuto, mapeamento do fluxo de valor, ciclo DMAIC e ferramentas
+  estatísticas de qualidade, com exercícios em grupo.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

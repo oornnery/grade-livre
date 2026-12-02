@@ -9,6 +9,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3xYIMsXfTH1JDMFUTXobMCJ
 youtube_playlist: PLmsFUfdnGr3xYIMsXfTH1JDMFUTXobMCJ
 verified: true
-note: Aulas de Trilha AI-900-Fundamentos de IA no Azure, do Microsoft Reactor.
+note: 'Preparação para o exame AI-900: conceitos de IA e machine learning, visão computacional, análise de texto e fala, mineração
+  de documentos e casos de uso do Azure OpenAI. A playlist está em ordem inversa; comece pela primeira aula.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

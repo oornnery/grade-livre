@@ -8,7 +8,8 @@ language: espanhol
 url: https://www.youtube.com/playlist?list=PLhQjrBD2T383bsZ9yG64-aPhg2M6FM0-O
 youtube_playlist: PLhQjrBD2T383bsZ9yG64-aPhg2M6FM0-O
 verified: true
-note: Aulas de CS50 en Español 2018, do CS50, de Harvard.
+note: Explicações em espanhol dos exercícios do CS50 (Mario, Cash, Caesar, Vigenère, Recover, Speller, Finance e outros),
+  em C, Python e web. Não traz as aulas, só os exercícios.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

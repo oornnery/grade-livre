@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL1D46B10238154408
 youtube_playlist: PL1D46B10238154408
 verified: true
-note: Aulas de Circuit Theory, do NPTEL.
+note: 'Teoria de circuitos: equações de rede e condições iniciais, circuitos de segunda ordem e acoplados, funções de rede,
+  polos e zeros, circuitos sintonizados, quadripolos e matriz de espalhamento, perda de inserção e síntese de redes LC e RLC,
+  com sessões de problemas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

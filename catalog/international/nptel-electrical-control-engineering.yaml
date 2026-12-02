@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL7C8BCEB9D5421BD3
 youtube_playlist: PL7C8BCEB9D5421BD3
 verified: true
-note: Aulas de Control Engineering, do NPTEL.
+note: Modelagem de sistemas, erro e sensibilidade, diagramas de fluxo de sinal, transformada de Laplace e resposta de segunda
+  ordem, lugar das raízes, Routh, Nyquist, Bode e Nichols, compensadores e variáveis de estado.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

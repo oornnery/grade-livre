@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dn1bAtIJWFrugl5z2Ej_52d
 youtube_playlist: PLHz_AreHm4dn1bAtIJWFrugl5z2Ej_52d
 verified: true
-note: Aulas de HTML5 e CSS3.- Módulo 5 de 5, do canal Curso em Vídeo.
+note: Flexbox e Grid Layout, com menus responsivos e o jogo Flexbox Froggy, e a construção de um portfólio com header fixo
+  e modo escuro. Último módulo; segue o módulo 4.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

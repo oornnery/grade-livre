@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTTR8sH8rJindqSX9IeobHE-
 youtube_playlist: PLo4jXE-LdDTTR8sH8rJindqSX9IeobHE-
 verified: true
-note: Aulas de Mini Courses, do IMPA.
+note: 'Minicursos da escola SVAN 2016 sobre otimização sob incerteza: geração de cenários, roteamento de equilíbrio, otimização
+  convexa estocástica em machine learning, inequações variacionais estocásticas e controle ótimo estocástico.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

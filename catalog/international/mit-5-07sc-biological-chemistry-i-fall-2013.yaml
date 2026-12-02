@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61zrSMpm1lCZoLXrQ2YmgON
 youtube_playlist: PLUl4u3cNGP61zrSMpm1lCZoLXrQ2YmgON
 verified: true
-note: Aulas de 5.07SC Biological Chemistry I, do MIT.
+note: 'Bioquímica com foco em metabolismo: reações e cofatores, enzimas e catálise, glicólise, ciclo de Krebs, cadeia respiratória
+  e síntese de ATP, oxidação de ácidos graxos, gliconeogênese, biossíntese de lipídios e glicogênio e regulação, com problemas
+  resolvidos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

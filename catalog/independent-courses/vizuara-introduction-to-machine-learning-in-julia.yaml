@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSigo2LoYS6aoKDkKNi6E4HY
 youtube_playlist: PLPTV0NXA_ZSigo2LoYS6aoKDkKNi6E4HY
 verified: true
-note: Aulas de Introduction to Machine Learning in Julia, do canal Vizuara.
+note: 'Machine learning em Julia: sintaxe e notebooks Pluto, ciência de dados, visualização e estatística, regressões linear
+  e logística, k-means, árvores de decisão e random forest, PCA e descoberta de equações a partir de dados. A playlist está
+  em ordem inversa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

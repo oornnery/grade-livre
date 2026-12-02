@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL9B24A6A9D5754E70
 youtube_playlist: PL9B24A6A9D5754E70
 verified: true
-note: Aulas de 6.01SC Introduction to EECS I, do MIT.
+note: Programação em Python, máquinas de estado, sinais e sistemas com realimentação, circuitos, probabilidade e estimação
+  de estado, e busca e planejamento, com aulas e recitações.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

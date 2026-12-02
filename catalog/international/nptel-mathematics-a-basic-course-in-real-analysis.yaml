@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQ1UXrOm7KqTg9UKk6eXRp_
 youtube_playlist: PLbMVogVj5nJQ1UXrOm7KqTg9UKk6eXRp_
 verified: true
-note: Aulas de A Basic Course in Real Analysis, do NPTEL.
+note: Construção dos reais, espaços métricos e compacidade, sequências e séries, limites e continuidade uniforme, teorema
+  do valor médio e de Taylor, integral de Riemann-Stieltjes e integrais impróprias.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

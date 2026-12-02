@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63cUdAG3v311Vl72ozOiK25
 youtube_playlist: PLUl4u3cNGP63cUdAG3v311Vl72ozOiK25
 verified: true
-note: Aulas de 16.687 Private Pilot Ground School, do MIT.
+note: 'Parte teórica do brevê de piloto privado: aerodinâmica, sistemas da aeronave, cartas e espaço aéreo, navegação, meteorologia,
+  comunicação, desempenho, peso e balanceamento, fatores humanos e planejamento de voo.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

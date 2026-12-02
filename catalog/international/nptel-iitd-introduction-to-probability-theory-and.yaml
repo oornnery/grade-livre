@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNBtK-hVSSPlbBzfxXwWON4x
 youtube_playlist: PLp6ek2hDcoNBtK-hVSSPlbBzfxXwWON4x
 verified: true
-note: Aulas de Introduction to Probability Theory and Stochastic Processes, do NPTEL (IIT Delhi).
+note: 'Probabilidade e processos estocásticos: probabilidade condicional e independência, variáveis aleatórias e distribuições,
+  funções geradoras, normal multivariada, modos de convergência e teorema central do limite, passeio aleatório e processos
+  estacionários.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQEgL1sHuY24d6omOqXInnt
 youtube_playlist: PLbMVogVj5nJQEgL1sHuY24d6omOqXInnt
 verified: true
-note: Aulas de Introduction to Fluid Mechanics and Fluid Engineering, do NPTEL.
+note: 'Mecânica dos fluidos: viscosidade e tensão superficial, estática, cinemática, escoamento invíscido, volume de controle,
+  Navier-Stokes, turbulência, camada-limite, escoamento em tubos, máquinas de fluxo e escoamento compressível.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

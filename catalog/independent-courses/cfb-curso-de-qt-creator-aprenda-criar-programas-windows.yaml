@@ -8,7 +8,9 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhzAyii9-cY-IJwo00p_5AC
 youtube_playlist: PLx4x_zx8csUhzAyii9-cY-IJwo00p_5AC
 verified: true
-note: Aulas de QT Creator, do canal CFBCursos.
+note: 'Programas desktop em C++ com Qt Creator: sinais e slots, caixas de mensagem, layouts e formulários, componentes de
+  interface, menus, arquivos e diretórios, banco de dados, PDF e planilhas do Excel, e um sistema de estoque e vendas. Pede
+  C++.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

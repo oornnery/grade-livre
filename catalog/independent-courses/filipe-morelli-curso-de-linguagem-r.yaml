@@ -7,7 +7,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbCKivmr-5iZy-Fo8ic1iyB2
 youtube_playlist: PLWhiA_CuQkbCKivmr-5iZy-Fo8ic1iyB2
 verified: true
-note: Aulas de Linguagem R, do canal Filipe Morelli Developer.
+note: 'Linguagem R: variáveis e tipos, operadores, decisões e laços, funções, strings, vetores, listas, matrizes, arrays,
+  fatores e data frames, leitura de CSV, Excel, XML, JSON e MySQL, e gráficos de pizza, barra, linha e histograma.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

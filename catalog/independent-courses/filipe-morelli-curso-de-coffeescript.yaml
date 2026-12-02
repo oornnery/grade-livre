@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbACmAjG1CPXj5s7BKN65N8X
 youtube_playlist: PLWhiA_CuQkbACmAjG1CPXj5s7BKN65N8X
 verified: true
-note: Aulas de CoffeeScript, do canal Filipe Morelli Developer.
+note: 'CoffeeScript: instalação, variáveis e operadores, arrays, condicionais e laços, funções, splats e ranges, tratamento
+  de erros, orientação a objetos e uso com jQuery e Node.js.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

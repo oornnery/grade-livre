@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRR7zYZifYopb52zjoScx1d
 youtube_playlist: PLbMVogVj5nJRR7zYZifYopb52zjoScx1d
 verified: true
-note: Aulas de Topology, do NPTEL.
+note: Espaços topológicos e continuidade, espaços de Hausdorff, topologias produto e caixa, conexidade e conexidade por caminhos,
+  compacidade, axiomas de separação e de enumerabilidade.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNoSuVhriGdoevNcMDECEsgl
 youtube_playlist: PLucm8g_ezqNoSuVhriGdoevNcMDECEsgl
 verified: true
-note: Aulas de Linux Avançado, do canal Bóson Treinamentos.
+note: 'Administração Linux: LVM, firewall iptables, ACLs, apagamento seguro de dados, senhas e serviços, ferramentas de rede
+  e segurança, rsync, awk e instalação de servidores e distribuições. Da metade em diante são dicas avulsas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

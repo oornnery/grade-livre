@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinGaROyQ1-Hz2vdrx4XJ2HLT
 youtube_playlist: PLPli_KFbLinGaROyQ1-Hz2vdrx4XJ2HLT
 verified: true
-note: Aulas de Mecânica, do SENAI.
+note: 'Vídeos avulsos do SENAI Play ligados ao técnico em mecânica: materiais, roscas, rolamentos, furação, limagem, torno
+  CNC, desenho e CAD, documentação técnica, e também comunicação, Excel e PowerPoint. Não segue uma ordem de aulas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

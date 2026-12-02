@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61I4aI5T6OaFfRK2gihjiMm
 youtube_playlist: PLUl4u3cNGP61I4aI5T6OaFfRK2gihjiMm
 verified: true
-note: Aulas de 9.40 Introduction to Neural Computation, do MIT.
+note: 'Neurociência computacional introdutória: correntes iônicas e modelos de neurônio (RC, Hodgkin-Huxley), dendritos e
+  sinapses, trens de disparo e campos receptivos, análise espectral, perceptrons, PCA, redes recorrentes e redes de Hopfield.
+  Usa MATLAB.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

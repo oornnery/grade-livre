@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLAgbpJQADBGJserIipQ04-bZjRrqjvJmV
 youtube_playlist: PLAgbpJQADBGJserIipQ04-bZjRrqjvJmV
 verified: true
-note: Aulas de Assincronismo em Python (e FastAPI), do canal Programador Lhama.
+note: 'Assincronismo em Python: I/O e event loop, async e await, e sua aplicação numa API com FastAPI, com estrutura de projeto,
+  models e integrações. Pede Python.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

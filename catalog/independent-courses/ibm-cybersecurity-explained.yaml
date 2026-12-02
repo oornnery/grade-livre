@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOspHqNVtKADRD_mso6us7QpiSJ9AlY5r
 youtube_playlist: PLOspHqNVtKADRD_mso6us7QpiSJ9AlY5r
 verified: true
-note: Aulas de Cybersecurity Explained, do canal IBM Technology.
+note: 'Explicações curtas sobre segurança: riscos e proteção de agentes de IA, ataques a LLMs segundo a OWASP, criptografia
+  pós-quântica, IAM, phishing, VPNs, red team e blue team e tendências de ameaças.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

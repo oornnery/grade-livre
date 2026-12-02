@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNpMzQqxJfvmnurvXEwi4MHR
 youtube_playlist: PLucm8g_ezqNpMzQqxJfvmnurvXEwi4MHR
 verified: true
-note: Aulas de Eletrônica Básica, do canal Bóson Treinamentos.
+note: 'Eletrônica básica: grandezas elétricas, lei de Ohm, multímetro, resistores e divisores de tensão, LDR e LEDs, capacitores,
+  indutores e reatância. Mistura vídeos sobre microcontroladores e softwares de simulação, sem ordem fixa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

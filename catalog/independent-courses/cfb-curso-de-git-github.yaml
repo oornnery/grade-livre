@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhopU45en_VDUS9hkze64xO
 youtube_playlist: PLx4x_zx8csUhopU45en_VDUS9hkze64xO
 verified: true
-note: Aulas de Git GitHub, do canal CFBCursos.
+note: 'Git e GitHub: instalação, primeiros commits, desfazer alterações, ciclo de vida dos arquivos, branches, merge e conflitos,
+  repositório remoto e push.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

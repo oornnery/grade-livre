@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60ZaGv5SgpIk67YnH1WqCLI
 youtube_playlist: PLUl4u3cNGP60ZaGv5SgpIk67YnH1WqCLI
 verified: true
-note: Aulas de RES.3-003 Learn to Build Your Own Videogame with the Unity Game Engine and Microsoft Kinect, do MIT.
+note: 'Oficina de criação de jogos com Unity e Kinect: tutorial do Unity, ideação em grupo, Git e GitHub e a apresentação
+  dos projetos curtos e longos dos alunos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

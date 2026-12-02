@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLAgbpJQADBGKPIQvIoQbp3SfY3_5bhL3K
 youtube_playlist: PLAgbpJQADBGKPIQvIoQbp3SfY3_5bhL3K
 verified: true
-note: Aulas de Git, Github e Metodologia Ágil, do canal Programador Lhama.
+note: Git e GitHub (estados dos arquivos, comandos, branches e conflitos, repositório remoto) e os princípios do Manifesto
+  Ágil, com os pilares de feedback, contribuição e mudança.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

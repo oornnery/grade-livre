@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQ3EZa7mBWKaKOJqvS9UE0G
 youtube_playlist: PLbMVogVj5nJQ3EZa7mBWKaKOJqvS9UE0G
 verified: true
-note: Aulas de Computer Networks, do NPTEL.
+note: Modelos de referência e meio físico, enlace e controle de erros, acesso ao meio e Ethernet, redes sem fio, celulares
+  e por satélite, ATM, SONET e redes ópticas, IP, roteamento, TCP e UDP, DNS, HTTP, e-mail, QoS e segurança.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

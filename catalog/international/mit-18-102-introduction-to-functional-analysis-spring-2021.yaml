@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63micsJp_--fRAjZXPrQzW_
 youtube_playlist: PLUl4u3cNGP63micsJp_--fRAjZXPrQzW_
 verified: true
-note: Aulas de 18.102 Introduction to Functional Analysis, do MIT.
+note: Espaços de Banach e operadores limitados, teoremas de Baire, Hahn-Banach e da aplicação aberta, medida e integral de
+  Lebesgue, espaços Lp, espaços de Hilbert, séries de Fourier, operadores compactos e teorema espectral. Pede análise real.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

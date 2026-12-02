@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60YyhMjYmXuVmX562QcClSp
 youtube_playlist: PLUl4u3cNGP60YyhMjYmXuVmX562QcClSp
 verified: true
-note: Aulas de 15.773 Hands-On Deep Learning, do MIT.
+note: 'Deep learning na prática com Keras e TensorFlow: redes neurais, visão computacional com convolução e transfer learning,
+  linguagem com embeddings e transformers, LLMs com recuperação, ajuste fino eficiente e modelos de texto para imagem.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTXGlgqyzpUqozrU55oRX-H
 youtube_playlist: PLbMVogVj5nJTXGlgqyzpUqozrU55oRX-H
 verified: true
-note: Aulas de Quantum Mechanics I, do NPTEL.
+note: Espaços vetoriais e postulados, incerteza, oscilador harmônico com estados coerentes e comprimidos, momento angular
+  e sistemas compostos, mecânica ondulatória em uma dimensão, potencial central, perturbação e modelo de Jaynes-Cummings.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

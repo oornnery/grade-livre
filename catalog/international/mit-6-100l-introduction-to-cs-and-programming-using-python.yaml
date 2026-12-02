@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62A-ynp6v6-LGBCzeH3VAQB
 youtube_playlist: PLUl4u3cNGP62A-ynp6v6-LGBCzeH3VAQB
 verified: true
-note: Aulas de 6.100L Introduction to CS and Programming using Python, do MIT.
+note: 'Introdução à programação em Python para quem nunca programou: strings, desvios, laços, funções, listas, dicionários,
+  recursão, classes e herança, complexidade e ordenação.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

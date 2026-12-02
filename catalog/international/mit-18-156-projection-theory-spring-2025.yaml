@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62K9_7Pg26ytrAOXwXFpN43
 youtube_playlist: PLUl4u3cNGP62K9_7Pg26ytrAOXwXFpN43
 verified: true
-note: Aulas de 18.156 Projection Theory, do MIT.
+note: 'Curso de pós-graduação em teoria de projeções: método de Fourier, grande crivo, Szemerédi-Trotter, soma-produto, teoremas
+  de Bourgain e de Balog-Szemerédi-Gowers, passeios aleatórios em grupos finitos e dinâmica homogênea.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLX6Nyaq0ebfgTrw6BlgBpPwM3F7I4UMyA
 youtube_playlist: PLX6Nyaq0ebfgTrw6BlgBpPwM3F7I4UMyA
 verified: true
-note: Aulas de Computação Gráfica, do canal Judson Santiago.
+note: 'Computação gráfica com DirectX 12: cor e visão, janelas e entrada no Windows, inicialização do Direct3D e pipeline
+  gráfico, curvas de Bézier, vetores e matrizes, transformações e projeção 3D, geometria e iluminação. Pede C++.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

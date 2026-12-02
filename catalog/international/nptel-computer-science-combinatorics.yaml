@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTvqxdydl8wRH_U1dNeVSOV
 youtube_playlist: PLbMVogVj5nJTvqxdydl8wRH_U1dNeVSOV
 verified: true
-note: Aulas de Combinatorics, do NPTEL.
+note: 'Combinatória: princípio da casa dos pombos, contagem e provas bijetivas, identidades e coeficientes binomiais, inclusão-exclusão,
+  relações de recorrência, funções geradoras, partições e números de Catalan.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

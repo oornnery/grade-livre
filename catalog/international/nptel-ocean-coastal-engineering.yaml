@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTirggwW73R_PPtqi4VRzxm
 youtube_playlist: PLbMVogVj5nJTirggwW73R_PPtqi4VRzxm
 verified: true
-note: Aulas de Coastal Engineering, do NPTEL.
+note: Deformação de ondas, sedimentos e transporte longitudinal, proteção contra erosão costeira, geossintéticos, quebra-mares,
+  forças em estruturas costeiras, erosão localizada, modelagem física e tsunamis, com exercícios.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

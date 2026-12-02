@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dmcAviDwiGgHbeEJToxbOpZ
 youtube_playlist: PLHz_AreHm4dmcAviDwiGgHbeEJToxbOpZ
 verified: true
-note: Aulas de HTML5 e CSS3, módulo 3, do canal Curso em Vídeo.
+note: Git e GitHub com hospedagem no GitHub Pages, imagens de fundo, centralização vertical, um projeto com efeito parallax
+  e tabelas em HTML e CSS. Segue o módulo 2.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

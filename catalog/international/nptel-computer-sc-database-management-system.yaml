@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL9426FE14B809CC41
 youtube_playlist: PL9426FE14B809CC41
 verified: true
-note: Aulas de Database Management System, do NPTEL.
+note: 'Bancos de dados: modelagem conceitual e modelo relacional, SQL, dependências funcionais e normalização, armazenamento
+  e índices, processamento e otimização de consultas, transações, controle de concorrência e recuperação, bancos distribuídos,
+  data warehouse e OLAP, mineração de dados, bancos orientados a objetos e XML.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLblh5JKOoLUIxGDQs4LFFD--41Vzf-ME1
 youtube_playlist: PLblh5JKOoLUIxGDQs4LFFD--41Vzf-ME1
 verified: true
-note: Aulas de Neural Networks / Deep Learning, do canal StatQuest.
+note: 'Série de vídeos curtos: gradiente descendente e backpropagation, softmax e entropia cruzada, RNN e LSTM, atenção e
+  transformers, aprendizado por reforço e RLHF, e código em PyTorch.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSurQymuzzJM9MwLpEb75lq
 youtube_playlist: PLbMVogVj5nJSurQymuzzJM9MwLpEb75lq
 verified: true
-note: Aulas de Introduction to Fluid Machines and Compressible Flow, do NPTEL.
+note: 'Máquinas de fluxo (similaridade, turbinas Pelton e Francis, bombas centrífugas e alternativas, cavitação, compressores
+  centrífugos e axiais) e escoamento compressível: bocais, choques normais e oblíquos e expansão de Prandtl-Meyer.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

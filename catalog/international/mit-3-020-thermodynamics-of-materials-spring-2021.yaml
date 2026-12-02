@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61g-yRbJz4ghFPJLiok1HxX
 youtube_playlist: PLUl4u3cNGP61g-yRbJz4ghFPJLiok1HxX
 verified: true
-note: Aulas de 3.020 Thermodynamics of Materials, do MIT.
+note: 'Termodinâmica de materiais: primeira e segunda leis, máquinas térmicas, gases ideais, transformações de fase, soluções
+  e propriedades parciais molares, modelos de solução, diagramas de fases binários, termodinâmica estatística e reações, com
+  demonstrações.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

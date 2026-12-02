@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSpj5sl-8tdKARg1lw2wEa-
 youtube_playlist: PLbMVogVj5nJSpj5sl-8tdKARg1lw2wEa-
 verified: true
-note: Aulas de Regression Analysis, do NPTEL.
+note: 'Análise de regressão: regressão linear simples e múltipla, seleção de modelos, multicolinearidade, diagnóstico e observações
+  influentes, transformações e pesos, variáveis dummy, regressão polinomial, modelos lineares generalizados e erros autocorrelacionados,
+  com tutoriais.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

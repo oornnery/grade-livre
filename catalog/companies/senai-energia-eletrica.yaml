@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinHbdFiK_W50CC1LztutsKE2
 youtube_playlist: PLPli_KFbLinHbdFiK_W50CC1LztutsKE2
 verified: true
-note: Aulas de Energia Elétrica, do SENAI.
+note: 'Vídeos avulsos de eletricidade prática: multímetro, instalação de lâmpada e interruptor three way, disjuntores, diagramas
+  elétricos e transistores.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL112A527F83F7A5E4
 youtube_playlist: PL112A527F83F7A5E4
 verified: true
-note: Aulas de Introduction to Computer Graphics, do NPTEL.
+note: 'Computação gráfica: gráficos raster e recorte, transformações e visualização 3D, curvas e superfícies, modelos hierárquicos,
+  renderização e ray tracing, eliminação de superfícies ocultas, fractais e animação.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

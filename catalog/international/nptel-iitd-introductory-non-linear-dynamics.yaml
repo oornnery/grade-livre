@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoND3ggIY34dZxoAfIUVFjdJl
 youtube_playlist: PLp6ek2hDcoND3ggIY34dZxoAfIUVFjdJl
 verified: true
-note: Aulas de Introductory Non-Linear Dynamics, do NPTEL (IIT Delhi).
+note: 'Dinâmica não linear introdutória: estabilidade e espaço de fase, mapas e fluxos, mapa logístico e bifurcações, rota
+  para o caos por duplicação de período, expoentes de Lyapunov, intermitência, fractais e os sistemas de Lorenz e Rössler.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

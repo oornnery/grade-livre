@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63FBm4EY4n6fh8dcUAnetzi
 youtube_playlist: PLUl4u3cNGP63FBm4EY4n6fh8dcUAnetzi
 verified: true
-note: Aulas de 15.371/10.807/2.907 Innovation Teams, do MIT.
+note: 'Vídeos curtos sobre levar tecnologias do laboratório ao uso: ideias iniciais, problemas antes de produtos, protótipos,
+  riscos e combinação do que já se tem.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

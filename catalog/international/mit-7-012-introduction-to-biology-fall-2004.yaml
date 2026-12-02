@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL9F0B2048DA4690AF
 youtube_playlist: PL9F0B2048DA4690AF
 verified: true
-note: Aulas de 7.012 Introduction to Biology, do MIT.
+note: 'Biologia introdutória com Eric Lander e Robert Weinberg: bioquímica, genética, biologia molecular, DNA recombinante,
+  biologia celular, imunologia, neurobiologia, câncer, evolução e genômica.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

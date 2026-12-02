@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63zDO4gelZKdchvCO1B_Hg9
 youtube_playlist: PLUl4u3cNGP63zDO4gelZKdchvCO1B_Hg9
 verified: true
-note: Aulas de 2.627 Fundamentals of Photovoltaics, do MIT.
+note: 'Células solares: recurso solar, absorção de luz, excitação, separação e extração de cargas, modelo do dispositivo,
+  células de silício e filmes finos, limites de eficiência e caracterização, módulos e sistemas, custos e mercado, com tutoriais
+  de laboratório e projetos de alunos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

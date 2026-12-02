@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLD85E88483F782338
 youtube_playlist: PLD85E88483F782338
 verified: true
-note: Aulas de Probability & Random Variables, do NPTEL.
+note: Probabilidade, variáveis e vetores aleatórios, funções características, teorema central do limite, processos estocásticos
+  estacionários e ergódicos, análise e estimação espectral, predição linear, filtro de Wiener e LMS.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

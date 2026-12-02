@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63Dkl0BJwHaytUoOCnJx30D
 youtube_playlist: PLUl4u3cNGP63Dkl0BJwHaytUoOCnJx30D
 verified: true
-note: Aulas de 11.601 Introduction to Environmental Policy and Planning, do MIT.
+note: 'Política e planejamento ambiental por cenários discutidos em sala: formulação e avaliação de políticas, ética e princípio
+  da precaução, desenvolvimento sustentável, avaliação de impacto, custo-benefício, risco, serviços ecossistêmicos, participação
+  pública e resolução de conflitos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

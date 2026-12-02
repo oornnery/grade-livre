@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61ATaGTFcSp7bhogloD2wHP
 youtube_playlist: PLUl4u3cNGP61ATaGTFcSp7bhogloD2wHP
 verified: true
-note: Aulas de 14.310x Data Analysis for Social Scientists, do MIT.
+note: Probabilidade e distribuições, coleta e descrição de dados, estimadores, intervalos de confiança e testes, causalidade
+  e experimentos aleatorizados, regressão linear e múltipla, viés de variável omitida, variáveis instrumentais e visualização.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

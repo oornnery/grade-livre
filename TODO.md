@@ -45,7 +45,8 @@ Without login, payments or ads; donations only. In order:
 - [ ] Send the sitemap to Google Search Console once the domain is live
 - [ ] Institution, professor and area pages (RF09)
 - [ ] Share image and structured course data per page (RF24)
-- [ ] Static search tolerant of accents and typos, with Pagefind or MiniSearch (RF02)
+- [x] Search tolerant of accents and typos (RF02): hand-written, against an index of the catalog's words, in explore
+  and the list pages ([architecture](docs/architecture.md))
 - [ ] Filter by institution and duration (RF03); today there are area, topic, level, translation and group
 - [x] Official YouTube player on the course page, with the list of lectures in playlist order (RF05, RF06): the
   privacy-enhanced player on the served site; in the artifact each lesson opens on YouTube
@@ -137,13 +138,16 @@ The current list: `uv run task validate` (prints every pending step with its tra
 
 ## Catalog
 
-- [ ] Review the 12 resources marked "não verificado" (unverified)
-- [ ] Empty the curation queue (`mapped.json`): playlists marked "a revisar" (to review). The 3,179 playlists queued on
-  2026-12-02 were decided: 1,377 entered the catalog and the rest are in `curation/rejected-playlists.yaml`; new
-  playlists from the channels still show up there
+- [ ] Review the 5 resources still marked "não verificado" (unverified). Four do not open from a cloud session:
+  flaws.cloud (HTTP only), eaulas.usp.br and ccsl.ime.usp.br (connection refused; check from a network in Brazil) and
+  @teachergiuliasartori (Instagram asks for login). The Sérgio Mergen channel exists but has only parts of two
+  courses and does not mention UFSM
+- [x] Empty the curation queue (`mapped.json`): the 3,179 playlists queued on 2026-12-02 were decided (1,377 entered the
+  catalog, the rest are in `curation/rejected-playlists.yaml`) and `dist/mapped.json` had no items on 2026-12-02. New
+  playlists from the channels show up there again after `scripts/map_youtube.py`
 - [ ] `build/pending-links.txt`: find the right handles of 5 channels (@TVUFPB, @AGEADUFMS, @UTFPRCuritiba1909,
   @CanalCeadIfes, @comunicacaoifmg) and the official CS162 (Berkeley) page
-- [ ] Check the free-programming-books resources still unverified
+- [ ] Check the free-programming-books resource still unverified (`ime-usp-introducao-computacao-com-java`)
 - [x] Check the @localhostvicky profile: topic, language and whether it points to free resources
 - [ ] Malmons Lab (malware analysis labs in game form; 4 of 10 free): find the official address
   and confirm what is free before cataloging

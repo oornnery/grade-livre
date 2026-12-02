@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLE18841CABEA24090
 youtube_playlist: PLE18841CABEA24090
 verified: true
-note: Aulas de 6.001 Structure and Interpretation, 1986, do MIT.
+note: 'Aulas de Abelson e Sussman baseadas no livro SICP: procedimentos e processos em Lisp, funções de ordem superior, abstração
+  de dados, estado e objetos, streams, avaliador metacircular, programação lógica, máquinas de registradores e compilação.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63pfpS1gV5P9tDxxL_e4W8O
 youtube_playlist: PLUl4u3cNGP63pfpS1gV5P9tDxxL_e4W8O
 verified: true
-note: Aulas de 6.801 Machine Vision, do MIT.
+note: 'Visão de máquina baseada em física da imagem: fluxo óptico e tempo até contato, estéreo fotométrico, forma a partir
+  de sombreamento, análise de imagens binárias, reconhecimento e pose de objetos, filtragem, rotações e quatérnios, e orientação
+  absoluta e relativa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

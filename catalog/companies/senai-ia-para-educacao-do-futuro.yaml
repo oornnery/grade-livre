@@ -8,6 +8,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinEkDf52b-6acQCaAMLVGJC6
 youtube_playlist: PLPli_KFbLinEkDf52b-6acQCaAMLVGJC6
 verified: true
-note: Aulas de IA Para Educação do Futuro, do SENAI.
+note: 'Ferramentas de IA para professores, uma por vídeo: NotebookLM, Claude, Gemini, Veo, HeyGen, Genially, Opus Clip, Google
+  AI Studio e outras.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

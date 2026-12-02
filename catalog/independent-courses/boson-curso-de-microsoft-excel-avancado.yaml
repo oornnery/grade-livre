@@ -7,7 +7,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNrtc1DE8Lq3FDzs6St4w5x-
 youtube_playlist: PLucm8g_ezqNrtc1DE8Lq3FDzs6St4w5x-
 verified: true
-note: Aulas de Microsoft Excel Avançado, do canal Bóson Treinamentos.
+note: 'Recursos avançados do Excel: tabelas dinâmicas, CORRESP e ÍNDICE, SOMARPRODUTO, valor futuro, funções de texto e de
+  banco de dados, importação de CSV e TXT, consulta ao SQL Server e PROCX.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

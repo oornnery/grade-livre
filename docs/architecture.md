@@ -34,6 +34,11 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
   `dist/.build`). The CSS and JS names carry a content hash and are served with `Cache-Control: immutable`; HTML and
   JSON with `no-cache`.
 - The browser downloads `data.json` once and does everything on the client: search, filters, map (d3), trails, review.
+- Search (`qWords`, `hits` in `site/index.html`, used by explore and every list page) ignores accents and case. A
+  query word matches as typed, anywhere in the text. A word of 4+ letters found nowhere in the catalog matches instead
+  the catalog's whole words within 1 edit (2 from 8 letters; swapping two neighbours counts as one), so `calclo` finds
+  Cálculo and `pyton` Python; explore ranks closer words first. The distinct words (~7,000) are indexed when a search
+  box gets focus, with no library; a keystroke takes under 25 ms on the full catalog.
 - Progress, saved trails, reviews and study days stay in `localStorage`. There are no accounts and no database.
 - Lessons: `videos.json` (`{resource_id: [[video_id, title, seconds, embeddable], ...]}`) loads once, on the first
   resource or trail page, or on pages with trail cards once something was watched. Watched lessons are

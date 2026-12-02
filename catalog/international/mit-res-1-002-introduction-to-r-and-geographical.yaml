@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP602LxEgWcCyo89B2Q-zg8gm
 youtube_playlist: PLUl4u3cNGP602LxEgWcCyo89B2Q-zg8gm
 verified: true
-note: Aulas de RES.1-002 Introduction to R and Geographical Information Systems (GIS), do MIT.
+note: 'Introdução prática ao R e a SIG: estruturas de dados, manipulação, modelos lineares e mistos, laços e funções; depois
+  mapas vetoriais e raster, projeções, recorte e extração de dados e mapas com ggplot2.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

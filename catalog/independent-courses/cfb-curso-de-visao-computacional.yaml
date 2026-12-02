@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUiJ2fYhmhK33ynCGRvPbp7Z
 youtube_playlist: PLx4x_zx8csUiJ2fYhmhK33ynCGRvPbp7Z
 verified: true
-note: Aulas de Visão Computacional, do canal CFBCursos.
+note: 'Visão computacional com Python e OpenCV: webcam, pixels e recortes, cores em HSV, filtros de ruído, limiarização adaptativa,
+  morfologia, detecção de bordas e um detector de movimento. A playlist está em ordem inversa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

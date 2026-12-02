@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQDqoiKtMDO1UK33uV-VEE3
 youtube_playlist: PLbMVogVj5nJQDqoiKtMDO1UK33uV-VEE3
 verified: true
-note: Aulas de Analog Circuits and Systems 1, do NPTEL.
+note: 'Processamento analógico de sinais: sensores e sinais, redes passivas, dispositivos ativos, sistemas realimentados e
+  amplificadores de instrumentação, processamento não linear, filtros passivos e ativos, osciladores LC e não senoidais, VCO
+  e PLL e projeto de sistemas analógicos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSvhvgcBfT3e6HFFuhq2xqz
 youtube_playlist: PLbMVogVj5nJSvhvgcBfT3e6HFFuhq2xqz
 verified: true
-note: Aulas de Semiconductor Optoelectronics, do NPTEL.
+note: Física de semicondutores e poços quânticos, heteroestruturas e sua fabricação, absorção e emissão de luz, moduladores,
+  LEDs, lasers semicondutores, fotodetectores e circuitos fotônicos integrados.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJS8aivkHJC_5KMvYj7wMcvk
 youtube_playlist: PLbMVogVj5nJS8aivkHJC_5KMvYj7wMcvk
 verified: true
-note: Aulas de Process Design Decisions and Project Economics, do NPTEL.
+note: Projeto de processos em níveis hierárquicos (entradas e saídas, reciclo, reatores, separação), integração energética
+  e análise pinch, regras práticas, escolha do local, estimativa de custos, depreciação e avaliação econômica de projetos,
+  com tutoriais.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

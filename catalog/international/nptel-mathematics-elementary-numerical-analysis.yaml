@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTtsC5V9n452YKc4mJAhrmm
 youtube_playlist: PLbMVogVj5nJTtsC5V9n452YKc4mJAhrmm
 verified: true
-note: Aulas de Elementary Numerical Analysis, do NPTEL.
+note: Interpolação polinomial e splines, integração e diferenciação numéricas, eliminação de Gauss e fatorações LU, Cholesky
+  e QR, condicionamento, equações não lineares e método de Newton, métodos iterativos, autovalores e equações diferenciais
+  ordinárias.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

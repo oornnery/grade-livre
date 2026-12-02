@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbBSfhS9nzc5BkopBY-22K-D
 youtube_playlist: PLWhiA_CuQkbBSfhS9nzc5BkopBY-22K-D
 verified: true
-note: Aulas de Less, do canal Filipe Morelli Developer.
+note: 'Pré-processador Less: instalação, regras e diretivas aninhadas, variáveis e operadores, escaping, funções, import,
+  mixins, namespaces, guards, merge, laços, seletor pai e funções de imagem. Pede CSS.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQQp3QLuzbcHrt0XncZZTiE
 youtube_playlist: PLbMVogVj5nJQQp3QLuzbcHrt0XncZZTiE
 verified: true
-note: Aulas de Introduction to Turbomachines, do NPTEL.
+note: 'Teoria básica de turbomáquinas, bombas centrífugas e de engrenagem, turbinas Francis, Kaplan e Pelton, e turbomáquinas
+  térmicas: turbinas a gás e a vapor.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

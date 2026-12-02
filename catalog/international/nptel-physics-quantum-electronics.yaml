@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL641752BF0D96C2A6
 youtube_playlist: PL641752BF0D96C2A6
 verified: true
-note: Aulas de Quantum Electronics, do NPTEL.
+note: 'Eletrônica quântica: meios anisotrópicos, óptica não linear de segunda e terceira ordem, revisão de mecânica quântica,
+  quantização do campo eletromagnético e seus estados, divisor de feixe e detecção homódina.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

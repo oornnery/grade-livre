@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUi47Bnugpk78nqJN6rYvEnV
 youtube_playlist: PLx4x_zx8csUi47Bnugpk78nqJN6rYvEnV
 verified: true
-note: Aulas de CSS, do canal CFBCursos.
+note: 'CSS3: seletores, cores, fundos, bordas, margens e padding, gradientes e sombras, textos e fontes, links e menus, transformações
+  2D e 3D, listas e tabelas, Flexbox e Grid Layout.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

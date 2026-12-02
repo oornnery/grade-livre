@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63eWjy1orBicyAXrunfs2jT
 youtube_playlist: PLUl4u3cNGP63eWjy1orBicyAXrunfs2jT
 verified: true
-note: Aulas de 3.021J Introduction to Modeling and Simulation, do MIT.
+note: 'Só a parte de métodos quânticos do curso: fundamentos de mecânica quântica, modelagem de moléculas e sólidos e aplicações
+  em combustíveis solares térmicos, armazenamento de hidrogênio e células fotovoltaicas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

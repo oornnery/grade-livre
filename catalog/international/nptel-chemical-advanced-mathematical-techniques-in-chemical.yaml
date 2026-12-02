@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJShG25-ezbHPY5qogsATbeD
 youtube_playlist: PLbMVogVj5nJShG25-ezbHPY5qogsATbeD
 verified: true
-note: Aulas de Advanced Mathematical Techniques in Chemical Engg, do NPTEL.
+note: Espaços vetoriais e mapas de contração, autovalores em domínios discretos e contínuos, análise de estabilidade, EDPs
+  parabólicas, elípticas e hiperbólicas por separação de variáveis, soluções de similaridade e transformadas de Laplace e
+  Fourier.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dlUpEXkY1AyVLQGcpSgVF8s
 youtube_playlist: PLHz_AreHm4dlUpEXkY1AyVLQGcpSgVF8s
 verified: true
-note: Aulas de HTML5 e CSS3, módulo 2, do canal Curso em Vídeo.
+note: Cores e tipografia na web, id e class, pseudo-classes e pseudo-elementos, modelo de caixas, variáveis CSS e responsividade,
+  com a montagem de um site. Segue o módulo 1.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

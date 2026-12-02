@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSUpKllt0btml02Zsc9U1VU
 youtube_playlist: PLbMVogVj5nJSUpKllt0btml02Zsc9U1VU
 verified: true
-note: Aulas de Design and Analysis of Algorithms, do NPTEL.
+note: Análise assintótica, divisão e conquista, algoritmos gulosos, casamento de padrões, busca combinatória, programação
+  dinâmica, análise de caso médio, emparelhamento, limites inferiores, NP-completude e algoritmos de aproximação.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

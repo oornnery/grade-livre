@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLB2BE3D6CA77BB8F7
 youtube_playlist: PLB2BE3D6CA77BB8F7
 verified: true
-note: Aulas de 6.00SC Introduction to Computer Science and Programming, do MIT.
+note: 'Programação em Python para iniciantes: tipos e controle de fluxo, funções e recursão, depuração, complexidade, objetos
+  e classes, simulação e estatística, otimização e grafos, com aulas e recitações.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQFYY1KXNd2OBEnJgiyXDZf
 youtube_playlist: PLbMVogVj5nJQFYY1KXNd2OBEnJgiyXDZf
 verified: true
-note: Aulas de Embedded software testing, do NPTEL.
+note: 'Teste de software embarcado: ciclo de vida e modelo em V, plano de testes, testes caixa-preta, caixa-branca e caixa-cinza,
+  análise estática, métricas, testes de unidade e de integração, gestão de configuração e ferramentas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

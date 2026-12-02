@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOspHqNVtKACSagAEeIY20NMVLNeQ1ZJx
 youtube_playlist: PLOspHqNVtKACSagAEeIY20NMVLNeQ1ZJx
 verified: true
-note: Aulas de Cloud Native Explained, do canal IBM Technology.
+note: 'Explicações curtas de arquitetura nativa da nuvem: microsserviços, infraestrutura como código, service mesh com Istio,
+  Cloud Foundry, Knative, contêineres e VMs, APIs e seu gerenciamento, serverless e arquitetura orientada a eventos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

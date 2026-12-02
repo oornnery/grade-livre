@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61cYB5ymvFiEbIb-wWHfaqO
 youtube_playlist: PLUl4u3cNGP61cYB5ymvFiEbIb-wWHfaqO
 verified: true
-note: Aulas de 18.226 Probabilistic Methods in Combinatorics, do MIT.
+note: 'Aulas selecionadas do método probabilístico em combinatória: números de Ramsey, teoria extremal de conjuntos, linearidade
+  da esperança, Turán, desigualdades de concentração (Chernoff, Azuma-Hoeffding) e grafos aleatórios.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

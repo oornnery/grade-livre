@@ -9,6 +9,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinE9ucG3vXAh2CEGT0l63ySr
 youtube_playlist: PLPli_KFbLinE9ucG3vXAh2CEGT0l63ySr
 verified: true
-note: Aulas de Fundamentos de Redes de Computadores, do SENAI.
+note: 'Fundamentos de redes: modelo em camadas, protocolos, equipamentos e cabeamento, sistemas numéricos, endereçamento IPv4
+  e IPv6 com sub-redes, configuração básica de switch e roteador, testes e solução de problemas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

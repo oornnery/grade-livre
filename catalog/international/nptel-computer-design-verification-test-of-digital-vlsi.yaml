@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTClnafWQ9FK2nt3cGG8kCF
 youtube_playlist: PLbMVogVj5nJTClnafWQ9FK2nt3cGG8kCF
 verified: true
-note: Aulas de Computer-Design Verification & Test of Digital VLSI Circuits, do NPTEL.
+note: 'Fluxo de projeto de circuitos VLSI digitais: síntese de alto nível e lógica, verificação formal com lógica temporal,
+  model checking e BDDs, e teste com modelos de falha, simulação de falhas, geração automática de testes, scan, autoteste
+  (BIST) e teste de memórias.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

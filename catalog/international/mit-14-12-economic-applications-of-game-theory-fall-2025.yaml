@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63quuKvMHCt3cmTmt0O2qpv
 youtube_playlist: PLUl4u3cNGP63quuKvMHCt3cmTmt0O2qpv
 verified: true
-note: Aulas de 14.12 Economic Applications of Game Theory, do MIT.
+note: 'Teoria dos jogos aplicada à economia: dominância e racionalizabilidade, equilíbrio de Nash, competição imperfeita,
+  indução retroativa e barganha, jogos repetidos e cartéis, jogos bayesianos e leilões, sinalização, cheap talk e conhecimento
+  comum.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

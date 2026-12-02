@@ -9,6 +9,7 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLIivdWyY5sqKd-Cu1HZ7v5RiYE8gVsM7P
 youtube_playlist: PLIivdWyY5sqKd-Cu1HZ7v5RiYE8gVsM7P
 verified: true
-note: Aulas de Getting Started with Security Command Center, do Google Cloud.
+note: 'Uso do Security Command Center do Google Cloud: Security Health Analytics, Web Security Scanner, detecção de ameaças
+  em contêineres e eventos, prevenção de perda de dados e simulação de caminhos de ataque.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

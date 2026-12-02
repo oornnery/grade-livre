@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL7E7E396BF006E209
 youtube_playlist: PL7E7E396BF006E209
 verified: true
-note: Aulas de 3.60 Symmetry, Structure & Tensor Properties of Material, do MIT.
+note: 'Simetria e propriedades de cristais: operações de simetria, grupos pontuais e espaciais, estrutura cristalina e tensores
+  que descrevem propriedades físicas como condutividade, elasticidade e piezoeletricidade.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

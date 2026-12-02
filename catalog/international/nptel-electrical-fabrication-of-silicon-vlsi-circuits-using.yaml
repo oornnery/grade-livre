@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSkDoV3lpZpZUEnzNIRsDpl
 youtube_playlist: PLbMVogVj5nJSkDoV3lpZpZUEnzNIRsDpl
 verified: true
-note: Aulas de Fabrication of Silicon VLSI Circuits using the MOS technology, do NPTEL.
+note: 'Fabricação de circuitos integrados de silício: crescimento de cristais, difusão, oxidação térmica, litografia, implantação
+  iônica, deposição de filmes finos, corrosão e o fluxo de processo CMOS.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

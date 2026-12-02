@@ -8,7 +8,7 @@ language: português
 url: https://www.youtube.com/playlist?list=PLcVra1Tm36YUAQOY-Qo0BGnDMXk5bVHkg
 youtube_playlist: PLcVra1Tm36YUAQOY-Qo0BGnDMXk5bVHkg
 verified: true
-note: Aulas de Python, do IFSP.
+note: Problemas da Olimpíada Brasileira de Informática e da Interif resolvidos em Python, um por aula. Pede Python básico.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSjLB85-HKhw1aCIBxn3pWj
 youtube_playlist: PLbMVogVj5nJSjLB85-HKhw1aCIBxn3pWj
 verified: true
-note: Aulas de Welding Engineering, do NPTEL.
+note: 'Engenharia de soldagem: classificação dos processos, arco elétrico e fontes de energia, processos SMAW, GTAW, PAW,
+  SAW e GMAW, brasagem, ciclo térmico, tensões residuais, preparação das juntas, fadiga, ensaios destrutivos e não destrutivos
+  e análise de falhas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQqGHrpAloTec_lOKsG-foc
 youtube_playlist: PLbMVogVj5nJQqGHrpAloTec_lOKsG-foc
 verified: true
-note: Aulas de Probability Foundation for Electrical Engineers, do NPTEL.
+note: 'Probabilidade com base em teoria da medida: espaços de probabilidade e conjuntos de Borel, independência e Borel-Cantelli,
+  variáveis aleatórias, esperança como integral, transformadas, desigualdades de concentração, leis dos grandes números e
+  teorema central do limite.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

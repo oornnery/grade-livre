@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL58F1D0056F04CF8C
 youtube_playlist: PL58F1D0056F04CF8C
 verified: true
-note: Aulas de 6.832 Underactuated Robotics, do MIT.
+note: 'Robótica subatuada com Russ Tedrake: dinâmica não linear de pêndulos, acrobot e cart-pole, controle ótimo e programação
+  dinâmica, LQR, otimização de trajetórias, planejamento de movimento, locomoção com pernas e aprendizado por reforço.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

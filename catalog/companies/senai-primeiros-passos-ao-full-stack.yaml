@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLPli_KFbLinFWHlAi5IUwAjWINh0Wx2su
 youtube_playlist: PLPli_KFbLinFWHlAi5IUwAjWINh0Wx2su
 verified: true
-note: Aulas de Primeiros Passos ao Full Stack, do SENAI.
+note: 'Back-end com Node.js e Express: modelo cliente-servidor, rotas, middleware, requisições, criação, leitura, atualização
+  e remoção de dados, códigos de status HTTP e publicação da API no GitHub.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

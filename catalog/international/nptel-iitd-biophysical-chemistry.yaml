@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNBWmUeBHa4wIRDsp1Tmw3mT
 youtube_playlist: PLp6ek2hDcoNBWmUeBHa4wIRDsp1Tmw3mT
 verified: true
-note: Aulas de Biophysical chemistry, do NPTEL (IIT Delhi).
+note: Estrutura de proteínas e as forças do enovelamento, termodinâmica da desnaturação, difusão e equação de Langevin, cinética
+  de enovelamento e espectroscopia de absorção, fluorescência e infravermelho aplicada a proteínas.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLIivdWyY5sqLNeW9MPxldbbevMEJGMWBG
 youtube_playlist: PLIivdWyY5sqLNeW9MPxldbbevMEJGMWBG
 verified: true
-note: Aulas de AI Agent Crash Course, do Google Cloud.
+note: 'Agentes de IA com o ADK: padrões de design, sistemas multiagente, agentes de workflow, conexão com servidores MCP,
+  memória de curto e longo prazo e avaliação de agentes.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

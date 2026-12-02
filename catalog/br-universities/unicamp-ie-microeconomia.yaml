@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHK-p1PtwCjzRbadK6lSsFUOVhvaVbXSf
 youtube_playlist: PLHK-p1PtwCjzRbadK6lSsFUOVhvaVbXSf
 verified: true
-note: Aulas de Microeconomia, do Instituto de Economia da Unicamp.
+note: 'Microeconomia do consumidor e da firma: preferências e utilidade, escolha ótima, efeitos substituição e renda, excedente,
+  demanda de mercado, produção, custos e oferta competitiva. A playlist está em ordem inversa; comece pela primeira aula.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

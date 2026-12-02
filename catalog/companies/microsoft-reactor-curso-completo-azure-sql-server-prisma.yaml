@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3y_anJf9dX4ShND1KUL8a-e
 youtube_playlist: PLmsFUfdnGr3y_anJf9dX4ShND1KUL8a-e
 verified: true
-note: Aulas de Azure SQL Server & Prisma Collaboration, do Microsoft Reactor.
+note: 'Aplicação full stack com Prisma, Azure SQL, Azure Functions e Azure Static Web Apps: conceitos do Prisma, criação do
+  banco, modelagem e migração, CRUD e deploy. Algumas aulas estão fora de ordem; siga a numeração.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

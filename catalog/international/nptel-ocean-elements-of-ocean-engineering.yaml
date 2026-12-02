@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL7A4EDABDF0D5345C
 youtube_playlist: PL7A4EDABDF0D5345C
 verified: true
-note: Aulas de Elements of Ocean Engineering, do NPTEL.
+note: 'Oceanografia física, propriedades da água, ondas e espectros, e estruturas offshore: perfuração, sistemas de ancoragem,
+  plataformas jaqueta e suas estacas, semissubmersíveis, TLPs e SPAR.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

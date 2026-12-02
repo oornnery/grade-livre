@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUglgKTmgfVFEhWWBQCasNGi
 youtube_playlist: PLx4x_zx8csUglgKTmgfVFEhWWBQCasNGi
 verified: true
-note: Aulas de Programação C#, do canal CFBCursos.
+note: 'C#: variáveis, operadores, decisões e laços, arrays, métodos, orientação a objetos, exceções e coleções, depois Windows
+  Forms com componentes, um editor de texto e um sistema de gestão escolar com banco de dados, relatórios em PDF e instalador.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

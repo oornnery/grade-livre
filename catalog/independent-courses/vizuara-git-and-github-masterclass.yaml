@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLPTV0NXA_ZSj6wNbdjyP96NZR7a9st0hn
 youtube_playlist: PLPTV0NXA_ZSj6wNbdjyP96NZR7a9st0hn
 verified: true
-note: Aulas de Git and GitHub Masterclass, do canal Vizuara.
+note: 'Git e GitHub para iniciantes: controle de versão, repositórios, instalação, comandos básicos, branches, merge, pull
+  e fork, GitHub Desktop, CI/CD, GitLab e contribuição em open source. A playlist está em ordem inversa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

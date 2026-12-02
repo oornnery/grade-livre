@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLUPuVFeR5HFwaXgrutegkYxDfxLgvqHik
 youtube_playlist: PLUPuVFeR5HFwaXgrutegkYxDfxLgvqHik
 verified: true
-note: Aulas de O Legado da Psicologia para o desenvolvimento humano- Fase 1 e 2, do Instituto de Psicologia da USP.
+note: 'Depoimentos e palestras de psicólogos brasileiros sobre suas áreas e trajetórias: história da psicologia no Brasil,
+  educação, psicologia hospitalar, neuropsicologia, desenvolvimento infantil e gestão de pessoas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

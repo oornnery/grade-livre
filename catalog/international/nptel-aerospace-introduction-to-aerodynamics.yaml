@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRMx9Ou8luatlFpTpZJTxu2
 youtube_playlist: PLbMVogVj5nJRMx9Ou8luatlFpTpZJTxu2
 verified: true
-note: Aulas de Introduction to Aerodynamics, do NPTEL.
+note: Forças aerodinâmicas, cinemática dos fluidos e vorticidade, equações de Navier-Stokes e da energia, escoamento potencial,
+  transformação de Joukowski para aerofólios e teoria da camada-limite.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

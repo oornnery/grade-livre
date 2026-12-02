@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLB60A6F21AFA2B42B
 youtube_playlist: PLB60A6F21AFA2B42B
 verified: true
-note: Aulas de Game Theory and Economics, do NPTEL.
+note: Jogos estratégicos e equilíbrio de Nash, dominância, modelos de Cournot, Bertrand e Hotelling, leilões, estratégias
+  mistas, racionalizabilidade e jogos extensivos com indução retroativa e Stackelberg.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

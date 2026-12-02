@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSXvgBXheznSTiStM1x7ROn
 youtube_playlist: PLbMVogVj5nJSXvgBXheznSTiStM1x7ROn
 verified: true
-note: Aulas de Advanced Marine Structures, do NPTEL.
+note: Estruturas offshore fixas e complacentes, cargas ambientais, estado limite último e projeto plástico, teorias de falha,
+  juntas tubulares, interação fluido-estrutura, confiabilidade e fadiga.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63uK-oWiLgO7LLJV6ZCWXac
 youtube_playlist: PLUl4u3cNGP63uK-oWiLgO7LLJV6ZCWXac
 verified: true
-note: Aulas de 7.91J Foundations of Computational and Systems Biology, do MIT.
+note: Alinhamento de sequências, montagem de genomas, ChIP-seq e RNA-seq, motivos e modelos ocultos de Markov, estrutura de
+  RNA e proteínas, redes de regulação e interação, QTLs e estudos de associação genômica.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

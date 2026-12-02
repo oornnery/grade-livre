@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUiOBWiybY2cIjhNLIUn4JCn
 youtube_playlist: PLx4x_zx8csUiOBWiybY2cIjhNLIUn4JCn
 verified: true
-note: Aulas de jQuery, do canal CFBCursos.
+note: 'jQuery: eventos e objeto event, navegação e filtragem de elementos, texto, valores e atributos, efeitos e animações,
+  iteração com each e dimensões dos elementos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

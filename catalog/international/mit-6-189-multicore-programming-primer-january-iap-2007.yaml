@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLE638294EA3288272
 youtube_playlist: PLE638294EA3288272
 verified: true
-note: Aulas de 6.189 Multicore Programming Primer, do MIT.
+note: Programação paralela para processadores multinúcleo, com o processador Cell como plataforma, ferramentas de depuração
+  e apresentações dos projetos finais dos alunos.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

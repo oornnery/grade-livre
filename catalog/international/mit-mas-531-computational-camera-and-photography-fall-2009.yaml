@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61pwA6paIRZ30q1sjLE8b6c
 youtube_playlist: PLUl4u3cNGP61pwA6paIRZ30q1sjLE8b6c
 verified: true
-note: Aulas de MAS.531 Computational Camera and Photography, do MIT.
+note: 'Fotografia computacional com Ramesh Raskar: óptica e lentes, técnicas de captura múltipla, iluminação computacional,
+  campos de luz, cor e imagem hiperespectral, imagem codificada e câmeras para interação, com demonstrações de pesquisa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

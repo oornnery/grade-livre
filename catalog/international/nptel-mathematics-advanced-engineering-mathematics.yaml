@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSgrtwLEfYZIlrglCXYxgdo
 youtube_playlist: PLbMVogVj5nJSgrtwLEfYZIlrglCXYxgdo
 verified: true
-note: Aulas de Advanced Engineering Mathematics, do NPTEL.
+note: 'Matemática para engenharia em quatro blocos: álgebra linear (posto, autovalores, forma de Jordan, ortogonalização),
+  variáveis complexas e resíduos, transformadas de Laplace e de Fourier e séries de Fourier, e probabilidade e inferência
+  estatística.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

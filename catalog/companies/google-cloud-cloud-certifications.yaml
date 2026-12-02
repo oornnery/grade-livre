@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLIivdWyY5sqIvA6e-_W2T3iO1-fPdvaYL
 youtube_playlist: PLIivdWyY5sqIvA6e-_W2T3iO1-fPdvaYL
 verified: true
-note: Aulas de Cloud Certifications, do Google Cloud.
+note: Vídeos curtos que apresentam cada certificação do Google Cloud (engenharia, arquitetura, DevOps, dados, machine learning,
+  segurança e redes) e os skill badges.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

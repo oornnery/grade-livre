@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL05CD03A43A56AE66
 youtube_playlist: PL05CD03A43A56AE66
 verified: true
-note: Aulas de Advanced Matrix Theory and Linear Algebra for Engineers, do NPTEL.
+note: 'Álgebra linear para engenharia: sistemas lineares, espaços vetoriais, independência e bases, transformações lineares,
+  produto interno e ortogonalidade, diagonalização, matrizes hermitianas e simétricas e decomposição em valores singulares.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

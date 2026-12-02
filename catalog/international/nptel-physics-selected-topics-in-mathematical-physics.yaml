@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRhl_6TUGChpnt2Lg0AZvZu
 youtube_playlist: PLbMVogVj5nJRhl_6TUGChpnt2Lg0AZvZu
 verified: true
-note: Aulas de Selected Topics in Mathematical Physics, do NPTEL.
+note: Funções analíticas e resíduos, resposta linear e relações de dispersão, função gama, transformações de Möbius, transformadas
+  de Laplace e Fourier, funções de Green, equações de difusão e de onda e o grupo de rotações.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

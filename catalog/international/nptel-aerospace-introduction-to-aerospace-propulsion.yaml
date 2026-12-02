@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSm6LFzKGSHmaPQnKjpmZYF
 youtube_playlist: PLbMVogVj5nJSm6LFzKGSHmaPQnKjpmZYF
 verified: true
-note: Aulas de Introduction to Aerospace Propulsion, do NPTEL.
+note: Termodinâmica e escoamento compressível aplicados a motores, motores a pistão e hélices, ciclos de turbojatos e variantes,
+  ramjets e pulsejets, foguetes e mísseis.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

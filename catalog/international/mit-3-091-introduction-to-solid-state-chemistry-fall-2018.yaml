@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63z5HAguqleEbsICfHgDPaG
 youtube_playlist: PLUl4u3cNGP63z5HAguqleEbsICfHgDPaG
 verified: true
-note: Aulas de 3.091 Introduction to Solid-State Chemistry, do MIT.
+note: 'Química geral pelo lado dos materiais: estrutura atômica e tabela periódica, ligações e orbitais moleculares, sólidos
+  iônicos, metais e semicondutores, cristalografia e difração de raios X, defeitos, vidros, reações, ácidos e bases, polímeros
+  e difusão.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

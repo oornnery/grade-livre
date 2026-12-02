@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbDb2b59tbxU25r1cawqHSas
 youtube_playlist: PLWhiA_CuQkbDb2b59tbxU25r1cawqHSas
 verified: true
-note: Aulas de Typescript, do canal Filipe Morelli Developer.
+note: 'TypeScript: variáveis, operadores, condicionais e laços, funções, number, string e array, union types, interfaces,
+  classes e herança, generics, namespaces e declarações de ambiente. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

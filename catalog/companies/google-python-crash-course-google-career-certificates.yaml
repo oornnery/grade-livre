@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLTZYG7bZ1u6ownj2yTUBv2kaaSl2vs2iV
 youtube_playlist: PLTZYG7bZ1u6ownj2yTUBv2kaaSl2vs2iV
 verified: true
-note: Aulas de Python Crash Course, do Google.
+note: 'Vídeos de Python tirados de vários certificados do Google: sintaxe, strings, listas e dicionários, laços, arquivos,
+  expressões regulares, testes, orientação a objetos e automação com Bash.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

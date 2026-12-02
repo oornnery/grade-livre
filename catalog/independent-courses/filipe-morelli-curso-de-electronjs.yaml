@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbCqT946EXFbvMQhK3oMpCsR
 youtube_playlist: PLWhiA_CuQkbCqT946EXFbvMQhK3oMpCsR
 verified: true
-note: Aulas de ElectronJS, do canal Filipe Morelli Developer.
+note: 'Apps desktop com Electron: instalação, BrowserWindow, comunicação entre processos, diálogos, atalhos, menus, bandeja
+  do sistema, notificações, WebView, áudio e vídeo. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

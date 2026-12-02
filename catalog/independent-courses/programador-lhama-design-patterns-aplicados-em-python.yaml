@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLAgbpJQADBGL2CLP1sJB54VPjBewYhfRo
 youtube_playlist: PLAgbpJQADBGL2CLP1sJB54VPjBewYhfRo
 verified: true
-note: Aulas de Design Patterns APLICADOS em Python, do canal Programador Lhama.
+note: 'Padrões de projeto aplicados em Python: Adapter, Facade, Singleton, Observer, Factory, Builder, Template Method, Strategy
+  e Decorator. Pede orientação a objetos em Python.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

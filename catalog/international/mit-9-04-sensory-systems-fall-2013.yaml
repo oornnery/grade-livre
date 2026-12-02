@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63Wy1oqQW2oD2HBdDSY8Ghi
 youtube_playlist: PLUl4u3cNGP63Wy1oqQW2oD2HBdDSY8Ghi
 verified: true
-note: Aulas de 9.04 Sensory Systems, do MIT.
+note: 'Sistemas sensoriais: visão (retina, núcleo geniculado e córtex, cor, profundidade, forma, movimentos oculares) e audição
+  (ouvido, células ciliadas, nervo auditivo, perda auditiva, localização do som e córtex auditivo).'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

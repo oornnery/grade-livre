@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNCjoRLQ4rjpCozisCACBxKA
 youtube_playlist: PLp6ek2hDcoNCjoRLQ4rjpCozisCACBxKA
 verified: true
-note: Aulas de Engineering Graphics and Design, do NPTEL (IIT Delhi).
+note: 'Desenho técnico: esboço e visualização, projeções ortográficas de pontos, retas, planos e sólidos, vistas auxiliares,
+  isométricas e cortes, modelagem 3D e montagens no Autodesk Inventor e desenhos de construção civil e arquitetura.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

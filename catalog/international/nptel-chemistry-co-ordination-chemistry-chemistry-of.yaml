@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTWU1tCPCtLBaiWNsJRAiZZ
 youtube_playlist: PLbMVogVj5nJTWU1tCPCtLBaiWNsJRAiZZ
 verified: true
-note: Aulas de Co-ordination chemistry (chemistry of transition elements), do NPTEL.
+note: 'Química de coordenação dos metais de transição: ligantes e nomenclatura, número de coordenação e isomeria, equilíbrios,
+  ligação e teoria do campo cristalino, espectros e diagramas de Tanabe-Sugano, magnetoquímica, orbitais moleculares, mecanismos
+  de reação e química bioinorgânica.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

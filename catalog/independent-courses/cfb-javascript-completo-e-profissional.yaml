@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLx4x_zx8csUg_AxxbVWHEyAJ6cBdsYc0T
 youtube_playlist: PLx4x_zx8csUg_AxxbVWHEyAJ6cBdsYc0T
 verified: true
-note: Aulas de Javascript Completo e Profissional, do canal CFBCursos.
+note: 'JavaScript moderno: operadores, decisões e laços, funções, DOM com querySelector, métodos de array, iteradores, objetos
+  e POO, módulos, strings, datas e WebStorage, seguidos de dois projetos longos, uma agenda e um controle de estoque.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

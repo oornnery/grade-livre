@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLX6Nyaq0ebfgWfHqVHVAEPCDG54RLArJh
 youtube_playlist: PLX6Nyaq0ebfgWfHqVHVAEPCDG54RLArJh
 verified: true
-note: Aulas de Programação de Computadores, do canal Judson Santiago.
+note: 'Programação em C++ com Visual Studio: variáveis e tipos, funções, vetores, strings, registros, ponteiros e alocação
+  dinâmica, laços e decisões, arquivos texto e binários, escopo, templates e sobrecarga.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

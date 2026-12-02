@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNp7ECP-fidzdgeVDufBTYDV
 youtube_playlist: PLucm8g_ezqNp7ECP-fidzdgeVDufBTYDV
 verified: true
-note: Aulas de Python com Bancos de Dados (MySQL, PostgreSQL, etc), do canal Bóson Treinamentos.
+note: 'Python com bancos de dados: conexão ao MySQL e ao MariaDB, inclusive com PyMySQL, criação de tabelas, consultas, inserção,
+  atualização e exclusão, SQLite com sqlite3 e um projeto CRUD.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

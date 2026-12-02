@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLHz_AreHm4dk0Hg99bUQMiH1dEn-qu0Hg
 youtube_playlist: PLHz_AreHm4dk0Hg99bUQMiH1dEn-qu0Hg
 verified: true
-note: Aulas de Inteligência Artificial, módulo 02, do canal Curso em Vídeo.
+note: 'Uso prático de IA generativa: Markdown, técnicas e frameworks de prompt, geração de imagens e vídeos, NotebookLM, história
+  e estágios da IA, assistentes e agentes no ChatGPT e uso da IA para estudar e corrigir redações.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

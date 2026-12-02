@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLWKjhJtqVAbmfoj2Th9fvxhHIeqFO7wOy
 youtube_playlist: PLWKjhJtqVAbmfoj2Th9fvxhHIeqFO7wOy
 verified: true
-note: Aulas de Computer Science and Software Engineering Theory with Briana, do freeCodeCamp.
+note: 'Fundamentos de computação para iniciantes: partes do computador, binário e medidas de dados, redes, IP e internet,
+  software e código-fonte, termos de JavaScript, Chrome DevTools, notação Big O e o DOM.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

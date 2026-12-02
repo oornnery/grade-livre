@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJS1F-yeDwn16nsuYrpSYzaO
 youtube_playlist: PLbMVogVj5nJS1F-yeDwn16nsuYrpSYzaO
 verified: true
-note: Aulas de Introduction to Logic, do NPTEL.
+note: Argumentos e falácias, silogismos aristotélicos, lógica proposicional com tabelas-verdade e tableaux semânticos, lógica
+  de predicados e dedução natural, até os limites da lógica de primeira ordem.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQJ9mEUoQj8EPyhH1QMYPh6
 youtube_playlist: PLbMVogVj5nJQJ9mEUoQj8EPyhH1QMYPh6
 verified: true
-note: Aulas de Multiphase Flow, do NPTEL.
+note: 'Escoamento multifásico: padrões de escoamento, modelo homogêneo, escoamento compressível e bloqueado, modelos de deslizamento
+  (drift flux) e de fases separadas, regimes específicos, ebulição (nucleação, transferência de calor, fluxo crítico) e técnicas
+  de medição.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

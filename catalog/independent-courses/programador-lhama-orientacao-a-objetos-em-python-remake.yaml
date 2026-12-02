@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLAgbpJQADBGK8EemmTEoIwW08bXCjfSuA
 youtube_playlist: PLAgbpJQADBGK8EemmTEoIwW08bXCjfSuA
 verified: true
-note: Aulas de Orientação a Objetos em Python (Remake), do canal Programador Lhama.
+note: 'Orientação a objetos em Python: classes e métodos, getters e setters, associação, herança, encapsulamento, polimorfismo,
+  classes abstratas e interfaces, agregação e composição, com os princípios SOLID e exercícios.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

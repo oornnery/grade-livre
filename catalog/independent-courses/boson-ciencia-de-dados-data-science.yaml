@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLucm8g_ezqNr-RkBRXj3tK4-B21sUG0CR
 youtube_playlist: PLucm8g_ezqNr-RkBRXj3tK4-B21sUG0CR
 verified: true
-note: Aulas de Ciência de Dados (Data Science), do canal Bóson Treinamentos.
+note: 'Vídeos introdutórios de ciência de dados: instalação de Anaconda, R, RStudio, Octave e Power BI, NumPy, Pandas (Series,
+  DataFrames e limpeza de dados), conceitos de dados e um exercício com ações da bolsa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

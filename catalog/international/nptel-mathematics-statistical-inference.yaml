@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRkNUH5v9qNEJvW7r2A7rEY
 youtube_playlist: PLbMVogVj5nJRkNUH5v9qNEJvW7r2A7rEY
 verified: true
-note: Aulas de Statistical Inference, do NPTEL.
+note: Estimação pontual (máxima verossimilhança, suficiência, completude, UMVU, estimadores de Bayes e minimax), testes de
+  hipótese (Neyman-Pearson, testes UMP, razão de verossimilhança, aderência), testes sequenciais e intervalos de confiança.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,6 +9,7 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNCD6MkQzLREiG_qB9EywcDW
 youtube_playlist: PLp6ek2hDcoNCD6MkQzLREiG_qB9EywcDW
 verified: true
-note: Aulas de Variational Calculus and its applications in Control Theory and Nanomechanics, do NPTEL (IIT Delhi).
+note: Equações de Euler-Lagrange, problemas isoperimétricos e com vínculos, formulação hamiltoniana e Hamilton-Jacobi, teorema
+  de Noether, segunda variação, introdução ao controle ótimo e aplicações em nanomecânica.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLOU2XLYxmsILr3HQpqjLAUkIPa5EaZiui
 youtube_playlist: PLOU2XLYxmsILr3HQpqjLAUkIPa5EaZiui
 verified: true
-note: Aulas de Machine Learning for Web Developers (Web ML), do Google.
+note: 'Machine learning na web com TensorFlow.js: conceitos de ML, modelos pré-treinados, uma câmera inteligente com COCO-SSD,
+  tensores, treino de modelos próprios e detecção de spam em comentários. Pede JavaScript.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

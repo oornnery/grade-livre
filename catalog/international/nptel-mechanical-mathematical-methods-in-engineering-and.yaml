@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJS8RAFlq929YCeCk5ITz9Fs
 youtube_playlist: PLbMVogVj5nJS8RAFlq929YCeCk5ITz9Fs
 verified: true
-note: Aulas de Mathematical Methods in Engineering and Science, do NPTEL.
+note: 'Métodos matemáticos para engenharia: sistemas lineares e decomposições de matrizes, cálculo vetorial, otimização, interpolação
+  e solução numérica de EDOs, séries e funções especiais, Fourier, EDPs, funções complexas e cálculo variacional.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

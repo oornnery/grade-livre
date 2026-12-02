@@ -8,7 +8,8 @@ language: português
 url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbDuvf9RnQVLREvx4fbClCat
 youtube_playlist: PLWhiA_CuQkbDuvf9RnQVLREvx4fbClCat
 verified: true
-note: Aulas de Jupyter, do canal Filipe Morelli Developer.
+note: 'IPython e Jupyter: instalação, execução de arquivos, comandos do sistema, inspeção de objetos, funções mágicas, gráficos,
+  IPyWidgets e JupyterLab. Pede Python básico.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

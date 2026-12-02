@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLD9781AC5EBC9FA16
 youtube_playlist: PLD9781AC5EBC9FA16
 verified: true
-note: Aulas de Programming and Data Structure, do NPTEL.
+note: Programação em C com recursão, ordenação, strings, vetores, estruturas e alocação dinâmica, listas ligadas, análise
+  assintótica, árvores de busca e árvores 2-3, e grafos.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTsl6c-UDL1luTVMT8v_RLQ
 youtube_playlist: PLbMVogVj5nJTsl6c-UDL1luTVMT8v_RLQ
 verified: true
-note: Aulas de Measure and Integration, do NPTEL.
+note: Sigma-álgebras, extensão de medidas e medida de Lebesgue, funções mensuráveis, integral de Lebesgue e teoremas de convergência,
+  medidas produto e Fubini, espaços Lp, continuidade absoluta e convergência em medida.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

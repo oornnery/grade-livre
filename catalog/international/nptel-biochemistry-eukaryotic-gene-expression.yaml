@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL933506E0FA39B6C0
 youtube_playlist: PL933506E0FA39B6C0
 verified: true
-note: Aulas de Biochemistry-Eukaryotic Gene Expression, do NPTEL.
+note: 'Transcrição em eucariotos (RNA polimerases, promotores, fatores de transcrição, cromatina e metilação), regulação por
+  sinais e receptores nucleares, desenvolvimento embrionário e aplicações: vetores, terapia gênica, vacinas de DNA, transgênicos
+  e biologia sintética.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

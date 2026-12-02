@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSVd3w8uYYISr70gD2w-_l9
 youtube_playlist: PLbMVogVj5nJSVd3w8uYYISr70gD2w-_l9
 verified: true
-note: Aulas de Plantwide Control of Chemical Processes, do NPTEL.
+note: Controle PID e malhas industriais, sintonia por frequência, desacoplamento e controle baseado em modelo, controle de
+  colunas de destilação, reatores e trocadores de calor, e projeto da estrutura de controle de plantas inteiras com estudos
+  de caso.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'
