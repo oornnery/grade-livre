@@ -1,0 +1,1866 @@
+<title>Grade Livre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Style: shadcn/ui conventions. Zinc neutrals, 1px borders, near-black primary; green only for brand and progress,
+   amber for pending, rose for likes. Layout: sticky top bar with search; content up to 1120px; tab bar on phones. */
+:root {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f5; --fg: #09090b; --muted: #71717a; --line: #e4e4e7; --ring: #a1a1aa;
+  --accent: #18181b; --accent-ink: #fafafa; --accent-soft: #f4f4f5;
+  --brand: #16a34a; --brand-soft: #dcfce7; --brand-ink: #166534;
+  --chalk: #b45309; --chalk-soft: #fef3c7; --warn: #b45309; --warn-soft: #fffbeb; --good: #16a34a;
+  --mark: #dcfce7; --mark-ink: #166534; --like: #e11d48; --like-soft: #fff1f2;
+  --shadow: 0 1px 2px rgb(0 0 0 / .05); --shadow-md: 0 4px 16px -4px rgb(0 0 0 / .1);
+  --display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 10px;
+  --g1: #16a34a; --g2: #2563eb; --g3: #7c3aed; --g4: #ea580c; --g5: #65a30d; --g6: #db2777; --g7: #ca8a04;
+  --g8: #0891b2; --g9: #4d7c0f; --g10: #dc2626; --g11: #4f46e5; --g12: #d97706; --g13: #71717a; --edge: #d4d4d8;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #09090b; --surface: #0f0f11; --surface-2: #1c1c1f; --fg: #fafafa; --muted: #a1a1aa; --line: #27272a; --ring: #52525b;
+  --accent: #fafafa; --accent-ink: #18181b; --accent-soft: #27272a;
+  --brand: #22c55e; --brand-soft: #052e16; --brand-ink: #86efac;
+  --chalk: #f59e0b; --chalk-soft: #2a1a05; --warn: #f59e0b; --warn-soft: #1f1405; --good: #22c55e;
+  --mark: #14532d; --mark-ink: #dcfce7; --like: #fb7185; --like-soft: #2a0a12;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4); --shadow-md: 0 8px 24px -8px rgb(0 0 0 / .6); color-scheme: dark;
+  --g1: #4ade80; --g2: #60a5fa; --g3: #a78bfa; --g4: #fb923c; --g5: #a3e635; --g6: #f472b6; --g7: #facc15;
+  --g8: #22d3ee; --g9: #bef264; --g10: #f87171; --g11: #818cf8; --g12: #fbbf24; --g13: #a1a1aa; --edge: #3f3f46 } }
+:root[data-theme="dark"] {
+  --bg: #09090b; --surface: #0f0f11; --surface-2: #1c1c1f; --fg: #fafafa; --muted: #a1a1aa; --line: #27272a; --ring: #52525b;
+  --accent: #fafafa; --accent-ink: #18181b; --accent-soft: #27272a;
+  --brand: #22c55e; --brand-soft: #052e16; --brand-ink: #86efac;
+  --chalk: #f59e0b; --chalk-soft: #2a1a05; --warn: #f59e0b; --warn-soft: #1f1405; --good: #22c55e;
+  --mark: #14532d; --mark-ink: #dcfce7; --like: #fb7185; --like-soft: #2a0a12;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4); --shadow-md: 0 8px 24px -8px rgb(0 0 0 / .6); color-scheme: dark;
+  --g1: #4ade80; --g2: #60a5fa; --g3: #a78bfa; --g4: #fb923c; --g5: #a3e635; --g6: #f472b6; --g7: #facc15;
+  --g8: #22d3ee; --g9: #bef264; --g10: #f87171; --g11: #818cf8; --g12: #fbbf24; --g13: #a1a1aa; --edge: #3f3f46 }
+
+* { box-sizing: border-box }
+html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) }
+@media (min-width: 860px) { body { padding-bottom: 0 } }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg) }
+a { color: var(--fg); text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent); text-underline-offset: 3px }
+a:hover { text-decoration-color: currentColor }
+button, input, select, textarea { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 6px }
+code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(16px, 4vw, env(safe-area-inset-right, 0px)) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
+kbd, .kbd { font: 500 11px var(--mono); border: 1px solid var(--line); background: var(--surface-2); border-radius: 5px; padding: 1px 5px; color: var(--muted) }
+
+/* Top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line) }
+.top .wrap { display: flex; align-items: center; gap: 16px; height: 56px }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--fg); font-weight: 600; font-size: 15px; letter-spacing: -.01em; flex-shrink: 0 }
+.logo { width: 22px; height: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; flex: none }
+.logo i { border-radius: 3px; background: var(--fg) }
+.logo i:nth-child(2) { background: var(--brand) }
+.logo i:nth-child(3) { background: var(--line) }
+.topsearch { flex: 1; min-width: 0; max-width: 420px; position: relative }
+.topsearch svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none }
+.topsearch input[type="search"] { height: 34px; padding: 0 32px 0 32px; font-size: 13.5px }
+.topsearch kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none }
+.topnav { display: none; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; align-items: center }
+.topnav::-webkit-scrollbar { display: none }
+@media (min-width: 860px) { .top .wrap { max-width: 1280px } .topsearch { max-width: 260px; min-width: 170px } }
+.topnav a { text-decoration: none; color: var(--muted); padding: 6px 9px; border-radius: 8px; font-weight: 500; font-size: 14px; white-space: nowrap }
+.topnav a:hover { color: var(--fg); background: var(--surface-2) }
+.topnav a[aria-current="page"] { color: var(--fg) }
+.topnav a.cta { color: var(--fg); border: 1px solid var(--line); box-shadow: var(--shadow); margin-left: 6px; padding: 5px 12px }
+@media (min-width: 860px) { .topnav { display: flex } }
+@media (max-width: 520px) { .brand > span:not(.logo) { display: none } }
+
+/* Bottom navigation (phone) */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bg); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(6, 1fr); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px) }
+.tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 2px 8px; text-decoration: none; color: var(--muted); font-size: 11px; font-weight: 500; position: relative }
+.tabbar a svg { width: 20px; height: 20px; stroke-width: 1.75 }
+.tabbar a[aria-current="page"] { color: var(--fg) }
+.tabbar .dot { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--fg); color: var(--bg); font: 600 10px/16px var(--body); text-align: center }
+@media (min-width: 860px) { .tabbar { display: none } }
+
+/* Type and blocks */
+main { padding-block: 32px 64px; display: flex; flex-direction: column; gap: 40px; min-height: 60vh }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(28px, 3.8vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -.035em }
+h2 { font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em }
+h3 { font-size: 16px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em }
+p { margin: 0 }
+.lead { color: var(--muted); max-width: 62ch; font-size: 15.5px }
+.eyebrow { font-size: 12px; font-weight: 500; color: var(--muted) }
+.muted { color: var(--muted) }
+.small { font-size: 13px }
+section { display: flex; flex-direction: column; gap: 14px }
+.sechead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.sechead > a, .sechead .lnk { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 4px }
+.sechead > a:hover { color: var(--fg) }
+.sechead .navbtns { display: flex; gap: 6px }
+.crumbs { font-size: 13px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap }
+.crumbs a { color: var(--muted); text-decoration: none }
+.crumbs a:hover { color: var(--fg) }
+
+/* Buttons and controls: three heights */
+:root { --ctl-sm: 32px; --ctl: 36px; --ctl-lg: 40px }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--ctl); padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-weight: 500; font-size: 14px; line-height: 1.2; text-decoration: none; cursor: pointer; white-space: nowrap; box-shadow: var(--shadow); transition: background .15s, opacity .15s }
+.btn:hover { background: var(--surface-2) }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: none }
+.btn.primary:hover { opacity: .88 }
+.btn.ghost { background: transparent; border-color: transparent; box-shadow: none; padding-inline: 10px }
+.btn.ghost:hover { background: var(--surface-2) }
+.btn.small { height: var(--ctl-sm); padding: 0 11px; font-size: 13px }
+.btn.lg { height: var(--ctl-lg); padding: 0 18px }
+.btn.icon { width: var(--ctl-sm); padding: 0 }
+.btn.block { width: 100% }
+.btn[disabled] { opacity: .5; cursor: default }
+.row-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.field label, .field .lbl { font-size: 13px; font-weight: 500 }
+.field .hint { font-size: 12.5px; color: var(--muted) }
+input[type="search"], input[type="text"], input[type="url"], select, textarea { width: 100%; min-width: 0; height: var(--ctl); padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.2; box-shadow: var(--shadow); transition: border-color .15s, box-shadow .15s }
+input::placeholder, textarea::placeholder { color: var(--muted) }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent) }
+select { appearance: none; padding-right: 30px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat }
+textarea { height: auto; min-height: 110px; padding: 9px 12px; resize: vertical; line-height: 1.5 }
+.chk { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--fg); cursor: pointer; min-height: var(--ctl-sm) }
+input[type="checkbox"] { appearance: none; width: 16px; height: 16px; margin: 0; border: 1px solid var(--fg); border-radius: 4px; display: inline-grid; place-items: center; background: var(--bg); flex: none; cursor: pointer }
+input[type="checkbox"]:checked { background: var(--fg) }
+input[type="checkbox"]:checked::after { content: ""; width: 8px; height: 4px; border: 2px solid var(--bg); border-top: 0; border-right: 0; transform: translate(0, -1px) rotate(-45deg) }
+.seg { align-self: flex-start; max-width: 100%; display: inline-flex; height: var(--ctl); padding: 3px; gap: 2px; border-radius: 9px; background: var(--surface-2); overflow-x: auto; scrollbar-width: none }
+.seg button { border: 0; background: transparent; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--fg); box-shadow: var(--shadow) }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: var(--ctl-sm); padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 13.5px; font-weight: 500; line-height: 1; cursor: pointer; text-decoration: none; box-shadow: var(--shadow) }
+.chip:hover { background: var(--surface-2) }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+.chip .n { font: 400 11.5px var(--mono); color: var(--muted) }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .7 }
+
+/* Badges */
+.tags { display: flex; flex-wrap: wrap; gap: 6px }
+.tag { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--fg); font-size: 12px; font-weight: 500; white-space: nowrap }
+.tag.kind { background: var(--surface-2); border-color: transparent }
+.tag.tr { background: var(--chalk-soft); border-color: transparent; color: var(--chalk) }
+.tag.todo { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent) }
+.tag.st, .tag.ok { background: var(--brand-soft); border-color: transparent; color: var(--brand-ink) }
+
+/* Hero */
+.hero { display: flex; flex-direction: column; gap: 16px; padding-top: 16px }
+.hero h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.08; max-width: 19ch }
+.hsearch { display: flex; flex-direction: column; gap: 8px; margin-top: 6px }
+.bigsearch { display: flex; gap: 8px; flex-wrap: wrap; position: relative }
+.bigsearch input[type="search"] { flex: 1 1 260px; height: var(--ctl-lg); font-size: 15px; padding: 0 14px }
+.bigsearch .btn { height: var(--ctl-lg) }
+@media (max-width: 560px) { .hsearch .bigsearch .btn.primary { flex: 1 } }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--muted) }
+.facts b { font: 500 13px var(--mono); color: var(--fg); margin-right: 4px }
+
+/* Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: var(--fg); box-shadow: var(--shadow) }
+a.card:hover { background: var(--surface-2) }
+.card .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted) }
+.bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden }
+.bar i { display: block; height: 100%; background: var(--brand); border-radius: 3px }
+.num { font-variant-numeric: tabular-nums }
+
+/* Catalog entry rows (home) */
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+@media (max-width: 700px) { .items { grid-template-columns: minmax(0, 1fr) } }
+.entry2 { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); min-width: 0 }
+.entry2:hover { background: var(--surface-2) }
+.entry2 .ico { width: 36px; height: 36px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; flex: none }
+.entry2 > div { flex: 1; min-width: 0 }
+.entry2 .t { font-weight: 500; display: block }
+.entry2 .d { color: var(--muted); font-size: 13px; display: block }
+.entry2 .c { font: 400 12px var(--mono); color: var(--muted) }
+.entry2 > svg:last-child { color: var(--muted) }
+
+/* Resource list */
+.list { display: flex; flex-direction: column; border-top: 1px solid var(--line) }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start }
+.item .src { font-size: 13px; color: var(--muted); margin: 0 }
+.meta { font-size: 12.5px; color: var(--muted); margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline }
+.meta .flag { color: var(--warn); font-size: 12.5px }
+.item .main { min-width: 0; display: flex; flex-direction: column; gap: 4px }
+.item .t { font-weight: 500; font-size: 15.5px; line-height: 1.35; color: var(--fg); text-decoration: none; letter-spacing: -.01em }
+.item .t:hover { text-decoration: underline }
+.item .note { color: var(--muted); font-size: 13.5px; max-width: 72ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.item .side { padding-top: 2px }
+.empty { padding: 28px 0; color: var(--muted); display: flex; flex-direction: column; gap: 10px; align-items: flex-start }
+.more { display: flex; justify-content: center; padding-top: 18px }
+
+/* Search with filters */
+.filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; align-items: end }
+@media (max-width: 560px) { .filters { grid-template-columns: 1fr 1fr } }
+.filters .chks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line) }
+.finder { display: flex; flex-direction: column; gap: 8px; margin-top: 16px }
+.finder:first-child { margin-top: 0 }
+#xsubject:empty { display: none }
+.fbar { display: flex; gap: 8px; align-items: stretch }
+.fbar input[type="search"] { flex: 1; min-width: 0 }
+.ftoggle { flex: none }
+.ftoggle::before { content: ""; width: 14px; height: 10px; flex: none; background: linear-gradient(currentColor, currentColor) 0 0 / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) 0 50% / 70% 1.6px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 40% 1.6px no-repeat }
+.ftoggle[aria-expanded="true"] { background: var(--surface-2) }
+.ftoggle .fn { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center }
+.ftoggle .fn[hidden] { display: none }
+.fpanel { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-md) }
+.lcount { margin: 0; color: var(--muted); font-size: 13px }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted) }
+.toolbar select { width: auto; height: var(--ctl-sm); font-size: 13px }
+.scroller { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin }
+.scroller .chip { flex-shrink: 0 }
+
+/* Resource page */
+.mhead { display: flex; flex-direction: column; gap: 12px }
+.mhead .who { font-size: 15px; color: var(--muted) }
+.mhead .who a { color: var(--muted) }
+.mlayout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start }
+@media (max-width: 860px) { .mlayout { grid-template-columns: minmax(0, 1fr) } }
+.blocks { display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+.block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; box-shadow: var(--shadow) }
+.block > header { display: flex; align-items: center; gap: 10px }
+.block > header .stepno { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; background: var(--surface-2); color: var(--fg); font: 500 12px var(--mono); flex-shrink: 0 }
+.player { max-width: 100%; padding: 28px 20px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; text-align: center }
+.player .inner { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 36ch }
+.player .play { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center }
+.access { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 14px; border-radius: 8px; background: var(--surface-2) }
+.access .u { font: 12px var(--mono); color: var(--muted); overflow-wrap: anywhere; min-width: 0 }
+.links { display: flex; flex-direction: column }
+.links a, .links .li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); align-items: baseline }
+.links a:last-child, .links .li:last-child { border-bottom: 0 }
+.links a:hover .nm { text-decoration: underline }
+.links .nm { font-weight: 500 }
+.links .meta { font-size: 12px; color: var(--muted); text-align: right; margin-left: auto }
+.aside { display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow) }
+.panel h3 { font-size: 14px; font-weight: 600 }
+.panel .btn, .modrev .btn, .block .btn { white-space: normal; height: auto; min-height: var(--ctl-sm); padding-block: 6px; text-align: left }
+.dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 13.5px; margin: 0 }
+.dl dt { color: var(--muted) }
+.dl dd { margin: 0; overflow-wrap: anywhere }
+
+/* Trail steps */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column }
+.step { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 20px }
+.step::before { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--line) }
+.step:last-child::before { display: none }
+.step .mark { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); display: grid; place-items: center; font: 500 13px var(--mono); color: var(--muted); cursor: pointer; padding: 0; box-shadow: var(--shadow) }
+.step.done .mark { background: var(--brand); border-color: var(--brand); color: #fff }
+.step.done::before { background: var(--brand) }
+.step.pending .mark { border-style: dashed; border-color: var(--warn); color: var(--warn); cursor: default; box-shadow: none }
+.step.pending .body { border-style: dashed; border-color: color-mix(in srgb, var(--warn) 50%, transparent); background: var(--warn-soft); box-shadow: none }
+.step.pending .t { margin: 0 }
+.flag { font-weight: 500; color: var(--warn) }
+.step .body { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; box-shadow: var(--shadow) }
+.step .body .t { font-size: 15.5px; font-weight: 500; color: var(--fg); text-decoration: none }
+.step .body .t:hover { text-decoration: underline }
+.step .practice { font-size: 13px; color: var(--muted) }
+.progress { display: flex; flex-direction: column; gap: 8px; max-width: 420px }
+.progress .lbl { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted) }
+.module { display: flex; flex-direction: column; gap: 14px }
+.modhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; border-bottom: 1px solid var(--line); padding-bottom: 10px }
+.modhead h2 { font-size: 18px }
+.modhead .progress { min-width: 180px; flex: 0 1 260px }
+.modrev { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 8px; background: var(--surface-2); margin-left: 50px; font-size: 13.5px }
+@media (max-width: 520px) { .modrev { margin-left: 0 } }
+
+/* Review */
+.deckcount { display: flex; gap: 16px; font-size: 13px; color: var(--muted) }
+.deckcount b { font-family: var(--mono); color: var(--fg); font-weight: 500; margin-right: 4px }
+.deckcount .due b { color: var(--chalk) }
+.study { max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px }
+.flash { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; min-height: 260px; display: flex; flex-direction: column; gap: 18px; justify-content: center; box-shadow: var(--shadow-md) }
+.flash .q { font-size: clamp(19px, 3.2vw, 24px); line-height: 1.35; font-weight: 500; letter-spacing: -.015em }
+.flash .a { border-top: 1px dashed var(--line); padding-top: 18px; font-size: 16px }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px }
+.grades button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-weight: 500; font-size: 14px; box-shadow: var(--shadow) }
+.grades button small { font: 400 11px var(--mono); color: var(--muted) }
+.grades button:hover { background: var(--surface-2) }
+.grades .g1 { color: var(--warn) }
+.qa { display: flex; flex-direction: column }
+.qa > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px }
+.qa > div > :first-child { font-weight: 500 }
+@media (max-width: 600px) { .qa > div { grid-template-columns: minmax(0, 1fr); gap: 4px } }
+
+/* Suggestion form */
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px }
+.form .full { grid-column: 1 / -1 }
+@media (max-width: 640px) { .form { grid-template-columns: minmax(0, 1fr) } }
+.out { background: var(--surface-2); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 760px }
+.out pre { margin: 0; white-space: pre-wrap; font: 12.5px/1.6 var(--mono); max-height: 360px; overflow: auto; overflow-wrap: anywhere }
+.err { color: var(--warn); font-size: 13px }
+.note-box { border: 1px solid var(--line); background: var(--surface-2); padding: 12px 14px; border-radius: 8px; font-size: 13.5px; max-width: 72ch }
+.confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); background: var(--warn-soft); border-radius: 8px; font-size: 14px }
+
+/* About */
+.prose { display: flex; flex-direction: column; gap: 14px; max-width: 70ch; font-size: 15px }
+.prose h2 { margin-top: 10px }
+.prose ul, .prose ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px }
+
+/* Likes */
+.like { display: inline-flex; align-items: center; gap: 6px; height: var(--ctl); padding: 0 12px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); border-radius: 8px; font: 500 13px var(--body); cursor: pointer; white-space: nowrap; box-shadow: var(--shadow) }
+.like svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2 }
+.like:hover { color: var(--like) }
+.like[aria-pressed="true"] { color: var(--like); border-color: color-mix(in srgb, var(--like) 40%, transparent); background: var(--like-soft) }
+.like[aria-pressed="true"] svg { fill: currentColor }
+.like.mini { height: 28px; padding: 0 6px; font-size: 12px; border-color: transparent; background: transparent; box-shadow: none }
+.like span:empty { display: none }
+.top5 { display: flex; flex-direction: column }
+.top5 a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); align-items: baseline }
+.top5 a:last-child { border-bottom: 0 }
+.top5 .nm { font-weight: 500 }
+.top5 .ct { font: 12px var(--mono); color: var(--like); white-space: nowrap }
+.entry { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px }
+.entry li { padding: 10px 0; border-top: 1px solid var(--line); min-width: 0 }
+.entry a { display: block; font-weight: 500; overflow-wrap: anywhere }
+.entry span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted) }
+.ranks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 32px }
+.ranks:empty { display: none }
+.ranks h2 { font-size: 18px; margin-bottom: 4px }
+
+/* Study calendar */
+.hmbox { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow) }
+.hmscroll { overflow-x: auto; padding-bottom: 4px }
+.hmmonths { display: grid; grid-auto-flow: column; grid-auto-columns: 10px; gap: 3px; white-space: nowrap; font: 10.5px var(--body); color: var(--muted); height: 14px; min-width: max-content }
+.hmgrid { display: flex; gap: 3px; min-width: max-content }
+.hmcol { display: grid; grid-template-rows: repeat(7, 10px); gap: 3px }
+.hmgrid i, .hmleg i { width: 10px; height: 10px; border-radius: 2px; display: block }
+.hmleg { display: inline-flex; align-items: center; gap: 3px; margin-left: auto }
+.hmleg i { display: inline-block }
+.hm-1 { background: transparent }
+.hm0 { background: var(--surface-2) }
+.hm1 { background: color-mix(in srgb, var(--good) 30%, var(--surface-2)) }
+.hm2 { background: color-mix(in srgb, var(--good) 55%, var(--surface-2)) }
+.hm3 { background: color-mix(in srgb, var(--good) 78%, var(--surface-2)) }
+.hm4 { background: var(--good) }
+.hmfoot { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); align-items: center }
+.hmfoot b { color: var(--fg); font-family: var(--mono); font-weight: 500 }
+
+/* Map */
+.mapmode { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.mapwrap { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); height: min(72vh, 720px); min-height: 440px; overflow: hidden; touch-action: none; box-shadow: var(--shadow) }
+.mapwrap svg { width: 100%; height: 100%; display: block; cursor: grab }
+.mapwrap .lk { stroke: var(--edge); stroke-opacity: .9 }
+.mapwrap .lk.seq { stroke-width: 1.6 }
+.mapwrap .lk.trail { stroke-dasharray: 3 4 }
+.mapwrap .nd circle { stroke: var(--surface); stroke-width: 1.5; cursor: pointer }
+.mapwrap .nd text { font: 500 11px var(--body); fill: var(--fg); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; pointer-events: none }
+.mapwrap .dim { opacity: .15 }
+.mapwrap .hl circle { stroke: var(--fg); stroke-width: 2.5 }
+.maptools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px }
+.mapinfo { min-height: 110px }
+.legend { display: flex; flex-wrap: wrap; gap: 8px }
+.legend button { display: inline-flex; align-items: center; gap: 6px; height: var(--ctl-sm); padding: 0 11px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; font-size: 13px; cursor: pointer; color: var(--fg); box-shadow: var(--shadow) }
+.legend button[aria-pressed="false"] { opacity: .45 }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block }
+
+/* Links styled as text buttons */
+.lnk { background: none; border: 0; padding: 0; font: 500 14px var(--body); color: var(--fg); cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent); text-underline-offset: 3px; text-align: left }
+.lnk:hover { text-decoration-color: currentColor }
+.lnk.sm { font-size: 13px }
+
+/* Footer */
+footer.site { border-top: 1px solid var(--line); margin-top: 32px; padding-block: 36px 28px; color: var(--muted); font-size: 13.5px }
+footer.site a { color: var(--muted); text-decoration: none }
+footer.site a:hover { color: var(--fg) }
+.fgrid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 28px 32px }
+.fgrid h2 { font-size: 13px; font-weight: 500; color: var(--fg); margin: 0 0 10px; letter-spacing: 0 }
+.fgrid nav { display: flex; flex-direction: column; gap: 7px }
+.fgrid p { margin: 0 0 8px; line-height: 1.5 }
+.fgrid p a { color: var(--fg); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent) }
+.fbrand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--fg) !important; margin-bottom: 10px }
+.fabout p { max-width: 34ch }
+.fbase { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px }
+@media (max-width: 860px) { .fgrid { grid-template-columns: 1fr 1fr } .fabout { grid-column: 1 / -1 } .fgrid > div:last-child { grid-column: 1 / -1 } }
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 500; z-index: 40; max-width: calc(100% - 32px); box-shadow: var(--shadow-md) }
+@media (min-width: 860px) { .toast { bottom: 24px } }
+.loading { padding: 60px 0; color: var(--muted); font-size: 13px }
+@media (prefers-reduced-motion: no-preference) { .bar i { transition: width .3s } }
+
+/* Curriculum grid: a trail drawn as a course flowchart */
+.cgrid-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.cgrid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow) }
+.cgrid .col { scroll-snap-align: start; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.cgrid .col + .col { border-left: 1px solid var(--line) }
+.cgrid h3 { font-size: 13px; font-weight: 500; display: flex; gap: 8px; align-items: baseline; color: var(--muted); min-height: 2.6em }
+.cgrid h3 b { font: 500 12px var(--mono); color: var(--fg); flex: none }
+.course { display: grid; gap: 2px; padding: 9px 10px; border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); border-radius: 8px; background: var(--bg); color: var(--fg); text-decoration: none; min-width: 0 }
+.course:hover { background: var(--surface-2) }
+.course.opt { border-style: dashed; border-color: var(--ring) }
+.course.done { background: var(--mark); color: var(--mark-ink); border-color: var(--brand) }
+.course.pending { border-style: dashed; border-color: var(--warn); background: var(--warn-soft); color: var(--fg) }
+.course.pending .code { color: var(--warn); opacity: 1; font-family: var(--body); font-weight: 500 }
+.course .code { font: 500 11.5px var(--mono); color: inherit; opacity: .7 }
+.course .dn { font-weight: 500; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere }
+.course .di { font-size: 12px; opacity: .7; overflow-wrap: anywhere }
+.cgrid-key { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin: 0 }
+.cgrid-key span { display: inline-flex; align-items: center; gap: 6px }
+.cgrid-key i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; background: var(--fg); opacity: .85 }
+.cgrid-key i.opt { background: none; border: 1px dashed var(--ring); opacity: 1 }
+.cgrid-key i.done { background: var(--brand); opacity: 1 }
+.cgrid-key i.pending { background: var(--warn); opacity: 1 }
+
+/* Trail cards: one segment per step */
+.trows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px }
+@media (max-width: 560px) { .trows { grid-template-columns: minmax(0, 1fr) } }
+.trow { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); text-decoration: none; min-width: 0; box-shadow: var(--shadow) }
+.trow:hover { background: var(--surface-2) }
+.trow h3 { font-size: 16px }
+.trow p { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.strip { display: flex; gap: 3px; margin-top: auto; padding-top: 4px }
+.strip i { flex: 1; height: 8px; border-radius: 2px; background: var(--fg); opacity: .85 }
+.strip i.o { background: transparent; border: 1px dashed var(--ring); opacity: 1 }
+.strip i.d { background: var(--brand); opacity: 1 }
+.strip i.p { background: var(--warn); opacity: 1 }
+.tfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.trow .tmeta { font: 12px var(--mono); color: var(--muted) }
+
+/* Featured carousel */
+.carousel { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 4); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1px 1px 3px }
+.carousel::-webkit-scrollbar { display: none }
+@media (max-width: 900px) { .carousel { grid-auto-columns: calc((100% - 12px) / 2) } }
+@media (max-width: 560px) { .carousel { grid-auto-columns: 78% } }
+.slide { scroll-snap-align: start; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); text-decoration: none; min-width: 0; box-shadow: var(--shadow) }
+.slide:hover { background: var(--surface-2) }
+.slide .kind { align-self: flex-start; height: 20px; font-size: 11.5px; margin-bottom: 3px }
+.slide .sname { font-weight: 600; font-size: 14.5px; line-height: 1.3; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden }
+.slide .sinst { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.slide .snote { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.slide .tags { margin-top: auto; padding-top: 6px }
+.pick { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; margin-top: 14px }
+@media (max-width: 760px) { .pick { grid-template-columns: minmax(0, 1fr) } }
+.pickmain, .alts { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.pickmain { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)) }
+.pickmain .tag { align-self: flex-start; margin-bottom: 4px }
+.pickmain .t { font-size: 18px; font-weight: 600; letter-spacing: -.015em; color: var(--fg); text-decoration: none }
+.pickmain .t:hover { text-decoration: underline }
+.pickmain .src, .pickmain .note { color: var(--muted); font-size: 13.5px }
+.pickmain .row-btns { margin-top: 6px }
+.alts h3 { font-size: 13px; font-weight: 500; color: var(--muted) }
+.alts a { display: flex; flex-direction: column; padding: 8px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--fg) }
+.alts a:first-of-type { border-top: 0 }
+.alts a:hover .nm { text-decoration: underline }
+.alts .nm { font-weight: 500 }
+.alts .why { font-size: 12.5px; color: var(--muted) }
+.allh { font-size: 15px; margin-top: 24px }
+.menu { position: relative }
+.menu > summary { list-style: none; cursor: pointer; color: var(--muted); padding: 6px 9px; border-radius: 8px; font-weight: 500; font-size: 14px; display: inline-flex; align-items: center; gap: 6px }
+.menu > summary::-webkit-details-marker { display: none }
+.menu > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg) }
+.menu > summary:hover, .menu[open] > summary { color: var(--fg); background: var(--surface-2) }
+.menu > summary[aria-current] { color: var(--fg) }
+.menupop { position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-md); display: flex; flex-direction: column; z-index: 30 }
+.menupop a { padding: 7px 10px; border-radius: 6px; color: var(--fg); text-decoration: none; font-size: 14px }
+.menupop a:hover, .menupop a[aria-current] { background: var(--surface-2) }
+.menupop hr { border: 0; border-top: 1px solid var(--line); margin: 6px -6px }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.shortcuts .btn.ghost { color: var(--muted) }
+.shortcuts .btn.ghost:hover { color: var(--fg) }
+@media (max-width: 560px) { .shortcuts .btn.ghost { display: none } }
+.quiz { display: flex; flex-direction: column; gap: 22px }
+.qstep h3 { margin-bottom: 10px }
+details > summary.lnk { list-style: none; display: inline }
+details > summary.lnk::-webkit-details-marker { display: none }
+.slide .tags .tag { height: 20px; font-size: 11.5px }
+.tag .ck { width: 12px; height: 12px }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Grade Livre, início">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Grade Livre</span>
+    </a>
+    <form class="topsearch" id="topsearch" role="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <label class="sr" for="topq">Buscar materiais</label>
+      <input id="topq" type="search" placeholder="Buscar…" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <nav class="topnav" aria-label="Principal">
+      <a href="#trails" data-nav="trails">Trilhas</a>
+      <a href="#subjects" data-nav="subjects">Disciplinas</a>
+      <a href="#explore" data-nav="explore">Explorar</a>
+      <a href="#map" data-nav="map">Mapa</a>
+      <details class="menu" id="moremenu"><summary data-nav="more">Mais</summary>
+        <div class="menupop">
+          <a href="#books" data-nav="books">Livros</a><a href="#repos" data-nav="repos">Repositórios</a><a href="#platforms" data-nav="platforms">Plataformas</a><a href="#social" data-nav="social">Perfis</a>
+          <hr><a href="#mine" data-nav="mine">Minhas trilhas</a><a href="#review" data-nav="review">Revisar cards</a><a href="#start" data-nav="start">Por onde começar</a>
+          <hr><a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a>
+        </div>
+      </details>
+      <a href="#suggest" data-nav="suggest" class="cta">Indicar</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app"><p class="loading">Carregando o catálogo…</p></main>
+
+<footer class="site">
+  <div class="wrap fgrid">
+    <div class="fabout">
+      <a class="fbrand" href="#home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Grade Livre</a>
+      <p>Aulas abertas de universidades, com curadoria e organizadas para estudar. Gratuito e sem cadastro.</p>
+    </div>
+    <nav aria-label="Catálogo">
+      <h2>Catálogo</h2>
+      <a href="#trails">Trilhas</a><a href="#subjects">Disciplinas</a><a href="#map">Mapa</a><a href="#books">Livros</a><a href="#repos">Repositórios</a><a href="#platforms">Plataformas</a><a href="#social">Perfis</a>
+    </nav>
+    <nav aria-label="Projeto">
+      <h2>Projeto</h2>
+      <a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a>
+    </nav>
+    <div>
+      <h2>Responsável</h2>
+      <p>Mantido por <a href="https://github.com/oornnery" target="_blank" rel="noopener noreferrer">@oornnery</a>. Catálogo, trilhas e cards são arquivos abertos no GitHub.</p>
+      <p>Algum link infringe direito seu? <a href="#suggest" data-act="mode" data-v="problem">Peça a retirada</a>.</p>
+    </div>
+  </div>
+  <div class="wrap"><p class="fbase">Os materiais pertencem aos seus autores e instituições. Aqui só tem links para a fonte original; nada é copiado.</p></div>
+</footer>
+
+<nav class="tabbar" aria-label="Principal">
+  <a href="#home" data-nav="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#explore" data-nav="explore"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Explorar</a>
+  <a href="#trails" data-nav="trails"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Trilhas</a>
+  <a href="#subjects" data-nav="subjects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>Disciplinas</a>
+  <a href="#mine" data-nav="mine"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Minhas<span class="dot" id="duedot" hidden></span></a>
+  <a href="#more" data-nav="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Mais</a>
+</nav>
+
+<script>
+"use strict";
+/* ---------- Utilities ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICONS = {
+  subjects: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  map: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.3 7.2 15.6 7.6M7 8.3l1.4 7.3M16.5 10l-5.6 6.4"/>',
+  books: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  repos: '<path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>',
+  platforms: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  social: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  next: '<path d="m9 18 6-6-6-6"/>', compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
+  review: '<rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>', mine: '<path d="M6 3h12v18l-6-4-6 4z"/>', info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  plus: '<path d="M5 12h14M12 5v14"/>', prev: '<path d="m15 18-6-6 6-6"/>', check: '<path d="M20 6 9 17l-5-5"/>',
+};
+const icon = (k, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+const DAY = 86400000;
+
+const GROUPS = {
+  "br-universities": "Universidades BR",
+  "independent-courses": "Cursos livres",
+  "companies": "Empresas e fundações",
+  "international": "Internacionais",
+  "study-repos": "Repositórios de estudo",
+  "practice": "Prática",
+  "curricula": "Currículos e roadmaps",
+  "books": "Livros e plataformas",
+  "social": "Perfis nas redes"
+};
+const GROUP_ORDER = Object.keys(GROUPS);
+GROUPS.mapped = "Aguardando revisão";
+
+/* ---------- State saved in the browser ---------- */
+const KEY = "grade-livre-v2";
+let S = { status: {}, saved: [], cards: {}, recent: [], activity: {} };
+try { // the project was called Trilha Aberta before: progress saved under that name moves over
+  const raw = localStorage.getItem(KEY) || localStorage.getItem("trilha-aberta-v2"); if (raw) S = Object.assign(S, JSON.parse(raw));
+} catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+try { // progress saved before the English rename: keep statuses, recent items and study days
+  const old = !localStorage.getItem(KEY) && !localStorage.getItem("trilha-aberta-v2") && JSON.parse(localStorage.getItem("trilha-aberta-v1") || "null");
+  if (old) { const st = { quero: "want", estudando: "studying", concluido: "done" }; for (const [k, v] of Object.entries(old.status || {})) S.status[k] = st[v] || v; S.recent = old.recentes || []; S.activity = old.atividade || {}; save(); }
+} catch (e) {}
+S.activity ||= {};
+S.likes ||= {};
+const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.3 1.1 4.2 2.3h3C14.4 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg>`;
+const L = { counts: {}, mine: new Set(), ok: false, db: null, uid: null, queue: Promise.resolve() };
+const liked = id => L.ok ? L.mine.has(id) : !!S.likes[id];
+const likeCount = id => L.ok ? (L.counts[id] || 0) : (S.likes[id] ? 1 : 0);
+function likeBtn(id, mini = false) {
+  const n = likeCount(id), on = liked(id);
+  return `<button type="button" class="like${mini ? " mini" : ""}" data-act="like" data-v="${esc(id)}" aria-pressed="${on}" aria-label="${on ? "Remover curtida" : "Curtir"}${n ? `, ${n} ${n === 1 ? "curtida" : "curtidas"}` : ""}">${HEART}<span>${n || ""}</span></button>`;
+}
+function refreshLikes() {
+  document.querySelectorAll(".like[data-v]").forEach(b => { const id = b.dataset.v, on = liked(id); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Remover curtida" : "Curtir"); b.querySelector("span").textContent = likeCount(id) || ""; });
+  document.querySelectorAll("[data-top]").forEach(el => { el.innerHTML = topLiked(el.dataset.top); el.closest(".toprank").hidden = !el.innerHTML; });
+  refreshHighlights();
+}
+/* Opens: how many different people opened each resource's link; each person writes only their own list */
+const O = { counts: {}, mine: new Set(), ok: false, db: null, uid: null, queue: Promise.resolve() };
+function initOpens(db, uid) {
+  O.db = db; O.uid = uid;
+  db.collection("opens").onSnapshot(snap => {
+    const c = {}; let mine = null;
+    for (const d of snap.docs) {
+      const it = (d.data() || {}).items; if (!it || typeof it !== "object") continue;
+      for (const k of Object.keys(it)) if (it[k] === true && byId[k]) c[k] = (c[k] || 0) + 1;
+      if (d.id === uid) mine = it;
+    }
+    O.counts = c; O.ok = true;
+    O.mine = new Set(mine ? Object.keys(mine).filter(k => mine[k] === true) : []);
+    refreshHighlights();
+  }, () => { O.ok = false; refreshHighlights(); });
+}
+function logOpen(id) {
+  if (!O.ok || O.mine.has(id)) return;
+  O.mine.add(id); O.counts[id] = (O.counts[id] || 0) + 1;
+  const payload = { items: Object.fromEntries([...O.mine].map(k => [k, true])) };
+  O.queue = O.queue.then(() => O.db.doc("opens/" + O.uid).set(payload)).catch(() => { O.ok = false; });
+}
+async function initLikes() {
+  try {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const uid = await user.id(); if (!uid) return;
+    L.db = db; L.uid = uid;
+    initOpens(db, uid);
+    db.collection("likes").onSnapshot(snap => {
+      const c = {}; let mine = null;
+      for (const d of snap.docs) {
+        const it = (d.data() || {}).items; if (!it || typeof it !== "object") continue;
+        for (const k of Object.keys(it)) if (it[k] === true && byId[k] || it[k] === true && k.startsWith("t:")) c[k] = (c[k] || 0) + 1;
+        if (d.id === uid) mine = it;
+      }
+      L.counts = c; L.ok = true;
+      L.mine = new Set(mine ? Object.keys(mine).filter(k => mine[k] === true) : []);
+      refreshLikes();
+    }, () => { L.ok = false; L.db = null; refreshLikes(); });
+  } catch (e) {}
+}
+function toggleLike(id) {
+  if (L.ok && L.db) {
+    const on = !L.mine.has(id);
+    if (on) L.mine.add(id); else L.mine.delete(id);
+    L.counts[id] = Math.max(0, (L.counts[id] || 0) + (on ? 1 : -1));
+    if (on) logStudy(0);
+    const payload = { items: Object.fromEntries([...L.mine].map(k => [k, true])) };
+    L.queue = L.queue.then(() => L.db.doc("likes/" + L.uid).set(payload)).catch(() => {
+      L.ok = false; L.db = null; S.likes = Object.fromEntries([...L.mine].map(k => [k, true])); save();
+      toast("Sua curtida ficou salva só neste navegador");
+      refreshLikes();
+    });
+  } else {
+    if (S.likes[id]) delete S.likes[id]; else S.likes[id] = true;
+    save();
+  }
+  refreshLikes();
+}
+function topLiked(group) {
+  const keep = group === "all" ? () => true : group === "trails" ? id => id.startsWith("t:") : id => { const r = byId[id]; return r && group.split(",").includes(r.group); };
+  const ids = Object.keys(L.ok ? L.counts : S.likes).filter(id => likeCount(id) > 0 && keep(id)).sort((a, b) => likeCount(b) - likeCount(a)).slice(0, 5);
+  if (!ids.length) return "";
+  return `<div class="top5">${ids.map(id => { if (id.startsWith("t:")) { const t = D.trails.find(x => x.id === id.slice(2)); return t ? `<a href="#trail-${esc(t.id)}"><span class="nm">${esc(t.title)}</span><span class="ct">♥ ${likeCount(id)}</span></a>` : ""; } const r = byId[id]; return `<a href="#res-${esc(r.id)}"><span class="nm">${esc(r.name)}<br><span class="small muted" style="font-weight:400">${esc(inst(r) || GROUPS[r.group] || "")}</span></span><span class="ct">♥ ${likeCount(id)}</span></a>`; }).join("")}</div>`;
+}
+const topBlock = (group, heading = "Mais curtidos") => `<section class="panel toprank" ${topLiked(group) ? "" : "hidden"}><h3>${esc(heading)}</h3><div data-top="${esc(group)}">${topLiked(group)}</div></section>`;
+const todayISO = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function logStudy(n = 1) { const k = todayISO(); S.activity[k] = (S.activity[k] || 0) + n; save(); }
+function streaks() {
+  const days = new Set(Object.keys(S.activity).filter(k => S.activity[k] > 0));
+  let current = 0, d = new Date();
+  if (!days.has(todayISO(d))) d.setDate(d.getDate() - 1);
+  while (days.has(todayISO(d))) { current++; d.setDate(d.getDate() - 1); }
+  let longest = 0, run = 0, prev = null;
+  for (const k of [...days].sort()) { const t = Date.parse(k + "T12:00:00"); run = prev && t - prev < 1.5 * DAY ? run + 1 : 1; longest = Math.max(longest, run); prev = t; }
+  return { current, longest, total: days.size };
+}
+function heatmap(weeks = 53) {
+  const end = new Date(); end.setHours(12, 0, 0, 0);
+  const ini = new Date(end); ini.setDate(ini.getDate() - (weeks * 7 - 1));
+  ini.setDate(ini.getDate() - ini.getDay());
+  const months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  let cols = "", labels = "", d = new Date(ini), lastMonth = -1;
+  for (let w = 0; d <= end; w++) {
+    let col = "";
+    for (let i = 0; i < 7; i++) {
+      const k = todayISO(d), n = S.activity[k] || 0, future = d > end;
+      const level = future ? -1 : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4;
+      col += `<i class="hm${level}" title="${future ? "" : `${n} ${n === 1 ? "atividade" : "atividades"} em ${d.toLocaleDateString("pt-BR")}`}"></i>`;
+      if (i === 0 && d.getMonth() !== lastMonth) { labels += `<span style="grid-column:${w + 1}">${months[d.getMonth()]}</span>`; lastMonth = d.getMonth(); }
+      d.setDate(d.getDate() + 1);
+    }
+    cols += `<div class="hmcol">${col}</div>`;
+  }
+  const sq = streaks();
+  return `<div class="hmbox"><div class="hmscroll" id="hmscroll"><div class="hmmonths">${labels}</div><div class="hmgrid">${cols}</div></div>
+    <div class="hmfoot"><span><b>${sq.total}</b> dias estudados</span><span><b>${sq.current}</b> ${sq.current === 1 ? "dia seguido" : "dias seguidos"} agora</span><span><b>${sq.longest}</b> na maior sequência</span>
+    <span class="hmleg">menos <i class="hm0"></i><i class="hm1"></i><i class="hm2"></i><i class="hm3"></i><i class="hm4"></i> mais</span></div></div>`;
+}
+
+/* ---------- Data ---------- */
+let D = null, M = null, byId = {}, decksByRes = {}, trailsByRes = {}, supportedBy = {}, bySubject = {};
+let SEQ = {};
+function index() {
+  SEQ = D.next || {};
+  byId = {}; decksByRes = {}; trailsByRes = {}; supportedBy = {};
+  for (const r of D.resources) byId[r.id] = r;
+  for (const b of D.decks) for (const rid of b.resources) (decksByRes[rid] ||= []).push(b);
+  D.trails.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  for (const t of D.trails) for (const e of t.steps) if (e.resource) (trailsByRes[e.resource] ||= []).push(t);
+  for (const r of D.resources) for (const a of r.practice || []) (supportedBy[a] ||= []).push(r);
+  for (const r of M || []) byId[r.id] = r;
+  bySubject = {};
+  for (const r of [...D.resources, ...(M || [])]) if (r.subject) (bySubject[r.subject] ||= []).push(r);
+  for (const k in bySubject) bySubject[k].sort((a, b) => score(b) - score(a));
+}
+function score(r) {
+  return (r.mapped ? 0 : 10) + (r.verified ? 5 : 0) + (!r.language || r.language === "português" ? 4 : 0)
+    + (r.translation === "dublado" || r.translation === "legenda oficial" ? 2 : 0) + Math.min(3, (r.videos || 0) / 20);
+}
+const alts = r => r.subject ? bySubject[r.subject].filter(x => x.id !== r.id) : [];
+const lang = r => r.language && r.language !== "português" ? `${r.language}${r.translation ? ", " + r.translation : ""}` : "português";
+/* The YouTube queue (mapped.json, ~300 KB) loads only on the pages that show it */
+let mappedP = null;
+const NEEDS_MAPPED = h => h === "explore" || h === "subjects" || h === "map" || h.startsWith("res-") || h.startsWith("trail-");
+function loadMapped() {
+  return mappedP ||= fetch("mapped.json").then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return;
+    M = j.items.map(x => ({ id: "y-" + x.p.replace(/_/g, "--"), name: x.n, type: "playlist mapeada", institution: x.c, area: x.a, subject: x.s, language: x.l, videos: x.v,
+      url: "https://www.youtube.com/playlist?list=" + x.p, youtube_playlist: x.p, group: "mapped", mapped: true, verified: false }));
+    M.checked = j.checked_at;
+    index();
+  }).catch(() => {});
+}
+const inst = r => (r.institution || "").replace(/^GitHub · /, "");
+const who = r => [inst(r), (r.professors || []).join(", ")].filter(Boolean).join(" · ");
+function verb(r) {
+  const u = r.url || "";
+  if (/youtube\.com|youtu\.be/.test(u)) return { label: "Assistir no YouTube", block: "Assistir", kind: "video" };
+  if (/github\.com|gitlab\.com/.test(u)) return { label: "Abrir repositório", block: "Estudar", kind: "repo" };
+  if (r.group === "practice") return { label: "Abrir plataforma", block: "Praticar", kind: "site" };
+  if (r.group === "books") return { label: "Abrir site", block: "Ler e estudar", kind: "site" };
+  return { label: "Abrir site", block: "Estudar", kind: "site" };
+}
+const STATUS = { want: "Quero estudar", studying: "Estudando", done: "Concluído" };
+
+/* ---------- Spaced repetition ---------- */
+function cardState(deckId, cardId) { return (S.cards[deckId] || {})[cardId]; }
+function isDue(st, now = Date.now()) { return !st || st.due <= now; }
+function deckStats(b) {
+  let fresh = 0, today = 0;
+  for (const c of b.cards) { const st = cardState(b.id, c.id); if (!st) fresh++; else if (isDue(st)) today++; }
+  return { fresh, today, total: b.cards.length, waiting: fresh + today };
+}
+function totalDue() { return D ? D.decks.reduce((n, b) => n + deckStats(b).today, 0) : 0; }
+function schedule(st, g) {
+  const s = Object.assign({ ivl: 0, ease: 2.5, reps: 0 }, st || {});
+  if (g === 1) { s.ivl = 0; s.ease = Math.max(1.3, s.ease - 0.2); }
+  else if (g === 2) { s.ivl = s.ivl < 1 ? 1 : Math.max(s.ivl + 1, Math.round(s.ivl * 1.2)); s.ease = Math.max(1.3, s.ease - 0.15); }
+  else if (g === 3) { s.ivl = s.ivl < 1 ? 1 : s.ivl < 3 ? 3 : Math.round(s.ivl * s.ease); }
+  else { s.ivl = s.ivl < 1 ? 4 : Math.round(s.ivl * s.ease * 1.3); s.ease += 0.15; }
+  s.reps++;
+  s.due = Date.now() + (s.ivl === 0 ? 60000 : s.ivl * DAY);
+  return s;
+}
+const ivlLabel = d => d === 0 ? "agora" : d === 1 ? "1 dia" : d < 30 ? `${d} dias` : d < 365 ? `${Math.round(d / 30)} mês${Math.round(d / 30) > 1 ? "es" : ""}` : `${(d / 365).toFixed(1)} ano`;
+
+/* ---------- Components ---------- */
+function tagsFor(r, opts = {}) {
+  const p = [];
+  if (opts.group) p.push(GROUPS[r.group]);
+  if (r.topic || r.area) p.push(r.topic || r.area);
+  if (r.videos) p.push(`${r.videos} vídeos`);
+  if (r.level && r.level !== "graduação") p.push(r.level);
+  if (r.language && r.language !== "português") p.push(r.translation && r.translation !== "não confirmada" ? `${r.language}, ${r.translation}` : r.language);
+  if (r.cost && r.cost !== "gratuito") p.push(r.cost);
+  if (r.free_certificate) p.push("certificado gratuito");
+  const flag = r.mapped ? "aguardando revisão" : !r.verified ? "não verificado" : "";
+  return `<p class="meta"><span>${esc(p.join(" · "))}</span>${flag ? `<span class="flag">${flag}</span>` : ""}</p>`;
+}
+/* Where to start in a subject: the curation's pick, then a few alternatives that differ from it */
+function pickFor(subject) {
+  const list = (bySubject[subject] || []).filter(r => !r.mapped);
+  const rank = r => score(r) + (trailsByRes[r.id] ? 6 : 0) + (r.featured ? 4 : 0) + (decksByRes[r.id] ? 2 : 0);
+  const sorted = list.slice().sort((a, b) => rank(b) - rank(a));
+  const pick = sorted[0];
+  if (!pick || sorted.length < 2) return null;
+  const langOf = r => r.language || "português";
+  const alts = [], take = f => { const r = sorted.find(x => x !== pick && !alts.includes(x) && f(x)); if (r) alts.push(r); };
+  take(r => langOf(r) !== langOf(pick));
+  take(r => r.level && r.level !== pick.level);
+  take(() => true);
+  take(() => true);
+  return { pick, alts: alts.slice(0, 3), total: list.length };
+}
+function pickBlock(subject) {
+  const p = pickFor(subject);
+  if (!p) return "";
+  const r = p.pick, langOf = x => x.language || "português";
+  const why = x => langOf(x) !== langOf(r) ? `Em ${langOf(x)}` : x.level && x.level !== r.level ? `Nível ${x.level}` : "Outra opção";
+  return `<div class="pick">
+    <div class="pickmain">
+      <span class="tag ok">${icon("check", "i ck")}Comece por este</span>
+      <a class="t" href="#res-${esc(r.id)}">${esc(r.name)}</a>
+      ${who(r) ? `<p class="src">${esc(who(r))}</p>` : ""}
+      ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
+      ${tagsFor(r)}
+      <div class="row-btns"><a class="btn primary small" href="#res-${esc(r.id)}">Abrir</a>${likeBtn(r.id)}</div>
+    </div>
+    <div class="alts"><h3>Alternativas</h3>${p.alts.map(x => `<a href="#res-${esc(x.id)}"><span class="nm">${esc(x.name)}</span><span class="why">${esc(why(x))} · ${esc(who(x) || GROUPS[x.group] || "")}</span></a>`).join("")}</div>
+  </div>
+  <h3 class="allh">Todas as opções</h3>`;
+}
+function itemRow(r, nAlt = 0, group = false) {
+  const st = S.status[r.id];
+  const source = who(r) || GROUPS[r.group];
+  return `<article class="item">
+    <div class="main">
+      <a class="t" href="#res-${esc(r.id)}">${esc(r.name)}</a>
+      ${source ? `<p class="src">${esc(source)}</p>` : ""}
+      ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
+      ${tagsFor(r, { group })}
+      ${nAlt ? `<div><button class="lnk sm" data-act="subject" data-v="${esc(r.subject)}">+ ${nAlt} ${nAlt === 1 ? "opção" : "opções"} de ${esc(r.subject)}</button></div>` : ""}
+    </div>
+    <div class="side" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">${likeBtn(r.id, true)}${st ? `<span class="small" style="color:var(--accent)">${esc(STATUS[st])}</span>` : ""}</div>
+  </article>`;
+}
+function trailProgress(t) {
+  const n = t.steps.filter(e => e.resource).length, done = t.steps.filter(e => S.status[e.resource] === "done").length, missing = t.steps.length - n;
+  return { n, done, missing, pct: n ? Math.round(done / n * 100) : 0 };
+}
+/* Home: most liked and most opened, as plain lists; each list shows only when it has data */
+function carousel() {
+  const picks = D.resources.filter(r => r.featured);
+  if (!picks.length) return "";
+  const cap = v => v ? v[0].toUpperCase() + v.slice(1) : "";
+  return `<section><div class="sechead"><h2>Destaques</h2><span class="navbtns"><button class="btn small icon" data-act="car" data-v="-1" aria-label="Anterior">${icon("prev")}</button><button class="btn small icon" data-act="car" data-v="1" aria-label="Próximo">${icon("next")}</button></span></div>
+    <div class="carousel" role="list">${picks.map(r => `<a class="slide" role="listitem" href="#res-${esc(r.id)}">
+      <span class="tag kind">${esc(r.subject || GROUPS[r.group] || "")}</span>
+      <span class="sname">${esc(r.name)}</span>
+      <span class="sinst">${esc(inst(r) || "")}</span>
+      ${r.note ? `<span class="snote">${esc(r.note)}</span>` : ""}
+      <span class="tags"><span class="tag">${esc(cap(r.language || "português"))}</span>${r.verified ? `<span class="tag ok">${icon("check", "i ck")}Conferido</span>` : ""}</span>
+    </a>`).join("")}</div></section>`;
+}
+function rankList(ids, count, unit) {
+  return `<ul class="entry">${ids.slice(0, 5).map(id => byId[id]).filter(Boolean).map(r => `<li><a href="#res-${esc(r.id)}">${esc(r.name)}</a><span>${count(r.id)} ${unit(count(r.id))}</span></li>`).join("")}</ul>`;
+}
+function highlights() {
+  const liked = Object.keys(L.ok ? L.counts : S.likes).filter(id => byId[id] && likeCount(id) > 0).sort((a, b) => likeCount(b) - likeCount(a));
+  const opened = Object.keys(O.counts).filter(id => byId[id]).sort((a, b) => O.counts[b] - O.counts[a]);
+  return [liked.length ? `<div><h2>Mais curtidos</h2>${rankList(liked, likeCount, n => n === 1 ? "curtida" : "curtidas")}</div>` : "",
+    opened.length ? `<div><h2>Mais acessados</h2>${rankList(opened, id => O.counts[id], n => n === 1 ? "pessoa abriu" : "pessoas abriram")}</div>` : ""].join("");
+}
+function refreshHighlights() { const el = $("#highlights"); if (el) el.innerHTML = highlights(); }
+function trailCard(t) {
+  const p = trailProgress(t), saved = S.saved.includes(t.id), likes = likeCount("t:" + t.id);
+  const mods = new Set(t.steps.map(e => e.module || "")).size;
+  const strip = t.steps.map(e => `<i class="${e.pending ? "p" : S.status[e.resource] === "done" ? "d" : e.required === false ? "o" : ""}"></i>`).join("");
+  return `<a class="trow" href="#trail-${esc(t.id)}">
+    <h3>${esc(t.title)}</h3>
+    <p class="muted small">${esc(t.description)}</p>
+    <div class="strip" aria-hidden="true">${strip}</div>
+    <div class="tfoot"><span class="tmeta">${p.done ? `${p.done}/${p.n} concluídas` : `${p.n} etapas`} · ${mods} ${mods === 1 ? "módulo" : "módulos"}${saved ? " · salva" : ""}${likes ? ` · ${likes} ♥` : ""}</span>${p.missing ? `<span class="tag todo">${p.missing} ${p.missing === 1 ? "pendente" : "pendentes"}</span>` : `<span class="tag kind">Completa</span>`}</div>
+  </a>`;
+}
+const COURSE_CODE = /\b(?:[A-Z]{2,4}[ -]?(?!(?:19\d\d|20[0-3]\d)\b)\d{3,4}[A-Z]?|\d{1,2}\.\d{2,4}[A-Z]{0,2})\b/;
+function trailGrid(t) {
+  const mods = [];
+  for (const e of t.steps) { const m = e.module || "Etapas"; let g = mods.find(x => x[0] === m); if (!g) mods.push(g = [m, []]); g[1].push(e); }
+  const repeats = {}; for (const e of t.steps) { const as = byId[e.resource]?.subject; if (as) repeats[as] = (repeats[as] || 0) + 1; }
+  return `<div class="cgrid">${mods.map(([m, es], i) => `<div class="col"><h3><b>${i + 1}</b>${esc(m)}</h3>${es.map(e => {
+    if (e.pending) return `<a class="course pending" href="#suggest" data-act="pending" data-v="${esc(t.id)}" data-w="${esc(e.pending)}"><span class="code">pendente</span><span class="dn">${esc(e.pending)}</span><span class="di">falta material: indicar</span></a>`;
+    const r = byId[e.resource]; if (!r) return "";
+    const st = S.status[e.resource], code = (r.name.match(COURSE_CODE) || [""])[0];
+    return `<a class="course${st === "done" ? " done" : e.required === false ? " opt" : ""}" href="#res-${esc(r.id)}">${code ? `<span class="code">${esc(code)}</span>` : ""}<span class="dn">${esc(r.group === "curricula" || !r.subject || repeats[r.subject] > 1 ? r.name : r.subject)}</span><span class="di">${esc(inst(r) || r.type || "")}</span></a>`;
+  }).join("")}</div>`).join("")}</div>`;
+}
+function deckCard(b) {
+  const s = deckStats(b), res = b.resources.map(id => byId[id]).filter(Boolean);
+  return `<div class="card">
+    <h3>${esc(b.title)}</h3>
+    <p class="muted small">${esc(b.description || "")}</p>
+    ${res.length ? `<p class="small">Reforça ${res.slice(0, 2).map(r => `<a href="#res-${esc(r.id)}">${esc(r.name)}</a>`).join(", ")}${res.length > 2 ? ` e mais ${res.length - 2}` : ""}</p>` : ""}
+    <div class="deckcount"><span><b>${s.total}</b>cards</span><span><b>${s.fresh}</b>novos</span><span class="due"><b>${s.today}</b>para hoje</span></div>
+    <div class="row-btns"><a class="btn primary small" href="#deck-${esc(b.id)}">${s.waiting ? "Revisar agora" : "Rever cards"}</a></div>
+  </div>`;
+}
+
+/* ---------- Views ---------- */
+const app = $("#app");
+let X = { q: "", group: "", area: "", topic: "", subject: "", dedup: true, level: "", transl: "", conf: false, ord: "rel", n: 30 };
+let preset = null;
+
+/* Explore's filters on the home page: picked here, applied when the search is sent */
+function heroFilters() {
+  const uniq = key => [...new Set(D.resources.map(r => r[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt"));
+  const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
+  const groups = [["", "Catálogo inteiro"], ...GROUP_ORDER.filter(g => D.resources.some(r => r.group === g)).map(g => [g, GROUPS[g]])];
+  return `<div class="filters">
+    <div class="field"><label for="hgroup">Tipo</label><select id="hgroup">${groups.map(([g, l]) => opt(g, l)).join("")}</select></div>
+    <div class="field"><label for="harea">Área</label><select id="harea">${opt("", "Todas")}${AREA_ORDER.filter(a => D.resources.some(r => r.area === a)).map(a => opt(a, a)).join("")}</select></div>
+    <div class="field"><label for="hlevel">Nível</label><select id="hlevel">${opt("", "Todos")}${uniq("level").map(v => opt(v, v)).join("")}</select></div>
+    <div class="field"><label for="htransl">Tradução</label><select id="htransl">${opt("", "Qualquer")}${uniq("translation").map(v => opt(v, v)).join("")}</select></div>
+    <div class="field"><label for="hord">Ordenar</label><select id="hord">${Object.entries(SORTS).map(([k, l]) => opt(k, l)).join("")}</select></div>
+    <div class="chks"><label class="chk"><input type="checkbox" id="hconf"> Só verificados</label></div>
+  </div>`;
+}
+const heroActive = () => ["#hgroup", "#harea", "#hlevel", "#htransl"].filter(q => $(q)?.value).length + ($("#hord")?.value !== "rel" ? 1 : 0) + ($("#hconf")?.checked ? 1 : 0);
+/* "Mais": every section of the site, for phones (the tab bar has room for five) */
+function viewMore() {
+  const nRepos = D.resources.filter(r => r.group === "study-repos" || r.group === "curricula").length;
+  const nPlat = D.resources.filter(r => ["practice", "companies", "books"].includes(r.group)).length;
+  const row = ([k, href, t, d, n]) => `<a class="entry2" href="${href}"><span class="ico">${icon(k)}</span><div><span class="t">${t}</span><span class="d">${esc(d)}</span></div>${n != null ? `<span class="c">${n}</span>` : ""}${icon("next")}</a>`;
+  return `
+  <section><h1>Mais</h1></section>
+  <section><div class="sechead"><h2>Catálogo</h2></div><div class="items">${[
+    ["map", "#map", "Mapa", `${subjectLinks()} ligações entre as disciplinas`, Object.keys(bySubject).length],
+    ["books", "#books", "Livros", "Livros e bibliotecas abertas", D.resources.filter(isBook).length],
+    ["repos", "#repos", "Repositórios", "Guias, roadmaps e exercícios no GitHub", nRepos],
+    ["platforms", "#platforms", "Plataformas", "Sites para praticar e tirar certificado", nPlat],
+    ["social", "#social", "Perfis", "Quem dá dicas de estudo nas redes", D.resources.filter(r => r.group === "social").length],
+  ].map(row).join("")}</div></section>
+  <section><div class="sechead"><h2>Estudo</h2></div><div class="items">${[
+    ["compass", "#start", "Por onde começar", "Três perguntas e uma trilha para você", null],
+    ["review", "#review", "Revisar cards", `${totalDue()} para hoje, de ${D.decks.reduce((n, b) => n + b.cards.length, 0)} cards`, null],
+  ].map(row).join("")}</div></section>
+  <section><div class="sechead"><h2>Projeto</h2></div><div class="items">${[
+    ["plus", "#suggest", "Indicar material", "Sugira um curso, livro ou plataforma", null],
+    ["info", "#about", "Sobre", "Como o catálogo é feito", null],
+    ["books", "#sources", "Fontes e licenças", "De onde vem cada coisa", null],
+  ].map(row).join("")}</div></section>`;
+}
+/* "Por onde começar": three questions, then the trails that fit */
+let ONB = { area: "", level: "", lang: "" };
+const ONB_Q = [
+  ["area", "O que você quer estudar?", [["Computação", "Computação"], ["Matemática", "Matemática"], ["Física e engenharia", "Física|Engenharia"], ["Saúde e biologia", "Saúde|Biologia"], ["Humanas, direito e economia", "Humanidades|Direito|Economia|Administração"]]],
+  ["level", "Você já estudou isso?", [["Nunca", "1"], ["Sei o básico", "2"], ["Quero aprofundar", "3"]]],
+  ["lang", "Pode ser em inglês?", [["Só em português", "pt"], ["Inglês com legenda serve", "any"]]],
+];
+const LEVEL = { "básico": 1, "intermediário": 2, "avançado": 3 };
+function trailProfile(t) {
+  const rs = t.steps.map(e => byId[e.resource]).filter(Boolean), req = t.steps.filter(e => e.required !== false).map(e => byId[e.resource]).filter(Boolean);
+  const areas = {}; for (const r of rs) if (r.area) areas[r.area] = (areas[r.area] || 0) + 1;
+  const lv = rs.map(r => LEVEL[r.level]).filter(Boolean);
+  return { area: Object.entries(areas).sort((a, b) => b[1] - a[1])[0]?.[0] || "", level: lv.length ? lv.reduce((a, b) => a + b, 0) / lv.length : 1.5, pt: req.length ? req.filter(r => !r.language || r.language === "português").length / req.length : 0 };
+}
+function startResults() {
+  if (!ONB.area) return "";
+  const want = ONB.area.split("|"), lvl = +ONB.level || 1;
+  const ranked = D.trails.map(t => { const p = trailProfile(t); return [t, (want.includes(p.area) ? 10 : -99) - Math.abs(p.level - lvl) * 2 + (ONB.lang === "pt" ? p.pt * 4 : 0) - (lvl === 3 ? 0 : (t.order || 50) / 8) + (lvl === 1 ? -t.steps.length / 15 : lvl === 3 ? t.steps.length / 15 : 0)]; })
+    .filter(([, sc]) => sc > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
+  return ranked.length ? `<section><div class="sechead"><h2>Para você</h2></div><div class="trows">${ranked.map(trailCard).join("")}</div></section>`
+    : `<section class="empty"><p>Ainda não temos trilha para essa combinação.</p><div class="row-btns"><a class="btn small" href="#subjects">Ver disciplinas</a><a class="btn small" href="#suggest" data-act="new-trail">Sugerir uma trilha</a></div></section>`;
+}
+function viewStart() {
+  return `
+  <section><h1>Por onde começar</h1><p class="lead">Três perguntas. A resposta é uma trilha, com as disciplinas em ordem.</p></section>
+  <section class="quiz">${ONB_Q.map(([k, q, opts]) => `<div class="qstep"><h3>${q}</h3><div class="chips">${opts.map(([l, v]) => `<button class="chip" type="button" data-act="onb" data-k="${k}" data-v="${esc(v)}" aria-pressed="${ONB[k] === v}">${esc(l)}</button>`).join("")}</div></div>`).join("")}</section>
+  <div id="startres">${startResults()}</div>`;
+}
+/* Pairs of subjects linked on the map: study order (SEQ) and consecutive trail steps */
+function subjectLinks() {
+  const pairs = new Set(), add = (a, b) => { if (a && b && a !== b && bySubject[a] && bySubject[b]) pairs.add(a < b ? a + "|" + b : b + "|" + a); };
+  for (const [a, b] of Object.entries(SEQ)) add(a, b);
+  for (const t of D.trails) for (let i = 1; i < t.steps.length; i++) add(byId[t.steps[i - 1].resource]?.subject, byId[t.steps[i].resource]?.subject);
+  return pairs.size;
+}
+function viewHome() {
+  const studying = Object.entries(S.status).filter(([id, s]) => s === "studying" && byId[id]).map(([id]) => byId[id]);
+  const savedTrails = S.saved.map(id => D.trails.find(t => t.id === id)).filter(Boolean);
+  const due = totalDue(), sq = streaks();
+  return `
+  <section class="hero">
+    <h1>Aulas abertas de universidades, com curadoria e organizadas para estudar.</h1>
+    <p class="lead">Cursos gratuitos da USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras, separados por disciplina e em trilhas. Sem cadastro.</p>
+    <form class="hsearch" id="herosearch" role="search">
+      <div class="bigsearch">
+        <label class="sr" for="heroq">Buscar disciplina, curso ou professor</label>
+        <input id="heroq" type="search" placeholder="Cálculo, redes, anatomia, Python…" autocomplete="off">
+        <button type="button" class="btn ftoggle" data-act="ftoggle" aria-expanded="${FOPEN}" aria-controls="hpanel">Filtros<span class="fn" hidden>0</span></button>
+        <button class="btn primary" type="submit">Buscar</button>
+      </div>
+      <div class="fpanel" id="hpanel" ${FOPEN ? "" : "hidden"}>${heroFilters()}</div>
+    </form>
+    <div class="shortcuts"><a class="btn small" href="#start">${icon("compass")}Não sei por onde começar</a>${[["map", "Mapa"], ["books", "Livros"], ["repos", "Repositórios"], ["platforms", "Plataformas"], ["social", "Perfis"]].map(([k, l]) => `<a class="btn small ghost" href="#${k}">${icon(k)}${l}</a>`).join("")}</div>
+    <p class="facts"><span><b>${D.resources.length.toLocaleString("pt-BR")}</b>materiais</span><span><b>${D.trails.length}</b>trilhas</span><span><b>${Object.keys(bySubject).length}</b>disciplinas</span><span><b>${D.decks.reduce((n, b) => n + b.cards.length, 0)}</b>cards de revisão</span></p>
+  </section>
+  ${studying.length || savedTrails.length ? `
+  <section>
+    <div class="sechead"><h2>Continuar</h2><a href="#mine">${sq.current > 1 ? `${sq.current} dias seguidos` : "Seu progresso"}</a></div>
+    ${savedTrails.length ? `<div class="trows">${savedTrails.map(trailCard).join("")}</div>` : ""}
+    ${studying.length ? `<ul class="entry"${savedTrails.length ? ' style="margin-top:16px"' : ""}>${studying.slice(0, 6).map(r => `<li><a href="#res-${esc(r.id)}">${esc(r.name)}</a><span>${esc(who(r))}</span></li>`).join("")}</ul>` : ""}
+  </section>` : ""}
+  ${due ? `<section class="modrev" style="margin-left:0"><span><b>${due} ${due === 1 ? "revisão" : "revisões"} para hoje</b></span><a class="btn primary small" href="#review">Revisar</a></section>` : ""}
+  <section>
+    <div class="sechead"><h2>Trilhas</h2><a href="#trails">Todas as ${D.trails.length} ${icon("next")}</a></div>
+    <div class="trows">${D.trails.slice(0, 6).map(trailCard).join("")}</div>
+  </section>
+  ${carousel()}
+  <section id="highlights" class="ranks">${highlights()}</section>`;
+}
+
+function viewExplore() {
+  return `
+  <section>
+    <h1>Explorar</h1>
+  </section>
+  <section>
+    <div id="xsubject"></div>
+    ${finder("x", "Disciplina, professor, instituição", X.q, `<div class="filters">
+      <div class="field" id="xgroupf"><label for="xgroup">Tipo</label><select id="xgroup"></select></div>
+      <div class="field"><label for="xarea">Área</label><select id="xarea"></select></div>
+      <div class="field"><label for="xtopic">Tema</label><select id="xtopic"></select></div>
+      <div class="field"><label for="xlevel">Nível</label><select id="xlevel"></select></div>
+      <div class="field"><label for="xtransl">Tradução</label><select id="xtransl"></select></div>
+      <div class="field"><label for="xord">Ordenar</label><select id="xord">${Object.entries(SORTS).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></div>
+      <div class="chks"><label class="chk"><input type="checkbox" id="xagr" ${X.dedup ? "checked" : ""}> Agrupar repetidos</label>
+      <label class="chk"><input type="checkbox" id="xconf" ${X.conf ? "checked" : ""}> Só verificados</label></div>
+    </div>`, xActive())}
+    <div class="toolbar"><span id="xcount" aria-live="polite"></span></div>
+    <div class="list" id="xlist"></div>
+    <div class="more" id="xmore"></div>
+  </section>`;
+}
+const xActive = () => [X.group, X.area, X.topic, X.level, X.transl, X.conf, !X.dedup, X.ord !== "rel"].filter(Boolean).length;
+const pool0 = () => X.subject ? (bySubject[X.subject] || []) : X.group === "mapped" ? (M || []) : D.resources.filter(r => !X.group || r.group === X.group);
+function exploreFilters() {
+  const pool = pool0();
+  const sub = bySubject[X.subject] || [];
+  $("#xsubject").innerHTML = X.subject ? `<div class="sechead"><h2>${esc(X.subject)}</h2><span class="row-btns" style="align-items:center">${SEQ[X.subject] ? `<button class="lnk sm" data-act="subject" data-v="${esc(SEQ[X.subject])}">Depois: ${esc(SEQ[X.subject])}</button>` : ""}<button class="btn small" data-act="subject" data-v="">Voltar ao catálogo</button></span></div>` + pickBlock(X.subject) : "";
+  $("#xgroupf").hidden = !!X.subject;
+  if ($("#xq").value !== X.q) $("#xq").value = X.q;
+  const opts = (key, all) => { const v = [...new Set(pool.filter(r => key !== "topic" || !X.area || r.area === X.area).map(r => r[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt")); return `<option value="">${all}</option>` + v.map(x => `<option ${x === X[key === "translation" ? "transl" : key] ? "selected" : ""}>${esc(x)}</option>`).join(""); };
+  $("#xgroup").innerHTML = [["", "Catálogo inteiro", D.resources.length], ...GROUP_ORDER.map(g => [g, GROUPS[g], D.resources.filter(r => r.group === g).length]).filter(x => x[2]), ...(M ? [["mapped", GROUPS.mapped, M.length]] : [])]
+    .map(([g, l, n]) => `<option value="${g}" ${X.group === g ? "selected" : ""}>${esc(l)} (${n})</option>`).join("");
+  $("#xarea").innerHTML = opts("area", "Todas");
+  $("#xtopic").innerHTML = opts("topic", "Todos");
+  $("#xtopic").closest(".field").hidden = !pool.some(r => r.topic);
+  $("#xlevel").innerHTML = opts("level", "Todos");
+  $("#xtransl").innerHTML = opts("translation", "Qualquer");
+  $("#xtransl").closest(".field").hidden = !pool.some(r => r.translation);
+  $("#xlevel").closest(".field").hidden = !pool.some(r => r.level);
+  $("#xord").value = X.ord;
+  if (X.area && !pool.some(r => r.area === X.area)) X.area = "";
+}
+function exploreResults() {
+  const q = norm(X.q).trim(), words = q.split(/\s+/).filter(Boolean);
+  let rows = pool0().filter(r => (!X.area || r.area === X.area) && (!X.topic || r.topic === X.topic) && (!X.level || r.level === X.level) && (!X.transl || r.translation === X.transl) && (!X.conf || r.verified));
+  if (words.length) {
+    rows = rows.map(r => {
+      const name = norm(r.name), hay = norm([r.name, r.institution, (r.professors || []).join(" "), r.area, r.topic, r.note, r.type].join(" "));
+      if (!words.every(w => hay.includes(w))) return null;
+      let s = 0; for (const w of words) { if (name.includes(w)) s += 3; if (norm(r.area).includes(w)) s += 2; if (norm(r.institution).includes(w)) s += 2; }
+      return [s + (r.verified ? 1 : 0), r];
+    }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  } else if (X.ord === "rel") {
+    rows = rows.slice().sort((a, b) => (b.verified - a.verified) || ((decksByRes[b.id] || trailsByRes[b.id] ? 1 : 0) - (decksByRes[a.id] || trailsByRes[a.id] ? 1 : 0)));
+  }
+  if (X.ord !== "rel") rows = sortBy(rows, X.ord);
+  let grouped = rows.map(r => [r, 0]);
+  if (X.dedup && !X.subject) {
+    const seen = new Map(); grouped = [];
+    for (const r of rows) {
+      if (!r.subject) { grouped.push([r, 0]); continue; }
+      if (seen.has(r.subject)) { seen.get(r.subject)[1]++; continue; }
+      const best = rows.filter(x => x.subject === r.subject).sort((a, b) => score(b) - score(a))[0];
+      const g = [best, 0]; seen.set(r.subject, g); grouped.push(g);
+    }
+  }
+  let extra = "";
+  if (words.length && X.group !== "mapped" && M) {
+    const n = M.filter(r => { const hay = norm(r.name + " " + r.institution + " " + r.area); return words.every(w => hay.includes(w)); }).length;
+    if (n) extra = ` · <button class="lnk sm" data-act="xgroup" data-v="mapped">mais ${n} aguardando revisão</button>`;
+  }
+  setBadge(xActive());
+  $("#xcount").innerHTML = `<span id="xn">${rows.length} ${rows.length === 1 ? "resultado" : "resultados"}</span>${extra}`;
+  $("#xlist").innerHTML = rows.length ? grouped.slice(0, X.n).map(([r, n]) => itemRow(r, n, !X.group)).join("") :
+    `<div class="empty"><p>Nada encontrado com esses filtros.</p><div class="row-btns"><button class="btn small" data-act="xclear">Limpar filtros</button><a class="btn small" href="#suggest">Indicar um material</a></div></div>`;
+  $("#xmore").innerHTML = grouped.length > X.n ? `<button class="btn" data-act="xmore">Mostrar mais ${Math.min(30, grouped.length - X.n)}</button>` : "";
+  if (X.dedup && !X.subject && grouped.length < rows.length) $("#xn").textContent = `${grouped.length} resultados (${rows.length} contando os repetidos)`;
+}
+
+function viewMaterial(id) {
+  const r = byId[id];
+  if (!r) return viewMissing();
+  S.recent = [id, ...S.recent.filter(x => x !== id)].slice(0, 12); save();
+  if (r.group === "social") return viewProfile(r);
+  const v = verb(r), st = S.status[id], url = safeUrl(r.url);
+  const practice = (r.practice || []).map(a => byId[a]).filter(Boolean);
+  const usedBy = supportedBy[id] || [];
+  const decks = decksByRes[id] || [];
+  const trails = trailsByRes[id] || [];
+  const others = alts(r);
+  const nextOne = SEQ[r.subject] && bySubject[SEQ[r.subject]] ? SEQ[r.subject] : "";
+  const rel = D.resources.filter(x => x.id !== id && (r.topic ? x.topic === r.topic : x.area === r.area) && (!r.subject || x.subject !== r.subject)).sort((a, b) => score(b) - score(a)).slice(0, 5);
+  const host = url ? new URL(url).hostname.replace(/^www\./, "") : "";
+  const plUrl = r.youtube_playlist ? "https://www.youtube.com/playlist?list=" + r.youtube_playlist : "";
+  const siteExtra = plUrl && url && !/youtube\.com/.test(url) ? `<p class="small" style="text-align:center">Site do curso, com slides e exercícios: <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a></p>` : "";
+  const watchUrl = plUrl || url;
+  const study = (v.kind === "video" || plUrl)
+    ? `<div class="player"><div class="inner"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><p class="small muted">${r.youtube_playlist ? `Playlist${r.videos ? ` com ${r.videos} vídeos` : ""}` : r.type === "canal" ? "Canal com várias disciplinas" : "Vídeo"} no canal de origem</p>${watchUrl ? `<a class="btn primary" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>` : ""}${siteExtra}</div></div>`
+    : `<div class="access"><div style="min-width:0"><div class="nm" style="font-weight:600">${esc(host || "Link não informado")}</div><div class="u">${esc(url || "Ainda sem link.")}</div></div>${url ? `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${v.label}</a>` : `<a class="btn" href="#suggest" data-act="report" data-v="${esc(id)}">Reportar</a>`}</div>`;
+  let n = 1;
+  return `
+  <nav class="crumbs" aria-label="Caminho"><a href="#explore">Explorar</a><span>/</span><a href="#explore" data-act="group" data-v="${esc(r.group)}">${esc(GROUPS[r.group])}</a>${r.area ? `<span>/</span><a href="#explore" data-act="area" data-v="${esc(r.area)}">${esc(r.area)}</a>` : ""}</nav>
+  <section class="mhead">
+    ${r.mapped ? `<div class="note-box">Encontrada no canal ${esc(r.institution)} e ainda não revisada. <a href="#suggest" data-act="approve" data-v="${esc(id)}">Sugerir para o catálogo</a></div>` : ""}
+    <h1>${esc(r.name)}</h1>
+    ${who(r) ? `<p class="who">${inst(r) ? `<a href="#explore" data-act="search" data-v="${esc(inst(r).split(/ - | \(/)[0])}">${esc(inst(r))}</a>` : ""}${(r.professors || []).length ? ` · ${esc(r.professors.join(", "))}` : ""}</p>` : ""}
+    ${tagsFor(r)}
+    ${r.note ? `<p class="lead">${esc(r.note)}</p>` : ""}
+    ${(r.via || []).filter(p => byId[p]).length ? `<p class="small muted">Indicado por ${r.via.filter(p => byId[p]).map(p => `<a href="#res-${esc(p)}">${esc(byId[p].name)}</a>`).join(", ")}</p>` : ""}
+    <div class="row-btns" style="align-items:center"><div class="seg" role="group" aria-label="Meu status">${Object.entries(STATUS).map(([k, l]) => `<button type="button" data-act="status" data-id="${esc(id)}" data-v="${k}" aria-pressed="${st === k}">${l}</button>`).join("")}</div>${likeBtn(id)}</div>
+  </section>
+  <div class="mlayout">
+    <div class="blocks">
+      <section class="block"><header><h2>${esc(plUrl ? "Assistir" : v.block)}</h2></header>${study}</section>
+      ${r.group !== "practice" ? `
+      <section class="block"><header><h2>Onde praticar</h2></header>
+        ${practice.length ? `<div class="links">${practice.map(a => `<a href="#res-${esc(a.id)}"><span class="nm">${esc(a.name)}</span><span class="meta">${esc(a.type)}</span></a>`).join("")}</div>`
+          : `<p class="muted small">Nenhuma ainda. <a href="#suggest" data-act="suggest-practice" data-v="${esc(id)}">Sugerir uma</a></p>`}
+      </section>` : ""}
+      ${others.length ? `
+      <section class="block"><header><h2>Outras fontes</h2></header>
+        <p class="small muted">Mesma disciplina, outro professor.</p>
+        <div class="links">${others.slice(0, 6).map(a => `<a href="#res-${esc(a.id)}"><span class="nm">${esc(a.name)}<br><span class="small muted" style="font-weight:400">${esc(inst(a))}</span></span><span class="meta">${esc(lang(a))}${a.videos ? ` · ${a.videos} vídeos` : ""}${a.mapped ? " · a revisar" : ""}</span></a>`).join("")}</div>
+        ${others.length > 6 ? `<div><button class="btn small" data-act="subject" data-v="${esc(r.subject)}">Ver as ${others.length + 1} opções de ${esc(r.subject)}</button></div>` : ""}
+      </section>` : ""}
+      ${usedBy.length ? `
+      <section class="block"><header><h2>Serve de prática para</h2></header>
+        <div class="links">${usedBy.map(a => `<a href="#res-${esc(a.id)}"><span class="nm">${esc(a.name)}</span><span class="meta">${esc(GROUPS[a.group])}</span></a>`).join("")}</div>
+      </section>` : ""}
+      <section class="block"><header><h2>Revisar</h2></header>
+        ${decks.length ? decks.map(b => { const s = deckStats(b); return `<div class="access"><div><div style="font-weight:600">${esc(b.title)}</div><div class="deckcount"><span><b>${s.total}</b>cards</span><span class="due"><b>${s.waiting}</b>pendentes</span></div></div><a class="btn primary" href="#deck-${esc(b.id)}">Revisar</a></div>`; }).join("")
+          : `<p class="muted small">Ainda sem cards. <a href="#suggest" data-act="propose-cards" data-v="${esc(id)}">Propor cards</a></p>`}
+      </section>
+    </div>
+    <aside class="aside">
+      ${trails.length ? `<div class="panel"><h3>Nas trilhas</h3><div class="links">${trails.map(t => { const i = t.steps.findIndex(e => e.resource === id); const nx = t.steps[i + 1] && byId[t.steps[i + 1].resource]; return `<a href="#trail-${esc(t.id)}"><span class="nm">${esc(t.title)}</span><span class="meta">etapa ${i + 1}/${t.steps.length}</span></a>${nx ? `<p class="small muted" style="padding-bottom:8px">Depois: <a href="#res-${esc(nx.id)}">${esc(nx.name)}</a></p>` : ""}`; }).join("")}</div></div>` : ""}
+      <div class="panel"><h3>Detalhes</h3><dl class="dl">
+        <dt>Tipo</dt><dd>${esc(r.type)}</dd>
+        ${r.area ? `<dt>Área</dt><dd>${esc(r.area)}</dd>` : ""}
+        ${r.level ? `<dt>Nível</dt><dd>${esc(r.level)}</dd>` : ""}
+        ${r.language ? `<dt>Idioma</dt><dd>${esc(r.language)}</dd>` : ""}
+        ${r.translation ? `<dt>Tradução</dt><dd>${esc(r.translation)}${r.translation_checked_at ? `<br><span class="small muted">legendas conferidas em ${esc(r.translation_checked_at)}</span>` : ""}</dd>` : ""}
+        ${r.topic ? `<dt>Tema</dt><dd>${esc(r.topic)}</dd>` : ""}
+        ${r.subject ? `<dt>Assunto</dt><dd><a href="#explore" data-act="subject" data-v="${esc(r.subject)}">${esc(r.subject)}</a></dd>` : ""}
+        ${r.videos ? `<dt>Vídeos</dt><dd>${r.videos}</dd>` : ""}
+        ${r.license ? `<dt>Licença</dt><dd>${esc(r.license)}</dd>` : ""}
+        ${r.cost ? `<dt>Custo</dt><dd>${esc(r.cost)}</dd>` : ""}
+        <dt>Link</dt><dd>${r.verified ? "verificado" : "não verificado"}</dd>
+      </dl></div>
+      <p class="small"><a href="#suggest" data-act="report" data-v="${esc(id)}">Reportar um problema</a></p>
+      ${nextOne ? `<div class="panel"><h3>Depois</h3><div><button class="btn small" data-act="subject" data-v="${esc(nextOne)}">${esc(nextOne)} · ${bySubject[nextOne].length} opções</button></div></div>` : ""}
+      ${rel.length ? `<div class="panel"><h3>Complementares${r.topic ? " em " + esc(r.topic) : ""}</h3><div class="links">${rel.map(x => `<a href="#res-${esc(x.id)}"><span class="nm">${esc(x.name)}</span></a>`).join("")}</div></div>` : ""}
+    </aside>
+  </div>`;
+}
+
+function sortSubjects(entries) {
+  const sum = (list, f) => list.reduce((n, r) => n + f(r.id), 0);
+  if (SORT === "name") return entries.slice().sort((x, y) => x[0].localeCompare(y[0], "pt"));
+  if (SORT === "liked") return entries.slice().sort((x, y) => sum(y[1], likesOf) - sum(x[1], likesOf) || y[1].length - x[1].length);
+  if (SORT === "opened") return entries.slice().sort((x, y) => sum(y[1], opensOf) - sum(x[1], opensOf) || y[1].length - x[1].length);
+  return entries.slice().sort((x, y) => y[1].length - x[1].length);
+}
+function subjectAreas() {
+  const areas = {};
+  for (const [a, list] of Object.entries(bySubject)) {
+    const ar = (list.find(x => !x.mapped) || list[0]).area || "Multidisciplinar";
+    (areas[ar] ||= []).push([a, list]);
+  }
+  return areas;
+}
+function viewSubjects() {
+  const areas = subjectAreas();
+  return `
+  <section><h1>Disciplinas</h1><p class="lead">O número é quantas fontes cada disciplina tem.</p>
+  ${listFinder("Buscar disciplina", selectField("larea", "Área", "Todas", AREA_ORDER.filter(a => areas[a]).map(a => [a, areas[a].length]), LF.area) + sortField(["rel", "liked", "opened", "name"]))}</section>
+  <div id="lres">${subjectsResults()}</div>`;
+}
+function subjectsResults() {
+  const areas = subjectAreas(), ws = qWords(LF.q);
+  let total = 0;
+  const html = AREA_ORDER.filter(a => areas[a] && (!LF.area || LF.area === a)).map(a => {
+    const list = sortSubjects(areas[a].filter(([s]) => hits(ws, s, a)));
+    total += list.length;
+    return list.length ? `<section><h2>${esc(a)}</h2><div class="chips">${list.map(([s, l]) => `<button class="chip" data-act="subject" data-v="${esc(s)}">${esc(s)}<span class="n">${l.length}</span></button>`).join("")}</div></section>` : "";
+  }).join("");
+  return total ? countLine(total, "disciplina", "disciplinas") + html : noneHere();
+}
+const AREA_ORDER = ["Computação", "Matemática", "Física", "Química", "Biologia", "Saúde", "Engenharia", "Economia", "Administração", "Direito", "Humanidades", "Educação", "Multidisciplinar"];
+const areaColor = a => `var(--g${AREA_ORDER.indexOf(a) + 1 || 13})`;
+let mapAreas = new Set(AREA_ORDER), mapSel = "", mapMode = "subjects";
+const MAP_MODES = { subjects: ["Só disciplinas", []], repos: ["+ Repositórios", ["study-repos", "curricula"]], platforms: ["+ Plataformas", ["practice", "companies", "books"]], all: ["Tudo do catálogo", null] };
+function viewMap() {
+  return `
+  <section><h1>Mapa</h1>
+  <p class="lead">Cada linha liga uma disciplina à seguinte na ordem de estudo. Toque numa disciplina para ver as fontes.</p></section>
+  <section>
+    <div class="mapmode" role="group" aria-label="O que mostrar">${Object.entries(MAP_MODES).map(([k, [l]]) => `<button class="chip" data-act="map-mode" data-v="${k}" aria-pressed="${mapMode === k}">${l}</button>`).join("")}</div>
+    <div class="legend" id="mlegend">${AREA_ORDER.map(a => `<button type="button" data-act="map-area" data-v="${esc(a)}" aria-pressed="${mapAreas.has(a)}"><i style="background:${areaColor(a)}"></i>${esc(a)}</button>`).join("")}</div>
+    <div class="field" style="max-width:360px"><label for="mq">Encontrar disciplina</label><input id="mq" type="search" placeholder="Ex.: Cálculo, Redes, Anatomia" list="mlist" autocomplete="off"><datalist id="mlist">${Object.keys(bySubject).sort().map(a => `<option value="${esc(a)}">`).join("")}</datalist></div>
+    <div class="mapwrap" id="mapwrap"><div class="maptools"><button class="btn small" data-act="map-zoom" data-v="1.4" aria-label="Aproximar">+</button><button class="btn small" data-act="map-zoom" data-v="0.7" aria-label="Afastar">−</button><button class="btn small" data-act="map-fit">Centralizar</button></div><p class="loading" style="padding:20px">Desenhando o mapa…</p></div>
+    <div class="panel mapinfo" id="minfo"><p class="muted small">Toque ou passe o mouse numa disciplina.</p></div>
+  </section>`;
+}
+function mapData() {
+  const nodes = Object.entries(bySubject).map(([id, l]) => ({ id, n: l.length, rev: l.filter(x => !x.mapped).length, area: (l.find(x => !x.mapped) || l[0]).area || "Multidisciplinar" }))
+    .filter(n => mapAreas.has(n.area));
+  const has = new Set(nodes.map(n => n.id)), links = new Map();
+  const add = (a, b, kind) => { if (!has.has(a) || !has.has(b) || a === b) return; const k = a < b ? a + "|" + b : b + "|" + a; const o = links.get(k); if (!o || kind === "seq") links.set(k, { source: a, target: b, kind }); };
+  for (const t of D.trails) for (let i = 1; i < t.steps.length; i++) { const a = byId[t.steps[i - 1].resource], b = byId[t.steps[i].resource]; if (a && b && a.subject && b.subject) add(a.subject, b.subject, "trail"); }
+  for (const [a, b] of Object.entries(SEQ)) add(a, b, "seq");
+  const groups = MAP_MODES[mapMode][1];
+  if (mapMode !== "subjects") {
+    const subjectNames = D.resources.filter(r => (groups === null || groups.includes(r.group)) && mapAreas.has(r.area || "Multidisciplinar"));
+    for (const r of subjectNames) {
+      const id = "r:" + r.id;
+      nodes.push({ id, kind: "mat", rid: r.id, label: r.name, n: 1, rev: 1, area: r.area || "Multidisciplinar" }); has.add(id);
+      let target = r.subject && has.has(r.subject) ? r.subject : null;
+      if (!target) { const hub = "t:" + (r.topic || r.area || "Outros"); if (!has.has(hub)) { nodes.push({ id: hub, kind: "hub", label: r.topic || r.area || "Outros", n: 4, rev: 0, area: r.area || "Multidisciplinar" }); has.add(hub); } target = hub; }
+      links.set(id + "|" + target, { source: id, target: target, kind: "mat" });
+    }
+  }
+  return { nodes, links: [...links.values()] };
+}
+let mapZoom = null, mapSvg = null;
+function drawMap() {
+  const go2 = () => {
+    const wrap = $("#mapwrap"); if (!wrap) return;
+    const W = wrap.clientWidth, H = wrap.clientHeight, { nodes, links } = mapData();
+    wrap.querySelectorAll("svg, .loading").forEach(e => e.remove());
+    const svg = d3.select(wrap).insert("svg", ".maptools").attr("viewBox", [0, 0, W, H]).attr("role", "img").attr("aria-label", "Mapa das disciplinas e suas ligações");
+    const g = svg.append("g");
+    mapSvg = svg; mapZoom = d3.zoom().scaleExtent([0.3, 4]).on("zoom", e => g.attr("transform", e.transform));
+    svg.call(mapZoom);
+    const r = d => d.kind === "mat" ? 3.5 + Math.min(4, likeCount(d.rid)) : d.kind === "hub" ? 7 : 5 + Math.sqrt(d.n) * 2.6;
+    const link = g.append("g").selectAll("line").data(links).join("line").attr("class", d => "lk " + d.kind);
+    const node = g.append("g").selectAll("g").data(nodes).join("g").attr("class", "nd");
+    node.append("circle").attr("r", r).attr("fill", d => d.kind === "hub" ? "var(--surface)" : areaColor(d.area)).attr("stroke", d => d.kind === "hub" ? areaColor(d.area) : null).attr("stroke-width", d => d.kind === "hub" ? 2.5 : null).attr("fill-opacity", d => d.kind === "mat" ? 0.85 : 1);
+    const big = d => !d.kind && d.n >= 12 || d.kind === "hub";
+    node.append("text").attr("dy", d => -r(d) - 4).attr("text-anchor", "middle").text(d => d.label || d.id).attr("display", d => big(d) ? null : "none");
+    const nb = new Map(nodes.map(n => [n.id, new Set([n.id])]));
+    const sim = d3.forceSimulation(nodes)
+      .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.kind === "seq" ? 60 : d.kind === "mat" ? 28 : 90).strength(d => d.kind === "seq" ? 0.7 : d.kind === "mat" ? 0.9 : 0.25))
+      .force("charge", d3.forceManyBody().strength(d => d.kind === "mat" ? -30 : -170)).force("center", d3.forceCenter(W / 2, H / 2))
+      .force("collide", d3.forceCollide().radius(d => r(d) + 6)).force("x", d3.forceX(W / 2).strength(0.04)).force("y", d3.forceY(H / 2).strength(0.06));
+    for (const l of links) { nb.get(l.source.id).add(l.target.id); nb.get(l.target.id).add(l.source.id); }
+    const focus = id => {
+      mapSel = id || "";
+      node.classed("dim", d => id && !nb.get(id).has(d.id)).classed("hl", d => d.id === id);
+      node.select("text").attr("display", d => big(d) || (id && nb.get(id).has(d.id)) ? null : "none");
+      link.classed("dim", d => id && d.source.id !== id && d.target.id !== id);
+      const box = $("#minfo"); if (!box) return;
+      if (!id) { box.innerHTML = `<p class="muted small">Toque ou passe o mouse numa disciplina.</p>`; return; }
+      const d = nodes.find(n => n.id === id), viz = [...nb.get(id)].filter(x => x !== id);
+      if (d.kind === "mat") { const m = byId[d.rid]; box.innerHTML = `<h3>${esc(m.name)}</h3><p class="small muted">${esc(inst(m) || GROUPS[m.group])} · ${esc(m.area || "")}${m.topic ? " · " + esc(m.topic) : ""}</p>${tagsFor(m)}<div class="row-btns" style="margin-top:10px"><a class="btn primary small" href="#res-${esc(m.id)}">Abrir</a>${m.subject ? `<button class="btn small" data-act="map-focus" data-v="${esc(m.subject)}">Disciplina: ${esc(m.subject)}</button>` : ""}${likeBtn(m.id)}</div>`; return; }
+      if (d.kind === "hub") { box.innerHTML = `<h3>${esc(d.label)}</h3><p class="small muted">${viz.length} materiais sem disciplina específica neste tema.</p><div class="row-btns">${viz.slice(0, 14).map(v => `<button class="lnk sm" data-act="map-focus" data-v="${esc(v)}">${esc(nodes.find(n => n.id === v)?.label || v)}</button>`).join("")}</div>`; return; }
+      const before = Object.entries(SEQ).filter(([a, b]) => b === id).map(([a]) => a).filter(a => bySubject[a]);
+      const tr = D.trails.filter(t => t.steps.some(e => byId[e.resource]?.subject === id));
+      box.innerHTML = `<h3>${esc(id)}</h3><p class="small muted">${esc(d.area)} · ${d.rev} revisadas${d.n > d.rev ? ` e ${d.n - d.rev} na fila de curadoria` : ""}</p>
+        <div class="row-btns"><button class="btn primary small" data-act="subject" data-v="${esc(id)}">Ver as ${d.n} opções</button>${SEQ[id] && bySubject[SEQ[id]] ? `<button class="btn small" data-act="map-focus" data-v="${esc(SEQ[id])}">Depois: ${esc(SEQ[id])}</button>` : ""}${before.map(a => `<button class="btn small" data-act="map-focus" data-v="${esc(a)}">Antes: ${esc(a)}</button>`).join("")}</div>
+        ${tr.length ? `<p class="small">Nas trilhas: ${tr.map(t => `<a href="#trail-${esc(t.id)}">${esc(t.title)}</a>`).join(", ")}</p>` : ""}
+        ${viz.length ? `<p class="small muted">Ligada a: ${viz.slice(0, 14).map(v => `<button class="lnk sm" data-act="map-focus" data-v="${esc(v)}">${esc(nodes.find(n => n.id === v)?.label || v)}</button>`).join("")}</p>` : ""}`;
+    };
+    window.__mapFocus = id => { focus(id); const d = nodes.find(n => n.id === id); if (d && d.x != null) svg.transition().duration(500).call(mapZoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(1.6).translate(-d.x, -d.y)); };
+    node.on("mouseenter", (e, d) => { if (!mapSel) focus(d.id); }).on("mouseleave", () => { if (!mapSel) focus(""); })
+      .on("click", (e, d) => { e.stopPropagation(); focus(mapSel === d.id ? "" : d.id); });
+    svg.on("click", () => focus(""));
+    node.call(d3.drag().on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
+      .on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; }).on("end", (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+    const fit = (ms = 500) => {
+      if (!nodes.length) return;
+      const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+      const x0 = Math.min(...xs) - 40, x1 = Math.max(...xs) + 40, y0 = Math.min(...ys) - 40, y1 = Math.max(...ys) + 40;
+      const k = Math.min(W / (x1 - x0), H / (y1 - y0), 1.6);
+      svg.transition().duration(ms).call(mapZoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+    };
+    window.__mapFit = fit;
+    let fitted = false;
+    sim.on("end", () => { if (!fitted && !mapSel) { fitted = true; fit(); } });
+    setTimeout(() => { if (!fitted && !mapSel) { fitted = true; fit(); } }, 1800);
+    sim.on("tick", () => { link.attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y); node.attr("transform", d => `translate(${d.x},${d.y})`); });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { sim.stop(); for (let i = 0; i < 300; i++) sim.tick(); sim.on("tick")(); fitted = true; fit(0); }
+    if (mapSel && nb.has(mapSel)) setTimeout(() => window.__mapFocus(mapSel), 600);
+  };
+  if (window.d3) return go2();
+  const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"; sc.onload = go2;
+  sc.onerror = () => { const w = $("#mapwrap"); if (w) w.innerHTML = `<p class="empty" style="padding:20px">Não foi possível carregar o desenho do mapa. Use a página <a href="#subjects">Disciplinas</a>.</p>`; };
+  document.head.appendChild(sc);
+}
+/* Search and filters shared by the list pages; each page keeps its own state */
+const LS = {};
+let LF = { q: "", topic: "", area: "", pt: false, cert: false, sort: "rel" }, FOPEN = false;
+const qWords = q => norm(q || "").trim().split(/\s+/).filter(Boolean);
+const hits = (ws, ...parts) => { if (!ws.length) return true; const hay = norm(parts.flat().filter(Boolean).join(" ")); return ws.every(w => hay.includes(w)); };
+const rHit = (r, ws) => hits(ws, r.name, r.institution, r.professors || [], r.topic, r.subject, r.area, r.type, r.note);
+/* Sort shared by the list pages: relevance, most liked, most opened, newest in the catalog, A to Z */
+let SORT = "rel";
+const SORTS = { rel: "Relevância", liked: "Mais curtidos", opened: "Mais acessados", recent: "Mais recentes", name: "A a Z" };
+const likesOf = id => likeCount(id), opensOf = id => O.counts[id] || 0;
+function sortBy(list, key = SORT, idOf = r => r.id, nameOf = r => r.name) {
+  if (key === "name") return list.slice().sort((a, b) => nameOf(a).localeCompare(nameOf(b), "pt"));
+  const k = { liked: x => likesOf(idOf(x)), opened: x => opensOf(idOf(x)), recent: x => Date.parse(x.added || "") || 0 }[key];
+  return k ? list.slice().sort((a, b) => k(b) - k(a)) : list;
+}
+function finder(id, ph, q, fields, active) {
+  return `<div class="finder" role="search">
+    <div class="fbar"><label class="sr" for="${id}q">Buscar</label><input id="${id}q" type="search" placeholder="${esc(ph)}" value="${esc(q)}" autocomplete="off">
+    <button type="button" class="btn ftoggle" data-act="ftoggle" aria-expanded="${FOPEN}" aria-controls="${id}panel">Filtros<span class="fn" ${active ? "" : "hidden"}>${active}</span></button></div>
+    <div class="fpanel" id="${id}panel" ${FOPEN ? "" : "hidden"}>${fields}</div>
+  </div>`;
+}
+const setBadge = n => { const b = $(".ftoggle .fn"); if (b) { b.textContent = n; b.hidden = !n; } };
+const lActive = () => [LF.topic, LF.area, LF.pt, LF.cert, LF.sort !== "rel"].filter(Boolean).length;
+function selectField(id, label, all, opts, cur) {
+  return `<div class="field"><label for="${id}">${label}</label><select id="${id}"><option value="">${all}</option>${opts.map(([v, n]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(v)}${n ? ` (${n})` : ""}</option>`).join("")}</select></div>`;
+}
+function sortField(keys = Object.keys(SORTS)) {
+  if (!keys.includes(LF.sort)) LF.sort = SORT = "rel";
+  return `<div class="field"><label for="lsort">Ordenar</label><select id="lsort">${keys.map(k => `<option value="${k}" ${LF.sort === k ? "selected" : ""}>${SORTS[k]}</option>`).join("")}</select></div>`;
+}
+function topicField(items) {
+  const n = {};
+  for (const r of items) if (r.topic) n[r.topic] = (n[r.topic] || 0) + 1;
+  const opts = Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt"));
+  return opts.length > 1 ? selectField("ltopic", "Tema", "Todos", opts, LF.topic) : "";
+}
+const checks = (...boxes) => `<div class="chks">${boxes.filter(Boolean).join("")}</div>`;
+const ptBox = () => `<label class="chk"><input type="checkbox" id="lpt" ${LF.pt ? "checked" : ""}> Só em português</label>`;
+const listFinder = (ph, fields) => finder("l", ph, LF.q, `<div class="filters">${fields}</div>`, lActive());
+const countLine = (n, one, many) => `<p class="small muted lcount">${n} ${n === 1 ? one : many}</p>`;
+const noneHere = () => `<section class="empty"><p>Nada com essa busca e esses filtros.</p><button class="btn small" data-act="lclear">Limpar filtros</button></section>`;
+function relist() {
+  const page = LISTS[location.hash.slice(1)], box = $("#lres");
+  if (page && box) box.innerHTML = page();
+  setBadge(lActive());
+}
+function sectionList(items, likeKey) {
+  if (SORT !== "rel") return `<section><div class="list">${sortBy(items).map(r => itemRow(r)).join("")}</div></section>`;
+  const groups = {};
+  for (const r of items) (groups[r[likeKey] || "Outros"] ||= []).push(r);
+  return Object.entries(groups).sort((a, b) => b[1].length - a[1].length).map(([g, l]) => `<section><div class="sechead"><h3 style="font-size:16px;font-weight:700">${esc(g)}</h3><span class="muted small num">${l.length}</span></div><div class="list">${l.sort((a, b) => likeCount(b.id) - likeCount(a.id) || score(b) - score(a)).map(r => itemRow(r)).join("")}</div></section>`).join("");
+}
+
+function viewProfile(r) {
+  const url = safeUrl(r.url), tips = D.resources.filter(x => (x.via || []).includes(r.id));
+  return `
+  <nav class="crumbs" aria-label="Caminho"><a href="#social">Perfis</a></nav>
+  <section class="mhead">
+    <h1>${esc(r.name)}</h1>
+    ${tagsFor(r)}
+    ${r.note ? `<p class="lead">${esc(r.note)}</p>` : ""}
+    <div class="row-btns" style="align-items:center">${url ? `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Abrir perfil</a>` : ""}${likeBtn(r.id)}</div>
+  </section>
+  <section>
+    <h2>Dicas deste perfil no catálogo</h2>
+    ${tips.length ? `<div class="links panel">${tips.map(x => `<a href="#res-${esc(x.id)}"><span class="nm">${esc(x.name)}<br><span class="small muted" style="font-weight:400">${esc(inst(x) || "")}</span></span><span class="meta">${esc(x.subject || GROUPS[x.group])}</span></a>`).join("")}</div>`
+      : `<p class="small muted">Nenhuma ainda. Viu uma dica boa desse perfil? <a href="#suggest" data-act="mode" data-v="material">Indique o material</a>.</p>`}
+  </section>`;
+}
+const isBook = r => /livro|apostila/.test(r.type || "");
+const isLibrary = r => /repositório de livros|diretório|editora|plataforma de livros|catálogo de livros|coleção|biblioteca|livros colaborativos/.test(r.type || "") || !r.topic;
+function viewBooks() {
+  const base = D.resources.filter(isBook);
+  return `
+  <section><h1>Livros</h1><p class="lead">Livros abertos e gratuitos, publicados pelo autor ou pela editora. Nenhum PDF pirata.</p>
+  ${listFinder("Buscar livro, autor ou tema", topicField(base) + sortField() + checks(ptBox()))}</section>
+  <div id="lres">${booksResults()}</div>
+  <section><p class="small muted">A Universidade Livre mantém uma <a href="https://github.com/Universidade-Livre/ciencia-da-computacao/tree/main/extras/bibliography" target="_blank" rel="noopener noreferrer">bibliografia por disciplina</a>; a maioria daqueles livros é paga.</p></section>`;
+}
+function booksResults() {
+  const ws = qWords(LF.q);
+  const items = D.resources.filter(isBook).filter(r => (!LF.topic || r.topic === LF.topic) && (!LF.pt || !r.language || r.language === "português") && rHit(r, ws));
+  const libraries = items.filter(isLibrary).map(r => ({ ...r, shelf: r.language && r.language !== "português" ? "Outros idiomas" : "Em português" })), books = items.filter(r => !isLibrary(r));
+  if (!items.length) return noneHere();
+  return countLine(items.length, "resultado", "resultados") +
+    (books.length ? `<section><h2 style="font-size:26px">Livros</h2></section>${sectionList(books, "topic")}` : "") +
+    (libraries.length ? `<section><h2 style="font-size:26px">Bibliotecas e editoras de acesso aberto</h2></section>${sectionList(libraries, "shelf")}` : "");
+}
+function viewSources() {
+  const used = {};
+  for (const t of D.trails) for (const src of t.sources || []) (used[src.url] ||= { ...src, trails: [] }).trails.push(t);
+  return `
+  <section class="prose">
+    <h1>Fontes</h1>
+    <p class="lead">De onde vem cada coisa do catálogo e das trilhas, e com qual licença.</p>
+    <h2>Material</h2>
+    <p>Cada item leva à página original: canal da universidade ou do professor, site do curso, repositório ou editora. Nada é copiado para cá. Vídeos tocam no player oficial do YouTube.</p>
+    <h2>Sequência das trilhas</h2>
+    <p>A ordem dos temas vem de currículos e listas com licença aberta e da documentação oficial de cada linguagem:</p>
+    <ul>${Object.values(used).filter(x => safeUrl(x.url)).sort((a, b) => b.trails.length - a.trails.length).map(x => `<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a>, em ${x.trails.length} ${x.trails.length === 1 ? "trilha" : "trilhas"}</li>`).join("")}</ul>
+    <h2>Dados do YouTube</h2>
+    <p>Número de vídeos, legendas e a fila de playlists a revisar vêm da YouTube Data API e são renovados a cada publicação; os termos da API não deixam guardá-los por mais de 30 dias.</p>
+    <h2>O que não usamos</h2>
+    <ul>
+      <li>roadmap.sh: a licença não permite reaproveitar o conteúdo fora do uso pessoal.</li>
+      <li>Listas sem licença e o currículo do freeCodeCamp (todos os direitos reservados). Os cursos que elas apontam podem entrar um a um, pelo link oficial.</li>
+      <li>Sites e repositórios com cópias de livros pagos (Libgen, Z-Library, Anna's Archive e parecidos).</li>
+    </ul>
+    <h2>Este site</h2>
+    <p>Catálogo, trilhas e cards são arquivos abertos num repositório público. Os materiais indexados pertencem aos seus autores e instituições. Para pedir a retirada de um item, use <a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a>.</p>
+  </section>`;
+}
+function viewSocial() {
+  const base = D.resources.filter(r => r.group === "social");
+  return `
+  <section><h1>Perfis</h1><p class="lead">Quem dá dicas de estudo nas redes, com links para cursos e ferramentas gratuitas. Cada dica boa que aparece vira um material no catálogo.</p>
+  ${listFinder("Buscar perfil ou tema", topicField(base) + sortField())}</section>
+  <div id="lres">${socialResults()}</div>
+  <section><p class="small muted">Conhece um perfil que ajuda a estudar? <a href="#suggest" data-act="mode" data-v="material">Indique</a>.</p></section>`;
+}
+function socialResults() {
+  const ws = qWords(LF.q), items = D.resources.filter(r => r.group === "social" && (!LF.topic || r.topic === LF.topic) && rHit(r, ws));
+  return items.length ? countLine(items.length, "perfil", "perfis") + sectionList(items, "topic") : noneHere();
+}
+const repoBase = () => D.resources.filter(r => r.group === "study-repos" || r.group === "curricula");
+function viewRepos() {
+  return `
+  <section><h1>Repositórios</h1><p class="lead">Currículos, guias, exercícios e livros abertos no GitHub.</p>
+  ${listFinder("Buscar repositório ou tema", topicField(repoBase()) + sortField() + checks(ptBox(), `<a class="lnk sm" href="#map" data-act="map-of" data-v="repos">Ver no mapa</a>`))}</section>
+  <div id="lres">${reposResults()}</div>
+  ${topBlock("study-repos,curricula", "Repositórios mais curtidos")}`;
+}
+function reposResults() {
+  const ws = qWords(LF.q), items = repoBase().filter(r => (!LF.topic || r.topic === LF.topic) && (!LF.pt || r.language === "português") && rHit(r, ws));
+  const curricula = items.filter(r => r.group === "curricula"), studied = items.filter(r => r.group === "study-repos");
+  if (!items.length) return noneHere();
+  return countLine(items.length, "repositório", "repositórios") +
+    (curricula.length ? `<section><h2 style="font-size:26px">Currículos e roadmaps</h2></section>${sectionList(curricula, "topic")}` : "") +
+    (studied.length ? `<section><h2 style="font-size:26px">Para estudar e praticar</h2></section>${sectionList(studied, "topic")}` : "");
+}
+const PLATFORM_GROUPS = { "practice": "Para praticar", "companies": "Empresas e fundações", "books": "Livros e plataformas de cursos" };
+const platformBase = () => D.resources.filter(r => PLATFORM_GROUPS[r.group]);
+function viewPlatforms() {
+  return `
+  <section><h1>Plataformas</h1><p class="lead">Exercícios, jogos, juízes online, cursos gratuitos de empresas e livros abertos.</p>
+  ${listFinder("Buscar plataforma ou tema", topicField(platformBase()) + sortField() + checks(ptBox(), `<label class="chk"><input type="checkbox" id="lcert" ${LF.cert ? "checked" : ""}> Com certificado gratuito</label>`, `<a class="lnk sm" href="#map" data-act="map-of" data-v="platforms">Ver no mapa</a>`))}</section>
+  <div id="lres">${platformsResults()}</div>
+  ${topBlock("practice,companies,books", "Plataformas mais curtidas")}`;
+}
+function platformsResults() {
+  const ws = qWords(LF.q);
+  const items = platformBase().filter(r => (!LF.topic || r.topic === LF.topic) && (!LF.pt || r.language === "português" || r.language === "vários idiomas") && (!LF.cert || r.free_certificate) && rHit(r, ws));
+  if (!items.length) return noneHere();
+  return countLine(items.length, "plataforma", "plataformas") + Object.entries(PLATFORM_GROUPS).map(([g, heading]) => { const l = items.filter(r => r.group === g); return l.length ? `<section><h2 style="font-size:26px">${esc(heading)}</h2></section>${sectionList(l, "topic")}` : ""; }).join("");
+}
+function viewTrails() {
+  return `
+  <section><h1>Trilhas</h1><p class="lead">Disciplinas em ordem, com aula, prática e revisão em cada etapa.</p>
+  ${listFinder("Buscar trilha", sortField(["rel", "liked", "name"]))}</section>
+  <div id="lres">${trailsResults()}</div>
+  ${topBlock("trails", "Trilhas mais curtidas")}
+  <p class="small"><a href="#suggest" data-act="new-trail">Sugerir uma trilha nova</a></p>`;
+}
+function trailsResults() {
+  const ws = qWords(LF.q), list = D.trails.filter(t => hits(ws, t.title, t.description));
+  return list.length ? `${countLine(list.length, "trilha", "trilhas")}<section><div class="trows">${sortBy(list, SORT, t => "t:" + t.id, t => t.title).map(trailCard).join("")}</div></section>` : noneHere();
+}
+const LISTS = { trails: trailsResults, subjects: subjectsResults, books: booksResults, repos: reposResults, platforms: platformsResults, social: socialResults };
+function viewTrail(id) {
+  const t = D.trails.find(x => x.id === id);
+  if (!t) return viewMissing();
+  const p = trailProgress(t), saved = S.saved.includes(id);
+  return `
+  <nav class="crumbs"><a href="#trails">Trilhas</a></nav>
+  <section class="mhead">
+    <h1>${esc(t.title)}</h1>
+    <p class="lead">${esc(t.description)}</p>
+    ${(t.sources || []).length ? `<p class="small muted">Sequência baseada em ${t.sources.filter(f => safeUrl(f.url)).map(f => `<a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`).join(", ")}.</p>` : ""}
+    <div class="progress"><div class="lbl"><span>${p.done} de ${p.n} etapas concluídas${p.missing ? `, ${p.missing} ${p.missing === 1 ? "pendente" : "pendentes"}` : ""}</span><span class="num">${p.pct}%</span></div><div class="bar"><i style="width:${p.pct}%"></i></div></div>
+    <div class="row-btns">
+      <button class="btn ${saved ? "" : "primary"}" data-act="save-trail" data-v="${esc(id)}">${saved ? "Remover das minhas trilhas" : "Salvar trilha"}</button>
+      ${likeBtn("t:" + id)}
+      <a class="lnk" href="#suggest" data-act="adjust-trail" data-v="${esc(id)}">Propor ajuste</a>
+    </div>
+  </section>
+  ${new Set(t.steps.map(e => e.module || "")).size > 1 ? `<section>
+    <h2>Visão geral</h2>
+    ${trailGrid(t)}
+    <p class="cgrid-key"><span><i></i>obrigatória</span><span><i class="opt"></i>optativa</span><span><i class="done"></i>concluída</span><span><i class="pending"></i>pendente</span></p>
+  </section>` : ""}
+  ${(() => { const dk = decksFor(t.steps.map(e => e.resource)), n = pend(dk); return dk.length ? `<div class="modrev" style="margin-left:0"><span>Para revisar: ${dk.length} ${dk.length === 1 ? "baralho" : "baralhos"}, ${n} ${n === 1 ? "card pendente" : "cards pendentes"}</span><a class="btn primary small" href="#review-${esc(t.id)}">Revisar agora</a></div>` : ""; })()}
+  ${(() => { const mods = [...new Set(t.steps.map(e => e.module || ""))]; let num = 0; return mods.map((m, mi) => {
+    const et = t.steps.filter(e => (e.module || "") === m), ids = et.map(e => e.resource);
+    const withResource = et.filter(e => e.resource).length, doneCount = et.filter(e => S.status[e.resource] === "done").length, pct = withResource ? Math.round(doneCount / withResource * 100) : 0;
+    const dk = decksFor(ids), n = pend(dk);
+    return `<section class="module">
+    ${mods.length > 1 || m ? `<div class="modhead"><h2>${mods.length > 1 ? `Módulo ${mi + 1}: ` : ""}${esc(m || "Etapas")}</h2><div class="progress"><div class="lbl"><span>${withResource ? `${doneCount} de ${withResource}` : ""}${withResource && withResource < et.length ? ", " : ""}${withResource < et.length ? `${et.length - withResource} ${et.length - withResource === 1 ? "pendente" : "pendentes"}` : ""}</span><span class="num">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>` : ""}
+    <ol class="steps">${et.map(e => { const i = num++;
+      if (e.pending) return `<li class="step pending"><span class="mark" aria-hidden="true">${i + 1}</span><div class="body">
+          <p class="t">${esc(e.pending)}</p>
+          <p class="small"><span class="flag">pendente</span> ${esc(e.comment || "Ainda não há material no catálogo para esta etapa.")}</p>
+          <div><a class="btn small" href="#suggest" data-act="pending" data-v="${esc(t.id)}" data-w="${esc(e.pending)}">Indicar material</a></div>
+        </div></li>`;
+      const r = byId[e.resource]; if (!r) return "";
+      const done = S.status[r.id] === "done";
+      const ap = (r.practice || []).map(a => byId[a]).filter(Boolean), dk = decksByRes[r.id] || [];
+      return `<li class="step ${done ? "done" : ""}">
+        <button class="mark" type="button" data-act="toggle-step" data-v="${esc(r.id)}" aria-pressed="${done}" aria-label="${done ? "Desmarcar" : "Marcar"} etapa ${i + 1} como concluída">${done ? "✓" : i + 1}</button>
+        <div class="body">
+          <a class="t" href="#res-${esc(r.id)}">${esc(r.name)}</a>
+          <p class="small muted">${esc(who(r))}</p>
+          ${tagsFor(r, { kind: false }).replace('</span><', e.required === false ? ' · opcional</span><' : '</span><')}
+          ${ap.length ? `<p class="practice">Para praticar: ${ap.map(a => `<a href="#res-${esc(a.id)}">${esc(a.name)}</a>`).join(", ")}</p>` : ""}
+          ${e.comment ? `<p class="small">${esc(e.comment)}</p>` : ""}
+          ${(() => { const o = alts(r).filter(a => !t.steps.some(x => x.resource === a.id)); return o.length ? `<p class="practice">Outras opções de ${esc(r.subject)}: ${o.slice(0, 2).map(a => `<a href="#res-${esc(a.id)}">${esc(a.name)}</a>`).join(", ")}${o.length > 2 ? ` e <a href="#explore" data-act="subject" data-v="${esc(r.subject)}">mais ${o.length - 2}</a>` : ""}</p>` : ""; })()}
+        </div>
+      </li>`;
+    }).join("")}</ol>
+    <div class="modrev"><span>${dk.length ? `Para revisar: ${dk.map(b => esc(b.title)).join(", ")}, ${n} ${n === 1 ? "pendente" : "pendentes"}` : "Este módulo ainda não tem cards."}</span>${dk.length ? `<a class="btn small primary" href="#review-${esc(t.id)}--m${mi}">Revisar</a>` : `<a class="btn small" href="#suggest" data-act="propose-cards" data-v="${esc(ids[0])}">Propor cards</a>`}</div>
+    </section>`; }).join(""); })()}`;
+}
+
+function viewReview() {
+  const due = totalDue();
+  return `
+  ${Object.keys(S.activity).length ? `<section>${heatmap(26)}</section>` : ""}
+  <section><h1>Revisar</h1><p class="lead">${due ? `${due} ${due === 1 ? "revisão vence" : "revisões vencem"} hoje.` : "Nada para hoje."} Cada card volta pouco antes de você esquecer.</p></section>
+  <section><div class="grid">${D.decks.map(deckCard).join("")}</div></section>
+  <p class="small muted">Os cards são abertos e também estão no repositório como arquivos do Anki. <a href="#suggest" data-act="propose-cards">Propor cards</a></p>`;
+}
+let Q = null;
+function buildQueue(key, decks) {
+  const now = Date.now(), due = [], fresh = [];
+  for (const b of decks) for (const c of b.cards) { const st = cardState(b.id, c.id); if (!st) fresh.push([b.id, c.id]); else if (isDue(st, now)) due.push([b.id, c.id]); }
+  Q = { key, decks: decks.map(b => b.id), queue: [...due, ...fresh.slice(0, 20)], shown: false, done: 0, wrong: 0 };
+}
+const decksFor = ids => D.decks.filter(b => b.resources.some(r => ids.includes(r)));
+const pend = decks => decks.reduce((n, b) => n + deckStats(b).waiting, 0);
+function viewTrailReview(tid) {
+  const [id, mod] = tid.split("--m");
+  const t = D.trails.find(x => x.id === id); if (!t) return viewMissing();
+  const mods = [...new Set(t.steps.map(e => e.module || ""))];
+  const module = mod !== undefined ? mods[+mod] : null;
+  const ids = t.steps.filter(e => module == null || (e.module || "") === module).map(e => e.resource);
+  const decks = decksFor(ids);
+  if (!Q || Q.key !== "review-" + tid) buildQueue("review-" + tid, decks);
+  return `<nav class="crumbs"><a href="#trail-${esc(t.id)}">${esc(t.title)}</a></nav>
+  <section class="mhead"><h1>Revisar ${module ? esc(module) : "a trilha"}</h1><p class="who">${decks.length ? `Cards de ${decks.map(b => `<a href="#deck-${esc(b.id)}">${esc(b.title)}</a>`).join(", ")}` : "Ainda não há cards para esta parte da trilha."}</p></section>
+  <div id="study"></div>`;
+}
+function viewDeck(id) {
+  const b = D.decks.find(x => x.id === id);
+  if (!b) return viewMissing();
+  if (!Q || Q.key !== "deck-" + id) buildQueue("deck-" + id, [b]);
+  return `
+  <nav class="crumbs"><a href="#review">Revisar</a></nav>
+  <section class="mhead"><h1>${esc(b.title)}</h1>${b.resources.map(x => byId[x]).filter(Boolean).length ? `<p class="who">Reforça ${(() => { const l = b.resources.map(x => byId[x]).filter(Boolean); return l.slice(0, 3).map(r => `<a href="#res-${esc(r.id)}">${esc(r.name)}</a>`).join(", ") + (l.length > 3 ? ` e mais ${l.length - 3}` : ""); })()}</p>` : ""}</section>
+  <div id="study"></div>
+  <section>
+    <div class="sechead"><h2>Todos os cards</h2><span class="muted small">${b.cards.length} perguntas, abertas a todos</span></div>
+    <details><summary class="btn small" style="display:inline-flex">Mostrar perguntas e respostas</summary>
+      <div class="qa" style="margin-top:12px">${b.cards.map(c => `<div><span>${fmt(c.front)}</span><span class="muted">${fmt(c.back)}</span></div>`).join("")}</div>
+    </details>
+    <div><a class="lnk sm" href="#suggest" data-act="propose-cards" data-v="${esc(b.resources[0] || "")}">Corrigir ou propor cards</a></div>
+  </section>`;
+}
+function renderStudy() {
+  const el = $("#study"); if (!el || !Q) return;
+  if (!Q.queue.length) {
+    const s = { waiting: pend(D.decks.filter(b => Q.decks.includes(b.id))) };
+    el.innerHTML = `<div class="study"><div class="flash" style="align-items:flex-start"><span class="eyebrow">Sessão concluída</span><p class="q">${Q.done ? `Você revisou ${Q.done} ${Q.done === 1 ? "card" : "cards"}.` : "Nada para revisar agora."}</p><p class="muted">${s.waiting ? `Ainda há ${s.waiting} cards novos neste baralho.` : "Os próximos cards voltam nos dias marcados."}</p><div class="row-btns">${s.waiting ? `<button class="btn primary" data-act="new-session">Continuar com os novos</button>` : ""}<a class="btn" href="#review">Outros baralhos</a></div>${Object.keys(S.activity).length ? heatmap(20) : ""}</div></div>`;
+    return;
+  }
+  const [did, cid] = Q.queue[0], b = D.decks.find(x => x.id === did), c = b.cards.find(x => x.id === cid), st = cardState(b.id, c.id);
+  const labels = [1, 2, 3, 4].map(g => ivlLabel(schedule(st, g).ivl));
+  el.innerHTML = `<div class="study">
+    <div class="toolbar"><span class="num">${Q.queue.length} restantes</span><span>${Q.decks.length > 1 ? esc(b.title) + " · " : ""}${st ? "revisão" : "card novo"}</span></div>
+    <div class="flash" aria-live="polite">
+      <p class="q">${fmt(c.front)}</p>
+      ${Q.shown ? `<p class="a">${fmt(c.back)}</p>` : ""}
+    </div>
+    ${Q.shown ? `<div class="grades" role="group" aria-label="Como foi?">
+      <button class="g1" data-act="grade" data-v="1">Errei<small>${labels[0]}</small></button>
+      <button data-act="grade" data-v="2">Difícil<small>${labels[1]}</small></button>
+      <button data-act="grade" data-v="3">Bom<small>${labels[2]}</small></button>
+      <button data-act="grade" data-v="4">Fácil<small>${labels[3]}</small></button>
+    </div><p class="small muted" style="text-align:center">Atalhos: <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span></p>`
+    : `<button class="btn primary lg block" data-act="show">Mostrar resposta <span class="kbd" style="color:inherit;border-color:currentColor">espaço</span></button>`}
+  </div>`;
+}
+
+const exportText = () => JSON.stringify({ app: "grade-livre", version: 2, exported: new Date().toISOString().slice(0, 10), state: S });
+/* Download the progress: through the artifact viewer's downloads capability when there is one, else a plain link */
+async function exportFile() {
+  const filename = `grade-livre-progresso-${new Date().toISOString().slice(0, 10)}.json`, text = exportText();
+  const dl = window.claude?.use ? await window.claude.use("downloads").catch(() => null) : null;
+  if (dl) { try { await dl.save({ filename, data: text }); toast("Arquivo salvo"); } catch (e) { toast("Download não concluído. Use a opção de texto."); } return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = filename;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("Arquivo baixado. Se nada aconteceu, use a opção de texto.");
+}
+function importState(text) {
+  let d; try { d = JSON.parse(text); } catch (e) { return "O texto não é um progresso válido."; }
+  const st = d && d.app === "grade-livre" && d.state;
+  if (!st || typeof st !== "object" || typeof st.status !== "object" || !Array.isArray(st.saved)) return "O arquivo não é um progresso do Grade Livre.";
+  S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, ...st }; save(); route(); toast("Progresso carregado"); return "";
+}
+function viewMine() {
+  const savedTrails = S.saved.map(id => D.trails.find(t => t.id === id)).filter(Boolean);
+  const groups = Object.keys(STATUS).map(k => [k, Object.entries(S.status).filter(([id, s]) => s === k && byId[id]).map(([id]) => byId[id])]);
+  const recent = S.recent.map(id => byId[id]).filter(Boolean).slice(0, 6);
+  const empty = !savedTrails.length && groups.every(([, l]) => !l.length);
+  const reviewed = Object.values(S.cards).reduce((n, d) => n + Object.keys(d).length, 0);
+  return `
+  <section><h1>Minhas trilhas</h1><p class="lead">Seu progresso fica salvo neste navegador.</p></section>
+  <section><div class="sechead"><h2>Dias de estudo</h2></div>${heatmap()}</section>
+  ${(() => { const due = totalDue(); return `<div class="modrev" style="margin-left:0"><span>${due ? `<b>${due} ${due === 1 ? "card" : "cards"} para revisar hoje</b>` : "Nenhum card para hoje. Cada trilha tem os seus, no fim de cada módulo."}</span><a class="btn ${due ? "primary" : ""} small" href="#review">Revisar</a></div>`; })()}
+  ${empty ? `<section class="empty"><p>Nada salvo ainda.</p><p class="small">Salve uma trilha ou marque uma disciplina como Estudando.</p><div class="row-btns"><a class="btn primary" href="#trails">Ver trilhas</a><a class="btn" href="#explore">Explorar disciplinas</a></div></section>` : ""}
+  ${savedTrails.length ? `<section><h2>Trilhas salvas</h2><div class="trows">${savedTrails.map(trailCard).join("")}</div></section>` : ""}
+  ${groups.filter(([, l]) => l.length).map(([k, l]) => `<section><div class="sechead"><h2>${esc(STATUS[k])}</h2><span class="muted small num">${l.length}</span></div><div class="list">${l.map(itemRow).join("")}</div></section>`).join("")}
+  ${recent.length ? `<section><h2>Vistos recentemente</h2><div class="links panel">${recent.map(r => `<a href="#res-${esc(r.id)}"><span class="nm">${esc(r.name)}</span><span class="meta">${esc(GROUPS[r.group])}</span></a>`).join("")}</div></section>` : ""}
+  ${!empty || reviewed || recent.length ? `<section><h2>Dados neste navegador</h2><p class="small muted">${S.saved.length} trilhas salvas, ${Object.keys(S.status).length} disciplinas marcadas, ${reviewed} cards já revisados.</p><div id="wipe"><button class="btn small" data-act="wipe">Apagar meus dados</button></div></section>` : ""}
+  <section><h2>Levar para outro aparelho</h2>
+    <p class="small muted">Sem conta, o progresso só existe neste navegador. Baixe o arquivo aqui e carregue no outro aparelho.</p>
+    <div class="row-btns"><button class="btn small" data-act="export">Baixar progresso</button><label class="btn small" for="importf">Carregar arquivo</label><input type="file" id="importf" accept="application/json,.json" hidden></div>
+    <details class="small"><summary class="lnk sm">Copiar ou colar como texto</summary><div class="field" style="margin-top:10px"><label for="importt">Progresso em texto</label><textarea id="importt" spellcheck="false">${esc(exportText())}</textarea></div><div class="row-btns" style="margin-top:8px"><button class="btn small" data-act="import-text">Carregar este texto</button></div></details>
+    <div id="importmsg"></div>
+  </section>`;
+}
+
+const MODES = {
+  material: { label: "Indicar material", issue: "[Indicação] " },
+  trail: { label: "Ajustar trilha", issue: "[Trilha] " },
+  cards: { label: "Propor cards", issue: "[Cards] " },
+  problem: { label: "Reportar problema", issue: "[Problema] " }
+};
+let F = { mode: "material", v: {} };
+function viewSuggest() {
+  const m = F.mode, v = F.v;
+  const inp = (id, label, opts = {}) => `<div class="field ${opts.full ? "full" : ""}"><label for="f-${id}">${label}${opts.req ? " *" : ""}</label>${opts.hint ? `<span class="hint">${opts.hint}</span>` : ""}${
+    opts.options ? `<select id="f-${id}" name="${id}">${["", ...opts.options].map(o => `<option ${o === (v[id] || "") ? "selected" : ""} value="${esc(o)}">${esc(o || "Escolha")}</option>`).join("")}</select>`
+    : opts.area ? `<textarea id="f-${id}" name="${id}" placeholder="${esc(opts.ph || "")}">${esc(v[id] || "")}</textarea>`
+    : `<input id="f-${id}" name="${id}" type="${opts.type || "text"}" value="${esc(v[id] || "")}" placeholder="${esc(opts.ph || "")}" autocomplete="off">`}</div>`;
+  const fields = {
+    material: inp("url", "Link", { req: 1, type: "url", ph: "https://", hint: "Página oficial: playlist, canal, repositório ou site do livro" }) + inp("name", "Nome do material", { req: 1 }) +
+      inp("type", "Tipo", { req: 1, options: ["Curso em vídeo (playlist)", "Canal", "Repositório de estudo", "Plataforma de prática", "Currículo ou roadmap", "Livro aberto", "Plataforma de cursos"] }) +
+      inp("institution", "Instituição e professor", { ph: "Ex.: UFMG, Prof. Fulana de Tal" }) + inp("area", "Área ou tema", { req: 1, ph: "Ex.: Matemática, Direito, Python" }) +
+      inp("language", "Idioma e tradução", { req: 1, options: ["Em português", "Estrangeiro, dublado em português", "Estrangeiro, com legenda oficial em português", "Estrangeiro, só legenda automática", "Estrangeiro, sem tradução", "Não sei"] }) +
+      inp("reason", "Por que vale a pena?", { req: 1, full: 1, area: 1, ph: "O que o material cobre e para quem serve" }),
+    trail: inp("trail", "Trilha", { req: 1, options: [...D.trails.map(t => t.title), "Nova trilha"] }) +
+      inp("action", "O que você propõe?", { req: 1, options: ["Adicionar uma etapa", "Remover ou trocar uma etapa", "Mudar a ordem", "Corrigir pré-requisitos", "Ligar uma plataforma de prática", "Criar uma trilha nova"] }) +
+      inp("proposal", "Proposta", { req: 1, full: 1, area: 1, ph: "Descreva a mudança e liste os materiais na ordem sugerida, com links" }) +
+      inp("rationale", "Justificativa", { full: 1, area: 1, ph: "Por que essa ordem ou esse material funciona melhor" }),
+    cards: inp("material", "Material ou baralho", { req: 1, full: 1 }) +
+      inp("cards", "Cards", { req: 1, full: 1, area: 1, hint: "Uma pergunta e uma resposta por card, com suas palavras. Não copie trechos de aulas ou livros.", ph: "Frente: ...\nVerso: ...\n\nFrente: ...\nVerso: ..." }) +
+      inp("source", "Onde conferir", { full: 1, ph: "Aula, capítulo ou página" }),
+    problem: inp("material", "Material", { req: 1 }) +
+      inp("type", "Tipo de problema", { req: 1, options: ["Link quebrado ou vídeo removido", "Informação errada (área, professor, instituição, tradução)", "Aulas fora de ordem ou curso incompleto", "Material deixou de ser gratuito", "Sou o autor e quero a retirada", "Outro"] }) +
+      inp("details", "Detalhes", { req: 1, full: 1, area: 1 })
+  }[m];
+  return `
+  <section><h1>Contribuir</h1><p class="lead">Cada sugestão vira uma issue pública no GitHub, e a resposta sai por lá.</p></section>
+  <section>
+    <div class="chips" role="group" aria-label="Tipo de contribuição">${Object.entries(MODES).map(([k, o]) => `<button type="button" class="chip" data-act="mode" data-v="${k}" aria-pressed="${m === k}">${o.label}</button>`).join("")}</div>
+    <form class="form" id="sform" novalidate>${fields}
+      <div class="full row-btns" style="align-items:center"><button class="btn primary" type="submit">Gerar texto da issue</button><span class="err" id="ferr" role="alert"></span></div>
+    </form>
+    <div id="fout"></div>
+  </section>
+  ${m === "material" ? `<section class="prose"><h2>O que entra no catálogo</h2><ol><li>Gratuito e publicado pelo próprio autor ou instituição.</li><li>Curso completo ou em andamento, não vídeo solto.</li><li>Autor conhecido: professor, instituição ou canal com histórico.</li><li>Áudio e imagem bons para estudar.</li></ol></section>` : ""}`;
+}
+const FIELD_LABELS = { url: "Link", name: "Nome do material", type: "Tipo", institution: "Instituição e professor", area: "Área ou tema", language: "Idioma e tradução", reason: "Por que vale a pena?", trail: "Trilha", action: "O que você propõe?", proposal: "Proposta", rationale: "Justificativa", material: "Material", cards: "Cards", source: "Onde conferir", details: "Detalhes" };
+const REQ = { material: ["url", "name", "type", "area", "language", "reason"], trail: ["trail", "action", "proposal"], cards: ["material", "cards"], problem: ["material", "type", "details"] };
+function submitSuggest(form) {
+  const data = Object.fromEntries(new FormData(form).entries());
+  F.v = Object.assign({}, F.v, data);
+  const miss = REQ[F.mode].filter(k => !String(data[k] || "").trim());
+  const err = $("#ferr");
+  if (miss.length) { err.textContent = `Preencha: ${miss.map(k => FIELD_LABELS[k]).join(", ")}.`; $(`#f-${miss[0]}`)?.focus(); return; }
+  if (F.mode === "material" && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(data.url)) { err.textContent = "O link precisa começar com https:// e apontar para a página do material."; $("#f-url").focus(); return; }
+  if (F.mode === "material") {
+    const u = data.url.trim().replace(/\/$/, "");
+    const dup = D.resources.find(r => (r.url || "").replace(/\/$/, "") === u);
+    if (dup) { err.innerHTML = `Este link já está no catálogo: <a href="#res-${esc(dup.id)}">${esc(dup.name)}</a>.`; return; }
+  }
+  err.textContent = "";
+  const title = MODES[F.mode].issue + (data.name || data.trail || data.material || "").trim();
+  const body = Object.entries(data).filter(([, x]) => String(x).trim()).map(([k, x]) => `### ${FIELD_LABELS[k] || k}\n\n${String(x).trim()}`).join("\n\n");
+  $("#fout").innerHTML = `<div class="out"><div class="sechead"><h3>Pronto para enviar</h3><span class="muted small">Título: ${esc(title)}</span></div><pre id="issue">${esc(body)}</pre>
+    <div class="row-btns"><button class="btn primary" data-act="copy">Copiar texto</button><button class="btn" data-act="reset-form">Começar outra</button></div>
+    </div>`;
+  $("#fout").scrollIntoView({ block: "nearest" });
+}
+
+function viewAbout() {
+  const conf = D.resources.filter(r => r.verified).length;
+  return `
+  <section class="prose">
+    <h1>Sobre</h1>
+    <p class="lead">Tem muito curso universitário gratuito no YouTube e nos sites das universidades, espalhado e sem ordem. Este site junta esse material por disciplina, monta trilhas e acrescenta cards de revisão.</p>
+    <p>Tudo é aberto e sem cadastro; a conta, quando existir, serve só para salvar o progresso. Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
+    <p>Catálogo, trilhas e cards são arquivos num repositório público no GitHub. Cada mudança tem autor e histórico.</p>
+    <h2>Curadoria</h2>
+    <p>Qualquer pessoa indica um material ou pede um ajuste por uma issue pública. O material entra depois que alguém confere o link, a qualidade e os dados:</p>
+    <ol><li>Gratuito e publicado pelo próprio autor ou instituição.</li><li>Curso completo ou em andamento, não vídeo solto.</li><li>Autor conhecido.</li><li>Áudio e imagem bons para estudar.</li></ol>
+    <p>São ${D.resources.length} materiais, ${conf} com link conferido. Os outros aparecem como “não verificado”.</p>
+    <h2>Esta versão</h2>
+    <ul>
+      <li>Não tem login nem IA. Trilhas salvas, status e revisões ficam neste navegador.</li>
+      <li>Os vídeos abrem no YouTube. No site publicado, tocam na página da disciplina.</li>
+      <li>Indicar gera o texto da issue para copiar. Com o repositório no ar, abre direto no GitHub.</li>
+      <li>“A revisar” são playlists achadas nos canais pela API do YouTube que a curadoria ainda não viu.</li>
+    </ul>
+  </section>`;
+}
+function viewMissing() {
+  return `<section class="empty"><h1>Página não encontrada</h1><p>Esse endereço não existe ou o material saiu do catálogo.</p><div class="row-btns"><a class="btn primary" href="#home">Ir para o início</a><a class="btn" href="#explore">Explorar</a></div></section>`;
+}
+
+/* ---------- Router ---------- */
+function route() {
+  const h = (location.hash || "#home").slice(1);
+  let html, nav = h, after = null;
+  if (!D) return;
+  if (LISTS[h]) { LF = LS[h] ||= { q: "", topic: "", area: "", pt: false, cert: false, sort: "rel" }; SORT = LF.sort; }
+  if (h === "home" || h === "") html = viewHome(), nav = "home";
+  else if (h === "explore") { html = viewExplore(); after = () => { exploreFilters(); exploreResults(); }; }
+  else if (h === "trails") html = viewTrails();
+  else if (h === "subjects") html = viewSubjects(), nav = "subjects";
+  else if (h === "map") { html = viewMap(); nav = "map"; after = drawMap; }
+  else if (h === "repos") html = viewRepos(), nav = "repos";
+  else if (h === "platforms") html = viewPlatforms(), nav = "platforms";
+  else if (h === "social") html = viewSocial(), nav = "social";
+  else if (h === "books") html = viewBooks(), nav = "books";
+  else if (h === "sources") html = viewSources();
+  else if (h === "more") html = viewMore();
+  else if (h === "start") html = viewStart(), nav = "start";
+  else if (h === "review") html = viewReview();
+  else if (h === "mine") html = viewMine();
+  else if (h === "suggest") html = viewSuggest();
+  else if (h === "about") html = viewAbout();
+  else if (h.startsWith("res-")) html = viewMaterial(h.slice(4)), nav = "explore";
+  else if (h.startsWith("trail-")) html = viewTrail(h.slice(6)), nav = "trails";
+  else if (h.startsWith("deck-")) { html = viewDeck(h.slice(5)); nav = "review"; after = renderStudy; }
+  else if (h.startsWith("review-")) { html = viewTrailReview(h.slice(7)); nav = "trails"; after = renderStudy; }
+  else html = viewMissing();
+  if (!h.startsWith("deck-") && !h.startsWith("review-")) Q = null;
+  if (!M && NEEDS_MAPPED(h)) loadMapped().then(() => { if (M && (location.hash || "#home").slice(1) === h) { const y = window.scrollY; route(); window.scrollTo(0, y); } });
+  app.innerHTML = html;
+  after && after();
+  document.querySelectorAll(".hmscroll").forEach(el => { el.scrollLeft = el.scrollWidth; });
+  document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const mm = $("#moremenu"); if (mm) { mm.open = false; const inMore = !!mm.querySelector(`[data-nav="${nav}"]`); mm.querySelector("summary").toggleAttribute("aria-current", inMore); if (inMore) $(".tabbar [data-nav=more]")?.setAttribute("aria-current", "page"); }
+  const due = totalDue(), dot = $("#duedot"); dot.hidden = !due; dot.textContent = due > 99 ? "99+" : due;
+  const h1 = $("h1", app); document.title = h1 && h !== "home" && h !== "" ? `${h1.textContent} · Grade Livre` : "Grade Livre";
+}
+function go(hash) { if (location.hash === "#" + hash) route(); else location.hash = hash; window.scrollTo(0, 0); }
+window.addEventListener("hashchange", () => { FOPEN = false; route(); window.scrollTo(0, 0); });
+
+let toastT;
+function toast(msg) { let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2200); }
+
+/* ---------- Events ---------- */
+// an external link opened from a resource page counts as one person opening it
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="http"]'), h = location.hash.slice(1);
+  if (a && h.startsWith("res-") && byId[h.slice(4)]) logOpen(h.slice(4));
+});
+document.addEventListener("click", e => {
+  const mm = $("#moremenu"); if (mm && mm.open && !e.target.closest("#moremenu")) mm.open = false;
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const a = el.dataset.act, v = el.dataset.v;
+  const resetX = () => { X = { q: "", group: "", area: "", topic: "", subject: "", dedup: true, level: "", transl: "", conf: false, ord: "rel", n: 30 }; };
+  switch (a) {
+    case "area": e.preventDefault(); resetX(); X.area = v; go("explore"); break;
+    case "group": e.preventDefault(); resetX(); X.group = v; go("explore"); break;
+    case "search": e.preventDefault(); resetX(); X.q = v; go("explore"); break;
+    case "like": e.preventDefault(); e.stopPropagation(); toggleLike(v); break;
+    case "onb": ONB[el.dataset.k] = ONB[el.dataset.k] === v ? "" : v; document.querySelectorAll(`[data-act=onb][data-k="${el.dataset.k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ONB[el.dataset.k])); $("#startres").innerHTML = startResults(); break;
+    case "car": { const c = $(".carousel"), sl = c && c.querySelector(".slide"); if (sl) c.scrollBy({ left: +v * (sl.offsetWidth + 12), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); break; }
+    case "ftoggle": FOPEN = !FOPEN; el.setAttribute("aria-expanded", FOPEN); $("#" + el.getAttribute("aria-controls")).hidden = !FOPEN; break;
+    case "lclear": { const h = location.hash.slice(1); LF = LS[h] = { q: "", topic: "", area: "", pt: false, cert: false, sort: "rel" }; SORT = "rel"; route(); break; }
+    case "map-mode": mapMode = v; document.querySelectorAll("[data-act=map-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); drawMap(); break;
+    case "map-area": if (mapAreas.has(v)) mapAreas.delete(v); else mapAreas.add(v); el.setAttribute("aria-pressed", mapAreas.has(v)); drawMap(); break;
+    case "map-focus": window.__mapFocus && window.__mapFocus(v); break;
+    case "map-zoom": mapSvg && mapSvg.transition().duration(250).call(mapZoom.scaleBy, +v); break;
+    case "map-fit": window.__mapFit && window.__mapFit(); break;
+    case "map-of": e.preventDefault(); mapMode = v; go("map"); break;
+    case "subject": e.preventDefault(); resetX(); X.subject = v; if (location.hash === "#explore") { exploreFilters(); exploreResults(); window.scrollTo(0, 0); } else go("explore"); break;
+    case "xgroup": X.group = v; X.area = ""; X.topic = ""; X.level = ""; X.transl = ""; X.n = 30; exploreFilters(); exploreResults(); break;
+    case "xmore": X.n += 30; exploreResults(); break;
+    case "xclear": resetX(); route(); break;
+    case "status": { const id = el.dataset.id; if (S.status[id] === v) delete S.status[id]; else { S.status[id] = v; logStudy(v === "done" ? 3 : 1); } save(); route(); toast(S.status[id] ? `Marcado como ${STATUS[v].toLowerCase()}` : "Status removido"); break; }
+    case "toggle-step": if (S.status[v] === "done") S.status[v] = "studying"; else { S.status[v] = "done"; logStudy(3); } save(); { const y = window.scrollY; route(); window.scrollTo(0, y); } break;
+    case "save-trail": if (S.saved.includes(v)) { S.saved = S.saved.filter(x => x !== v); toast("Trilha removida"); } else { S.saved.push(v); toast("Trilha salva em Minhas trilhas"); } save(); route(); break;
+    case "show": Q.shown = true; renderStudy(); $(".grades button[data-v='3']")?.focus(); break;
+    case "grade": grade(+v); break;
+    case "new-session": Q = null; route(); break;
+    case "hm-end": break;
+    case "approve": e.preventDefault(); { const r = byId[v]; F = { mode: "material", v: { url: r.url, name: r.name, type: "Curso em vídeo (playlist)", institution: r.institution, area: r.area, language: r.language === "português" ? "Em português" : "" } }; } go("suggest"); break;
+    case "report": e.preventDefault(); F = { mode: "problem", v: { material: byId[v] ? `${byId[v].name} (${byId[v].url || v})` : v } }; go("suggest"); break;
+    case "propose-cards": e.preventDefault(); F = { mode: "cards", v: { material: byId[v] ? byId[v].name : "" } }; go("suggest"); break;
+    case "suggest-practice": e.preventDefault(); { const r = byId[v]; const t = (trailsByRes[v] || [])[0]; F = { mode: "trail", v: { trail: t ? t.title : "", action: "Ligar uma plataforma de prática", proposal: `Disciplina: ${r.name}\nOnde praticar: ` } }; } go("suggest"); break;
+    case "pending": e.preventDefault(); { const t = D.trails.find(x => x.id === v), w = el.dataset.w || ""; F = { mode: "material", v: { area: w, reason: `Para a etapa pendente "${w}" da trilha ${t ? t.title : ""}.\n` } }; } go("suggest"); break;
+    case "adjust-trail": e.preventDefault(); { const t = D.trails.find(x => x.id === v); F = { mode: "trail", v: { trail: t ? t.title : "" } }; } go("suggest"); break;
+    case "new-trail": e.preventDefault(); F = { mode: "trail", v: { trail: "Nova trilha", action: "Criar uma trilha nova" } }; go("suggest"); break;
+    case "mode": F = { mode: v, v: {} }; route(); break;
+    case "reset-form": F = { mode: F.mode, v: {} }; route(); break;
+    case "copy": { const txt = $("#issue").textContent; const sel = () => { const r = document.createRange(); r.selectNodeContents($("#issue")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Texto selecionado. Copie com Ctrl+C"); };
+      try { navigator.clipboard.writeText(txt).then(() => toast("Texto copiado"), sel); } catch (err) { sel(); } break; }
+    case "export": exportFile(); break;
+    case "import-text": { const msg = importState($("#importt").value); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; break; }
+    case "wipe": $("#wipe").innerHTML = `<div class="confirm"><span>Apagar trilhas salvas, status e revisões deste navegador?</span><button class="btn small" data-act="wipe-yes">Apagar</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
+    case "wipe-yes": S = { status: {}, saved: [], cards: {}, recent: [] }; save(); route(); toast("Dados apagados"); break;
+    case "wipe-no": route(); break;
+  }
+});
+function grade(g) {
+  if (!Q || !Q.shown || !Q.queue.length) return;
+  const item = Q.queue.shift(), [d, id] = item;
+  const st = schedule(cardState(d, id), g);
+  (S.cards[d] ||= {})[id] = st; logStudy(1);
+  if (g === 1) { Q.queue.push(item); Q.wrong++; } else Q.done++;
+  Q.shown = false; renderStudy();
+  const dot = $("#duedot"), due = totalDue(); dot.hidden = !due; dot.textContent = due;
+}
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea, select")) return;
+  if (e.key === "/") { e.preventDefault(); $("#topq").focus(); return; }
+  if (!Q || !$("#study")) return;
+  if ((e.key === " " || e.key === "Enter") && !Q.shown && !e.target.closest("a, button:not([data-act='show'])")) { e.preventDefault(); Q.shown = true; renderStudy(); }
+  else if (Q.shown && ["1", "2", "3", "4"].includes(e.key)) grade(+e.key);
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "xq") { X.q = t.value; X.n = 30; exploreResults(); }
+  else if (t.id === "xarea") { X.area = t.value; X.topic = ""; X.n = 30; exploreFilters(); exploreResults(); }
+  else if (t.id === "xtopic") { X.topic = t.value; X.n = 30; exploreResults(); }
+  else if (t.id === "xlevel") { X.level = t.value; X.n = 30; exploreResults(); }
+  else if (t.id === "xtransl") { X.transl = t.value; X.n = 30; exploreResults(); }
+  else if (t.id === "mq") { if (bySubject[t.value]) window.__mapFocus && window.__mapFocus(t.value); }
+  else if (t.id === "xconf") { X.conf = t.checked; exploreResults(); }
+  else if (t.id === "xagr") { X.dedup = t.checked; X.n = 30; exploreResults(); }
+  else if (t.id === "xord") { X.ord = t.value; exploreResults(); }
+  else if (t.id === "xgroup") { X.group = t.value; X.area = ""; X.topic = ""; X.level = ""; X.transl = ""; X.n = 30; exploreFilters(); exploreResults(); }
+  else if (["hgroup", "harea", "hlevel", "htransl", "hord", "hconf"].includes(t.id)) setBadge(heroActive());
+  else if (t.id === "lq") { LF.q = t.value; relist(); }
+  else if (t.id === "ltopic") { LF.topic = t.value; relist(); }
+  else if (t.id === "larea") { LF.area = t.value; relist(); }
+  else if (t.id === "lsort") { LF.sort = SORT = t.value; relist(); }
+  else if (t.id === "lpt") { LF.pt = t.checked; relist(); }
+  else if (t.id === "lcert") { LF.cert = t.checked; relist(); }
+  else if (t.form && t.form.id === "sform") { F.v[t.name] = t.value; }
+});
+document.addEventListener("change", e => {
+  if (e.target.id !== "importf" || !e.target.files[0]) return;
+  e.target.files[0].text().then(t => { const msg = importState(t); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; });
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === "topsearch" || f.id === "herosearch") {
+    const q = (f.id === "topsearch" ? $("#topq") : $("#heroq")).value.trim();
+    const hv = sel => (f.id === "herosearch" && $(sel)?.value) || "";
+    X = { q, group: hv("#hgroup"), area: hv("#harea"), topic: "", subject: "", dedup: true, level: hv("#hlevel"), transl: hv("#htransl"), conf: f.id === "herosearch" && !!$("#hconf")?.checked, ord: hv("#hord") || "rel", n: 30 };
+    $("#topq").value = ""; $("#topq").blur();
+    go("explore"); setTimeout(() => { const i = $("#xq"); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }, 0);
+  } else if (f.id === "sform") submitSuggest(f);
+});
+
+/* ---------- Start ---------- */
+fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; index(); route(); initLikes(); })
+  .catch(() => { app.innerHTML = `<section class="empty"><h1>Não foi possível carregar o catálogo</h1><p>Recarregue a página. Se o erro continuar, os dados estão fora do ar.</p></section>`; });
+</script>
