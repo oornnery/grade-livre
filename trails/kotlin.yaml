@@ -1,0 +1,23 @@
+id: kotlin
+order: 19
+title: Kotlin
+description: Kotlin do zero, em cursos em português.
+status: draft
+sources:
+- name: Documentação do Kotlin
+  url: https://kotlinlang.org/docs/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: rapadura-dev-kotlin-basico
+  module: Fundamentos
+- resource: devaria-kotlin-2021
+  module: Fundamentos
+  required: false
+- resource: kotlin-docs
+  module: Fundamentos
+  required: false
+  comment: Referência oficial, em inglês.
+- pending: Kotlin para Android
+  module: Android
+  comment: Falta um curso em português de apps Android com Kotlin e Jetpack Compose.

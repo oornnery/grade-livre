@@ -1,0 +1,59 @@
+id: ubl-cybersecurity
+order: 35
+title: Cibersegurança (UBL)
+description: O que a Universidade Livre indica depois do núcleo de Ciência da Computação.
+status: draft
+steps:
+- resource: guiaanonima-roadmap
+  module: Mapa da área
+  required: false
+  comment: Comece pelo mapa da área, em português.
+- resource: curso-em-video-seguranca-da-informacao-modulo-00
+  module: Cursos
+  required: true
+- resource: cs50-cybersecurity-introduction-to-cybersecurity
+  module: Cursos
+  required: true
+- resource: solyd-introducao-ao-hacking-e-pentest
+  module: Cursos
+  required: true
+- resource: criptografia-parte-1
+  module: Cursos
+  required: true
+- resource: criptografia-parte-2
+  module: Cursos
+  required: true
+- resource: configurar-chaves-publicas-e-privadas
+  module: Cursos
+  required: true
+- resource: teoria-e-ferramentas-de-comando-e-controle
+  module: Cursos
+  required: true
+- resource: curso-python-para-pentesters
+  module: Cursos
+  required: true
+- resource: overthewire-bandit
+  module: Prática
+  required: true
+- resource: portswigger-web-security-academy
+  module: Prática
+  required: true
+  comment: Segurança web com laboratórios, depois do terminal.
+- resource: offsec-proving-grounds-play
+  module: Prática
+  required: false
+- resource: carterperez-dev-cybersecurity-projects
+  module: Prática
+  required: false
+  comment: 'Prática: projetos do iniciante ao avançado.'
+- resource: farhanashrafdev-90daysofcybersecurity
+  module: Para continuar
+  required: false
+  comment: 'Para continuar: plano de estudos de 90 dias.'
+- resource: orange-cyberdefense-goad
+  module: Para continuar
+  required: false
+  comment: Active Directory, com os mapas mentais da Orange Cyberdefense ao lado.
+- resource: orange-cyberdefense-ocd-mindmaps
+  module: Para continuar
+  required: false

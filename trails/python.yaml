@@ -1,0 +1,71 @@
+id: python
+order: 3
+title: Python
+description: Da sintaxe a orientação a objetos, testes e projetos, com cursos em português.
+status: draft
+sources:
+- name: Tutorial oficial do Python
+  url: https://docs.python.org/pt-br/3/tutorial/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: curso-em-video-python-mundo-1
+  module: Fundamentos
+- resource: curso-em-video-python-mundo-2
+  module: Fundamentos
+- resource: curso-em-video-python-mundo-3
+  module: Fundamentos
+  comment: Coleções, funções, módulos e erros.
+- resource: curso-em-video-exercicios-de-python-3
+  module: Fundamentos
+- resource: cs50p-introduction-to-programming-with-python
+  module: Fundamentos
+  required: false
+  comment: Alternativa em inglês, com testes e arquivos.
+- resource: corey-schafer-python-oop
+  module: Orientação a objetos
+  comment: Em inglês.
+- resource: otavio-miranda-python-poo
+  module: Orientação a objetos
+- resource: caelum-python-orientacao-objetos
+  module: Orientação a objetos
+  required: false
+- resource: realpython-python-guide
+  module: Ambiente e boas práticas
+  comment: Ambientes virtuais, pacotes e estrutura de projeto.
+- resource: zedr-clean-code-python
+  module: Ambiente e boas práticas
+  required: false
+- resource: pense-em-python
+  module: Ambiente e boas práticas
+- resource: python-fluente
+  module: Ambiente e boas práticas
+  required: false
+  comment: Para ir a fundo depois.
+- resource: the-missing-semester-of-your-cs-education
+  module: Ambiente e boas práticas
+  required: false
+  comment: A aula de empacotar e publicar código.
+- pending: Testes com pytest, em português
+  module: Testes
+  comment: Falta um curso curto de testes para quem já sabe o básico.
+- resource: trekhleb-learn-python
+  module: Testes
+  required: false
+  comment: Cada tópico de Python é um arquivo de testes.
+- resource: dunossauro-live-de-python
+  module: Projetos
+  required: false
+  comment: Lives semanais sobre bibliotecas e técnicas.
+- resource: programador-lhama-clean-architecture-em-python
+  module: Projetos
+  required: false
+- resource: introducao-a-ciencia-da-computacao-com-python-i
+  module: Para continuar
+  required: false
+- resource: usp-coursera-introducao-a-ciencia-da-computacao-com-python-ii
+  module: Para continuar
+  required: false
+- resource: thealgorithms-python
+  module: Para continuar
+  required: false

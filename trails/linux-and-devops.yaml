@@ -1,0 +1,74 @@
+id: linux-and-devops
+order: 11
+title: Linux e DevOps
+description: Terminal, administração de servidores e DevOps, com jogos de terminal para praticar.
+status: draft
+steps:
+- resource: curso-em-video-linux-primeiros-passos
+  module: Terminal
+  required: true
+- resource: tldr-pages-tldr
+  module: Terminal
+  required: false
+  comment: Consulta rápida de comandos, com versão em português.
+- resource: the-missing-semester-of-your-cs-education
+  module: Terminal
+  required: true
+  comment: Terminal, Git, editores e depuração. Há versão em português no catálogo.
+- resource: bashcrawl
+  module: Terminal
+  required: false
+  comment: 'Prática: aventura de texto que ensina o terminal.'
+- resource: boson-curso-de-linux-basico-lpic-1
+  module: Terminal
+  required: true
+- resource: overthewire-bandit
+  module: Terminal
+  required: false
+  comment: 'Prática: avance pelos níveis do Bandit.'
+- resource: ooclaar-overthewire-bandit
+  module: Terminal
+  required: false
+  comment: Se travar no Bandit, a resolução em vídeo.
+- resource: curso-em-video-git-e-github
+  module: Git
+  required: true
+- resource: devinfra-administracao-de-servidores-linux
+  module: Servidores
+  required: true
+- resource: sadservers
+  module: Servidores
+  required: false
+  comment: 'Prática: conserte servidores com defeito.'
+- resource: curso-docker-completo
+  module: Contêineres e nuvem
+- resource: curso-de-introducao-ao-kubernetes
+  module: Contêineres e nuvem
+- resource: desbravando-ci-cd
+  module: Contêineres e nuvem
+- resource: aws-skill-builder
+  module: Contêineres e nuvem
+  required: false
+- resource: danielfm-prometheus-for-developers
+  module: Contêineres e nuvem
+  required: false
+  comment: Monitoramento.
+- resource: terraform-zero-to-hero
+  module: Contêineres e nuvem
+  comment: Em inglês.
+- resource: learn-linux-tv-ansible
+  module: Contêineres e nuvem
+  required: false
+  comment: Em inglês.
+- resource: ufpr-sistemas-operacionais-conceitos-e-mecanismos-carlos-maz
+  module: Para aprofundar
+  required: false
+  comment: A teoria de sistemas operacionais por trás de tudo.
+- resource: bregman-arie-devops-exercises
+  module: Para aprofundar
+  required: false
+  comment: 'Prática: perguntas e exercícios de DevOps.'
+- resource: introduction-to-bash-scripting
+  module: Livros
+  comment: E-book gratuito de shell script.
+  required: false

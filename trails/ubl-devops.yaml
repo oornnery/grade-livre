@@ -1,0 +1,39 @@
+id: ubl-devops
+order: 31
+title: DevOps (UBL)
+description: O que a Universidade Livre indica depois do núcleo de Ciência da Computação.
+status: draft
+steps:
+- resource: boson-curso-de-linux-basico-lpic-1
+  module: Cursos
+  required: true
+- resource: curso-basico-de-bash
+  module: Cursos
+  required: true
+- resource: boson-treinamentos-curso-de-shell-scripting
+  module: Cursos
+  required: true
+- resource: curso-de-introducao-ao-vagrant
+  module: Cursos
+  required: true
+- resource: curso-docker-completo
+  module: Cursos
+  required: true
+- resource: descomplicando-o-docker
+  module: Cursos
+  required: true
+- resource: docker-e-docker-compose-do-zero-ao-deploy
+  module: Cursos
+  required: true
+- resource: curso-de-introducao-ao-kubernetes
+  module: Cursos
+  required: true
+- resource: intensivo-kubernetes-o-minimo-que-um-dev-precisa-saber
+  module: Cursos
+  required: true
+- resource: intensivo-gitflow
+  module: Cursos
+  required: true
+- resource: desbravando-ci-cd
+  module: Cursos
+  required: true

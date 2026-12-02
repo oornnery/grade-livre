@@ -1,0 +1,46 @@
+id: javascript
+order: 6
+title: JavaScript
+description: A linguagem, os conceitos que mais confundem e JavaScript no servidor com Node.
+status: draft
+sources:
+- name: Guia de JavaScript da MDN
+  url: https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: curso-em-video-javascript
+  module: Fundamentos
+- resource: filipe-morelli-developer-curso-de-javascript-es6
+  module: Fundamentos
+- resource: asabeneh-30-days-of-javascript
+  module: Fundamentos
+  required: false
+- resource: leonardomso-33-js-concepts
+  module: Conceitos
+  comment: Escopo, closures, this, protótipos e o event loop.
+- resource: getify-you-dont-know-js
+  module: Conceitos
+  required: false
+- resource: debuggando-javascript
+  module: Conceitos
+  required: false
+- resource: ydkjs-async-pt
+  module: Conceitos
+- resource: cfbcursos-curso-de-node
+  module: Node
+- resource: node-js-express
+  module: Node
+- resource: construindo-apis-testaveis-nodejs
+  module: Node
+  required: false
+- resource: ryanmcdermott-clean-code-javascript
+  module: Para continuar
+  required: false
+- resource: trekhleb-javascript-algorithms
+  module: Para continuar
+  required: false
+- resource: eloquente-javascript
+  module: Livros
+  comment: Livro inteiro em português.
+  required: false

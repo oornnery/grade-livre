@@ -1,0 +1,82 @@
+id: web-development
+order: 9
+title: Desenvolvimento web
+description: HTML, CSS e JavaScript em português, com jogos para fixar. Termina no curso de web de Harvard.
+status: draft
+steps:
+- resource: curso-em-video-html5-e-css3-modulo-1
+  module: HTML e CSS
+  required: true
+  comment: Continue pelos módulos 2 a 5 no canal.
+- resource: otavio-miranda-curso-de-html-e-css
+  module: HTML e CSS
+  required: false
+  comment: 'Alternativa: HTML e CSS construindo uma landing page completa.'
+- resource: flexbox-froggy
+  module: HTML e CSS
+  required: false
+  comment: 'Prática: aprenda flexbox jogando.'
+- resource: grid-garden
+  module: HTML e CSS
+  required: false
+  comment: 'Prática: aprenda CSS grid jogando.'
+- resource: w3c-wai-developing
+  module: HTML e CSS
+  comment: Em inglês.
+- resource: w3schools
+  required: false
+  comment: Referência rápida, com exemplos para editar.
+  module: HTML e CSS
+- resource: curso-em-video-javascript
+  module: JavaScript
+  required: true
+- resource: cfbcursos-curso-de-node
+  module: JavaScript
+  required: false
+  comment: JavaScript no servidor.
+- resource: microsoft-web-dev-for-beginners
+  module: JavaScript
+  required: false
+  comment: 'Prática: projetos guiados.'
+- resource: mini-curso-de-typescript
+  module: JavaScript
+- resource: cfbcursos-curso-de-react
+  module: JavaScript
+- resource: construindo-apis-testaveis-nodejs
+  module: JavaScript
+  required: false
+- resource: cs50w-web-programming-with-python-and-javascript
+  module: Back-end
+  required: true
+- resource: corey-schafer-flask
+  module: Back-end
+  required: false
+  comment: Back-end em Python, passo a passo.
+- resource: dunossauro-fastapi-do-zero
+  module: Back-end
+  required: false
+  comment: Back-end em Python, em português.
+- resource: curso-basico-rest-apis
+  module: Back-end
+- resource: curso-em-video-git-e-github
+  module: Back-end
+- resource: portswigger-web-security-academy
+  module: Back-end
+  required: false
+  comment: Segurança web.
+- resource: owasp-juice-shop
+  required: false
+  comment: Treinar ataques web numa loja feita para ser invadida.
+  module: Back-end
+- resource: theodinproject-curriculum
+  module: Para continuar
+  required: false
+  comment: 'Para continuar: currículo completo de desenvolvimento web.'
+- resource: backend-br-desafios
+  module: Para continuar
+  required: false
+  comment: 'Prática: desafios de back-end da comunidade brasileira.'
+- resource: eloquente-javascript
+  module: Livros
+  comment: Para ir além dos cursos de JavaScript.
+  required: false

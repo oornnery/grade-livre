@@ -1,0 +1,45 @@
+id: databases-and-sql
+order: 12
+title: Bancos de dados e SQL
+description: Modelagem, SQL e como um banco funciona por dentro, praticando no navegador.
+status: draft
+steps:
+- resource: curso-em-video-banco-de-dados-mysql
+  module: SQL do zero
+  required: true
+- resource: boson-curso-de-modelagem-de-dados
+  module: SQL do zero
+  required: true
+- resource: sqlbolt
+  module: SQL do zero
+  required: false
+  comment: 'Prática: lições curtas de SQL.'
+- resource: unicamp-banco-de-dados-andre-santanche
+  module: Bancos de dados na universidade
+  required: true
+- resource: sql-murder-mystery
+  module: Bancos de dados na universidade
+  required: false
+  comment: 'Prática: resolva um crime com consultas.'
+- resource: cs50-sql-introduction-to-databases-with-sql
+  module: Bancos de dados na universidade
+  required: true
+- resource: postgresql-exercises
+  module: Bancos de dados na universidade
+  required: false
+  comment: 'Prática: exercícios em PostgreSQL.'
+- resource: mongodb-university
+  module: Bancos de dados na universidade
+  required: false
+  comment: Banco de documentos (NoSQL).
+- resource: use-the-index-luke
+  module: Bancos de dados na universidade
+  required: false
+  comment: Índices e planos de execução, em inglês.
+- pending: Funções de janela (window functions)
+  module: Bancos de dados na universidade
+  comment: Falta um material em português sobre window functions.
+- resource: cmu-15-445-645-database-systems-andy-pavlo
+  module: Por dentro de um banco
+  required: false
+  comment: Como um banco funciona por dentro, com Andy Pavlo.

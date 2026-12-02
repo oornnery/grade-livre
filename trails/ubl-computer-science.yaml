@@ -1,0 +1,121 @@
+id: ubl-computer-science
+order: 28
+title: Ciência da Computação (UBL)
+description: O bacharelado da Universidade Livre, etapa por etapa, com disciplinas brasileiras em português e alternativas
+  em cada etapa.
+status: draft
+steps:
+- resource: circuitos-digitais
+  module: 1ª Etapa
+  required: true
+- resource: matematica-discreta
+  module: 1ª Etapa
+  required: true
+- resource: linguagens-de-programacao
+  module: 1ª Etapa
+  required: true
+- resource: introducao-a-ciencia-da-computacao-com-python-i
+  module: 1ª Etapa
+  required: true
+- resource: geometria-analitica
+  module: 1ª Etapa
+  required: true
+- resource: calculo-i-aulas-usp
+  module: 2ª Etapa
+  required: true
+- resource: algebra-linear-ufabc-prof-rodrigo
+  module: 2ª Etapa
+  required: true
+- resource: estruturas-de-dados
+  module: 2ª Etapa
+  required: true
+- resource: laboratorio-de-programacao-orientada-a-objetos-i
+  module: 2ª Etapa
+  required: true
+- resource: algoritmos-em-grafos
+  module: 3ª Etapa
+  required: true
+- resource: arquitetura-de-computadores-i
+  module: 3ª Etapa
+  required: true
+- resource: probabilidade-e-estatistica
+  module: 3ª Etapa
+  required: true
+- resource: canal-usp-calculo-ii
+  module: 3ª Etapa
+  required: true
+- resource: programacao-funcional-em-haskell-curso-completo-ufabc
+  module: 3ª Etapa
+  required: true
+- resource: analise-de-algoritmos
+  module: 4ª Etapa
+  required: true
+- resource: metodos-numericos-i
+  module: 4ª Etapa
+  required: true
+- resource: univesp-banco-de-dados
+  module: 4ª Etapa
+  required: true
+- resource: arquitetura-de-computadores-ii
+  module: 4ª Etapa
+  required: true
+- resource: programacao-logica
+  module: 4ª Etapa
+  required: true
+- resource: fabricio-breve-redes-de-computadores
+  module: 5ª Etapa
+  required: true
+- resource: ufc-quixada-engenharia-de-software-rainara-maia
+  module: 5ª Etapa
+  required: true
+- resource: usp-ach2044-sistemas-operacionais-2021
+  module: 5ª Etapa
+  required: true
+- resource: programacao-matematica
+  module: 5ª Etapa
+  required: true
+- resource: fundamentos-de-computacao-grafica
+  module: 5ª Etapa
+  required: true
+- resource: linguagens-formais-e-automatos
+  module: 6ª Etapa
+  required: true
+- resource: inteligencia-artificial
+  module: 6ª Etapa
+  required: true
+- resource: sistemas-distribuidos
+  module: 6ª Etapa
+  required: true
+- resource: teoria-dos-grafos
+  module: 6ª Etapa
+  required: true
+- resource: canal-usp-calculo-iii
+  module: 6ª Etapa
+  required: true
+- resource: teoria-da-computacao
+  module: 7ª Etapa
+  required: true
+- resource: deep-learning
+  module: 7ª Etapa
+  required: true
+- resource: judson-santiago-compiladores
+  module: 7ª Etapa
+  required: true
+- resource: computacao-quantica
+  module: 7ª Etapa
+  required: true
+- resource: metodologia-da-pesquisa
+  module: 7ª Etapa
+  required: true
+- resource: visao-computacional
+  module: Eletivas
+  required: false
+- resource: impa-curso-online-processamento-de-imagens-2020
+  module: Eletivas
+  required: false
+- resource: algoritmos-aproximativos
+  module: Eletivas
+  required: false
+- resource: algoritmos-probabilisticos
+  module: Eletivas
+  required: false

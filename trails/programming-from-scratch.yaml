@@ -1,0 +1,68 @@
+id: programming-from-scratch
+order: 1
+title: Programação do zero
+description: Lógica, algoritmos e Python até o intermediário, em português, com exercício em cada etapa.
+status: draft
+steps:
+- resource: curso-em-video-algoritmos-e-logica-de-programacao
+  module: Lógica e panorama
+  required: true
+  comment: 'Comece aqui: lógica antes de qualquer linguagem.'
+- resource: cs50x-em-portugues
+  module: Lógica e panorama
+  required: true
+  comment: A introdução de Harvard, dublada. Assista às primeiras semanas para ver o panorama da computação.
+- resource: curso-em-video-python-mundo-1
+  module: Python
+  required: true
+- resource: curso-em-video-python-mundo-2
+  module: Python
+  required: true
+- resource: curso-em-video-python-mundo-3
+  module: Python
+  required: true
+- resource: corey-schafer-python-oop
+  module: Python
+  required: false
+  comment: 'Próximo passo: orientação a objetos (em inglês, com legenda).'
+- resource: curso-em-video-exercicios-de-python-3
+  module: Python
+  required: false
+  comment: 'Prática: resolva os exercícios de cada mundo antes de seguir.'
+- resource: otavio-miranda-python-poo
+  module: Python
+  required: false
+- resource: pense-em-python
+  module: Python
+  comment: Arquivos, exceções e módulos, nos capítulos do meio.
+- pending: Testes automatizados com pytest, em português
+  module: Python
+  comment: Falta um curso curto de testes para iniciantes.
+- resource: algoritmos-e-programacao-em-python
+  module: Algoritmos
+  comment: Algoritmos clássicos escritos em Python.
+- resource: algoritmos-em-python
+  module: Algoritmos
+- resource: bruno-ribas-algoritmos-de-ordenacao
+  module: Algoritmos
+  required: false
+- resource: python-tutor
+  module: Prática
+  required: false
+  comment: 'Prática: cole seus programas e veja a execução passo a passo.'
+- resource: beecrowd
+  module: Prática
+  required: false
+  comment: 'Prática: problemas com correção automática, em português.'
+- resource: ifsp-gru-resolucoes-em-c-obi-e-interif
+  module: Prática
+  required: false
+  comment: Para quem quer seguir para olimpíadas e maratonas.
+- resource: curso-em-video-git-e-github
+  module: Prática
+  required: false
+  comment: Guardar os exercícios no GitHub.
+- resource: the-missing-semester-of-your-cs-education
+  module: Prática
+  required: false
+  comment: 'Terminal, Git e depuração: as ferramentas que os cursos pressupõem. Em inglês.'

@@ -1,0 +1,38 @@
+id: java
+order: 14
+title: Java
+description: Java, orientação a objetos, coleções e o ecossistema de back-end.
+status: draft
+sources:
+- name: Learn Java (dev.java)
+  url: https://dev.java/learn/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: curso-em-video-java-iniciantes
+  module: Fundamentos
+- resource: giuliana-bezerra-fundamentos-java
+  module: Fundamentos
+  required: false
+- resource: ime-usp-introducao-computacao-com-java
+  module: Fundamentos
+  required: false
+  comment: Livro do IME-USP.
+- resource: curso-em-video-poo-java
+  module: Orientação a objetos
+- resource: iluwatar-java-design-patterns
+  module: Orientação a objetos
+  required: false
+  comment: Padrões de projeto, em inglês.
+- resource: uc-berkeley-cs-61b-data-structures
+  module: Estruturas de dados
+  comment: Estruturas de dados em Java, em inglês.
+- pending: Coleções, exceções e streams
+  module: Biblioteca padrão
+  comment: Falta material em português.
+- resource: ita-tdd-coursera
+  module: Ferramentas
+  comment: TDD e JUnit.
+- resource: giuliana-bezerra-spring-boot
+  module: Back-end
+  required: false

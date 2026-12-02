@@ -1,0 +1,19 @@
+id: ruby
+order: 22
+title: Ruby
+description: Ruby e a primeira aplicação web com Rails.
+status: draft
+sources:
+- name: Documentação do Ruby
+  url: https://www.ruby-lang.org/pt/documentation/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: conhecendo-ruby
+  module: Fundamentos
+- resource: rails-girls-guia-pt
+  module: Rails
+  comment: A primeira aplicação, passo a passo.
+- resource: jackson-pires-rails-iniciantes
+  module: Rails
+  required: false

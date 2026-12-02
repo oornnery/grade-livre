@@ -1,0 +1,23 @@
+id: csharp
+order: 21
+title: C#
+description: C# e .NET do zero à orientação a objetos.
+status: draft
+sources:
+- name: Documentação do C#
+  url: https://learn.microsoft.com/pt-br/dotnet/csharp/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: fredi-csharp-dotnet-iniciantes
+  module: Fundamentos
+- resource: microsoft-docs-csharp
+  module: Fundamentos
+  required: false
+  comment: Tutoriais oficiais em português.
+- resource: caelum-csharp-orientacao-objetos
+  module: Orientação a objetos
+- pending: ASP.NET Core
+  module: Web
+  comment: Falta um curso em português de APIs com ASP.NET Core.
+  required: false

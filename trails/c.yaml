@@ -1,0 +1,52 @@
+id: c
+order: 7
+title: C
+description: A linguagem, ponteiros e memória, compilação e estruturas de dados em C.
+status: draft
+sources:
+- name: Manual da Linguagem GNU C
+  url: https://www.gnu.org/software/c-intro-and-ref/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: programacao-em-c-ufmg-aeds1-e-pds1
+  module: Fundamentos
+- resource: mente-binaria-curso-de-c-moderno
+  module: Fundamentos
+  required: false
+- resource: mente-binaria-manual-da-linguagem-gnu-c
+  module: Fundamentos
+  comment: Referência em português para consultar.
+- resource: ufu-programacao-descomplicada
+  module: Ponteiros e memória
+  comment: Ponteiros, alocação dinâmica e arquivos.
+- resource: ufu-linguagem-c-e-estrutura-de-dados
+  module: Estruturas de dados em C
+- resource: aulas-ufu-programacao-c
+  module: Estruturas de dados em C
+  required: false
+- resource: curso-de-makefile
+  module: Ferramentas
+- resource: beej-guide-gdb
+  module: Ferramentas
+  comment: Em inglês.
+- pending: Valgrind e vazamentos de memória
+  module: Ferramentas
+  comment: Falta um material em português sobre achar vazamento de memória.
+- resource: the-missing-semester-of-your-cs-education
+  module: Ferramentas
+  required: false
+  comment: A aula de depuração e profiling, em inglês, enquanto não há uma em português.
+- resource: ifsp-gru-resolucoes-em-c-obi-e-interif
+  module: Prática
+  required: false
+- resource: labex-labs-c-practice-projects
+  module: Prática
+  required: false
+- resource: beecrowd
+  module: Prática
+  required: false
+- resource: vernongrant-gnu-c-language-manual
+  module: Livros
+  comment: Manual da linguagem, para consulta.
+  required: false

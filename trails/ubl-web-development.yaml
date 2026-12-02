@@ -1,0 +1,33 @@
+id: ubl-web-development
+order: 32
+title: Desenvolvimento Web (UBL)
+description: O que a Universidade Livre indica depois do núcleo de Ciência da Computação.
+status: draft
+steps:
+- resource: filipe-morelli-developer-curso-de-javascript-es6
+  module: Cursos
+  required: true
+- resource: debuggando-javascript
+  module: Cursos
+  required: true
+- resource: curso-de-sass
+  module: Cursos
+  required: true
+- resource: node-js-express
+  module: Cursos
+  required: true
+- resource: eslint-prettier-editorconfig
+  module: Cursos
+  required: true
+- resource: curso-basico-rest-apis
+  module: Cursos
+  required: true
+- resource: cfbcursos-curso-de-react
+  module: Cursos
+  required: true
+- resource: mini-curso-de-typescript
+  module: Cursos
+  required: true
+- resource: node-express-com-typescript
+  module: Cursos
+  required: true

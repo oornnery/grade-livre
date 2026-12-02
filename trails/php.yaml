@@ -1,0 +1,25 @@
+id: php
+order: 20
+title: PHP
+description: PHP do zero à orientação a objetos e às boas práticas.
+status: draft
+sources:
+- name: Manual do PHP
+  url: https://www.php.net/manual/pt_BR/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: curso-em-video-php-iniciantes
+  module: Fundamentos
+- resource: curso-em-video-php-moderno
+  module: Fundamentos
+  required: false
+  comment: Para as versões atuais da linguagem.
+- resource: curso-em-video-php-poo
+  module: Orientação a objetos
+- resource: php-do-jeito-certo
+  module: Boas práticas
+- pending: Laravel
+  module: Framework
+  comment: Falta um curso em português de Laravel.
+  required: false

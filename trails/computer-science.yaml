@@ -1,0 +1,119 @@
+id: computer-science
+order: 5
+title: Ciência da Computação
+description: O bacharelado inteiro, com disciplinas de universidades brasileiras e cursos de fora.
+status: draft
+steps:
+- resource: cs50x-em-portugues
+  module: Programação
+  required: true
+  comment: Panorama do curso inteiro, em português.
+- resource: inf01040-introducao-a-programacao-ufrgs
+  module: Programação
+  required: true
+- resource: ufu-linguagem-c-e-estrutura-de-dados
+  module: Programação
+  required: true
+- resource: mente-binaria-manual-da-linguagem-gnu-c
+  module: Programação
+  required: false
+  comment: Referência de C, com livro aberto em português.
+- resource: laboratorio-de-programacao-orientada-a-objetos-i
+  module: Programação
+  comment: Orientação a objetos.
+- resource: programacao-funcional-em-haskell-curso-completo-ufabc
+  module: Programação
+  required: false
+  comment: 'Outro paradigma: funcional.'
+- resource: boson-fundamentos-de-matematica-para-computacao
+  module: Matemática
+  required: false
+  comment: Revisão de base antes de Matemática Discreta.
+- resource: calculo-i-aulas-usp
+  module: Matemática
+- resource: algebra-linear-ufabc-prof-rodrigo
+  module: Matemática
+- resource: probabilidade-e-estatistica
+  module: Matemática
+- resource: canal-usp-calculo-ii
+  module: Matemática
+  required: false
+- resource: matematica-discreta-ufmg-2024-2
+  module: Matemática discreta e algoritmos
+  required: true
+- resource: unicamp-mc202-estruturas-de-dados
+  module: Matemática discreta e algoritmos
+  required: true
+- resource: beecrowd
+  module: Matemática discreta e algoritmos
+  required: false
+  comment: 'Prática: implemente as estruturas e resolva problemas.'
+- resource: aulas-sincronas-analise-e-sintese-de-algoritmos-uff-2022-1-e
+  module: Matemática discreta e algoritmos
+  required: true
+- resource: mit-6-006-introduction-to-algorithms
+  module: Matemática discreta e algoritmos
+  required: false
+  comment: Aprofundamento em inglês.
+- resource: visualgo
+  module: Matemática discreta e algoritmos
+  required: false
+  comment: 'Prática: veja os algoritmos em animação.'
+- resource: algoritmos-em-grafos
+  module: Matemática discreta e algoritmos
+- resource: circuitos-digitais
+  module: Sistemas
+- resource: arquitetura-de-computadores-i
+  module: Sistemas
+- resource: usp-ach2044-sistemas-operacionais-2021
+  module: Sistemas
+  required: true
+- resource: unesp-redes-de-computadores-2021-fabricio-breve
+  module: Sistemas
+  required: true
+- resource: sistemas-distribuidos
+  module: Sistemas
+- resource: stanford-cs149-parallel-computing
+  module: Sistemas
+  required: false
+  comment: Programação paralela, em inglês.
+- resource: linguagens-formais-e-automatos
+  module: Teoria
+- resource: teoria-da-computacao
+  module: Teoria
+- resource: judson-santiago-compiladores
+  module: Teoria
+- resource: ufc-quixada-engenharia-de-software-rainara-maia
+  module: Software e dados
+- resource: unicamp-banco-de-dados-andre-santanche
+  module: Software e dados
+  required: true
+- resource: curso-em-video-git-e-github
+  module: Software e dados
+  required: false
+- resource: encyclopedia-of-hci
+  module: Software e dados
+  comment: Em inglês; uma disciplina de IHC em português ainda falta.
+- pending: Computação e sociedade
+  module: Software e dados
+  comment: Falta uma disciplina sobre ética, privacidade, LGPD e o impacto social da computação.
+- resource: the-missing-semester-of-your-cs-education
+  module: Software e dados
+  required: false
+  comment: Terminal, Git, depuração e qualidade de código, do MIT.
+- resource: univesp-inteligencia-artificial-eei101-engenharia-de-computa
+  module: Inteligência artificial
+  required: true
+- resource: ifsc-labsmart-curso-de-aprendizado-de-maquina
+  module: Inteligência artificial
+- resource: cs50-cybersecurity-introduction-to-cybersecurity
+  module: Para continuar
+  required: false
+  comment: Segurança, para quem quer seguir por aí.
+- resource: universidade-livre-ciencia-da-computacao
+  module: Para continuar
+  required: false
+  comment: 'Para continuar: o currículo completo da Universidade Livre.'
+- resource: allendowney-thinkpython
+  module: Livros
+  required: false

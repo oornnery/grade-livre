@@ -1,0 +1,26 @@
+id: rust
+order: 18
+title: Rust
+description: O livro oficial em português, exercícios e projetos.
+status: draft
+sources:
+- name: The Rust Programming Language
+  url: https://doc.rust-lang.org/book/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: rust-book-pt-br
+  module: Fundamentos
+- resource: backend-souls-rust-the-book
+  module: Fundamentos
+  required: false
+  comment: O livro em vídeo.
+- resource: rust-lang-rustlings
+  module: Prática
+- resource: mainmatter-100-exercises-to-learn-rust
+  module: Prática
+  required: false
+- resource: rust-async-book
+  module: Para continuar
+  required: false
+  comment: Em inglês.

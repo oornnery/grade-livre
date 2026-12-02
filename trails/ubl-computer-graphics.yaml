@@ -1,0 +1,30 @@
+id: ubl-computer-graphics
+order: 33
+title: Computação Gráfica (UBL)
+description: O que a Universidade Livre indica depois do núcleo de Ciência da Computação.
+status: draft
+steps:
+- resource: 3blue1brown-essence-of-linear-algebra
+  module: Cursos
+  required: true
+- resource: programacao-em-julia
+  module: Cursos
+  required: true
+- resource: topicos-de-computacao-grafica
+  module: Cursos
+  required: true
+- resource: instituto-de-matematica-pura-e-aplicada-conceitos-basicos-de
+  module: Cursos
+  required: true
+- resource: impa-curso-online-processamento-de-imagens-2020
+  module: Cursos
+  required: true
+- resource: processamento-de-imagens-em-python
+  module: Cursos
+  required: true
+- resource: programacao-em-c
+  module: Cursos
+  required: true
+- resource: opengl-c-graficos-3d
+  module: Cursos
+  required: true

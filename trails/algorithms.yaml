@@ -1,0 +1,42 @@
+id: algorithms
+order: 2
+title: Algoritmos
+description: Lógica de programação e os primeiros algoritmos, com exercício em cada etapa.
+status: draft
+sources:
+- name: OSSU Computer Science (MIT)
+  url: https://github.com/ossu/computer-science
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: curso-em-video-algoritmos-e-logica-de-programacao
+  module: Lógica
+- resource: python-tutor
+  module: Lógica
+  required: false
+  comment: Para ver o programa rodar linha a linha.
+- resource: cs50x-em-portugues
+  module: Primeiros algoritmos
+  comment: Busca, ordenação e memória, nas semanas 3 a 5.
+- resource: algoritmos-e-programacao-em-python
+  module: Primeiros algoritmos
+- resource: visualgo
+  module: Primeiros algoritmos
+  required: false
+  comment: Animações de ordenação e busca.
+- resource: beecrowd
+  module: Prática
+- resource: neps-academy
+  module: Prática
+  required: false
+- resource: codewars
+  module: Prática
+  required: false
+- resource: portugol-studio
+  module: Lógica
+  required: false
+  comment: Para quem quer começar sem uma linguagem de verdade.
+- resource: feofiloff-projeto-de-algoritmos
+  module: Livros
+  comment: Livro aberto do IME-USP, com exercícios em C.
+  required: false

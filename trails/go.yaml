@@ -1,0 +1,30 @@
+id: go
+order: 17
+title: Go
+description: Go do básico à concorrência, aprendendo com testes.
+status: draft
+sources:
+- name: A Tour of Go
+  url: https://go.dev/tour/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: ellen-korbes-go-aprenda-a-programar
+  module: Fundamentos
+- resource: go-por-exemplo
+  module: Fundamentos
+- resource: aprenda-go-com-testes
+  module: Fundamentos
+  required: false
+  comment: A tradução do Learn Go with Tests.
+- resource: quii-learn-go-with-tests
+  module: Fundamentos
+  comment: O original, em inglês.
+  required: false
+- resource: effective-go
+  module: Concorrência
+  comment: Em inglês; inclui goroutines e channels.
+- resource: mit-6-824-6-5840-distributed-systems
+  module: Para continuar
+  required: false
+  comment: Sistemas distribuídos com laboratórios em Go.

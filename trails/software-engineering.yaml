@@ -1,0 +1,47 @@
+id: software-engineering
+order: 23
+title: Engenharia de software
+description: Processo, arquitetura e projeto de sistemas que escalam.
+status: draft
+steps:
+- resource: boson-engenharia-de-software
+  module: Engenharia de software
+  required: true
+- resource: ufc-quixada-engenharia-de-software-rainara-maia
+  module: Engenharia de software
+  required: true
+  comment: A disciplina como é dada na universidade.
+- resource: ufmg-marco-tulio-valente-engenharia-de-software-moderna
+  module: Engenharia de software
+  required: true
+  comment: Do autor do livro Engenharia de Software Moderna, aberto na web.
+- resource: programador-lhama-clean-architecture-em-python
+  module: Engenharia de software
+  required: false
+  comment: Arquitetura na prática, em Python.
+- resource: curso-em-video-git-e-github
+  module: Engenharia de software
+  required: false
+- resource: iluwatar-java-design-patterns
+  module: Engenharia de software
+  required: false
+  comment: Padrões de projeto com exemplos, em inglês.
+- resource: ita-tdd-coursera
+  module: Engenharia de software
+  comment: Testes de unidade e TDD, com Java.
+- resource: the-missing-semester-of-your-cs-education
+  module: Engenharia de software
+  required: false
+  comment: Qualidade de código, empacotamento e programação com agentes de IA.
+- resource: designed-to-scale-system-design
+  module: Projeto de sistemas
+  required: true
+  comment: Projeto de sistemas em lições visuais.
+- resource: bytebytegohq-system-design-101
+  module: Projeto de sistemas
+  required: false
+  comment: Projeto de sistemas em diagramas.
+- resource: karanpratapsingh-system-design
+  module: Projeto de sistemas
+  required: false
+  comment: Curso em texto para consulta.

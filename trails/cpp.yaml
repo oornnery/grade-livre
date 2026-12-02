@@ -1,0 +1,32 @@
+id: cpp
+order: 15
+title: C++
+description: C++ do básico à orientação a objetos e à biblioteca padrão.
+status: draft
+sources:
+- name: cppreference
+  url: https://en.cppreference.com/
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: programacao-em-c
+  module: Fundamentos
+- resource: ufu-programacao-descomplicada
+  module: Fundamentos
+  required: false
+- resource: learncpp
+  module: C++ moderno
+  comment: Em inglês, do básico à biblioteca padrão.
+- resource: cpp-core-guidelines
+  module: C++ moderno
+  required: false
+- resource: modern-cmake
+  module: C++ moderno
+  required: false
+  comment: Em inglês.
+- resource: igormcoelho-curso-estruturas-de-dados-i
+  module: Estruturas de dados
+  required: false
+- resource: opengl-c-graficos-3d
+  module: Para continuar
+  required: false

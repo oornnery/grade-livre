@@ -1,0 +1,130 @@
+id: computer-networks
+order: 10
+title: Redes de computadores
+description: Disciplina universitária, roteamento, IPv6, Cisco, VoIP e automação com Python.
+status: draft
+steps:
+- resource: curso-em-video-redes-de-computadores
+  module: Fundamentos
+  required: false
+  comment: Introdução leve, para quem nunca estudou redes.
+- resource: boson-modelo-osi-redes-de-computadores
+  module: Fundamentos
+  required: false
+  comment: As camadas do modelo OSI, uma por aula.
+- resource: unesp-redes-de-computadores-2021-fabricio-breve
+  module: Fundamentos
+  required: true
+  comment: A disciplina de referência da trilha.
+- resource: cafe-com-redes-wireshark-e-analise-de-pacotes
+  module: Fundamentos
+  required: false
+  comment: 'Prática: veja os pacotes de verdade no Wireshark.'
+- resource: univesp-redes-de-computadores-eir-001-engenharia-de-computac
+  module: Fundamentos
+  required: false
+  comment: Outra disciplina completa, para reforçar.
+- resource: boson-curso-de-redes-de-computadores
+  module: Fundamentos
+  required: false
+  comment: Material extenso para consulta.
+- resource: protocol-explorer
+  module: Fundamentos
+  required: false
+  comment: Para ver os pacotes de cada protocolo passo a passo.
+- resource: wireshark
+  required: false
+  comment: A ferramenta para ver os pacotes na sua própria rede.
+  module: Fundamentos
+- resource: curso-em-video-linux-primeiros-passos
+  module: Linux para redes
+  required: true
+  comment: Linux é a base dos equipamentos e servidores de rede.
+- resource: overthewire-bandit
+  module: Linux para redes
+  required: false
+  comment: 'Prática: SSH e linha de comando em forma de jogo.'
+- resource: ck-training-ccna-ao-ccie
+  module: Equipamentos e automação
+  required: true
+  comment: Configuração de equipamentos Cisco, no caminho das certificações.
+- resource: cafe-com-redes-workbook-v1
+  module: Equipamentos e automação
+  required: true
+  comment: Laboratórios para fixar a configuração.
+- resource: matheus-leal-automatizando-redes-com-python
+  module: Equipamentos e automação
+  required: true
+- resource: cisco-packet-tracer
+  required: false
+  comment: Para praticar configuração de roteadores e switches.
+  module: Equipamentos e automação
+- resource: gns3
+  required: false
+  comment: Quando o Packet Tracer ficar pequeno.
+  module: Equipamentos e automação
+- resource: minicurso-de-roteamento-ospf-e-bgp-com-emulador-core
+  module: Roteamento e IPv6
+  required: true
+  comment: OSPF e BGP na prática, num emulador.
+- resource: curso-ipv6-basico-apostila-nic-br
+  module: Roteamento e IPv6
+  required: true
+  comment: A apostila do curso de IPv6 do NIC.br.
+- resource: laboratorio-de-ipv6-aprenda-na-pratica-usando-um-emulador-de
+  module: Roteamento e IPv6
+  required: false
+  comment: 'Prática: laboratórios de IPv6.'
+- resource: cafe-com-redes-workbook-advanced-labs-bgp
+  module: Roteamento e IPv6
+  required: false
+  comment: BGP em laboratórios avançados.
+- resource: hardware-redes-brasil-seguranca
+  module: Roteamento e IPv6
+- resource: canal-do-toth-curso-basico-de-voip-e-sip
+  module: VoIP e telecom
+  required: true
+  comment: Primeiro contato com VoIP e SIP.
+- resource: minicurso-asterisk-voip
+  module: VoIP e telecom
+  required: true
+  comment: Montando uma central telefônica com Asterisk.
+- resource: prof-asterisk-aulas-asterisk
+  module: VoIP e telecom
+  required: false
+  comment: Mais Asterisk, em vídeo.
+- resource: telefonia-ip-engenharia-de-telecomunicacoes-ifsc-sao-jose
+  module: VoIP e telecom
+  required: false
+  comment: Material da disciplina de Telefonia IP do IFSC.
+- resource: webrtc-for-the-curious
+  module: VoIP e telecom
+  required: false
+  comment: Como funcionam as chamadas no navegador.
+- resource: kamailio-getting-started-tutorials
+  module: VoIP e telecom
+  required: false
+  comment: Para quem vai trabalhar com servidores SIP.
+- resource: analise-de-sinais-e-sistemas-matemateca
+  module: VoIP e telecom
+  required: false
+  comment: A base de sinais por trás das telecomunicações.
+- resource: computer-networking-a-top-down-approach-video-lectures
+  module: Aprofundamento
+  required: false
+  comment: As aulas do livro clássico de Kurose e Ross.
+- resource: stanford-cs144-introduction-to-computer-networking
+  module: Aprofundamento
+  required: false
+  comment: Aprofundamento em inglês.
+- resource: advanced-computer-networks-nptel
+  module: Aprofundamento
+  required: false
+  comment: Redes avançadas e SDN.
+- resource: computer-networks-a-systems-approach-livro-aberto
+  module: Livros
+  comment: Livro-texto aberto de redes.
+  required: false
+- resource: computer-networking-principles-protocols-and-practice-cnp3
+  module: Livros
+  required: false

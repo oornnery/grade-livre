@@ -1,0 +1,80 @@
+id: ai-and-data-science
+order: 13
+title: IA e ciência de dados
+description: Estatística, aprendizado de máquina e modelos de linguagem, em cursos brasileiros e de Stanford.
+status: draft
+steps:
+- resource: khan-academy-brasil-probabilidade-e-estatistica
+  module: Estatística e dados
+  required: true
+- resource: statquest-statistics-fundamentals
+  module: Estatística e dados
+  required: false
+  comment: Estatística explicada com calma.
+- resource: boson-curso-de-programacao-com-python
+  module: Estatística e dados
+  required: false
+  comment: Se ainda não programa em Python.
+- resource: corey-schafer-pandas
+  module: Estatística e dados
+  required: false
+  comment: Manipulação de dados com pandas, antes de machine learning.
+- resource: corey-schafer-matplotlib
+  module: Estatística e dados
+  required: false
+  comment: Gráficos em Python.
+- resource: ifsc-labsmart-curso-de-aprendizado-de-maquina
+  module: Machine learning
+  required: true
+- resource: univesp-inteligencia-artificial-eei101-engenharia-de-computa
+  module: Machine learning
+  required: true
+- resource: kaggle-learn
+  module: Machine learning
+  required: false
+  comment: 'Prática: notebooks curtos de pandas e machine learning.'
+- resource: stanford-cs229-machine-learning
+  module: Machine learning
+  required: true
+  comment: O curso de referência de Andrew Ng.
+- resource: forecasting-principles-and-practice
+  module: Machine learning
+  required: false
+  comment: Em inglês, com exemplos em R.
+- resource: mlcourse-ai
+  module: Machine learning
+  required: false
+  comment: Curso aberto com tarefas, do Pandas ao gradient boosting.
+- resource: 3blue1brown-neural-networks
+  module: Redes neurais
+  required: false
+  comment: Intuição visual de redes neurais.
+- resource: karpathy-ng-video-lecture
+  module: Redes neurais
+  required: false
+  comment: Construa um GPT do zero junto com o vídeo.
+- resource: poloclub-transformer-explainer
+  module: Redes neurais
+  required: false
+  comment: 'Prática: veja um transformer funcionando por dentro.'
+- resource: univesp-processamento-de-linguagem-natural
+  module: Linguagem natural e LLMs
+  required: true
+- resource: vizuara-building-llms-from-scratch
+  module: Linguagem natural e LLMs
+  required: true
+- resource: rasbt-llms-from-scratch
+  module: Linguagem natural e LLMs
+  required: false
+  comment: 'Prática: o código para construir o modelo junto.'
+- resource: made-with-ml
+  module: Em produção
+  comment: Em inglês.
+- resource: harvard-edge-cs249r-book
+  module: Livros
+  comment: Machine Learning Systems, livro aberto de Harvard.
+  required: false
+- resource: akitaonrails-ai-book-2026
+  module: Livros
+  comment: Textos do Akita sobre IA, em português.
+  required: false

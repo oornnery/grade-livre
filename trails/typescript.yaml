@@ -1,0 +1,21 @@
+id: typescript
+order: 16
+title: TypeScript
+description: Tipos em JavaScript, do básico a uma API com Node.
+status: draft
+sources:
+- name: Handbook do TypeScript
+  url: https://www.typescriptlang.org/docs/handbook/intro.html
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: mini-curso-de-typescript
+  module: Fundamentos
+- resource: glaucia-typescript-zero-to-hero
+  module: Fundamentos
+- resource: typescript-deep-dive
+  module: Fundamentos
+  required: false
+  comment: Em inglês, a fundo.
+- resource: node-express-com-typescript
+  module: Na prática

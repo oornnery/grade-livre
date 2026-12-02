@@ -1,0 +1,42 @@
+id: ubl-embedded-systems
+order: 34
+title: Sistemas Embarcados (UBL)
+description: O que a Universidade Livre indica depois do núcleo de Ciência da Computação.
+status: draft
+steps:
+- resource: mente-binaria-curso-de-c-moderno
+  module: Cursos
+  required: true
+- resource: curso-de-makefile
+  module: Cursos
+  required: true
+- resource: conceitos-de-eletronica
+  module: Cursos
+  required: true
+- resource: eletronica-para-iniciantes
+  module: Cursos
+  required: true
+- resource: curso-de-avr-c
+  module: Cursos
+  required: true
+- resource: curso-de-avr-perifericos
+  module: Cursos
+  required: true
+- resource: curso-de-assembly-para-atmega328
+  module: Cursos
+  required: true
+- resource: programacao-em-c
+  module: Cursos
+  required: true
+- resource: curso-de-freertos
+  module: Cursos
+  required: true
+- resource: curso-de-mqtt
+  module: Cursos
+  required: true
+- resource: curso-de-lorawan
+  module: Cursos
+  required: true
+- resource: curso-de-fpga
+  module: Cursos
+  required: true

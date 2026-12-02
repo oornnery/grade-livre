@@ -1,0 +1,71 @@
+id: algorithms-and-data-structures
+order: 4
+title: Algoritmos e estruturas de dados
+description: Complexidade, listas, árvores, tabelas de espalhamento, ordenação, grafos e projeto de algoritmos, como numa
+  disciplina de faculdade.
+status: draft
+sources:
+- name: coding-interview-university (CC BY-SA 4.0)
+  url: https://github.com/jwasham/coding-interview-university
+- name: OSSU Computer Science (MIT)
+  url: https://github.com/ossu/computer-science
+- name: free-programming-books (CC BY 4.0)
+  url: https://github.com/EbookFoundation/free-programming-books
+steps:
+- resource: unicamp-mc202-estruturas-de-dados
+  module: Estruturas de dados
+  comment: Listas, pilhas, filas, árvores, heaps e hashing, em C.
+- resource: usp-algoritmos-e-estruturas-de-dados-i
+  module: Estruturas de dados
+  required: false
+- resource: unb-algoritmos-e-estruturas-de-dados-bruno-ribas
+  module: Estruturas de dados
+  required: false
+- resource: visualgo
+  module: Estruturas de dados
+  required: false
+- resource: analise-de-algoritmos
+  module: Complexidade e análise
+- resource: univesp-projeto-e-analise-de-algoritmos
+  module: Complexidade e análise
+  required: false
+- resource: fct-unesp-projeto-e-analise-de-algoritmos
+  module: Projeto de algoritmos
+  comment: Divisão e conquista, algoritmos gulosos e programação dinâmica.
+- resource: projeto-e-analise-de-algoritmos-paa-ufscar
+  module: Projeto de algoritmos
+  required: false
+- resource: mit-6-006-introduction-to-algorithms
+  module: Projeto de algoritmos
+  required: false
+- resource: algoritmos-em-grafos
+  module: Grafos
+- resource: leetcode
+  module: Prática
+- resource: hackerrank
+  module: Prática
+  required: false
+- resource: universidade-livre-rinha-de-algoritmos
+  module: Prática
+  required: false
+- pending: Operações bit a bit
+  module: Prática
+  comment: Falta um material curto em português sobre máscaras e truques com bits.
+  required: false
+- resource: uc-berkeley-cs-61b-data-structures
+  module: Para continuar
+  required: false
+  comment: O mesmo conteúdo em Java, mais fundo.
+- resource: algorithms-part-i-e-ii-sedgewick-e-wayne
+  module: Para continuar
+  required: false
+- resource: algoritmos-aproximativos
+  module: Para continuar
+  required: false
+- resource: algoritmos-probabilisticos
+  module: Para continuar
+  required: false
+- resource: feofiloff-projeto-de-algoritmos
+  module: Livros
+  comment: Livro aberto do IME-USP.
+  required: false
