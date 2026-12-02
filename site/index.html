@@ -686,8 +686,8 @@ GROUPS.mapped = "Aguardando revisão";
 /* ---------- The study state: saved in the account, never without one; in the claude.ai preview, in the browser ---------- */
 const KEY = "grade-livre-v2", PREVIEW = !!window.claude;
 const EMPTY = () => ({ status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {}, notes: {}, mycards: [], checklists: {} });
-let S = EMPTY();
-const ACC = { user: null, providers: [], version: 0, ready: PREVIEW, timer: 0, warned: false, queue: Promise.resolve() };
+let S = EMPTY(), noteT = 0;
+const ACC = { user: null, providers: [], version: 0, ready: PREVIEW, timer: 0, warned: false, queue: Promise.resolve(), busy: 0, replace: false };
 const legacy = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
 if (PREVIEW) S = Object.assign(S, legacy() || {});
 function save() {
@@ -695,38 +695,71 @@ function save() {
   if (!ACC.user) { if (ACC.ready && !ACC.warned) { ACC.warned = true; toast("Entre na conta para salvar o seu progresso."); } return; }
   clearTimeout(ACC.timer); ACC.timer = setTimeout(push, 800);
 }
-/* One save at a time, with the version it started from: the server answers 409 when another device saved first */
+/* Two copies of the progress in one: everything from both, and this device's value where both have the same item */
+function mergeState(server, local) {
+  const a = cleanState(server && typeof server === "object" ? server : {}), b = cleanState(local), out = {};
+  for (const k of ["status", "likes", "watched", "notes", "checklists"]) out[k] = { ...a[k], ...b[k] };
+  out.activity = { ...a.activity }; for (const [d, n] of Object.entries(b.activity)) out.activity[d] = Math.max(n, out.activity[d] || 0);
+  out.cards = { ...a.cards }; for (const [d, cs] of Object.entries(b.cards)) out.cards[d] = { ...a.cards[d], ...cs };
+  out.saved = [...new Set([...b.saved, ...a.saved])];
+  out.recent = [...new Set([...b.recent, ...a.recent])].slice(0, 12);
+  const ids = new Set(b.mycards.map(c => c.id)); out.mycards = [...b.mycards, ...a.mycards.filter(c => !ids.has(c.id))];
+  return out;
+}
+/* One save at a time, with the version it started from. When another device saved first (409), both copies are
+   joined and saved again, so nothing done here is lost; after "Apagar" or "Carregar" this copy replaces the other.
+   Resolves true once the server has it. */
 function push(keepalive = false) {
-  clearTimeout(ACC.timer); ACC.timer = 0;
+  clearTimeout(ACC.timer); ACC.timer = 0; ACC.busy++;
   return ACC.queue = ACC.queue.then(async () => {
     try {
-      const res = await fetch("/api/state", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ state: S, version: ACC.version }), keepalive });
-      if (res.status === 409) { const j = await res.json(); useState(j.state, j.version); route(); toast("Seu progresso mudou em outro aparelho e foi atualizado aqui."); return; }
-      if (res.status === 401) { ACC.user = null; route(); toast("Sua sessão terminou. Entre de novo para salvar."); return; }
-      if (!res.ok) throw new Error(res.status);
-      ACC.version = (await res.json()).version;
-    } catch (e) { toast("Não deu para salvar agora. Tente de novo em instantes."); }
+      for (let tries = 0; tries < 3; tries++) {
+        const body = JSON.stringify({ state: S, version: ACC.version });
+        // a request kept alive after the page closes carries at most 64 KB
+        const res = await fetch("/api/state", { method: "PUT", headers: { "Content-Type": "application/json" }, body, keepalive: keepalive && body.length < 60000 });
+        if (res.status === 409) {
+          const j = await res.json();
+          if (!ACC.replace) { S = Object.assign(EMPTY(), mergeState(j.state, S)); route(); }
+          ACC.version = j.version; continue;
+        }
+        if (res.status === 401) { ACC.user = null; route(); toast("Sua sessão terminou. Entre de novo para salvar."); return false; }
+        if (!res.ok) throw new Error(res.status);
+        ACC.version = (await res.json()).version; ACC.replace = false;
+        return true;
+      }
+      throw new Error("conflict");
+    } catch (e) { toast("Não deu para salvar agora. Tente de novo em instantes."); return false; }
+    finally { ACC.busy--; }
   });
 }
 function useState(state, version) { S = Object.assign(EMPTY(), cleanState(state && typeof state === "object" ? state : {})); ACC.version = version || 0; }
-/* Who is signed in. Progress saved in this browser by an older version goes to the account on the first sign-in */
+/* Who is signed in. Progress an older version saved in this browser joins the account on the first sign-in, and
+   leaves the browser only once the server has it */
 const account = PREVIEW ? Promise.resolve() : fetch("/api/me").then(r => r.ok ? r.json() : null).then(j => {
   if (!j) return;
   ACC.providers = j.providers || [];
   if (!j.user) return;
   ACC.user = j.user;
+  useState(j.state, j.version);
   const old = legacy();
-  useState(j.state || old, j.version);
-  try { localStorage.removeItem(KEY); } catch (e) {}
-  if (!j.state && old) push();
+  if (!old || typeof old !== "object") return;
+  S = Object.assign(EMPTY(), mergeState(j.state, old));
+  push().then(ok => { if (!ok) return; try { localStorage.removeItem(KEY); } catch (e) {} toast("O progresso salvo neste navegador foi para a sua conta."); });
 }).catch(() => {}).finally(() => { ACC.ready = true; });
+/* Saves waiting for their delay go now: leaving the tab, signing out */
+function flush(keepalive = false) {
+  if (noteT) { clearTimeout(noteT); noteT = 0; save(); }
+  return ACC.timer ? push(keepalive) : ACC.queue;
+}
 /* Leaving the tab sends a pending save; coming back picks up what another device saved meanwhile */
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") { if (ACC.timer) push(true); return; }
-  if (ACC.user && !ACC.timer) fetch("/api/me").then(r => r.json()).then(j => {
-    if (j.user && j.version !== ACC.version && !ACC.timer) { useState(j.state, j.version); route(); }
+  if (document.visibilityState === "hidden") { flush(true); return; }
+  if (ACC.user && !ACC.timer && !ACC.busy) fetch("/api/me").then(r => r.json()).then(j => {
+    if (j.user && j.version !== ACC.version && !ACC.timer && !ACC.busy) { useState(j.state, j.version); route(); }
   }).catch(() => {});
 });
+/* Closing the page while a save is on its way: the browser asks first */
+addEventListener("beforeunload", e => { if (ACC.user && (ACC.timer || ACC.busy || noteT)) e.preventDefault(); });
 S.activity ||= {};
 S.likes ||= {};
 S.watched ||= {}; // lessons watched: { videoId: "YYYY-MM-DD" }
@@ -1301,10 +1334,9 @@ async function aiAsk(q) {
   }
   ans.done = true; if (AI.ctl === ctl) AI.ctl = null; aiRender();
 }
-let noteT;
 function saveNote(vid, text) {
   if (text.trim()) S.notes[vid] = { t: text, at: todayISO() }; else delete S.notes[vid];
-  clearTimeout(noteT); noteT = setTimeout(() => { save(); const n = $("#nsaved"); if (n) n.textContent = S.notes[vid] ? "salvas" : ""; }, 400);
+  clearTimeout(noteT); noteT = setTimeout(() => { noteT = 0; save(); const n = $("#nsaved"); if (n) n.textContent = S.notes[vid] ? "salvas" : ""; }, 400);
 }
 /* The privacy-enhanced YouTube player; the IFrame API, when it loads, marks the lesson as watched when it ends */
 let ytApi = null;
@@ -2279,7 +2311,7 @@ function importState(text) {
   let d; try { d = JSON.parse(text); } catch (e) { return "O texto não é um progresso válido."; }
   const st = d && d.app === "grade-livre" && d.state;
   if (!st || typeof st !== "object" || typeof st.status !== "object" || !Array.isArray(st.saved)) return "O arquivo não é um progresso do Grade Livre.";
-  S = cleanState(st); save(); index(); route(); toast("Progresso carregado"); return "";
+  S = Object.assign(EMPTY(), cleanState(st)); ACC.replace = true; save(); index(); route(); toast("Progresso carregado"); return "";
 }
 function viewMine() {
   const savedTrails = S.saved.map(id => D.trails.find(t => t.id === id)).filter(Boolean);
@@ -2303,14 +2335,19 @@ const PROVIDER_NAMES = { google: "Entrar com Google", github: "Entrar com GitHub
 const signInBox = () => ACC.providers.length
   ? `<div class="modrev" style="margin-left:0"><span>Entre na conta para salvar trilhas, aulas vistas, anotações e cards. Sem conta, nada fica salvo.</span><span class="row-btns">${ACC.providers.map((p, i) => `<a class="btn small ${i ? "" : "primary"}" href="/auth/${esc(p)}">${esc(PROVIDER_NAMES[p] || p)}</a>`).join("")}</span></div>`
   : `<p class="lead">O login não está disponível agora, então o progresso não fica salvo.</p>`;
+const LINK_NAMES = { google: "Google", github: "GitHub", dev: "pessoa de teste" };
 function viewAccount(failed) {
   if (PREVIEW) return `<section class="prose"><h1>Seus dados</h1><p class="lead">Na prévia, o progresso fica neste navegador.</p></section>${dataTools()}`;
   if (!ACC.user) return `<section class="prose"><h1>Entrar</h1>
-    ${failed ? `<p class="err">Não deu para entrar. Tente de novo; a conta precisa ter um e-mail confirmado.</p>` : ""}
+    ${failed === "link" ? `<p class="err">Esse e-mail já tem uma conta aqui. Entre com o jeito que você usou antes e, em Conta, ligue este também.</p>`
+      : failed ? `<p class="err">Não deu para entrar. Tente de novo; a conta precisa ter um e-mail confirmado.</p>` : ""}
     ${signInBox()}
-    <p class="small muted">Usamos só o nome e o e-mail da conta, para guardar o seu progresso. Uma conta Google e uma GitHub com o mesmo e-mail viram uma só. Veja a <a href="#privacy">Privacidade</a>.</p></section>`;
+    <p class="small muted">Usamos só o nome e o e-mail da conta, para guardar o seu progresso. Veja a <a href="#privacy">Privacidade</a>.</p></section>`;
+  const linked = ACC.user.linked || [], more = ACC.providers.filter(p => !linked.includes(p));
   return `<section class="prose"><h1>Conta</h1><p class="lead">${esc(ACC.user.name)} · ${esc(ACC.user.email)}</p>
-    <div class="row-btns"><button class="btn small" data-act="logout">Sair</button></div></section>
+    ${failed === "link" ? `<p class="err">Essa conta do Google ou do GitHub já entra em outra conta daqui.</p>` : ""}
+    <p class="small muted">Entra com ${linked.map(p => esc(LINK_NAMES[p] || p)).join(" e ")}.${more.length ? " Ligue outro jeito de entrar à mesma conta:" : ""}</p>
+    <div class="row-btns">${more.map(p => `<a class="btn small" href="/auth/${esc(p)}">Ligar ${esc(LINK_NAMES[p] || p)}</a>`).join("")}<button class="btn small" data-act="logout">Sair</button></div></section>
     ${dataTools()}
     <section><h2>Excluir conta</h2><p class="small muted">Apaga a conta e todo o progresso salvo nela, na hora.</p><div id="delacct"><button class="btn small" data-act="del-acct">Excluir conta</button></div></section>`;
 }
@@ -2322,6 +2359,8 @@ const dataTools = () => `<section><h2>Seu progresso</h2>
     <div id="wipe" style="margin-top:12px"><button class="btn small" data-act="wipe">Apagar meu progresso</button></div>
   </section>`;
 async function leave(method, url, msg) {
+  // signing out sends what is still waiting first; deleting drops it
+  if (method === "DELETE") { clearTimeout(ACC.timer); clearTimeout(noteT); ACC.timer = noteT = 0; } else await flush();
   try { const res = await fetch(url, { method }); if (!res.ok) throw new Error(res.status); } catch (e) { toast("Não deu agora. Tente de novo."); return; }
   ACC.user = null; useState(null, 0); location.hash = "#home"; route(); toast(msg);
 }
@@ -2424,7 +2463,7 @@ function viewPrivacy() {
     <h2>Sem conta</h2>
     <p>Dá para ver o catálogo, as trilhas e as aulas sem entrar. Nesse caso nada é salvo: o que você marca some ao fechar a página.</p>
     <h2>Com conta</h2>
-    <p>Você entra com Google ou GitHub. Do provedor recebemos só o nome, o e-mail confirmado e o número da conta lá; nunca a senha. Uma conta Google e uma GitHub com o mesmo e-mail viram uma só.</p>
+    <p>Você entra com Google ou GitHub. Do provedor recebemos só o nome, o e-mail confirmado e o número da conta lá; nunca a senha. Para entrar na mesma conta pelos dois, ligue o segundo em Conta. Um Gmail entra direto na conta que já tem esse e-mail.</p>
     <p>Na conta ficam guardados, no nosso servidor: trilhas salvas, status das disciplinas, aulas vistas, anotações, cards que você gerou, curtidas, revisões de cards, checklists e dias de estudo. Ficam até você apagar o progresso ou excluir a conta.</p>
     <p>Em <a href="#account">Conta</a> você baixa uma cópia de tudo, apaga o progresso ou exclui a conta. Excluir apaga a conta, as sessões e o progresso na hora.</p>
     <h2>Cookies, estatísticas e anúncios</h2>
@@ -2506,7 +2545,7 @@ function route() {
   else if (h === "start") html = viewStart(), nav = "start";
   else if (h === "review") html = viewReview();
   else if (h === "mine") html = viewMine();
-  else if (h === "account" || h === "login-failed") html = viewAccount(h === "login-failed"), nav = "account";
+  else if (h === "account" || h === "login-failed" || h === "login-link") html = viewAccount(h === "login-link" ? "link" : h === "login-failed"), nav = "account";
   else if (h === "suggest") html = viewSuggest();
   else if (h === "about") html = viewAbout();
   else if (h === "privacy") html = viewPrivacy();
@@ -2612,7 +2651,7 @@ document.addEventListener("click", e => {
     case "anki": { const b = D.decks.find(x => x.id === v); if (b) saveFile(`grade-livre-${b.id}.txt`, ankiText(b), "text/plain"); break; }
     case "import-text": { const msg = importState($("#importt").value); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; break; }
     case "wipe": $("#wipe").innerHTML = `<div class="confirm"><span>Apagar trilhas salvas, status, aulas vistas, anotações e revisões?</span><button class="btn small" data-act="wipe-yes">Apagar</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
-    case "wipe-yes": S = EMPTY(); save(); route(); toast("Progresso apagado"); break;
+    case "wipe-yes": S = EMPTY(); ACC.replace = true; save(); route(); toast("Progresso apagado"); break;
     case "logout": leave("POST", "/api/logout", "Você saiu da conta"); break;
     case "del-acct": $("#delacct").innerHTML = `<div class="confirm"><span>Excluir a conta e todo o progresso? Não dá para desfazer.</span><button class="btn small" data-act="del-yes">Excluir</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
     case "del-yes": leave("DELETE", "/api/me", "Conta excluída"); break;
