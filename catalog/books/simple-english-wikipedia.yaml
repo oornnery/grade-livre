@@ -1,0 +1,16 @@
+id: simple-english-wikipedia
+name: Simple English Wikipedia
+type: enciclopédia
+institution: Wikimedia
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+language: inglês
+cost: gratuito
+url: https://simple.wikipedia.org/wiki/Main_Page
+license: CC BY-SA 4.0
+verified: true
+note: A Wikipédia escrita em inglês simples, com frases curtas e vocabulário básico. Bom para ler sobre assuntos que você
+  já conhece.
+curation_note: Abriu em 2026-12-02 (curl). Texto sob CC BY-SA 4.0 e GFDL.
+added: '2026-12-02'

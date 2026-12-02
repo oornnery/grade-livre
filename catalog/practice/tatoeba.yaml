@@ -1,0 +1,13 @@
+id: tatoeba
+name: Tatoeba
+type: banco de frases
+area: Humanidades
+topic: Idiomas
+language: vários idiomas
+cost: gratuito
+url: https://tatoeba.org/pt-br/
+license: CC BY 2.0 FR
+verified: true
+note: Coleção colaborativa de frases com tradução, muitas com áudio. Bom para ver uma palavra em frases inteiras.
+curation_note: Abriu em 2026-12-02 (curl). Frases sob CC BY 2.0 FR, segundo a página de downloads.
+added: '2026-12-02'

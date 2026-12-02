@@ -1,0 +1,14 @@
+id: oxford-3000-e-5000
+name: Oxford 3000 e 5000
+type: lista de vocabulário
+institution: Oxford University Press
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+language: inglês
+cost: gratuito
+url: https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000
+verified: true
+note: As 3 mil e 5 mil palavras mais importantes para aprender, cada uma com o nível do CEFR (A1 a C1) e áudio.
+curation_note: Abriu em 2026-12-02 (curl). A lista mostra o nível de cada palavra.
+added: '2026-12-02'

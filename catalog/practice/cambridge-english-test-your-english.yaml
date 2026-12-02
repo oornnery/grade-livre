@@ -1,0 +1,14 @@
+id: cambridge-english-test-your-english
+name: Test your English (Cambridge English)
+type: teste de nível
+institution: Cambridge English
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+language: inglês
+cost: gratuito
+url: https://www.cambridgeenglish.org/test-your-english/
+verified: true
+note: Teste rápido e gratuito que indica seu nível e qual prova da Cambridge combina com ele.
+curation_note: Abriu em 2026-12-02 (curl). Página da Cambridge diz 'Quick, free level check'.
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: voa-learning-english
+name: VOA Learning English
+type: notícias em inglês simples
+institution: Voice of America
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+language: inglês
+cost: gratuito
+url: https://learningenglish.voanews.com/
+verified: true
+note: Notícias escritas com vocabulário limitado e lidas devagar, com texto e áudio, além de aulas por nível.
+curation_note: Abriu em 2026-12-02 (curl). Material do governo dos EUA.
+added: '2026-12-02'

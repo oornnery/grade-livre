@@ -1,0 +1,14 @@
+id: playphrase-me
+name: PlayPhrase.me
+type: ferramenta
+area: Humanidades
+topic: Idiomas
+language: vários idiomas
+cost: gratuito com parte paga
+url: https://www.playphrase.me/
+verified: true
+note: Busca uma frase e toca as cenas de filmes e séries em que ela aparece. Parte do uso é grátis; o acesso completo é por
+  assinatura.
+curation_note: A página abriu em 2026-12-02 (curl); o site bloqueia navegadores automatizados. A configuração da página indica
+  acesso por assinatura via Patreon. Falta conferir num navegador quanto é grátis.
+added: '2026-12-02'

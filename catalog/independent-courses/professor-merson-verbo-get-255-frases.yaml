@@ -1,0 +1,16 @@
+id: professor-merson-verbo-get-255-frases
+name: 'Verbo GET: 255 frases em inglês'
+type: vídeo
+institution: Professor Merson
+professors:
+- Emerson (Professor Merson)
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: intermediário
+language: português
+url: https://www.youtube.com/watch?v=YHMne-AnZOs
+verified: true
+note: 255 frases com get, com tradução e pronúncia, para ouvir e repetir (1h17).
+curation_note: Vídeo conferido pela API em 2026-12-02; também está na playlist do curso intermediário. Indicação do usuário.
+added: '2026-12-02'

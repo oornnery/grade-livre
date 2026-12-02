@@ -1,0 +1,184 @@
+id: english
+order: 44
+title: Inglês
+description: Inglês para quem fala português, do zero à conversa e à leitura técnica, com aulas em português no começo e
+  inglês de nativos depois. Tudo gratuito; onde há parte paga, a nota do material diz qual.
+status: draft
+sources:
+- name: Quadro Europeu Comum de Referência para Línguas (CEFR), Conselho da Europa
+  url: https://www.coe.int/en/web/common-european-framework-reference-languages
+- name: Oxford 3000 e 5000, palavras por nível do CEFR
+  url: https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000
+steps:
+- resource: curso-em-video-ingles-para-iniciantes-modulo-1
+  module: Começo
+  comment: Comece aqui, do zero e em português. O curso tem quatro módulos.
+- resource: teacher-allie-curso-de-ingles-basico
+  module: Começo
+  required: false
+  comment: Outra professora para o mesmo começo, em aulas numeradas.
+- resource: professor-kenny-ingles-para-iniciantes
+  module: Começo
+  required: false
+  comment: O básico com um professor nativo que explica em português.
+- resource: carina-fragozo-melhore-sua-pronuncia
+  module: Começo
+  comment: Os sons que mais confundem brasileiros, antes de criar vícios.
+- resource: bbc-learning-english-pronunciation-tips
+  module: Começo
+  required: false
+  comment: Os 44 sons do inglês com os símbolos fonéticos que aparecem no dicionário.
+- resource: cambridge-dictionary
+  module: Começo
+  comment: Para ouvir e ver a transcrição de cada palavra nova.
+- resource: forvo
+  module: Começo
+  required: false
+  comment: Para palavras e nomes que o dicionário não tem.
+- resource: duolingo
+  module: Começo
+  required: false
+  comment: Alguns minutos por dia no celular, junto com as aulas.
+- resource: curso-em-video-ingles-para-iniciantes-modulo-2
+  module: Gramática básica
+- resource: curso-em-video-ingles-para-iniciantes-modulo-3
+  module: Gramática básica
+  comment: Present continuous e rotina.
+- resource: curso-em-video-ingles-para-iniciantes-modulo-4
+  module: Gramática básica
+  comment: Planos, convites e sugestões.
+- resource: englishbay-gramatica
+  module: Gramática básica
+  comment: Uma aula por tema, para revisar o ponto que travou; o baralho de verbos irregulares acompanha.
+- resource: kultivi-ingles-rui-ventura
+  module: Gramática básica
+  required: false
+  comment: Curso longo com exercícios e certificado gratuito no site da Kultivi.
+- resource: englishbay-curso-de-ingles-englishbay-completo-e-gratuito
+  module: Gramática básica
+  required: false
+  comment: Curso completo em seis módulos, com PDFs.
+- resource: professor-merson-curso-de-ingles-basico
+  module: Gramática básica
+  required: false
+  comment: Mais aulas do básico, com muitas frases para repetir.
+- resource: mairo-vergara-verbo-get
+  module: Verbos essenciais e phrasal verbs
+  comment: Get é o verbo com mais sentidos no inglês falado.
+- resource: professor-merson-verbo-get-255-frases
+  module: Verbos essenciais e phrasal verbs
+  comment: Depois da explicação, 255 frases com get para ouvir e repetir.
+- resource: professor-kenny-verbo-to-get
+  module: Verbos essenciais e phrasal verbs
+  required: false
+  comment: O mesmo verbo em 5 minutos.
+- resource: mairo-vergara-phrasal-verbs
+  module: Verbos essenciais e phrasal verbs
+  comment: Um phrasal verb por aula, com exemplos.
+- resource: oxford-3000-e-5000
+  module: Vocabulário e frases prontas
+  comment: As palavras que valem mais a pena, separadas por nível.
+- resource: tatoeba
+  module: Vocabulário e frases prontas
+  comment: Aprenda a palavra dentro de uma frase inteira, com tradução.
+- resource: anki
+  module: Vocabulário e frases prontas
+  comment: Guarde as frases que anotar e revise todo dia.
+- resource: mairo-vergara-expressoes-em-ingles
+  module: Vocabulário e frases prontas
+  required: false
+  comment: Expressões que aparecem em filmes e conversas.
+- resource: ingles-do-zero-podcast
+  module: Ouvir todo dia
+  comment: Episódios curtos com explicação em português; comece pelo primeiro.
+- resource: voa-lets-learn-english
+  module: Ouvir todo dia
+  comment: Um curso inteiro em inglês falado devagar.
+- resource: youglish
+  module: Ouvir todo dia
+  comment: Ouça qualquer palavra ou frase dita em vídeos reais, com sotaques diferentes.
+- resource: playphrase-me
+  module: Ouvir todo dia
+  required: false
+  comment: A mesma ideia com cenas de filmes; parte é paga.
+- resource: bbc-learning-english-6-minute-english
+  module: Ouvir todo dia
+  comment: Um episódio por semana quando o básico estiver firme.
+- resource: elllo
+  module: Ouvir todo dia
+  required: false
+  comment: Conversas curtas com falantes de vários países, com transcrição.
+- resource: lingoclip
+  module: Ouvir todo dia
+  required: false
+  comment: Completar letras de música treina o ouvido.
+- resource: carina-fragozo-tempos-verbais
+  module: Gramática intermediária
+  comment: Os tempos verbais em ordem, até o present perfect.
+- resource: bbc-learning-english-6-minute-grammar
+  module: Gramática intermediária
+  comment: Gramática explicada em inglês, um ponto por episódio.
+- resource: professor-merson-curso-de-ingles-intermediario
+  module: Gramática intermediária
+  required: false
+  comment: Present perfect e modais no passado com muitas frases.
+- resource: small-advantages-gramatica
+  module: Gramática intermediária
+  required: false
+  comment: Outra explicação em português para os tempos que confundem.
+- resource: voa-learning-english
+  module: Ler e escrever
+  comment: Notícias em inglês simples, com texto e áudio.
+- resource: breaking-news-english
+  module: Ler e escrever
+  required: false
+  comment: A mesma notícia em sete níveis.
+- resource: ingles-do-zero-english-with-short-stories
+  module: Ler e escrever
+  required: false
+  comment: Histórias curtas com explicação em português.
+- resource: simple-english-wikipedia
+  module: Ler e escrever
+  required: false
+  comment: Leia sobre assuntos que você já conhece.
+- resource: write-and-improve
+  module: Ler e escrever
+  comment: Escreva um pouco por semana e veja a correção.
+- resource: languagetool
+  module: Ler e escrever
+  required: false
+  comment: Corretor para e-mails e textos do dia a dia.
+- resource: teacher-allie-ingles-ativo-pratica-de-speaking
+  module: Falar
+  comment: Você responde em voz alta; dá para treinar sem parceiro.
+- resource: carina-fragozo-conversacao-para-praticar
+  module: Falar
+  comment: Diálogos inteiros em inglês para ouvir e repetir junto (shadowing).
+- resource: rachels-english-reduction-and-linking
+  module: Falar
+  comment: Como as palavras se juntam na fala rápida.
+- resource: bbc-learning-english-tims-pronunciation-workshop
+  module: Falar
+  required: false
+  comment: O mesmo assunto no inglês britânico.
+- resource: hellotalk
+  module: Falar
+  required: false
+  comment: Conversa com nativos que aprendem português; a versão grátis basta.
+- resource: ingles-instrumental-leitura
+  module: Inglês para tecnologia e carreira
+  comment: Estratégias para ler documentação e textos técnicos.
+- resource: johnatan-willow-ingles-para-profissionais-de-ti
+  module: Inglês para tecnologia e carreira
+  required: false
+  comment: Gramática com exemplos de TI.
+- resource: dio-carreira-global
+  module: Inglês para tecnologia e carreira
+  required: false
+  comment: Entrevistas e vagas internacionais em tecnologia.
+- resource: cambridge-english-test-your-english
+  module: Testes de nível
+  comment: Teste rápido; faça no começo e repita a cada poucos meses.
+- resource: ef-set
+  module: Testes de nível
+  comment: Teste completo com nota no CEFR e certificado gratuito.

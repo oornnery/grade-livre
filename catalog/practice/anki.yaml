@@ -1,0 +1,13 @@
+id: anki
+name: Anki
+type: aplicativo
+area: Humanidades
+topic: Idiomas
+language: vários idiomas
+cost: gratuito com parte paga
+url: https://apps.ankiweb.net/
+verified: true
+note: Cartões com repetição espaçada para guardar palavras e frases. Grátis no computador, no navegador e no Android; o app
+  de iPhone é pago.
+curation_note: Abriu em 2026-12-02 (curl). A página diz que o app de iOS é pago e o AnkiDroid é gratuito.
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: youglish
+name: YouGlish
+type: ferramenta
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+language: inglês
+cost: gratuito
+url: https://youglish.com/
+verified: true
+note: Busca uma palavra ou frase e mostra trechos de vídeos do YouTube em que ela é dita, com legenda. Dá para filtrar sotaque
+  americano, britânico ou australiano.
+curation_note: Abriu em 2026-12-02 num navegador automatizado (Playwright). O site pede doações; não achamos parte paga.
+added: '2026-12-02'

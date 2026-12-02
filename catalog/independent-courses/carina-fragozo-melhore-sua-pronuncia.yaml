@@ -1,0 +1,17 @@
+id: carina-fragozo-melhore-sua-pronuncia
+name: Melhore sua pronúncia!
+type: curso/playlist
+institution: English in Brazil by Carina Fragozo
+professors:
+- Carina Fragozo
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+language: português
+url: https://www.youtube.com/playlist?list=PLbArmOUBFBgWefGb9vmAzqSp0e_F0pxXL
+youtube_playlist: PLbArmOUBFBgWefGb9vmAzqSp0e_F0pxXL
+verified: true
+note: Os sons e as palavras que brasileiros mais pronunciam errado, explicados em português.
+curation_note: Playlist conferida pela API do YouTube em 2026-12-02.
+added: '2026-12-02'
