@@ -9,9 +9,7 @@ What was left for later. The RFxx codes are the requirements in the
   - Domains on 2026-12-02: gradelivre and ementaaberta available in .com.br, .org.br, .com, .org and .dev;
     campusaberto.com.br and trilhaaberta.com.br already registered (the second since 2026-10-18)
 - [ ] Register the domain
-- [ ] Create the GitHub repository; enable secret scanning with push protection, Dependabot alerts and protection for `main`
-- [ ] Choose the licenses: MIT for the code, CC BY 4.0 for the catalog data
-- [ ] Pin the CI Actions by commit SHA
+- [ ] Create the GitHub repository
 
 ## Next version: indexable pages (Astro + FastAPI)
 
@@ -33,7 +31,7 @@ What was left for later. The RFxx codes are the requirements in the
 - [ ] Move the single page's views to Astro one by one (home, explore with search and filters, map, review, my trails,
   suggestion form), then retire `site/index.html` and make the hash routes redirect to the real URLs
 - [ ] Suggest and report button opening the GitHub issue form (RF16, RF20); today it generates text to copy
-- [ ] Warn when the suggested URL is already in the catalog (RF18)
+- [x] Warn when the suggested URL is already in the catalog (RF18): the form says the link is already in the catalog
 
 ## Account and progress
 
@@ -42,7 +40,7 @@ What was left for later. The RFxx codes are the requirements in the
 - [x] Mark lectures as watched one by one (RF11): `S.watched`, in the browser; trail progress weighted by duration
 - [ ] Import progress from the browser on first login
 - [ ] Likes on the server; today only in the artifact and the browser
-- [ ] Export data and delete the account (RF23); today only "Apagar meus dados" (Delete my data) in the browser
+- [ ] Export data and delete the account from the profile itself (RF23, LGPD art. 18); today only "Apagar meus dados" (Delete my data) in the browser
 
 ## Legal, privacy and security
 
@@ -68,7 +66,6 @@ before charging or adding ads.
 ### With login
 - [ ] Update the policy: email and name from Google or GitHub, progress, likes, opens
 - [ ] Minimum age and rule for minors (LGPD art. 14; decide 13, 16 or 18)
-- [ ] Export and delete the account from the profile itself (LGPD art. 18)
 - [ ] Keep access logs for 6 months if the site belongs to a legal entity with economic purposes (Marco Civil
   da Internet, the Brazilian Internet Civil Framework, Lei 12.965/2014, art. 15); with restricted access
 - [ ] Where the data lives: VPS in Brazil or abroad (international transfer, LGPD art. 33)
@@ -92,7 +89,6 @@ before charging or adding ads.
 - [ ] Enable secret scanning, Dependabot alerts and protection for `main` on GitHub
 - [ ] Pin the Actions by SHA
 - [ ] Database backup (once there is one) outside the VPS, with a restore test
-- [ ] Weekly link check (`scripts/check_links.py`) and playlist check in CI
 
 ## Support and ads
 
@@ -102,53 +98,35 @@ before charging or adding ads.
 
 ## Pending steps in the trails
 
-Steps the trail needs and for which there is no resource in the catalog yet (17). On the site they show as a dashed
-orange box, with the "Indicar material" (Suggest a resource) button. Found a good resource: create the YAML in `catalog/` and replace
-`pending:` with `resource:` in the trail. `uv run task validate` lists the missing ones.
+Steps the trail needs and for which there is no resource in the catalog yet (30). On the site they show as a dashed
+amber box, with the "Indicar material" (Suggest a resource) button. Found a good resource: create the YAML in `catalog/` and replace
+`pending:` with `resource:` in the trail.
 
-- [ ] "Programação do zero": "Testes automatizados com pytest, em português" (Programming from scratch: automated testing with pytest, in Portuguese)
-- [ ] "Python": "Testes com pytest, em português" (Python: testing with pytest, in Portuguese)
-- [ ] "Algoritmos e estruturas de dados": "Operações bit a bit" (Algorithms and data structures: bitwise operations)
-- [ ] "Ciência da Computação": "Computação e sociedade" (Computer Science: computing and society)
-- [ ] "C": "Valgrind e vazamentos de memória" (C: Valgrind and memory leaks)
-- [ ] "Bancos de dados e SQL": "Funções de janela (window functions)" (Databases and SQL: window functions)
-- [ ] "Java": "Coleções, exceções e streams" (Java: collections, exceptions and streams)
-- [ ] "Kotlin": "Kotlin para Android" (Kotlin: Kotlin for Android)
-- [ ] "PHP": "Laravel"
-- [ ] "C#": "ASP.NET Core"
-- [ ] "Física básica": "Óptica (Física IV)" (Basic physics: optics, Physics IV)
-- [ ] "Física básica": "Física experimental" (Basic physics: experimental physics)
-- [ ] "Economia": "História econômica do Brasil" (Economics: economic history of Brazil)
-- [ ] "Economia": "Economia brasileira contemporânea" (Economics: contemporary Brazilian economy)
-- [ ] "Direito": "Processo penal" (Law: criminal procedure)
-- [ ] "Direito": "Direito internacional" (Law: international law)
-- [ ] "Bases da saúde": "Microbiologia e parasitologia médicas" (Health foundations: medical microbiology and parasitology)
+The current list: `uv run task validate` (prints every pending step with its trail).
 
 ## Catalog
 
-- [ ] Review the 100 resources marked "não verificado" (unverified)
-- [ ] Empty the queue of 1,852 playlists marked "a revisar" (to review)
-- [ ] Process `build/pending-links.txt` with the YouTube quota (scheduled task): 126 channels and playlists, the long
-  courses from the "do these" video (freeCodeCamp: Python, data structures, MERN, SQL, Git, networking, operating systems;
-  Berkeley's CS162) and the YouTube channels @softwarewithnick and @localhostvicky
-- [ ] Check the 52 resources taken from free-programming-books (added as "não verificado")
-- [ ] Check the @localhostvicky profile: topic, language and whether it points to free resources
+- [ ] Review the 12 resources marked "não verificado" (unverified)
+- [ ] Empty the curation queue (`mapped.json`): playlists marked "a revisar" (to review)
+- [ ] `build/pending-links.txt`: find the right handles of 5 channels (@TVUFPB, @AGEADUFMS, @UTFPRCuritiba1909,
+  @CanalCeadIfes, @comunicacaoifmg) and the official CS162 (Berkeley) page
+- [ ] Check the free-programming-books resources still unverified
+- [x] Check the @localhostvicky profile: topic, language and whether it points to free resources
 - [ ] Malmons Lab (malware analysis labs in game form; 4 of 10 free): find the official address
   and confirm what is free before cataloging
-- [ ] VoIP, SIP, Asterisk and telecom channels in Portuguese; a "VoIP e telecom" module in the networking trail
-- [ ] Check Web Security Academy, OffSec Proving Grounds Play and Cybrary (added without checking)
+- [x] VoIP, SIP, Asterisk and telecom channels in Portuguese; a "VoIP e telecom" module in the networking trail
+- [ ] Confirm the free tier of OffSec Proving Grounds Play and Cybrary
 - [ ] Find the current address of the book "Kali Linux Revealed"
 - [ ] Review the 107 cards (they are drafts) and create decks for the trails that have none
 - [ ] Weekly CI job: resync playlists and flag removed or private videos (RF21)
-- [ ] First real run of `uv run --env-file .env task videos` (~900–1,000 units; trails first with `--trails-only`),
-  then rerun at least every 30 days before publishing (API terms)
+- [ ] Rerun `uv run --env-file .env task videos` at least every 30 days before publishing (API terms)
 - [ ] Curate `skip` for the trail playlists: intros, trailers, duplicates and off-topic videos
   (e.g. the "Seja APOIADOR" promo in Curso em Vídeo playlists). Mapped on 2026-12-02: 18,290 videos in 509 of 511
   playlists (~14,900 h); `devaria-kotlin-2021` and `curso-python-para-pentesters` no longer exist on YouTube
 - [ ] Write per-lesson cards (`video` on each card), starting with the trail decks
 - [ ] Partnerships with channels for captions and lesson lists, where the playlist order or the automatic captions are
   not good enough
-- [ ] Weekly CI job: check for broken links
+- [x] Weekly CI job: check for broken links (`.github/workflows/links.yml`)
 
 ## V1
 
