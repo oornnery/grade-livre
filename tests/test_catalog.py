@@ -1,0 +1,36 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import jsonschema
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_catalog_validates():
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate.py")], capture_output=True, text=True, cwd=ROOT)  # noqa: S603
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_no_secrets_in_the_catalog():
+    for f in ROOT.joinpath("catalog").rglob("*.yaml"):
+        text = f.read_text(encoding="utf-8")
+        assert "AIza" not in text and "key=" not in text, f
+
+
+def test_links_are_https_or_http():
+    for f in ROOT.joinpath("catalog").rglob("*.yaml"):
+        url = yaml.safe_load(f.read_text(encoding="utf-8")).get("url", "")
+        assert not url or url.startswith(("https://", "http://")), f
+
+
+def test_step_has_resource_or_pending():
+    schema = json.loads((ROOT / "schema" / "trail.schema.json").read_text(encoding="utf-8"))
+    base = {"id": "t", "title": "T", "description": "D"}
+    jsonschema.validate({**base, "steps": [{"resource": "x"}, {"pending": "Tema", "comment": "falta"}]}, schema)
+    for bad in ({"module": "M"}, {"resource": "x", "pending": "Tema"}):
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate({**base, "steps": [bad]}, schema)
