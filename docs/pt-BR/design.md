@@ -78,10 +78,10 @@ Os controles usam três alturas: 32, 36 e 40 px.
   anotações salvas enquanto você digita, "Gerar com IA" (anotações, resumo, folha
   de comandos (tabela de comando, o que faz e exemplo, com fluxo e dicas), folha de revisão desenhada em cartões com ideia central, blocos, comandos, lista de verificação e dica, mapa mental desenhado em árvore, exercícios, glossário e, nos cursos de inglês, uma lista de pronúncia com links do YouGlish; aparecem na página e vão para as anotações se a pessoa quiser; "Me
   teste" e "Perguntar" abrem o assistente), os cards da aula (a IA pode
-  rascunhar alguns; a pessoa tira o que estiver errado e salva em "Meus cards", um baralho guardado no navegador) e as aulas do curso ao lado
+  rascunhar alguns; a pessoa tira o que estiver errado e salva em "Meus cards", um baralho guardado na conta) e as aulas do curso ao lado
   (embaixo no celular). A página do curso abre com um card "Continuar: aula N"; a playlist vira só um link.
 - **Página da trilha, "Gerar com IA"**: mapa de habilidades (objetivo, grupos, áreas e habilidades, desenhado em
-  árvore), checklist de 15 a 20 itens para dominar (salvo no navegador e marcado item a item) e plano de estudos por semana com links para as etapas da própria trilha. Os textos gerados podem citar um
+  árvore), checklist de 15 a 20 itens para dominar (salvo na conta e marcado item a item) e plano de estudos por semana com links para as etapas da própria trilha. Os textos gerados podem citar um
   ícone de uma lista fixa (`[cloud]`, `[terminal]`…); o site desenha o próprio SVG, o modelo nunca escreve SVG.
 - **Página do curso, "Gerar com IA"** (cursos com aulas mapeadas): resumo do curso em partes, com as faixas de aulas, e
   plano por semana com link para cada aula.

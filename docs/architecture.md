@@ -26,6 +26,8 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
                                                               ├─ headers: CSP, HSTS, nosniff, COOP
                                                               ├─ /healthz
                                                               ├─ POST /api/ask ──► OpenRouter (model from env), streamed back
+                                                              ├─ /auth/google, /auth/github ──► sign-in (OAuth with PKCE)
+                                                              ├─ /api/me, PUT /api/state ──► SQLite in DATA_DIR (volume)
                                                               └─ dist/  (the app at /, the static pages, assets, JSON)
 ```
 
@@ -39,7 +41,8 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
   the catalog's whole words within 1 edit (2 from 8 letters; swapping two neighbours counts as one), so `calclo` finds
   Cálculo and `pyton` Python; explore ranks closer words first. The distinct words (~7,000) are indexed when a search
   box gets focus, with no library; a keystroke takes under 25 ms on the full catalog.
-- Progress, saved trails, reviews and study days stay in `localStorage`. There are no accounts and no database.
+- Progress, saved trails, reviews and study days are saved in the account (`app/accounts.py`), one JSON per
+  account; without an account nothing is saved. Only the claude.ai preview keeps them in `localStorage`.
 - Lessons: `videos.json` (`{resource_id: [[video_id, title, seconds, embeddable], ...]}`) loads once, on the first
   resource or trail page, or on pages with trail cards once something was watched. Watched lessons are
   `S.watched = {video_id: "YYYY-MM-DD"}`. A step's fraction is watched over all lessons (1 when the resource is marked
@@ -70,6 +73,8 @@ app/
   build.py       generates dist/: validates, runs scripts/build_data.py, splits CSS and JS out of site/index.html,
                  copies the static pages from web/dist/
   main.py        create_app(): files from dist/, security headers, /healthz, /api/ask, /api/cards, rebuild in dev
+  accounts.py    sign-in with Google or GitHub (linked from "Conta"; a Gmail joins its account), sessions, the saved study state
+                 (one JSON per account with a version: a stale save gets 409), logout and account deletion; SQLite
   ai.py          the study assistant: resolves the page ids in dist/data.json, adds matching catalog items,
                  asks OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) and streams the text; read-only tools
                  (search_catalog, get_trail, get_resource) run here, up to 3 rounds; fixed lesson tasks (TASKS: notes, summary,

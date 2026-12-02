@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from app import ai
+from app import accounts, ai
 from app.build import ROOT, build_if_stale
 
 DIST = Path(os.environ.get("DIST_DIR", ROOT / "dist"))
@@ -55,7 +55,9 @@ class Security(BaseHTTPMiddleware):
         if not DEVELOPMENT:
             response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
         path = request.url.path
-        if path.endswith(".json") or path in ("/", "/index.html"):
+        if path.startswith(("/api/", "/auth/")):
+            response.headers["Cache-Control"] = "no-store"
+        elif path.endswith(".json") or path in ("/", "/index.html"):
             response.headers["Cache-Control"] = "no-cache"
         elif path.startswith(("/assets/", "/_astro/")):
             # both builds put a content hash in these file names (app.<hash>.js), so a new build is a new URL
@@ -79,5 +81,6 @@ def create_app() -> FastAPI:
     app.add_api_route("/healthz", healthz, methods=["GET"])
     app.add_api_route("/api/ask", ai.endpoint(DIST), methods=["POST"])
     app.add_api_route("/api/cards", ai.cards_endpoint(DIST), methods=["POST"])
+    accounts.routes(app)
     app.mount("/", StaticFiles(directory=DIST, html=True, check_dir=False), name="site")
     return app

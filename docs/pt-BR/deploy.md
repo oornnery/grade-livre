@@ -8,7 +8,7 @@ imagem a partir do repositório, com as aulas mapeadas ali ([VPS sem CI](#vps-se
 
 | Serviço | Escuta em | Escreve |
 | --- | --- | --- |
-| `site` | `127.0.0.1:8003` | nada: sistema de arquivos só de leitura |
+| `site` | `127.0.0.1:8003` | só o volume `data` (contas); o resto é só de leitura |
 
 ## 1. Cloudflare
 
@@ -87,6 +87,25 @@ cd ~/grade-livre && git pull && uv run --env-file .env task videos && docker com
 O usuário que roda esses comandos precisa estar no grupo `docker`. O workflow `.github/workflows/refresh.yml` faz o
 mesmo no GitHub Actions (nos dias 1 e 15, ou à mão), com o secret `YOUTUBE_API_KEY`, e publica a imagem com aulas no
 GHCR; os dados ficam no cache do Actions, então a imagem de cada push em `main` mantém as aulas.
+
+## Contas
+
+O login precisa de um app OAuth em cada provedor, com as chaves no `.env` (o `.env.example` lista quais):
+
+- Google: console do Google Cloud, APIs e serviços, Credenciais, "ID do cliente OAuth" do tipo Aplicativo da Web. URI
+  de redirecionamento autorizado `https://gradelivre.com.br/auth/google/callback`. A tela de consentimento pede só
+  e-mail e perfil.
+- GitHub: Settings, Developer settings, OAuth Apps. Callback URL `https://gradelivre.com.br/auth/github/callback`.
+- `PUBLIC_URL=https://gradelivre.com.br`, para os callbacks não dependerem do cabeçalho Host do proxy.
+
+As contas ficam no volume `data` (`/data/grade-livre.db`). Uma cópia diária fora da VPS, com o backup do próprio
+SQLite, que é seguro com o site no ar:
+
+```cron
+41 4 * * * docker compose -f ~/grade-livre/docker/compose.yml exec -T site python -c "import sqlite3; sqlite3.connect('/data/grade-livre.db').backup(sqlite3.connect('/data/backup.db'))" && docker cp grade-livre-site-1:/data/backup.db ~/backups/grade-livre-$(date +\%u).db
+```
+
+Copie `~/backups/` para fora da VPS (rclone, outra máquina) e teste restaurar uma de vez em quando.
 
 ## Atualizar
 

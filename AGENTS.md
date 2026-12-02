@@ -6,8 +6,8 @@ Notes for coding agents in this repository. People: start with [README.md](READM
 
 Open catalog of free university lectures, repositories, platforms and books, organized by subject and into trails,
 with spaced-repetition cards. The catalog is versioned YAML; the site is a static page generated from it (`dist/`)
-and served by a minimal FastAPI app that only adds the security headers. There is no database or login yet: progress
-stays in the browser.
+and served by a FastAPI app that adds the security headers, the AI assistant and accounts (Google/GitHub sign-in,
+SQLite): progress is saved only in an account; without one, nothing is kept.
 
 ## Commands
 
@@ -39,6 +39,7 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 | `web/` | Astro: static pages per trail, subject and resource, sitemap; reads `dist/data.json`, reuses the app's CSS |
 | `app/build.py` | splits the CSS and JS of `site/index.html` into `dist/assets/` for the strict CSP; copies `web/dist/` in |
 | `app/main.py` | `create_app`: files from `dist/`, CSP and headers, `/healthz` |
+| `app/ai.py`, `app/accounts.py` | the AI assistant (OpenRouter); sign-in, sessions and the saved state (SQLite in `DATA_DIR`) |
 | `design/tokens.json` | design tokens: colors, fonts, radius, control heights (`tests/test_tokens.py`) |
 | `docker/`, `.github/` | Dockerfile (dev/prod targets), compose; CI that publishes the image to GHCR |
 | `docs/` | architecture, catalog, development, deploy, design, security, decisions, market research; `docs/pt-BR/` mirrors them |
@@ -85,7 +86,8 @@ The interface is also published as a claude.ai artifact for previews (`site/inde
 `dist/mapped.json` and, when present, `dist/videos.json` as files). It declares the `db` capability (collections
 `likes` and `opens`: everyone reads, each person writes only their own document), `user`, `downloads` and `sample`
 (questions about a lesson; the AI sees the lesson title, the course and the notes, never the video). The app
-detects the artifact through `window.claude` and falls back to links where iframes or downloads are blocked.
+detects the artifact through `window.claude` and falls back to links where iframes or downloads are blocked. There
+is no server there, so progress stays in `localStorage` and the account link is hidden.
 
 ## Versioning and commits
 

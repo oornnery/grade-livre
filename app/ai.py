@@ -5,8 +5,9 @@ The browser never talks to the provider and never sees the key. It sends the que
 adds a few catalog items that match the question and streams the model's answer back as plain text.
 
 Settings (environment): OPENROUTER_API_KEY (no key: the endpoint answers 503), OPENROUTER_MODEL (default below),
-AI_PER_MINUTE and AI_PER_DAY (per person), AI_DAILY_CAP (everyone together, so a flood can't run up the bill) and
-CLIENT_IP_HEADER (the header the proxy writes the visitor's address in, e.g. cf-connecting-ip behind Cloudflare).
+AI_PER_MINUTE and AI_PER_DAY (per address), AI_PER_DAY_USER (per signed-in account), AI_DAILY_CAP (everyone
+together, so a flood can't run up the bill) and CLIENT_IP_HEADER (the header the proxy writes the visitor's
+address in, e.g. cf-connecting-ip behind Cloudflare).
 """
 
 import json
@@ -21,11 +22,14 @@ import httpx
 from fastapi import Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
+from app import accounts
+
 API = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = os.environ.get("OPENROUTER_MODEL", "deepseek/deepseek-v4.1-flash")
 MAX_QUESTION, MAX_NOTES, MAX_TURN, MAX_TURNS = 1000, 2000, 1500, 6
 PER_MINUTE = int(os.environ.get("AI_PER_MINUTE", 8))
 PER_DAY = int(os.environ.get("AI_PER_DAY", 60))
+PER_DAY_USER = int(os.environ.get("AI_PER_DAY_USER", 150))
 DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", 3000))
 MAX_BODY = 64_000  # bytes: the question, the notes and six turns fit with room to spare
 
@@ -121,6 +125,7 @@ for k in ("sheet", "mindmap", "skills", "checklist"):
 TASKS = {k: v + " Responda só com isso, sem introdução e sem oferecer mais ajuda no fim." for k, v in TASKS.items()}
 
 _hits: dict[str, deque] = defaultdict(deque)
+_all: deque = deque()  # every question of the last day, for DAILY_CAP
 _cache: dict[str, tuple[float, object]] = {}
 
 
@@ -151,20 +156,27 @@ def client_ip(request: Request) -> str:
     return ":".join(ip.split(":")[:4]) + "::/64" if ":" in ip else ip
 
 
-def allowed(ip: str, now: float | None = None) -> bool:
-    """At most PER_MINUTE questions a minute and PER_DAY a day per address, and DAILY_CAP a day for everyone."""
+def allowed(ip: str, now: float | None = None, per_day: int | None = None, also: list | tuple = ()) -> bool:
+    """At most PER_MINUTE questions a minute and PER_DAY (or per_day) a day for the key, and for each (key, per day)
+    in `also`; DAILY_CAP a day for everyone. A question counts once against each key and once against the cap."""
     now = now or time.time()
-    for key in list(_hits):  # forget addresses idle for a day, so the table doesn't grow forever
+    for key in list(_hits):  # forget keys idle for a day, so the table doesn't grow forever
         while _hits[key] and now - _hits[key][0] > 86400:
             _hits[key].popleft()
         if not _hits[key]:
             del _hits[key]
-    q = _hits[ip]
-    if len(q) >= PER_DAY or sum(1 for t in q if now - t < 60) >= PER_MINUTE or sum(map(len, _hits.values())) >= DAILY_CAP:
-        if not q:
-            del _hits[ip]
+    while _all and now - _all[0] > 86400:
+        _all.popleft()
+    keys = [(ip, per_day or PER_DAY), *also]
+    if len(_all) >= DAILY_CAP:
         return False
-    q.append(now)
+    for key, limit in keys:
+        q = _hits.get(key, ())
+        if len(q) >= limit or sum(1 for t in q if now - t < 60) >= PER_MINUTE:
+            return False
+    for key, _ in keys:
+        _hits[key].append(now)
+    _all.append(now)
     return True
 
 
@@ -176,6 +188,14 @@ async def read_json(request: Request):
         if len(data) > MAX_BODY:
             raise ValueError("body too large")
     return json.loads(data or b"null")
+
+
+def asker(request: Request) -> list[tuple[str, int]]:
+    """The keys the limits count, with their daily limits. Signed in: the account, and the address with the same
+    limit, so several free accounts on one connection share it. Otherwise the address."""
+    user = accounts.user_of(request)
+    ip = client_ip(request)
+    return [(f"user:{user['id']}", PER_DAY_USER), (ip, PER_DAY_USER)] if user else [(ip, PER_DAY)]
 
 
 def refused(request: Request) -> JSONResponse | None:
@@ -535,7 +555,8 @@ def endpoint(dist: Path):
             return JSONResponse({"error": "unknown task"}, status_code=400)
         if task is None and not str(body.get("question", "")).strip():
             return JSONResponse({"error": "empty question"}, status_code=400)
-        if not allowed(client_ip(request)):
+        (who, per_day), *more = asker(request)
+        if not allowed(who, per_day=per_day, also=more):
             return JSONResponse({"error": "too many questions"}, status_code=429)
         payload = {
             "model": MODEL,
@@ -589,7 +610,8 @@ def cards_endpoint(dist: Path):
             return JSONResponse({"error": "invalid body"}, status_code=400)
         if not isinstance(body, dict) or not body.get("resource") or not body.get("lesson"):
             return JSONResponse({"error": "no lesson"}, status_code=400)
-        if not allowed(client_ip(request)):
+        (who, per_day), *more = asker(request)
+        if not allowed(who, per_day=per_day, also=more):
             return JSONResponse({"error": "too many questions"}, status_code=429)
         page = context(dist, {k: body.get(k) for k in ("resource", "lesson", "notes")})
         payload = {

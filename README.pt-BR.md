@@ -45,7 +45,7 @@ Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`.
 ## Como é feito
 
 O catálogo é YAML validado por JSON Schema. Um script gera os dados do site, e um app FastAPI mínimo serve a página
-com uma CSP estrita. O progresso fica no navegador; ainda não há contas. Em produção, é um contêiner na VPS, atrás de
+com uma CSP estrita. O progresso fica salvo numa conta (login com Google ou GitHub, SQLite). Em produção, é um contêiner na VPS, atrás de
 um Cloudflare Tunnel, com a imagem publicada pela CI no GHCR. O Astro já gera uma página estática e indexável por
 disciplina, trilha e material, ao lado da página única (`uv run task web`); a próxima versão leva o resto da
 interface para o Astro e coloca login e progresso numa API FastAPI.
@@ -63,6 +63,7 @@ interface para o Astro e coloca login e progresso numa API FastAPI.
 | [Decisões](docs/pt-BR/decisions.md) | stack, prioridade, anúncios, apoio |
 | [TODO](TODO.md) | o que ficou para depois |
 | [Pesquisa de mercado](docs/pt-BR/market-research.md) | concorrentes e viabilidade |
+| [Planos](docs/pt-BR/plans.md) | faixas pagas, orçamento de IA e limites (rascunho) |
 
 O documento de produto, com personas, requisitos e roadmap, está no
 [claude.ai](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb) (privado por enquanto).

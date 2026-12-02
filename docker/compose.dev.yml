@@ -22,6 +22,8 @@ services:
       # the static pages, when built on the host with `uv run task web`
       - ../web/dist:/srv/web/dist:ro
       - dev-dist:/srv/dist
+      - dev-data:/data
 
 volumes:
   dev-dist:
+  dev-data:

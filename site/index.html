@@ -591,6 +591,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
         </div>
       </details>
       <a href="#suggest" data-nav="suggest" class="cta">Indicar</a>
+      <a href="#account" data-nav="account" id="acct">Entrar</a>
       <button type="button" class="btn small aibtn" data-act="ai-open" aria-controls="aipanel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Perguntar</button>
     </nav>
   </div>
@@ -604,7 +605,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
   <div class="wrap fgrid">
     <div class="fabout">
       <a class="fbrand" href="#home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Grade Livre</a>
-      <p>Aulas abertas de universidades, por disciplina e em ordem. Gratuito e sem cadastro.</p>
+      <p>Aulas abertas de universidades, por disciplina e em ordem. Gratuito.</p>
     </div>
     <nav aria-label="Catálogo">
       <h2>Catálogo</h2>
@@ -682,11 +683,83 @@ const GROUPS = {
 const GROUP_ORDER = Object.keys(GROUPS);
 GROUPS.mapped = "Aguardando revisão";
 
-/* ---------- State saved in the browser ---------- */
-const KEY = "grade-livre-v2";
-let S = { status: {}, saved: [], cards: {}, recent: [], activity: {} };
-try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+/* ---------- The study state: saved in the account, never without one; in the claude.ai preview, in the browser ---------- */
+const KEY = "grade-livre-v2", PREVIEW = !!window.claude;
+const EMPTY = () => ({ status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {}, notes: {}, mycards: [], checklists: {} });
+let S = EMPTY(), noteT = 0;
+const ACC = { user: null, providers: [], version: 0, ready: PREVIEW, timer: 0, warned: false, queue: Promise.resolve(), busy: 0, replace: false };
+const legacy = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
+if (PREVIEW) S = Object.assign(S, legacy() || {});
+function save() {
+  if (PREVIEW) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} return; }
+  if (!ACC.user) { if (ACC.ready && !ACC.warned) { ACC.warned = true; toast("Entre na conta para salvar o seu progresso."); } return; }
+  clearTimeout(ACC.timer); ACC.timer = setTimeout(push, 800);
+}
+/* Two copies of the progress in one: everything from both, and this device's value where both have the same item */
+function mergeState(server, local) {
+  const a = cleanState(server && typeof server === "object" ? server : {}), b = cleanState(local), out = {};
+  for (const k of ["status", "likes", "watched", "notes", "checklists"]) out[k] = { ...a[k], ...b[k] };
+  out.activity = { ...a.activity }; for (const [d, n] of Object.entries(b.activity)) out.activity[d] = Math.max(n, out.activity[d] || 0);
+  out.cards = { ...a.cards }; for (const [d, cs] of Object.entries(b.cards)) out.cards[d] = { ...a.cards[d], ...cs };
+  out.saved = [...new Set([...b.saved, ...a.saved])];
+  out.recent = [...new Set([...b.recent, ...a.recent])].slice(0, 12);
+  const ids = new Set(b.mycards.map(c => c.id)); out.mycards = [...b.mycards, ...a.mycards.filter(c => !ids.has(c.id))];
+  return out;
+}
+/* One save at a time, with the version it started from. When another device saved first (409), both copies are
+   joined and saved again, so nothing done here is lost; after "Apagar" or "Carregar" this copy replaces the other.
+   Resolves true once the server has it. */
+function push(keepalive = false) {
+  clearTimeout(ACC.timer); ACC.timer = 0; ACC.busy++;
+  return ACC.queue = ACC.queue.then(async () => {
+    try {
+      for (let tries = 0; tries < 3; tries++) {
+        const body = JSON.stringify({ state: S, version: ACC.version });
+        // a request kept alive after the page closes carries at most 64 KB
+        const res = await fetch("/api/state", { method: "PUT", headers: { "Content-Type": "application/json" }, body, keepalive: keepalive && body.length < 60000 });
+        if (res.status === 409) {
+          const j = await res.json();
+          if (!ACC.replace) { S = Object.assign(EMPTY(), mergeState(j.state, S)); route(); }
+          ACC.version = j.version; continue;
+        }
+        if (res.status === 401) { ACC.user = null; route(); toast("Sua sessão terminou. Entre de novo para salvar."); return false; }
+        if (!res.ok) throw new Error(res.status);
+        ACC.version = (await res.json()).version; ACC.replace = false;
+        return true;
+      }
+      throw new Error("conflict");
+    } catch (e) { toast("Não deu para salvar agora. Tente de novo em instantes."); return false; }
+    finally { ACC.busy--; }
+  });
+}
+function useState(state, version) { S = Object.assign(EMPTY(), cleanState(state && typeof state === "object" ? state : {})); ACC.version = version || 0; }
+/* Who is signed in. Progress an older version saved in this browser joins the account on the first sign-in, and
+   leaves the browser only once the server has it */
+const account = PREVIEW ? Promise.resolve() : fetch("/api/me").then(r => r.ok ? r.json() : null).then(j => {
+  if (!j) return;
+  ACC.providers = j.providers || [];
+  if (!j.user) return;
+  ACC.user = j.user;
+  useState(j.state, j.version);
+  const old = legacy();
+  if (!old || typeof old !== "object") return;
+  S = Object.assign(EMPTY(), mergeState(j.state, old));
+  push().then(ok => { if (!ok) return; try { localStorage.removeItem(KEY); } catch (e) {} toast("O progresso salvo neste navegador foi para a sua conta."); });
+}).catch(() => {}).finally(() => { ACC.ready = true; });
+/* Saves waiting for their delay go now: leaving the tab, signing out */
+function flush(keepalive = false) {
+  if (noteT) { clearTimeout(noteT); noteT = 0; save(); }
+  return ACC.timer ? push(keepalive) : ACC.queue;
+}
+/* Leaving the tab sends a pending save; coming back picks up what another device saved meanwhile */
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { flush(true); return; }
+  if (ACC.user && !ACC.timer && !ACC.busy) fetch("/api/me").then(r => r.json()).then(j => {
+    if (j.user && j.version !== ACC.version && !ACC.timer && !ACC.busy) { useState(j.state, j.version); route(); }
+  }).catch(() => {});
+});
+/* Closing the page while a save is on its way: the browser asks first */
+addEventListener("beforeunload", e => { if (ACC.user && (ACC.timer || ACC.busy || noteT)) e.preventDefault(); });
 S.activity ||= {};
 S.likes ||= {};
 S.watched ||= {}; // lessons watched: { videoId: "YYYY-MM-DD" }
@@ -926,7 +999,7 @@ function viewLesson(rid, vid) {
       </section>
       <section class="block"><header><h2>Anotações</h2><span class="small muted" id="nsaved" style="margin-left:auto">${S.notes[vid] ? `salvas em ${esc(S.notes[vid].at)}` : ""}</span></header>
         <textarea id="lnote" data-v="${esc(vid)}" placeholder="O que você aprendeu, dúvidas e minutos importantes (ex.: 12:30 exemplo de recursão)">${esc(note)}</textarea>
-        <p class="small muted">Ficam neste navegador e vão junto quando você baixa o progresso em Minhas trilhas.</p>
+        <p class="small muted">Ficam salvas na sua conta e vão junto quando você baixa o progresso.</p>
       </section>
       <section class="block" id="lgen">${lessonGen(vid)}</section>
       <section class="block" id="lcards">${lessonCards(rid, vid)}</section>
@@ -1090,7 +1163,7 @@ function lessonCards(rid, vid) {
       <div class="row-btns"><button type="button" class="btn small primary" data-act="gen-save" data-r="${esc(rid)}" data-v="${esc(vid)}">Salvar ${g.cards.length} ${g.cards.length === 1 ? "card" : "cards"} na revisão</button><button type="button" class="btn small" data-act="gen-drop">Descartar</button></div>`
       : `<div class="row-btns"><button type="button" class="btn small" data-act="gen-cards" data-r="${esc(rid)}" data-v="${esc(vid)}"${g?.busy ? " disabled" : ""}>${g?.busy ? "Gerando…" : "Gerar cards com IA"}</button>${mine ? `<button type="button" class="btn small" data-act="gen-clear" data-v="${esc(vid)}">Apagar meus ${mine} ${mine === 1 ? "card" : "cards"}</button>` : ""}<a class="lnk sm" href="#suggest" data-act="propose-cards" data-v="${esc(rid)}">Propor cards</a></div>`}
     ${g?.err ? `<p class="small muted">${esc(g.err)}</p>` : ""}
-    <p class="small muted">A IA vê o título da aula, o curso e as suas anotações, não o vídeo. Os cards gerados ficam em Meus cards, neste navegador.</p>`;
+    <p class="small muted">A IA vê o título da aula, o curso e as suas anotações, não o vídeo. Os cards gerados ficam em Meus cards, na sua conta.</p>`;
 }
 const redrawCards = () => { const el = $("#lcards"), p = aiPage(); if (el && p.lesson) el.innerHTML = lessonCards(p.resource, p.lesson); };
 // same text as CARDS in app/ai.py
@@ -1261,10 +1334,9 @@ async function aiAsk(q) {
   }
   ans.done = true; if (AI.ctl === ctl) AI.ctl = null; aiRender();
 }
-let noteT;
 function saveNote(vid, text) {
   if (text.trim()) S.notes[vid] = { t: text, at: todayISO() }; else delete S.notes[vid];
-  clearTimeout(noteT); noteT = setTimeout(() => { save(); const n = $("#nsaved"); if (n) n.textContent = S.notes[vid] ? "salvas" : ""; }, 400);
+  clearTimeout(noteT); noteT = setTimeout(() => { noteT = 0; save(); const n = $("#nsaved"); if (n) n.textContent = S.notes[vid] ? "salvas" : ""; }, 400);
 }
 /* The privacy-enhanced YouTube player; the IFrame API, when it loads, marks the lesson as watched when it ends */
 let ytApi = null;
@@ -2169,7 +2241,7 @@ function viewDeck(id) {
   <section class="mhead"><h1>${esc(b.title)}</h1>${b.resources.map(x => byId[x]).filter(Boolean).length ? `<p class="who">Reforça ${(() => { const l = b.resources.map(x => byId[x]).filter(Boolean); return l.slice(0, 3).map(r => `<a href="#res-${esc(r.id)}">${esc(r.name)}</a>`).join(", ") + (l.length > 3 ? ` e mais ${l.length - 3}` : ""); })()}</p>` : ""}</section>
   <div id="study"></div>
   <section>
-    <div class="sechead"><h2>Todos os cards</h2><span class="muted small">${b.cards.length} perguntas, ${b.id === "mine" ? "só neste navegador" : "abertas a todos"}</span></div>
+    <div class="sechead"><h2>Todos os cards</h2><span class="muted small">${b.cards.length} perguntas, ${b.id === "mine" ? "só na sua conta" : "abertas a todos"}</span></div>
     <details><summary class="btn small" style="display:inline-flex">Mostrar perguntas e respostas</summary>
       <div class="qa" style="margin-top:12px">${b.cards.map(c => `<div><span>${fmt(c.front)}</span><span class="muted">${fmt(c.back)}</span></div>`).join("")}</div>
     </details>
@@ -2239,7 +2311,7 @@ function importState(text) {
   let d; try { d = JSON.parse(text); } catch (e) { return "O texto não é um progresso válido."; }
   const st = d && d.app === "grade-livre" && d.state;
   if (!st || typeof st !== "object" || typeof st.status !== "object" || !Array.isArray(st.saved)) return "O arquivo não é um progresso do Grade Livre.";
-  S = cleanState(st); save(); index(); route(); toast("Progresso carregado"); return "";
+  S = Object.assign(EMPTY(), cleanState(st)); ACC.replace = true; save(); index(); route(); toast("Progresso carregado"); return "";
 }
 function viewMine() {
   const savedTrails = S.saved.map(id => D.trails.find(t => t.id === id)).filter(Boolean);
@@ -2248,20 +2320,49 @@ function viewMine() {
   const empty = !savedTrails.length && groups.every(([, l]) => !l.length);
   const reviewed = Object.values(S.cards).reduce((n, d) => n + Object.keys(d).length, 0);
   return `
-  <section><h1>Minhas trilhas</h1><p class="lead">Seu progresso fica salvo neste navegador.</p></section>
+  <section><h1>Minhas trilhas</h1>${PREVIEW ? `<p class="lead">Na prévia, seu progresso fica salvo neste navegador.</p>` : ACC.user ? `<p class="lead">Seu progresso fica salvo na sua conta e aparece em qualquer aparelho em que você entrar.</p>` : signInBox()}</section>
   <section><div class="sechead"><h2>Dias de estudo</h2></div>${heatmap()}</section>
   ${(() => { const due = totalDue(); return `<div class="modrev" style="margin-left:0"><span>${due ? `<b>${due} ${due === 1 ? "card" : "cards"} para revisar hoje</b>` : "Nenhum card para hoje. Cada trilha tem os seus, no fim de cada módulo."}</span><a class="btn ${due ? "primary" : ""} small" href="#review">Revisar</a></div>`; })()}
   ${empty ? `<section class="empty"><p>Nada salvo ainda.</p><p class="small">Salve uma trilha ou marque uma disciplina como Estudando.</p><div class="row-btns"><a class="btn primary" href="#trails">Ver trilhas</a><a class="btn" href="#explore">Explorar disciplinas</a></div></section>` : ""}
   ${savedTrails.length ? `<section><h2>Trilhas salvas</h2><div class="trows">${savedTrails.map(trailCard).join("")}</div></section>` : ""}
   ${groups.filter(([, l]) => l.length).map(([k, l]) => `<section><div class="sechead"><h2>${esc(STATUS[k])}</h2><span class="muted small num">${l.length}</span></div><div class="list">${l.map(itemRow).join("")}</div></section>`).join("")}
   ${recent.length ? `<section><h2>Vistos recentemente</h2><div class="links panel">${recent.map(r => `<a href="#res-${esc(r.id)}"><span class="nm">${esc(r.name)}</span><span class="meta">${esc(GROUPS[r.group])}</span></a>`).join("")}</div></section>` : ""}
-  ${!empty || reviewed || recent.length ? `<section><h2>Dados neste navegador</h2><p class="small muted">${S.saved.length} trilhas salvas, ${Object.keys(S.status).length} disciplinas marcadas, ${Object.keys(S.watched).length} aulas vistas, ${reviewed} cards já revisados.</p><div id="wipe"><button class="btn small" data-act="wipe">Apagar meus dados</button></div></section>` : ""}
-  <section><h2>Levar para outro aparelho</h2>
-    <p class="small muted">Sem conta, o progresso só existe neste navegador. Baixe o arquivo aqui e carregue no outro aparelho.</p>
+  ${ACC.user || PREVIEW ? `<p class="small muted">${S.saved.length} trilhas salvas, ${Object.keys(S.status).length} disciplinas marcadas, ${Object.keys(S.watched).length} aulas vistas, ${reviewed} cards já revisados. <a href="#account">Seus dados</a></p>` : ""}`;
+}
+
+/* Sign-in buttons for the providers the server has on ("dev" only in development) */
+const PROVIDER_NAMES = { google: "Entrar com Google", github: "Entrar com GitHub", dev: "Entrar como pessoa de teste" };
+const signInBox = () => ACC.providers.length
+  ? `<div class="modrev" style="margin-left:0"><span>Entre na conta para salvar trilhas, aulas vistas, anotações e cards. Sem conta, nada fica salvo.</span><span class="row-btns">${ACC.providers.map((p, i) => `<a class="btn small ${i ? "" : "primary"}" href="/auth/${esc(p)}">${esc(PROVIDER_NAMES[p] || p)}</a>`).join("")}</span></div>`
+  : `<p class="lead">O login não está disponível agora, então o progresso não fica salvo.</p>`;
+const LINK_NAMES = { google: "Google", github: "GitHub", dev: "pessoa de teste" };
+function viewAccount(failed) {
+  if (PREVIEW) return `<section class="prose"><h1>Seus dados</h1><p class="lead">Na prévia, o progresso fica neste navegador.</p></section>${dataTools()}`;
+  if (!ACC.user) return `<section class="prose"><h1>Entrar</h1>
+    ${failed === "link" ? `<p class="err">Esse e-mail já tem uma conta aqui. Entre com o jeito que você usou antes e, em Conta, ligue este também.</p>`
+      : failed ? `<p class="err">Não deu para entrar. Tente de novo; a conta precisa ter um e-mail confirmado.</p>` : ""}
+    ${signInBox()}
+    <p class="small muted">Usamos só o nome e o e-mail da conta, para guardar o seu progresso. Veja a <a href="#privacy">Privacidade</a>.</p></section>`;
+  const linked = ACC.user.linked || [], more = ACC.providers.filter(p => !linked.includes(p));
+  return `<section class="prose"><h1>Conta</h1><p class="lead">${esc(ACC.user.name)} · ${esc(ACC.user.email)}</p>
+    ${failed === "link" ? `<p class="err">Essa conta do Google ou do GitHub já entra em outra conta daqui.</p>` : ""}
+    <p class="small muted">Entra com ${linked.map(p => esc(LINK_NAMES[p] || p)).join(" e ")}.${more.length ? " Ligue outro jeito de entrar à mesma conta:" : ""}</p>
+    <div class="row-btns">${more.map(p => `<a class="btn small" href="/auth/${esc(p)}">Ligar ${esc(LINK_NAMES[p] || p)}</a>`).join("")}<button class="btn small" data-act="logout">Sair</button></div></section>
+    ${dataTools()}
+    <section><h2>Excluir conta</h2><p class="small muted">Apaga a conta e todo o progresso salvo nela, na hora.</p><div id="delacct"><button class="btn small" data-act="del-acct">Excluir conta</button></div></section>`;
+}
+const dataTools = () => `<section><h2>Seu progresso</h2>
+    <p class="small muted">Baixe uma cópia do que está salvo ou carregue um arquivo baixado antes; carregar substitui o progresso atual.</p>
     <div class="row-btns"><button class="btn small" data-act="export">Baixar progresso</button><label class="btn small" for="importf">Carregar arquivo</label><input type="file" id="importf" accept="application/json,.json" hidden></div>
     <details class="small"><summary class="lnk sm">Copiar ou colar como texto</summary><div class="field" style="margin-top:10px"><label for="importt">Progresso em texto</label><textarea id="importt" spellcheck="false">${esc(exportText())}</textarea></div><div class="row-btns" style="margin-top:8px"><button class="btn small" data-act="import-text">Carregar este texto</button></div></details>
     <div id="importmsg"></div>
+    <div id="wipe" style="margin-top:12px"><button class="btn small" data-act="wipe">Apagar meu progresso</button></div>
   </section>`;
+async function leave(method, url, msg) {
+  // signing out sends what is still waiting first; deleting drops it
+  if (method === "DELETE") { clearTimeout(ACC.timer); clearTimeout(noteT); ACC.timer = noteT = 0; } else await flush();
+  try { const res = await fetch(url, { method }); if (!res.ok) throw new Error(res.status); } catch (e) { toast("Não deu agora. Tente de novo."); return; }
+  ACC.user = null; useState(null, 0); location.hash = "#home"; route(); toast(msg);
 }
 
 const MODES = {
@@ -2334,7 +2435,7 @@ function viewAbout() {
   <section class="prose">
     <h1>Sobre</h1>
     <p class="lead">Há muito curso universitário gratuito na internet, mas espalhado. O Grade Livre junta esse material por disciplina, em trilhas, com cards de revisão.</p>
-    <p>Tudo é aberto e sem cadastro; a conta, quando existir, serve só para salvar o progresso. Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
+    <p>O catálogo é aberto a todos, sem conta. A conta serve só para salvar o progresso. Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
     <p>Catálogo, trilhas e cards são arquivos num repositório público no GitHub. Cada mudança tem autor e histórico.</p>
     <h2>Curadoria</h2>
     <p>Qualquer pessoa indica um material ou pede um ajuste por uma issue pública. O material entra depois que alguém confere o link, a qualidade e os dados:</p>
@@ -2342,7 +2443,7 @@ function viewAbout() {
     <p>São ${D.resources.length} materiais, ${conf} com link conferido. Os outros aparecem como “não verificado”.</p>
     <h2>Esta versão</h2>
     <ul>
-      <li>Não tem login. Trilhas salvas, status, anotações e revisões ficam neste navegador.</li>
+      <li>Para salvar trilhas, status, anotações e revisões, entre com Google ou GitHub. Sem conta, nada fica salvo.</li>
       <li>O assistente de IA responde sobre o catálogo, as trilhas e cada aula. Ele não assiste aos vídeos e pode errar.</li>
       <li>Os vídeos abrem no YouTube. No site publicado, tocam na página da disciplina.</li>
       <li>Indicar gera o texto da issue para copiar. Com o repositório no ar, abre direto no GitHub.</li>
@@ -2360,18 +2461,18 @@ function viewPrivacy() {
     <p class="lead">O que o Grade Livre guarda, onde fica e quem mais recebe dados quando você usa o site.</p>
     <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
     <h2>Sem conta</h2>
-    <p>Não existe cadastro nem login. O site não pede nome, e-mail ou documento.</p>
-    <h2>O que fica no seu navegador</h2>
-    <p>Trilhas salvas, status das disciplinas, aulas vistas, anotações, cards que você gerou, curtidas, revisões de cards e dias de estudo ficam no armazenamento local (localStorage) deste navegador. Eles não vão para o nosso servidor.</p>
-    <p>Para apagar tudo, use “Apagar meus dados” em <a href="#mine">Minhas trilhas</a>. Limpar os dados do site no navegador tem o mesmo efeito.</p>
-    <p>“Baixar progresso” salva um arquivo com esses dados no seu aparelho. “Carregar arquivo” lê o arquivo dentro do navegador, sem enviar nada.</p>
+    <p>Dá para ver o catálogo, as trilhas e as aulas sem entrar. Nesse caso nada é salvo: o que você marca some ao fechar a página.</p>
+    <h2>Com conta</h2>
+    <p>Você entra com Google ou GitHub. Do provedor recebemos só o nome, o e-mail confirmado e o número da conta lá; nunca a senha. Para entrar na mesma conta pelos dois, ligue o segundo em Conta. Um Gmail entra direto na conta que já tem esse e-mail.</p>
+    <p>Na conta ficam guardados, no nosso servidor: trilhas salvas, status das disciplinas, aulas vistas, anotações, cards que você gerou, curtidas, revisões de cards, checklists e dias de estudo. Ficam até você apagar o progresso ou excluir a conta.</p>
+    <p>Em <a href="#account">Conta</a> você baixa uma cópia de tudo, apaga o progresso ou exclui a conta. Excluir apaga a conta, as sessões e o progresso na hora.</p>
     <h2>Cookies, estatísticas e anúncios</h2>
-    <p>O site não grava cookies e não tem ferramentas de estatística nem anúncios. Se isso mudar, esta página muda antes.</p>
+    <p>Ao entrar, o site grava um cookie de sessão, necessário para saber que é você; ele dura 30 dias sem uso e some quando você sai. Durante o login, um segundo cookie dura no máximo 10 minutos. Não há cookies de estatística ou de anúncios, nem ferramentas de estatística. Se isso mudar, esta página muda antes.</p>
     <h2>Servidor</h2>
     <p>Como qualquer site, o servidor recebe o endereço IP, a data e a página de cada acesso. Esses registros técnicos servem só para manter o site no ar e seguro.</p>
     <h2>Perguntas à IA</h2>
-    <p>Quando você faz uma pergunta ao assistente ou pede à IA cards, anotações, resumo ou outro material de uma aula, o navegador envia ao nosso servidor a pergunta, a conversa em andamento, o que está na tela (aula, curso ou trilha) e, numa aula, as suas anotações dela. O servidor repassa isso a um provedor de modelos de IA pelo OpenRouter. Nenhum dado de conta vai junto, porque não há conta.</p>
-    <p>Para limitar o número de perguntas, o servidor guarda na memória o endereço IP e a hora de cada pergunta por até um dia. Não escreva dados pessoais nas perguntas nem nas anotações.</p>
+    <p>Quando você faz uma pergunta ao assistente ou pede à IA cards, anotações, resumo ou outro material de uma aula, o navegador envia ao nosso servidor a pergunta, a conversa em andamento, o que está na tela (aula, curso ou trilha) e, numa aula, as suas anotações dela. O servidor repassa isso a um provedor de modelos de IA pelo OpenRouter. Nome e e-mail da conta não vão junto.</p>
+    <p>Para limitar o número de perguntas, o servidor guarda na memória o endereço IP, ou o número da conta de quem entrou, e a hora de cada pergunta por até um dia. Não escreva dados pessoais nas perguntas nem nas anotações.</p>
     <h2>Serviços de terceiros</h2>
     <ul>
       <li>Google Fonts (fonts.googleapis.com e fonts.gstatic.com) entrega as fontes de todas as páginas e recebe o seu endereço IP.</li>
@@ -2385,10 +2486,10 @@ function viewPrivacy() {
     <p>O Grade Livre é mantido por ${ext("https://github.com/oornnery", "@oornnery")}, responsável pelos dados tratados aqui. Fale por uma ${ext(REPO + "/issues", "issue no GitHub")} ou, em assunto privado, por um ${ext(REPO + "/security/advisories/new", "relato privado")}.</p>
     <h2>Seus direitos</h2>
     <p>A LGPD (Lei 13.709/2018, art. 18) garante confirmar se há tratamento, acessar, corrigir, apagar e levar seus dados, saber com quem são compartilhados e revogar o consentimento.</p>
-    <p>O que fica no navegador você mesmo vê, leva e apaga em <a href="#mine">Minhas trilhas</a>. Para o resto, use o contato acima. Você também pode reclamar à ANPD, a Autoridade Nacional de Proteção de Dados.</p>
-    <p>Os registros técnicos e as fontes se baseiam no legítimo interesse (art. 7º, IX); as perguntas à IA, no seu pedido (art. 7º, V).</p>
+    <p>O que está na conta você mesmo vê, leva e apaga em <a href="#account">Conta</a>. Para o resto, use o contato acima. Você também pode reclamar à ANPD, a Autoridade Nacional de Proteção de Dados.</p>
+    <p>Os registros técnicos e as fontes se baseiam no legítimo interesse (art. 7º, IX); a conta, o progresso e as perguntas à IA, no seu pedido (art. 7º, V).</p>
     <h2>Mudanças</h2>
-    <p>Login, anúncios e planos pagos ainda não existem. Antes de chegarem, esta página muda, com nova data. Veja também os <a href="#terms">Termos de uso</a>.</p>
+    <p>Anúncios e planos pagos não existem. Antes de chegarem, esta página muda, com nova data. Veja também os <a href="#terms">Termos de uso</a>.</p>
   </section>`;
 }
 function viewTerms() {
@@ -2398,7 +2499,9 @@ function viewTerms() {
     <p class="lead">As regras para usar o Grade Livre.</p>
     <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
     <h2>O serviço</h2>
-    <p>O Grade Livre é gratuito e não pede cadastro. Ele organiza links para aulas, livros, repositórios e plataformas publicados por outras pessoas e instituições.</p>
+    <p>O Grade Livre é gratuito. Ver o catálogo não pede conta; salvar o progresso pede entrar com Google ou GitHub. Ele organiza links para aulas, livros, repositórios e plataformas publicados por outras pessoas e instituições.</p>
+    <h2>Conta</h2>
+    <p>Uma conta por pessoa, ligada ao seu Google ou GitHub. Você responde pelo que faz com ela. Contas usadas para abusar do site podem ser encerradas.</p>
     <h2>Conteúdo de terceiros</h2>
     <p>Cada material pertence ao seu autor ou instituição. Nada é copiado para cá: o site aponta para a fonte original, e os vídeos tocam no player do YouTube.</p>
     <p>Não garantimos que um material continue no ar, gratuito, correto ou completo. Valem o site de origem e os termos dele.</p>
@@ -2442,6 +2545,7 @@ function route() {
   else if (h === "start") html = viewStart(), nav = "start";
   else if (h === "review") html = viewReview();
   else if (h === "mine") html = viewMine();
+  else if (h === "account" || h === "login-failed" || h === "login-link") html = viewAccount(h === "login-link" ? "link" : h === "login-failed"), nav = "account";
   else if (h === "suggest") html = viewSuggest();
   else if (h === "about") html = viewAbout();
   else if (h === "privacy") html = viewPrivacy();
@@ -2464,6 +2568,7 @@ function route() {
   document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const mm = $("#moremenu"); if (mm) { mm.open = false; const inMore = !!mm.querySelector(`[data-nav="${nav}"]`); mm.querySelector("summary").toggleAttribute("aria-current", inMore); if (inMore) $(".tabbar [data-nav=more]")?.setAttribute("aria-current", "page"); }
   refreshDue();
+  const acct = $("#acct"); if (acct) { acct.hidden = PREVIEW; acct.textContent = ACC.user ? "Conta" : "Entrar"; }
   if (document.body.classList.contains("ai-open") && !AI.ctl) aiRender();
   const h1 = $("h1", app); document.title = h1 && h !== "home" && h !== "" ? `${h1.textContent} · Grade Livre` : "Grade Livre";
 }
@@ -2545,8 +2650,11 @@ document.addEventListener("click", e => {
     case "export": exportFile(); break;
     case "anki": { const b = D.decks.find(x => x.id === v); if (b) saveFile(`grade-livre-${b.id}.txt`, ankiText(b), "text/plain"); break; }
     case "import-text": { const msg = importState($("#importt").value); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; break; }
-    case "wipe": $("#wipe").innerHTML = `<div class="confirm"><span>Apagar trilhas salvas, status e revisões deste navegador?</span><button class="btn small" data-act="wipe-yes">Apagar</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
-    case "wipe-yes": S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {}, notes: {} }; save(); route(); toast("Dados apagados"); break;
+    case "wipe": $("#wipe").innerHTML = `<div class="confirm"><span>Apagar trilhas salvas, status, aulas vistas, anotações e revisões?</span><button class="btn small" data-act="wipe-yes">Apagar</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
+    case "wipe-yes": S = EMPTY(); ACC.replace = true; save(); route(); toast("Progresso apagado"); break;
+    case "logout": leave("POST", "/api/logout", "Você saiu da conta"); break;
+    case "del-acct": $("#delacct").innerHTML = `<div class="confirm"><span>Excluir a conta e todo o progresso? Não dá para desfazer.</span><button class="btn small" data-act="del-yes">Excluir</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
+    case "del-yes": leave("DELETE", "/api/me", "Conta excluída"); break;
     case "wipe-no": route(); break;
   }
 });
@@ -2612,6 +2720,6 @@ document.addEventListener("submit", e => {
 
 /* ---------- Start ---------- */
 if (window.claude) $("#fpub")?.remove();
-fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; index(); route(); initLikes(); })
+Promise.all([fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), account]).then(([d]) => { D = d; index(); route(); initLikes(); })
   .catch(() => { app.innerHTML = `<section class="empty"><h1>Não foi possível carregar o catálogo</h1><p>Recarregue a página. Se o erro continuar, os dados estão fora do ar.</p></section>`; });
 </script>

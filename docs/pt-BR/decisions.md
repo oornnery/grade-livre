@@ -4,6 +4,12 @@
 
 ## 02/12/2026
 
+- **Contas:** o progresso só fica salvo com conta, por Google ou GitHub; sem conta, nada fica guardado, nem no
+  navegador. Google e GitHub levam ao mesmo progresso depois de ligados em "Conta"; um Gmail entra sozinho
+  na conta com esse e-mail, outros e-mails nunca (um endereço antigo ou reaproveitado não pode abrir a conta de
+  outra pessoa). O estado é um JSON por conta com número de versão; o salvamento de um aparelho que perdeu um mais
+  novo é recusado (409), e o navegador junta as duas cópias e salva de novo, então nenhum aparelho perde trabalho. SQLite num volume do Docker. A IA continua aberta sem conta, com limite diário maior por conta. A
+  prévia no claude.ai guarda o progresso no navegador, porque não tem servidor.
 - **Visual:** estilo shadcn/ui (neutros zinc, Geist, bordas de 1px), aprovado a partir de um mock da página inicial. O
   verde fica só na marca e no progresso. Ele substitui o tema verde com Atkinson, que parecia genérico.
 - **Nome:** Grade Livre. "Grade" é a grade curricular; o nome diz o que o site é: uma grade universitária aberta e

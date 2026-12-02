@@ -17,7 +17,10 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 FROM python:3.15-slim AS base
-RUN useradd --uid 10001 --home-dir /srv --no-create-home --shell /usr/sbin/nologin app
+RUN useradd --uid 10001 --home-dir /srv --no-create-home --shell /usr/sbin/nologin app \
+    && mkdir /data && chown app /data
+# the accounts database (app/accounts.py): a volume, so it outlives the container
+ENV DATA_DIR=/data
 WORKDIR /srv
 COPY --from=build /srv/.venv /srv/.venv
 ENV PATH=/srv/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 HOST=0.0.0.0 PORT=8000

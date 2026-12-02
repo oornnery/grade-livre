@@ -24,6 +24,7 @@ def client(tmp_path, monkeypatch):
     (tmp_path / "data.json").write_text(json.dumps(DATA), encoding="utf-8")
     (tmp_path / "videos.json").write_text(json.dumps(VIDEOS), encoding="utf-8")
     ai._hits.clear()
+    ai._all.clear()
     ai._cache.clear()
     app = FastAPI()
     app.add_api_route("/api/ask", ai.endpoint(tmp_path), methods=["POST"])
@@ -91,6 +92,7 @@ def test_provider_error_becomes_a_message(client, monkeypatch):
 
 def test_limits_per_address():
     ai._hits.clear()
+    ai._all.clear()
     assert all(ai.allowed("1.2.3.4", now=1000 + i) for i in range(ai.PER_MINUTE))
     assert not ai.allowed("1.2.3.4", now=1000 + ai.PER_MINUTE)
     assert ai.allowed("1.2.3.4", now=1000 + 120)  # a minute later
@@ -99,6 +101,7 @@ def test_limits_per_address():
 
 def test_limits_per_day_forget_old_addresses_and_cap_everyone(monkeypatch):
     ai._hits.clear()
+    ai._all.clear()
     monkeypatch.setattr(ai, "PER_MINUTE", 1000)
     assert all(ai.allowed("1.2.3.4", now=1000 + i) for i in range(ai.PER_DAY))
     assert not ai.allowed("1.2.3.4", now=2000)
@@ -267,6 +270,7 @@ def test_cards_for_a_lesson(tmp_path, monkeypatch):
     (tmp_path / "data.json").write_text(json.dumps(DATA), encoding="utf-8")
     (tmp_path / "videos.json").write_text(json.dumps(VIDEOS), encoding="utf-8")
     ai._hits.clear()
+    ai._all.clear()
     ai._cache.clear()
     app = FastAPI()
     app.add_api_route("/api/cards", ai.cards_endpoint(tmp_path), methods=["POST"])

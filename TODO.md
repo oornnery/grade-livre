@@ -13,10 +13,14 @@ What was left for later. The RFxx codes are the requirements in the
 
 ## Launch (day 0)
 
-Without login, payments or ads; donations only. In order:
+With login (progress saved only in the account), without payments or ads; donations only. In order:
 
 - [ ] Register the domain and put its DNS on Cloudflare; the Tunnel points it to `http://localhost:8003`, with the WAF
   rate limiting rule ([deploy](docs/deploy.md))
+- [ ] OAuth apps at Google and GitHub with the callback URLs, keys and `PUBLIC_URL` in `.env` ([deploy](docs/deploy.md#accounts))
+- [ ] Daily backup of the `data` volume off the VPS, and one restore test
+- [ ] Decide the minimum age (LGPD art. 14; 13, 16 or 18) and say it in the terms
+- [ ] Say in `#privacy` where the server is (Brazil or abroad: LGPD art. 33)
 - [ ] `.env` on the VPS: `ENVIRONMENT=production`, the OpenRouter key with a monthly spending limit set at OpenRouter,
   `AI_PER_MINUTE`, `AI_PER_DAY`, `AI_DAILY_CAP`, and `CLIENT_IP_HEADER=cf-connecting-ip` (without it, behind
   Cloudflare, the per-person limits can be dodged)
@@ -59,12 +63,12 @@ Without login, payments or ads; donations only. In order:
 
 ## Account and progress
 
-- [ ] FastAPI with Google and GitHub login, accounts with the same email merged (RF10)
-- [ ] Progress, lists, saved trails and reviews on the server (RF11–RF13, RF15); today they stay in the browser
+- [x] FastAPI with Google and GitHub login, linked from "Conta"; a Gmail joins the account with its e-mail (RF10)
+- [x] Progress, lists, saved trails and reviews on the server (RF11–RF13, RF15): one JSON per account, with versions
 - [x] Mark lectures as watched one by one (RF11): `S.watched`, in the browser; trail progress weighted by duration
-- [ ] Import progress from the browser on first login
-- [ ] Likes on the server; today only in the artifact and the browser
-- [ ] Export data and delete the account from the profile itself (RF23, LGPD art. 18); today only "Apagar meus dados" (Delete my data) in the browser
+- [x] Import progress from the browser on first login (joined with the account, removed only once saved)
+- [ ] Public like counts on the server; today each account keeps its own likes, and only the artifact counts everyone
+- [x] Export data and delete the account from the profile itself (RF23, LGPD art. 18): "Conta" page
 
 ## Legal, privacy and security
 
@@ -96,14 +100,14 @@ before charging or adding ads.
 - [ ] Trademarks: names and logos of universities and companies only as references, without suggesting a partnership
 
 ### With login
-- [ ] Update the policy: email and name from Google or GitHub, progress, likes, opens
+- [x] Update the policy: email and name from Google or GitHub, progress, likes
 - [ ] Minimum age and rule for minors (LGPD art. 14; decide 13, 16 or 18)
 - [ ] Keep access logs for 6 months if the site belongs to a legal entity with economic purposes (Marco Civil
   da Internet, the Brazilian Internet Civil Framework, Lei 12.965/2014, art. 15); with restricted access
 - [ ] Where the data lives: VPS in Brazil or abroad (international transfer, LGPD art. 33)
 - [ ] Incident response plan: notify the ANPD and the data subjects within 3 business days when there is relevant
   risk (Resolução CD/ANPD 15/2024)
-- [ ] HttpOnly, Secure, SameSite session cookie; the cookie banner is only needed for non-essential cookies
+- [x] HttpOnly, Secure, SameSite session cookie; the cookie banner is only needed for non-essential cookies
 
 ### With payment (supporter plan)
 - [ ] CNPJ (does MEI cover an internet service? check the activity code) and issuing invoices (nota fiscal)
@@ -125,7 +129,13 @@ before charging or adding ads.
 ## Support and ads
 
 - [ ] Donations: Pix, GitHub Sponsors or Apoia.se, with a link in the footer and on the "Sobre" (About) page
-- [ ] Supporter plan at R$ 5/month or R$ 50/year, without ads (Mercado Pago or Stripe, with Pix)
+- [ ] Paid tiers for more AI and no ads (draft in [docs/plans.md](docs/plans.md)): R$ 5 without ads, R$ 15–20 with a
+  larger AI budget and a choice of model; Mercado Pago or Stripe, with Pix
+- [ ] AI budget per account, metered on the server from the cost OpenRouter returns (docs/plans.md, "How to meter")
+- [ ] Admin panel: `ADMIN_EMAILS` / `ADMIN_GOOGLE_DOMAIN`, totals only, sessions and AI controls, runtime limits in a
+  `settings` table, secrets only in `.env`, an audit log (docs/plans.md, "Admin panel")
+- [x] Count free AI per account and per address together, so extra accounts on one connection share the limit
+- [ ] Confirm in the YouTube Developer Policies the rules on ads next to YouTube content and on subscriptions
 - [ ] Ads only once there is search traffic: one block per catalog page, cookie notice, CSP adjusted only for that
 
 ## Pending steps in the trails
