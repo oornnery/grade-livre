@@ -45,6 +45,17 @@ only `app/` and the merged `dist/` onto the Python base. Node and the catalog so
 `SITE_URL` (the domain in canonical URLs and the sitemap) defaults to `https://gradelivre.com.br`; for another
 domain, `docker build --build-arg SITE_URL=https://example.org …`.
 
+The image is built without YouTube API data. `build/` is excluded from the build context
+(`docker/Dockerfile.dockerignore`) and CI has no API key, so the published site has no curation queue
+("aguardando revisão"), no video counts and no lesson lists; the catalog, trails, decks and links work. Those three
+need `build/youtube/` at build time (`task youtube`, `task videos`), younger than 30 days; serving them from the
+image would mean refreshing that data in CI and letting `build/youtube/` into the context.
+
+uvicorn trusts the proxy headers (`X-Forwarded-For`, `X-Forwarded-Proto`) from any address
+(`--forwarded-allow-ips '*'`): the proxy reaches the container through the Docker bridge, not from its 127.0.0.1.
+That is safe only because `docker/compose.yml` publishes the port on the host's `127.0.0.1`; never publish it on
+`0.0.0.0`.
+
 ## Test the image locally
 
 ```bash

@@ -45,6 +45,16 @@ Para voltar a uma versão: `TAG=sha-<commit> docker compose -f docker/compose.ym
 `SITE_URL` (o domínio nas URLs canônicas e no sitemap) tem como padrão `https://gradelivre.com.br`; para outro
 domínio, `docker build --build-arg SITE_URL=https://example.org …`.
 
+A imagem é gerada sem dados da API do YouTube. `build/` fica fora do contexto do build
+(`docker/Dockerfile.dockerignore`) e o CI não tem chave da API, então o site publicado não tem a fila de curadoria
+("aguardando revisão"), as contagens de vídeos nem as listas de aulas; catálogo, trilhas, baralhos e links funcionam.
+Esses três precisam de `build/youtube/` na hora do build (`task youtube`, `task videos`), com menos de 30 dias;
+servi-los pela imagem exigiria atualizar esses dados no CI e deixar `build/youtube/` entrar no contexto.
+
+O uvicorn confia nos cabeçalhos do proxy (`X-Forwarded-For`, `X-Forwarded-Proto`) vindos de qualquer endereço
+(`--forwarded-allow-ips '*'`): o proxy chega ao contêiner pela bridge do Docker, não pelo 127.0.0.1 dele. Isso só é
+seguro porque o `docker/compose.yml` publica a porta no `127.0.0.1` do host; nunca a publique em `0.0.0.0`.
+
 ## Testar a imagem localmente
 
 ```bash

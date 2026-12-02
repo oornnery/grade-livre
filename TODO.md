@@ -17,7 +17,9 @@ What was left for later. The RFxx codes are the requirements in the
   `/subjects/` indexes, title, description, canonical and Open Graph per page, `sitemap.xml` and `robots.txt` (RF24),
   built from `dist/data.json` and served next to the single page
 - [x] Upgrade Astro to 7.4.14 (every 5.x release had open advisories); CI runs `npm audit` on `web/`
-- [ ] Long cache for `/_astro/` in `app/main.py` (the file names carry a hash); today only `/assets/` gets one hour
+- [ ] Long cache for `/_astro/` in `app/main.py` (the file names carry a hash), as `/assets/` already has
+- [ ] YouTube data in the published image: refresh `build/youtube/` in CI (key as a secret) and let it into the
+  build context; today the image has no curation queue, video counts or lesson lists ([deploy](docs/deploy.md))
 - [ ] Link the single page to the static pages (trail, subject, resource), so crawlers also reach them from `/`
 - [ ] The curriculum grid (`trailGrid`) on the static trail page; today it has the strip and the steps
 - [ ] Send the sitemap to Google Search Console once the domain is live

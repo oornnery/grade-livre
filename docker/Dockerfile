@@ -39,9 +39,10 @@ COPY trails ./trails
 COPY decks ./decks
 COPY schema ./schema
 COPY scripts ./scripts
-# Optional: the latest YouTube mapping (build/youtube/), when CI has a key to refresh it. Without it,
-# the site has no "aguardando revisão" queue and no video counts, and everything else works.
-RUN mkdir -p build && python -m app build && rm -rf build
+# Built without YouTube API data: build/ is in Dockerfile.dockerignore and CI has no API key, so the image has
+# no "aguardando revisão" queue, no video counts and no lesson lists; everything else works (docs/deploy.md).
+# build/ here only holds the catalog export the validation writes, removed after.
+RUN python -m app build && rm -rf build
 
 # Astro 7 needs Node 22.23.4 or newer
 FROM node:22-slim AS web
@@ -64,4 +65,6 @@ COPY --from=web /srv/web/dist ./dist
 COPY --from=site /srv/dist ./dist
 ENV ENVIRONMENT=production
 USER app
-CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--proxy-headers", "--forwarded-allow-ips", "127.0.0.1"]
+# The proxy reaches the container through the Docker bridge, never from 127.0.0.1 inside it, so its forwarded
+# headers are trusted from any address: docker/compose.yml publishes the port on the host's 127.0.0.1 only.
+CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--proxy-headers", "--forwarded-allow-ips", "*"]
