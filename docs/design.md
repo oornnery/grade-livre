@@ -91,6 +91,8 @@ Controls use three heights: 32, 36 and 40 px.
 
 ## Text
 
-Short, direct, no slogans. Each sentence states one fact. No bold label in the middle of a sentence, no all caps in
+Short, direct, no slogans. Each sentence states one fact. Titles are one or two plain words ("Certificações", not
+"Certificações gratuitas e baratas"). No hype words (incrível, completo, melhor, imperdível) and no jargon such as
+"com curadoria". No bold label in the middle of a sentence, no all caps in
 labels, no "Do X ao Y" (from X to Y) in series. A button says what happens ("Salvar trilha", save trail; "Abrir
 plataforma", open platform). An error says what happened and what to do.

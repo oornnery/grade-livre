@@ -599,7 +599,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
   <div class="wrap fgrid">
     <div class="fabout">
       <a class="fbrand" href="#home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Grade Livre</a>
-      <p>Aulas abertas de universidades, com curadoria e organizadas para estudar. Gratuito e sem cadastro.</p>
+      <p>Aulas abertas de universidades, por disciplina e em ordem. Gratuito e sem cadastro.</p>
     </div>
     <nav aria-label="Catálogo">
       <h2>Catálogo</h2>
@@ -1514,8 +1514,8 @@ function viewHome() {
   const due = totalDue(), sq = streaks();
   return `
   <section class="hero">
-    <h1>Aulas abertas de universidades, com curadoria e organizadas para estudar.</h1>
-    <p class="lead">Cursos gratuitos da USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras, separados por disciplina e em trilhas. Sem cadastro.</p>
+    <h1>Aulas abertas de universidades, por disciplina e em ordem.</h1>
+    <p class="lead">Cursos gratuitos da USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras. Sem cadastro.</p>
     <form class="hsearch" id="herosearch" role="search">
       <div class="bigsearch">
         <label class="sr" for="heroq">Buscar disciplina, curso ou professor</label>
@@ -1951,7 +1951,7 @@ function viewSources() {
 function viewSocial() {
   const base = D.resources.filter(r => r.group === "social");
   return `
-  <section><h1>Perfis</h1><p class="lead">Quem dá dicas de estudo nas redes, com links para cursos e ferramentas gratuitas. Cada dica boa que aparece vira um material no catálogo.</p>
+  <section><h1>Perfis</h1><p class="lead">Perfis que indicam cursos e ferramentas gratuitas. As dicas boas entram no catálogo.</p>
   ${listFinder("Buscar perfil ou tema", topicField(base) + sortField())}</section>
   <div id="lres">${socialResults()}</div>
   <section><p class="small muted">Conhece um perfil que ajuda a estudar? <a href="#suggest" data-act="mode" data-v="material">Indique</a>.</p></section>`;
@@ -2207,7 +2207,7 @@ function viewSuggest() {
     trail: inp("trail", "Trilha", { req: 1, options: [...D.trails.map(t => t.title), "Nova trilha"] }) +
       inp("action", "O que você propõe?", { req: 1, options: ["Adicionar uma etapa", "Remover ou trocar uma etapa", "Mudar a ordem", "Corrigir pré-requisitos", "Ligar uma plataforma de prática", "Criar uma trilha nova"] }) +
       inp("proposal", "Proposta", { req: 1, full: 1, area: 1, ph: "Descreva a mudança e liste os materiais na ordem sugerida, com links" }) +
-      inp("rationale", "Justificativa", { full: 1, area: 1, ph: "Por que essa ordem ou esse material funciona melhor" }),
+      inp("rationale", "Justificativa", { full: 1, area: 1, ph: "Por que essa ordem ou esse material" }),
     cards: inp("material", "Material ou baralho", { req: 1, full: 1 }) +
       inp("cards", "Cards", { req: 1, full: 1, area: 1, hint: "Uma pergunta e uma resposta por card, com suas palavras. Não copie trechos de aulas ou livros.", ph: "Frente: ...\nVerso: ...\n\nFrente: ...\nVerso: ..." }) +
       inp("source", "Onde conferir", { full: 1, ph: "Aula, capítulo ou página" }),
@@ -2254,7 +2254,7 @@ function viewAbout() {
   return `
   <section class="prose">
     <h1>Sobre</h1>
-    <p class="lead">Tem muito curso universitário gratuito no YouTube e nos sites das universidades, espalhado e sem ordem. Este site junta esse material por disciplina, monta trilhas e acrescenta cards de revisão.</p>
+    <p class="lead">Há muito curso universitário gratuito na internet, mas espalhado. O Grade Livre junta esse material por disciplina, em trilhas, com cards de revisão.</p>
     <p>Tudo é aberto e sem cadastro; a conta, quando existir, serve só para salvar o progresso. Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
     <p>Catálogo, trilhas e cards são arquivos num repositório público no GitHub. Cada mudança tem autor e histórico.</p>
     <h2>Curadoria</h2>

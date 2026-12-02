@@ -91,6 +91,8 @@ Os controles usam três alturas: 32, 36 e 40 px.
 
 ## Texto
 
-Curto, direto, sem slogans. Cada frase afirma um fato. Nada de rótulo em negrito no meio da frase, nada de caixa alta
+Curto, direto, sem slogans. Cada frase afirma um fato. Títulos com uma ou duas palavras simples ("Certificações", não
+"Certificações gratuitas e baratas"). Sem palavras de exagero (incrível, completo, melhor, imperdível) e sem jargão como
+"com curadoria". Nada de rótulo em negrito no meio da frase, nada de caixa alta
 em rótulos, nada de "Do X ao Y" em série. Um botão diz o que acontece ("Salvar trilha", "Abrir plataforma"). Um erro
 diz o que aconteceu e o que fazer.
