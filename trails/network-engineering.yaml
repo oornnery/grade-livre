@@ -1,0 +1,104 @@
+id: network-engineering
+order: 43
+title: Engenheiro de redes
+description: O caminho para trabalhar com infraestrutura de redes, da base ao CCNA, com Linux, roteamento da internet,
+  IPv6, segurança, automação e certificações.
+status: draft
+steps:
+- resource: curso-em-video-redes-de-computadores
+  module: Base de redes
+  comment: Comece aqui, em português, do zero.
+- resource: kunal-kushwaha-computer-networking-full-course
+  module: Base de redes
+  required: false
+  comment: A mesma base em 4 horas, em inglês.
+- resource: cafe-com-redes-wireshark-e-analise-de-pacotes
+  module: Base de redes
+  comment: Ver os pacotes de verdade ajuda a fixar as camadas.
+- resource: protocol-explorer
+  module: Base de redes
+  required: false
+  comment: Cada protocolo passo a passo, no navegador.
+- resource: linux-foundation-lfs101-introduction-to-linux
+  module: Linux e linha de comando
+  comment: Servidores e equipamentos de rede são administrados pelo terminal.
+- resource: curso-em-video-linux-primeiros-passos
+  module: Linux e linha de comando
+  required: false
+  comment: Alternativa em português.
+- resource: overthewire-bandit
+  module: Linux e linha de comando
+  required: false
+  comment: 'Prática: níveis por SSH, só no terminal.'
+- resource: ck-training-ccna-ao-ccie
+  module: Switching e roteamento (CCNA)
+  comment: VLANs, STP, roteamento estático, OSPF e serviços, em português.
+- resource: cisco-packet-tracer
+  module: Switching e roteamento (CCNA)
+  comment: O simulador para fazer os laboratórios.
+- resource: bora-para-pratica-infraestrutura-redes-cisco
+  module: Switching e roteamento (CCNA)
+  required: false
+- resource: cafe-com-redes-workbook-v1
+  module: Switching e roteamento (CCNA)
+  required: false
+  comment: Laboratórios guiados.
+- resource: go-cloud-architects-ccna-training
+  module: Switching e roteamento (CCNA)
+  required: false
+  comment: Curso completo de CCNA, em inglês.
+- resource: curso-ipv6-basico-apostila-nic-br
+  module: Roteamento da internet e IPv6
+  comment: IPv6 do NIC.br, com laboratório.
+- resource: minicurso-de-roteamento-ospf-e-bgp-com-emulador-core
+  module: Roteamento da internet e IPv6
+- resource: boas-praticas-operacionais-para-sistemas-autonomos-bcop-modu
+  module: Roteamento da internet e IPv6
+  required: false
+  comment: Como os provedores operam um sistema autônomo.
+- resource: cafe-com-redes-workbook-advanced-labs-bgp
+  module: Roteamento da internet e IPv6
+  required: false
+- resource: gns3
+  module: Roteamento da internet e IPv6
+  required: false
+  comment: Emulador para laboratórios com imagens reais de roteadores.
+- resource: hardware-redes-brasil-seguranca
+  module: Segurança de redes
+  comment: Firewall, VPN e boas práticas, com prática.
+- resource: matheus-leal-automatizando-redes-com-python
+  module: Automação
+  comment: Configurar equipamentos com Python em vez de linha por linha.
+- resource: learn-linux-tv-ansible
+  module: Automação
+  required: false
+  comment: Ansible, o mais usado para automatizar redes e servidores, em inglês.
+- resource: software-defined-networks-a-systems-approach
+  module: Automação
+  required: false
+  comment: Livro aberto sobre redes definidas por software.
+- resource: stanford-cs144-introduction-to-computer-networking
+  module: Aprofundamento
+  required: false
+  comment: A disciplina de Stanford, para quem quer a teoria completa.
+- resource: computer-networks-a-systems-approach-livro-aberto
+  module: Aprofundamento
+  required: false
+- resource: cisco-ccst-networking
+  module: Certificação
+  required: false
+  comment: A primeira certificação; prova em português.
+- resource: juniper-open-learning-jncia-junos
+  module: Certificação
+  required: false
+  comment: Curso gratuito com desconto no exame JNCIA.
+- resource: cisco-ccna
+  module: Certificação
+  required: false
+  comment: A mais pedida em vagas de redes.
+- resource: cisco-ccst-cybersecurity
+  module: Certificação
+  required: false
+- resource: lpi-linux-essentials
+  module: Certificação
+  required: false
