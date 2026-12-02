@@ -84,12 +84,20 @@ TASKS |= {
     "checklist": "Liste de 15 a 20 coisas para dominar nesta trilha, na ordem de estudo: comandos, conceitos, padrões ou "
     'serviços, conforme o assunto. Responda só com a lista, uma por linha, assim: "- nome curto: o que é, em até oito '
     'palavras".',
+    "outline": "Faça um resumo deste curso pelas aulas do contexto: divida em 4 a 8 partes, cada uma com uma linha "
+    '"## Parte N: tema (aulas X a Y)" e de 2 a 4 itens "- " com o que se aprende, e termine com uma linha "! " dizendo '
+    "para quem o curso serve e o que convém saber antes.",
+    "course_plan": "Monte um plano de estudos por semana para este curso, na ordem das aulas do contexto, com 3 a 5 "
+    'horas por semana. Para cada semana, uma linha "## Semana N: tema" e de 2 a 5 itens "- " com as aulas, usando os '
+    'links delas, como [Título](#lesson-id~video), e uma prática. Termine com uma linha "! " e uma dica de constância.',
     "plan": "Monte um plano de estudos de 8 a 12 semanas para esta trilha, na ordem das etapas do contexto, com 5 a 8 "
     'horas por semana. Para cada semana, uma linha "## Semana N: tema" e de 2 a 4 itens "- " com o que estudar, usando '
     'os links das etapas, como [Nome](#res-id), e uma prática. Termine com uma linha "! " e uma dica de constância.',
 }
-# tasks about a whole trail; the others are about a lesson
+# tasks about a whole trail or a whole course; the others are about a lesson
 TRAIL_TASKS = {"skills", "plan", "checklist"}
+COURSE_TASKS = {"outline", "course_plan"}
+SCOPE = {**dict.fromkeys(TRAIL_TASKS, "trail"), **dict.fromkeys(COURSE_TASKS, "resource")}
 # icons the site draws (TOPIC_ICONS in site/index.html): the model picks a name, never writes SVG
 ICONS = "terminal network cloud shield lock database code gear chart git server globe wifi cpu book bug key layers api container"
 ICON_HINT = (
@@ -355,6 +363,10 @@ def context(dist: Path, body: dict) -> str:
     if r:
         parts.append("Material aberto:\n" + describe(r))
         lessons = (load(dist, "videos.json") or {}).get(r["id"], [])
+        if body.get("task") in COURSE_TASKS and lessons:
+            listed = [f"- aula {n + 1}: [{v[1]}](#lesson-{r['id']}~{v[0]})" for n, v in enumerate(lessons[:MAX_LESSONS])]
+            more = [f"(e mais {len(lessons) - MAX_LESSONS})"] if len(lessons) > MAX_LESSONS else []
+            parts.append(f"Aulas do curso, em ordem ({len(lessons)}):\n" + "\n".join(listed + more))
         i = next((n for n, v in enumerate(lessons) if v[0] == body.get("lesson")), -1)
         if i >= 0:
             near = [f"aula {n + 1}: {lessons[n][1]}" for n in (i - 1, i + 1) if 0 <= n < len(lessons)]
@@ -376,7 +388,7 @@ def context(dist: Path, body: dict) -> str:
 def messages(dist: Path, body: dict) -> list[dict]:
     task = TASKS.get(str(body.get("task")))
     if task:  # no history and no catalog search: the instruction is ours, not a question
-        page = context(dist, {k: body.get(k) for k in ("resource", "lesson", "trail", "notes")})
+        page = context(dist, {k: body.get(k) for k in ("resource", "lesson", "trail", "notes", "task")})
         return [
             {"role": "system", "content": SYSTEM},
             {"role": "system", "content": "Contexto:\n" + page},
@@ -470,7 +482,7 @@ def endpoint(dist: Path):
         if not isinstance(body, dict):
             return JSONResponse({"error": "invalid body"}, status_code=400)
         task = body.get("task")
-        if task is not None and (task not in TASKS or not body.get("trail" if task in TRAIL_TASKS else "lesson")):
+        if task is not None and (task not in TASKS or not body.get(SCOPE.get(task, "lesson"))):
             return JSONResponse({"error": "unknown task"}, status_code=400)
         if task is None and not str(body.get("question", "")).strip():
             return JSONResponse({"error": "empty question"}, status_code=400)

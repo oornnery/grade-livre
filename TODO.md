@@ -166,7 +166,9 @@ web research and deep research.
 - [ ] The user's progress as a tool (sent by the browser, only on request); Haiku 5.5 for questions, Sonnet 5.5 for research and generation, Opus 5.5 only for deep research
 - [ ] Web search and fetch with cited sources; pirate domains blocked; fetched text is data, never instructions
 - [x] Generated on the lesson page: notes, summary, mind map (drawn as a tree), exercises, glossary
-- [ ] The same for a course or a trail (study plan, course summary); export "Meus cards" to Anki
+- [x] The same for a trail (skills map, checklist, weekly plan)
+- [x] Any deck, "Meus cards" included, downloads as a text file Anki imports as is
+- [x] The same for a course page (course outline, weekly plan with the lessons)
 - [x] Cards generated per lesson, checked by the person and kept in "Meus cards" in the browser
 - [ ] Per-video generation shared with everyone after curation review; generated in batch (50% off)
 - [ ] Notebook: the student's own notes and PDFs as sources, private to them

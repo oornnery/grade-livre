@@ -1,0 +1,17 @@
+id: hneemann-digital
+name: Digital
+type: simulador
+institution: Helmut Neemann
+area: Computação
+topic: Arquitetura e sistemas
+level: básico
+language: inglês
+license: GPL-3.0
+cost: gratuito
+url: https://github.com/hneemann/Digital
+github: hneemann/Digital
+note: Simulador de circuitos digitais com testes automáticos e exportação para VHDL e Verilog, feito para o ensino de sistemas
+  digitais.
+verified: true
+curation_note: Repositório oficial confirmado com git ls-remote em 2026-12-02.
+added: '2026-12-02'

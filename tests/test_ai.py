@@ -347,3 +347,18 @@ def test_site_links_lessons_whose_video_id_has_capitals():
 
     js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     assert "(#[A-Za-z0-9~_-]+|https:" in js
+
+
+def test_course_tasks_see_the_lessons_with_links(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, text=sse("## Semana 1"))
+
+    mock_provider(monkeypatch, handler)
+    assert client.post("/api/ask", json={"task": "course_plan", "lesson": "x"}).status_code == 400  # needs the course
+    assert client.post("/api/ask", json={"task": "course_plan", "resource": "py1"}).status_code == 200
+    context = seen["body"]["messages"][1]["content"]
+    assert "aula 2: [Variáveis](#lesson-py1~bbbbbbbbbbb)" in context

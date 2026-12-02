@@ -1,16 +1,14 @@
 id: mundo-senai-senai-play-cursos-gratuitos-ead
-name: Mundo SENAI / SENAI Play – cursos gratuitos EAD
+name: SENAI Play
 type: plataforma de cursos
 institution: SENAI
 area: Computação
 topic: IA e dados
-url: https://www.mundosenai.com.br/
+url: https://play.senai.br/
 free_certificate: true
-cost: gratuito
+cost: gratuito com parte paga
 language: português
 verified: true
-note: Cursos livres a distância do SENAI, gratuitos e com certificado, em áreas como tecnologia, indústria e gestão.
-curation_note: Cursos livres EAD gratuitos com certificado; nome e URL da plataforma mudaram (Mundo SENAI, SENAI Play, Futuro
-  Digital) e a URL não apareceu nos resultados. Link abriu na conferência automática de 2026-12-02. Em 2026-12-02 a URL leva
-  à página do evento Mundo SENAI, sem lista de cursos; o SENAI Play (play.senai.br) fala em certificados de baixo custo. Revisar
-  URL e custo.
+note: Cursos online do SENAI, com opções gratuitas. Confira no site se o curso e o certificado que você quer são gratuitos.
+curation_note: O endereço antigo (mundosenai.com.br) leva a uma página de evento; o SENAI Play abriu em 2026-12-02, mas mostra
+  preços só depois do login. Há menção a certificados de baixo custo.

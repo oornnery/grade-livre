@@ -69,7 +69,8 @@ app/
                  asks OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) and streams the text; read-only tools
                  (search_catalog, get_trail, get_resource) run here, up to 3 rounds; fixed lesson tasks (TASKS: notes, summary,
                  revision sheet, mind map, and for a trail
-                 TRAIL_TASKS: skills map and weekly plan; ICONS lists the icon names the site can draw; exercises, glossary; the browser sends only the key, no tools, no reasoning); lesson cards as JSON
+                 TRAIL_TASKS: skills map, checklist and weekly plan, and for a course COURSE_TASKS: outline and
+                 weekly plan with the lesson list; ICONS lists the icon names the site can draw; exercises, glossary; the browser sends only the key, no tools, no reasoning); lesson cards as JSON
                  (/api/cards, checked by clean_cards); per-address limits
   __main__.py    python -m app serve [--reload] | build
 site/index.html  the whole interface; also published as an artifact

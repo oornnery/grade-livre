@@ -85,6 +85,10 @@ Controls use three heights: 32, 36 and 40 px.
   (saved in the browser and ticked one by one) and a weekly study plan
   that links the trail's own steps. Generated texts may name an icon from a fixed set (`[cloud]`, `[terminal]`…); the
   site draws its own SVG for it, the model never writes SVG.
+- **Course page, "Gerar com IA"** (courses with mapped lessons): a course outline in parts, with lesson ranges, and a
+  weekly plan that links each lesson.
+- **Deck page**: review, all the cards, and "Baixar para o Anki": a text file Anki imports as is (tab separated,
+  with the deck name), for any deck, "Meus cards" included.
 - **Assistant panel** (`aipanel`): "Perguntar" in the top bar, a round button above the tab bar on phones. Opens on
   the right (full screen on a phone; on wide screens the page makes room for it), shows what page it is about
   ("Nesta página: …"), suggestions for that page when empty, the conversation, and a field where Enter sends.
