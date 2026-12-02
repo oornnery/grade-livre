@@ -13,6 +13,8 @@ url: https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-n
 note: 'Certificação de entrada em redes da Cisco: endereçamento, cabeamento, Wi-Fi e solução de problemas. Prova 100-150 de
   50 minutos, em português.'
 practice:
+- cisco-netacad-conceitos-basicos-de-redes
+- nicbr-cisco-ccna-introducao-as-redes
 - cisco-networking-academy-skills-for-all
 - jeremys-it-lab-ccna
 curation_note: Preço conferido na página oficial em 2026-12-02.

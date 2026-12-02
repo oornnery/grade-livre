@@ -13,6 +13,9 @@ url: https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.h
 note: 'A certificação de redes mais pedida em vagas: roteamento, switching, IP, segurança e automação. Não é barata; a prova
   é em inglês ou japonês.'
 practice:
+- nicbr-cisco-ccna-introducao-as-redes
+- nicbr-cisco-ccna-switching-routing-wireless
+- nicbr-cisco-ccna-enterprise-networking
 - cisco-networking-academy-skills-for-all
 - jeremys-it-lab-ccna
 - bora-para-pratica-ccna

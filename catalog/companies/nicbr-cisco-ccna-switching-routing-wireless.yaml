@@ -1,0 +1,16 @@
+id: nicbr-cisco-ccna-switching-routing-wireless
+name: 'CCNAv7: Switching, Routing and Wireless Essentials (NIC.br e Cisco)'
+type: curso
+institution: NIC.br e Cisco
+area: Computação
+topic: Redes
+level: intermediário
+language: português
+cost: gratuito
+free_certificate: true
+url: https://cursoseventos.nic.br/curso/curso-ccna-srwe-cisco-nicbr/
+note: 'Segundo curso do CCNA, em português: VLANs, roteamento entre VLANs, redes sem fio e segurança em switches. 70 horas,
+  turmas todo mês, certificado com nota de 70%.'
+verified: true
+curation_note: Curso gratuito do NIC.br; a página diz gratuito e cita o certificado (conferida em 2026-12-02).
+added: '2026-12-02'

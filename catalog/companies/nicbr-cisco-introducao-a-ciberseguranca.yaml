@@ -1,0 +1,16 @@
+id: nicbr-cisco-introducao-a-ciberseguranca
+name: Introdução à Cibersegurança (NIC.br e Cisco)
+type: curso
+institution: NIC.br e Cisco
+area: Computação
+topic: Segurança
+level: básico
+language: português
+cost: gratuito
+free_certificate: true
+url: https://cursoseventos.nic.br/curso/curso-seguranca-intro-ead-cisco-nicbr/
+note: Curso de 15 horas, no seu ritmo, sobre malware, ataques, firewall e proteção de dados e privacidade, com certificado
+  gratuito.
+verified: true
+curation_note: Curso gratuito do NIC.br; a página diz gratuito e cita o certificado (conferida em 2026-12-02).
+added: '2026-12-02'

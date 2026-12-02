@@ -1,0 +1,15 @@
+id: rnp-esr-protocolos-de-roteamento-ip
+name: Protocolos de Roteamento IP (RNP)
+type: curso
+institution: RNP, Escola Superior de Redes
+area: Computação
+topic: Redes
+level: intermediário
+language: português
+cost: gratuito
+free_certificate: true
+url: https://esr.rnp.br/curso/protocolos-de-roteamento-ip/
+note: 'Curso de 40 horas em aulas ao vivo: rotas estáticas, OSPFv2 e v3, IS-IS, BGP e redistribuição. Próximas turmas em 2027.'
+verified: true
+curation_note: A página diz gratuito e certificado de conclusão; conferida em 2026-12-02.
+added: '2026-12-02'

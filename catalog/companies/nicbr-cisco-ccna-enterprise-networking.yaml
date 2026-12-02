@@ -1,0 +1,16 @@
+id: nicbr-cisco-ccna-enterprise-networking
+name: 'CCNAv7: Enterprise Networking, Security, and Automation (NIC.br e Cisco)'
+type: curso
+institution: NIC.br e Cisco
+area: Computação
+topic: Redes
+level: intermediário
+language: português
+cost: gratuito
+free_certificate: true
+url: https://cursoseventos.nic.br/curso/curso-ccna-ensa-cisco-nicbr/
+note: 'Terceiro curso do CCNA, em português: WAN, QoS, SDN, virtualização, automação e segurança de redes corporativas. 70
+  horas, turmas todo mês, certificado com nota de 70%.'
+verified: true
+curation_note: Curso gratuito do NIC.br; a página diz gratuito e cita o certificado (conferida em 2026-12-02).
+added: '2026-12-02'

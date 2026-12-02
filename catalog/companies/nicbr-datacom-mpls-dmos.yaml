@@ -1,0 +1,15 @@
+id: nicbr-datacom-mpls-dmos
+name: MPLS com switches DmOS (NIC.br e Datacom)
+type: curso
+institution: NIC.br e Datacom
+area: Computação
+topic: Redes
+level: avançado
+language: português
+cost: gratuito
+free_certificate: true
+url: https://cursoseventos.nic.br/curso/curso-mpls-datacom-nicbr/
+note: Curso de 20 horas de MPLS e engenharia de tráfego em switches e OLTs da Datacom, com certificado gratuito.
+verified: true
+curation_note: Curso gratuito do NIC.br; a página diz gratuito e cita o certificado (conferida em 2026-12-02).
+added: '2026-12-02'

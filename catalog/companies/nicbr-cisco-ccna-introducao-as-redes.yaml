@@ -1,0 +1,16 @@
+id: nicbr-cisco-ccna-introducao-as-redes
+name: 'CCNAv7: Introdução às Redes (NIC.br e Cisco)'
+type: curso
+institution: NIC.br e Cisco
+area: Computação
+topic: Redes
+level: básico
+language: português
+cost: gratuito
+free_certificate: true
+url: https://cursoseventos.nic.br/curso/curso-ccna-intro-cisco-nicbr/
+note: 'Primeiro dos três cursos do CCNA, em português, com instrutor do NIC.br: arquitetura de redes, Ethernet, endereçamento
+  IP e configuração básica de roteadores e switches. 70 horas, turmas todo mês, certificado com nota de 70%.'
+verified: true
+curation_note: Curso gratuito do NIC.br; a página diz gratuito e cita o certificado (conferida em 2026-12-02).
+added: '2026-12-02'

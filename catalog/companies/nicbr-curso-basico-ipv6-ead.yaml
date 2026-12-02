@@ -1,0 +1,16 @@
+id: nicbr-curso-basico-ipv6-ead
+name: Curso Básico de IPv6 (a distância)
+type: curso
+institution: NIC.br
+area: Computação
+topic: Redes
+level: básico
+language: português
+cost: gratuito
+free_certificate: true
+url: https://cursoseventos.nic.br/curso/curso-basico-ipv6-ead/
+note: 'Curso de 25 horas do NIC.br, no seu ritmo: por que IPv6, endereçamento, autoconfiguração, roteamento e planejamento,
+  com laboratório em máquina virtual e certificado gratuito.'
+verified: true
+curation_note: Curso gratuito do NIC.br; a página diz gratuito e cita o certificado (conferida em 2026-12-02).
+added: '2026-12-02'
