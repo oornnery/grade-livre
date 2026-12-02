@@ -1,0 +1,16 @@
+id: iuricode-padroes-de-commits
+name: iuricode/padroes-de-commits
+type: repositório de estudo
+institution: GitHub · iuricode
+area: Computação
+topic: Git
+subject: Git
+level: básico
+language: português
+license: MIT
+url: https://github.com/iuricode/padroes-de-commits
+github: iuricode/padroes-de-commits
+verified: true
+note: Commits semânticos (Conventional Commits) em português, com tipos, emojis, exemplos e um hook que valida a mensagem.
+curation_note: Visto num carrossel do Instagram enviado em 2/12/2026; README lido em 2026-12-02.
+added: '2026-12-02'
