@@ -6,4 +6,6 @@ area: Computação
 url: https://www.youtube.com/playlist?list=PLIfZMtpPYFP6zLKlnyAeWY1I85VpyshAA
 youtube_playlist: PLIfZMtpPYFP6zLKlnyAeWY1I85VpyshAA
 verified: true
+note: 'Engenharia reversa em Windows e Linux: sistemas de numeração, executáveis PE e ELF, Assembly, pilha, depuração e técnicas
+  anti-debug.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Programação).

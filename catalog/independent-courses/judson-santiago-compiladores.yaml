@@ -8,4 +8,6 @@ subject: Compiladores
 url: https://www.youtube.com/playlist?list=PLX6Nyaq0ebfhI396WlWN6WlBm-tp7vDtV
 youtube_playlist: PLX6Nyaq0ebfhI396WlWN6WlBm-tp7vDtV
 verified: true
+note: 'Construção de um compilador em C++: tradutor, tabela de símbolos, código intermediário, Flex, autômatos e análise sintática
+  LR.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (7ª Etapa).

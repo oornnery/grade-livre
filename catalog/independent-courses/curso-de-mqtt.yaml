@@ -5,5 +5,6 @@ area: Engenharia
 subject: Sistemas embarcados
 url: https://www.youtube.com/watch?v=WqHIFSYMHy0
 verified: true
+note: Primeira parte de um curso sobre o protocolo MQTT para internet das coisas, do canal Internet e Coisas.
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
   ainda não conferidos pela API. Link abriu na conferência automática de 2026-12-02.

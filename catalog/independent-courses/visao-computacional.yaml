@@ -5,7 +5,11 @@ area: Computação
 subject: Deep learning
 url: https://www.youtube.com/playlist?list=PLmDIGfkfgKy1SBjXA0kBk4DAhIaN1vQOS
 youtube_playlist: PLmDIGfkfgKy1SBjXA0kBk4DAhIaN1vQOS
+skip:
+- ZE7XBe0SjEc
 verified: true
+note: 'Visão computacional na UFSC com o prof. Aldo von Wangenheim: segmentação, filtros, métricas de similaridade e redes
+  convolucionais, com notebooks.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Eletivas). Canal e número de aulas ainda
   não conferidos pela API.
 institution: Aldo von Wangenheim

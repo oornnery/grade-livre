@@ -7,5 +7,9 @@ topic: Estatística e probabilidade
 level: pós
 url: https://www.youtube.com/playlist?list=PL5Dg8nFln2eVsLUFxlYqjKh4Ps5nW2j1W
 youtube_playlist: PL5Dg8nFln2eVsLUFxlYqjKh4Ps5nW2j1W
+skip:
+- eYvf9ySCWcg
 verified: true
+note: 'Disciplina MAE4002 do mestrado em estatística do IME-USP: teoria da medida, variáveis aleatórias, teorema do limite
+  central, estimação e testes.'
 curation_note: Disciplina de mestrado em probabilidade e inferência do IME-USP.

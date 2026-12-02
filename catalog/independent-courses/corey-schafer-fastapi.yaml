@@ -13,4 +13,6 @@ translation_checked_at: '2026-12-02'
 url: https://www.youtube.com/playlist?list=PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI
 youtube_playlist: PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI
 verified: true
+note: 'Uma aplicação web feita do zero com FastAPI: rotas, Pydantic, SQLAlchemy, autenticação com JWT, upload de arquivos
+  e deploy em VPS. Em inglês.'
 curation_note: APIs web com FastAPI, em 19 aulas.

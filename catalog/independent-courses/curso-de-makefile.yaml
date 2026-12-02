@@ -7,6 +7,8 @@ subject: Linux
 url: https://www.youtube.com/playlist?list=PLLCFxfe9wkl-tCZvSCbzQGcNv9nSN5ZAP
 youtube_playlist: PLLCFxfe9wkl-tCZvSCbzQGcNv9nSN5ZAP
 verified: true
+note: 'Compilação com make e Makefile: alvos, dependências, variáveis, wildcards, bibliotecas estáticas e funções, com exemplos
+  em Fortran 90.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
   ainda não conferidos pela API.
 institution: Geofisicando

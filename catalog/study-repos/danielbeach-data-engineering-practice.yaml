@@ -8,5 +8,7 @@ language: inglês
 url: https://github.com/danielbeach/data-engineering-practice
 github: danielbeach/data-engineering-practice
 verified: true
+note: 'Exercícios práticos de engenharia de dados com Docker: download de arquivos, web scraping, Postgres, PySpark e limpeza
+  de dados. Em inglês.'
 curation_note: 'Dez exercícios práticos de engenharia de dados, do iniciante ao avançado: download de arquivos, web scraping,
   PySpark, DuckDB, Polars e qualidade de dados.'

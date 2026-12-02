@@ -7,6 +7,8 @@ subject: Matemática discreta
 url: https://www.youtube.com/playlist?list=PLndfcZyvAqbr2MLCOLEvBNX6FgD8UNWfX
 youtube_playlist: PLndfcZyvAqbr2MLCOLEvBNX6FgD8UNWfX
 verified: true
+note: 'Teoria dos grafos com o prof. Victor Campos: caminhos, grafos bipartidos, emparelhamentos, conectividade, coloração
+  e planaridade.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (6ª Etapa). Canal e número de aulas ainda
   não conferidos pela API.
 institution: Victor Campos

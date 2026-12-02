@@ -7,6 +7,8 @@ subject: Teoria da computação
 url: https://www.youtube.com/playlist?list=PLncEdvQ20-mhD_qMeLHtLnA3XDT1Fr_k4
 youtube_playlist: PLncEdvQ20-mhD_qMeLHtLnA3XDT1Fr_k4
 verified: true
+note: 'Videoaulas da UFABC: autômatos finitos, linguagens regulares, gramáticas livres de contexto, lema do bombeamento, decidibilidade
+  e NP-completude.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (6ª Etapa). Canal e número de aulas ainda
   não conferidos pela API.
 institution: Carla Quem Disse

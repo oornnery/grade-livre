@@ -7,6 +7,7 @@ subject: Computação gráfica
 url: https://www.youtube.com/playlist?list=PL5TJqBvpXQv5zNlgvgH2HGuhZHpnkT3oo
 youtube_playlist: PL5TJqBvpXQv5zNlgvgH2HGuhZHpnkT3oo
 verified: true
+note: Vídeos sobre ray tracing, materiais, câmera virtual, aliasing, transformações e grafo de cena, programados do zero.
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Computação Gráfica). Canal e número de
   aulas ainda não conferidos pela API.
 institution: Programação Dinâmica

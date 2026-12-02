@@ -7,5 +7,10 @@ professors:
 area: Computação
 topic: Bancos de dados e SQL
 level: graduação
-verified: false
-curation_note: 'De memória: aulas de banco de dados e POO publicadas pelo professor; não confirmado na busca.'
+url: https://www.youtube.com/playlist?list=PL3JRjVnXiTBYpnVFYow5p1BBWOx8H_b31
+youtube_playlist: PL3JRjVnXiTBYpnVFYow5p1BBWOx8H_b31
+verified: true
+note: 'Disciplina de bancos de dados do IC-Unicamp com o prof. André Santanchè: modelagem ER e UML, modelo relacional, SQL,
+  normalização, índices, transações, XML, NoSQL e grafos.'
+curation_note: Canal do professor com playlists de Bancos de Dados de 2015 a 2023; escolhida a de 2021, com 57 vídeos que
+  juntam gravações de 2020.2 e 2021.2. Conferido em 2026-12-02.

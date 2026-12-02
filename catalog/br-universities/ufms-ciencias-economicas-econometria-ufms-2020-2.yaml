@@ -7,5 +7,8 @@ topic: Econometria
 level: graduação
 url: https://www.youtube.com/playlist?list=PLMgxefLfiKo1xR3sasyRIoXhf1Yn4KWEk
 youtube_playlist: PLMgxefLfiKo1xR3sasyRIoXhf1Yn4KWEk
+skip:
+- P8fpckqHzsA
+- mIEEKdUWs9E
 verified: true
 note: Econometria básica e regressão múltipla com R para o curso de Ciências Econômicas da UFMS (2020).

@@ -14,5 +14,7 @@ translation_checked_at: '2026-12-02'
 url: https://www.youtube.com/playlist?list=PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN
 youtube_playlist: PL6RdenZrxrw9inR-IJv-erlOKRHjymxMN
 verified: true
+note: 'Videoaulas do curso online de redes de Stanford: modelo em camadas, IP, TCP, roteamento, controle de congestionamento
+  e segurança. Em inglês.'
 curation_note: 'Redes de computadores: camadas da internet, TCP/IP, roteamento, controle de congestionamento, segurança e
   aplicações; a playlist não é do canal @stanfordonline (gravação do MOOC de 2013).'

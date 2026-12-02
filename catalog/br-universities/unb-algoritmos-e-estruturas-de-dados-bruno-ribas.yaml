@@ -5,7 +5,12 @@ institution: UnB (FGA)
 professors:
 - Bruno Ribas
 area: Computação
-topic: IA e dados
+topic: Algoritmos e estruturas de dados
 level: graduação
-verified: false
-curation_note: 'De memória: aulas de EDA/programação competitiva; não confirmado na busca.'
+url: https://www.youtube.com/playlist?list=PLzZut2slkqyztKpYOuuSKkK4EDybkRNZ2
+youtube_playlist: PLzZut2slkqyztKpYOuuSKkK4EDybkRNZ2
+verified: true
+note: 'Gravações da disciplina EDA2 da UnB-FGA (2020/1) com o prof. Bruno Ribas: ordenação, quicksort, mergesort, tabelas
+  hash e grafos, com lives de dúvidas.'
+curation_note: Canal @profBrunoRibas, com uma playlist de EDA2 e de FSO por semestre (2020 a 2021); escolhida EDA-2 UnB-FGA
+  2020/1, com 30 vídeos. Um vídeo da playlist é privado. Conferido em 2026-12-02.

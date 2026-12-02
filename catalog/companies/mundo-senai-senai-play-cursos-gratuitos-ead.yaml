@@ -9,5 +9,8 @@ free_certificate: true
 cost: gratuito
 language: português
 verified: true
+note: Cursos livres a distância do SENAI, gratuitos e com certificado, em áreas como tecnologia, indústria e gestão.
 curation_note: Cursos livres EAD gratuitos com certificado; nome e URL da plataforma mudaram (Mundo SENAI, SENAI Play, Futuro
-  Digital) e a URL não apareceu nos resultados. Link abriu na conferência automática de 2026-12-02.
+  Digital) e a URL não apareceu nos resultados. Link abriu na conferência automática de 2026-12-02. Em 2026-12-02 a URL leva
+  à página do evento Mundo SENAI, sem lista de cursos; o SENAI Play (play.senai.br) fala em certificados de baixo custo. Revisar
+  URL e custo.

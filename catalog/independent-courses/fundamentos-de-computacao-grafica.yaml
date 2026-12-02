@@ -7,6 +7,8 @@ subject: Computação gráfica
 url: https://www.youtube.com/playlist?list=PLE51fUFkeIwLXwe4rvG4EMgw7zgjP-tDx
 youtube_playlist: PLE51fUFkeIwLXwe4rvG4EMgw7zgjP-tDx
 verified: true
+note: 'Disciplina do INF-UFRGS (2020) com o prof. Eduardo Gastal: pipeline gráfico, OpenGL, transformações, rasterização,
+  texturas e iluminação.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (5ª Etapa). Canal e número de aulas ainda
   não conferidos pela API.
 institution: Prof. Eduardo S. L. Gastal

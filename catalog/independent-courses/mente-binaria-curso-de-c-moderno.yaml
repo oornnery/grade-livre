@@ -6,5 +6,9 @@ area: Computação
 subject: C
 url: https://www.youtube.com/playlist?list=PLIfZMtpPYFP5qaS2RFQxcNVkmJLGQwyKE
 youtube_playlist: PLIfZMtpPYFP5qaS2RFQxcNVkmJLGQwyKE
+skip:
+- _GrN71JZ7dg
 verified: true
+note: 'Linguagem C em cerca de 20 aulas: tipos, operadores, condicionais, ponteiros, alocação dinâmica, macros e um projeto
+  final.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados).

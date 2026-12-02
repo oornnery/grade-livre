@@ -1,11 +1,15 @@
 id: ufpr-sistemas-operacionais-conceitos-e-mecanismos-carlos-maz
 name: 'Sistemas Operacionais: Conceitos e Mecanismos - Carlos Maziero'
-type: curso/playlist
+type: curso (vídeo-aulas + materiais)
 institution: UFPR
 professors:
 - Carlos A. Maziero
 area: Computação
 topic: Linux, ferramentas e DevOps
 level: graduação
-verified: false
-curation_note: 'De memória: videoaulas acompanhando o livro aberto do professor; não confirmado na busca.'
+url: https://wiki.inf.ufpr.br/maziero/doku.php?id=socm:start
+license: CC BY-NC-SA 3.0
+verified: true
+note: Livro aberto de sistemas operacionais do prof. Carlos Maziero (UFPR), com o texto em PDF por capítulo, slides e videoaulas
+  para baixar.
+curation_note: Página do livro na wiki do professor, com texto em PDF, slides e 25 vídeos por capítulo. Conferido em 2026-12-02.

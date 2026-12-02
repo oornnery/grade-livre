@@ -8,6 +8,8 @@ subject: VoIP
 level: intermediário
 url: https://www.youtube.com/playlist?list=PLlMFrbn9vCYTmEI8rjtdHtQDNQi8r20T1
 youtube_playlist: PLlMFrbn9vCYTmEI8rjtdHtQDNQi8r20T1
+skip:
+- dM94XV1qYpY
 verified: true
 note: 'Asterisk e FreePBX do básico ao intermediário: ramais, troncos e filas.'
 curation_note: Achado por busca na API do YouTube em 2026-12-02.

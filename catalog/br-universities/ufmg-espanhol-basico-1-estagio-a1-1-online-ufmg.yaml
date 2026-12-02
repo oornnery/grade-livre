@@ -7,5 +7,6 @@ topic: Espanhol
 level: básico
 url: https://www.youtube.com/watch?v=J3AinlLw_bc
 verified: true
-curation_note: Apresentação do curso online de espanhol A1.1 da UFMG; playlist completa não localizada. Link abriu na conferência
-  automática de 2026-12-02.
+note: Vídeo de apresentação do curso online de espanhol básico (nível A1.1) da UFMG.
+curation_note: 'Apresentação do curso online de espanhol A1.1 da UFMG; playlist completa não localizada. Link abriu na conferência
+  automática de 2026-12-02. Em 2026-12-02 a API não achou o vídeo e o oEmbed deu 403: o vídeo parece privado.'

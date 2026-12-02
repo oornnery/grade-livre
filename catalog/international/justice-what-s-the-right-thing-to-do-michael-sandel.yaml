@@ -10,5 +10,7 @@ translation_checked_at: '2026-12-02'
 free_certificate: false
 url: https://www.justiceharvard.org
 youtube_playlist: PL30C13C91CFFEFEA6
+skip:
+- mXjBJUwO660
 verified: true
 note: Primeiro curso de Harvard disponibilizado livremente online e na TV pública, em 12 episódios.

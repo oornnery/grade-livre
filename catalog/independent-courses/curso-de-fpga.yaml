@@ -6,8 +6,11 @@ subject: Sistemas embarcados
 url: https://www.youtube.com/playlist?list=PLZ8dBTV2_5HS79fVexGTtCMDUp7kjnumS
 youtube_playlist: PLZ8dBTV2_5HS79fVexGTtCMDUp7kjnumS
 verified: true
+note: 'FPGA e VHDL no Quartus II: circuitos combinacionais, contadores, registradores, memórias e o padrão IEEE 1164, em cerca
+  de 80 aulas.'
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
   ainda não conferidos pela API.
 institution: WR Kits
 skip:
 - QJ_xeoSlQNY
+- Ds4NO534OA4
