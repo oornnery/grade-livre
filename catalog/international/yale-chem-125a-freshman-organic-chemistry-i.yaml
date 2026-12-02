@@ -1,0 +1,17 @@
+id: yale-chem-125a-freshman-organic-chemistry-i
+name: Yale CHEM 125a Freshman Organic Chemistry I
+type: curso/playlist
+institution: Yale University (Open Yale Courses)
+professors:
+- J. Michael McBride
+area: Química
+topic: Química orgânica
+subject: Química orgânica
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PL3F629F73640F831D
+youtube_playlist: PL3F629F73640F831D
+verified: true
+note: Primeiro semestre de química orgânica de Yale com McBride; a segunda parte também está no canal YaleCourses.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02.
+added: '2026-12-02'
