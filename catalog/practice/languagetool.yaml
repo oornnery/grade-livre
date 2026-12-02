@@ -1,0 +1,13 @@
+id: languagetool
+name: LanguageTool
+type: corretor de texto
+area: Humanidades
+topic: Idiomas
+language: vários idiomas
+cost: gratuito com parte paga
+url: https://languagetool.org/pt-BR
+verified: true
+note: Corretor de ortografia e gramática para textos em inglês. A versão grátis corrige; a Premium reescreve e aponta mais
+  erros.
+curation_note: Abriu em 2026-12-02 (curl). A página compara a versão gratuita com a Premium.
+added: '2026-12-02'

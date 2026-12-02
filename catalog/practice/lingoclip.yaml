@@ -1,0 +1,13 @@
+id: lingoclip
+name: LingoClip (antigo LyricsTraining)
+type: jogo
+area: Humanidades
+topic: Idiomas
+language: vários idiomas
+cost: gratuito com parte paga
+url: https://lingoclip.com/
+verified: true
+note: Complete a letra de músicas enquanto ouve o clipe. Há versão paga.
+curation_note: Abriu em 2026-12-02 num navegador automatizado (Playwright). lyricstraining.com redireciona para lingoclip.com.
+  A página cita a versão paga.
+added: '2026-12-02'

@@ -1,0 +1,15 @@
+id: write-and-improve
+name: Write & Improve (Cambridge)
+type: ferramenta
+institution: Universidade de Cambridge
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+language: inglês
+cost: gratuito com parte paga
+url: https://writeandimprove.com/
+verified: true
+note: Você escreve um texto curto e recebe correção automática e o nível estimado. Os simulados de prova são pagos.
+curation_note: Abriu em 2026-12-02 num navegador automatizado (Playwright). A página diz que a ferramenta é gratuita; os módulos
+  +Test Zone (IELTS e B2 First) são pagos.
+added: '2026-12-02'

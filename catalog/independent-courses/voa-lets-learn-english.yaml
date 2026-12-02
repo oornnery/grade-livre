@@ -1,0 +1,19 @@
+id: voa-lets-learn-english
+name: Let's Learn English
+type: curso/playlist
+institution: VOA Learning English
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PLd9hCvj34W5it4a-RMzhlwNJ-edf5HU3Q
+youtube_playlist: PLd9hCvj34W5it4a-RMzhlwNJ-edf5HU3Q
+skip:
+- KXo12U4kBeA
+- BfWmDdkj138
+verified: true
+note: Curso em vídeo para iniciantes, todo em inglês falado devagar, níveis 1 e 2.
+curation_note: 'Playlist conferida pela API do YouTube em 2026-12-02. Material do governo dos EUA, em domínio público. Pulados:
+  cartão de fim de ano e erros de gravação.'
+added: '2026-12-02'

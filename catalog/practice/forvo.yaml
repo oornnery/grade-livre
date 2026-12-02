@@ -1,0 +1,13 @@
+id: forvo
+name: Forvo
+type: dicionário de pronúncia
+area: Humanidades
+topic: Idiomas
+language: vários idiomas
+cost: gratuito
+url: https://forvo.com/
+verified: true
+note: Palavras pronunciadas por falantes nativos, inclusive nomes e termos que os dicionários não têm. Ouvir é grátis.
+curation_note: Abriu em 2026-12-02 num navegador automatizado (Playwright). Na segunda tentativa o Cloudflare bloqueou o robô.
+  Ouvir é grátis; não conferimos se há plano pago para usuários.
+added: '2026-12-02'

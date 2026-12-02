@@ -1,0 +1,14 @@
+id: cambridge-dictionary
+name: Cambridge Dictionary
+type: dicionário
+institution: Cambridge University Press
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+language: inglês
+cost: gratuito
+url: https://dictionary.cambridge.org/pt/
+verified: true
+note: Dicionário de inglês e inglês-português com áudio britânico e americano e transcrição fonética de cada palavra.
+curation_note: Abriu em 2026-12-02 (curl). A conta +Plus, com listas de palavras e quizzes, também é gratuita.
+added: '2026-12-02'

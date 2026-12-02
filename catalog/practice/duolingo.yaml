@@ -1,0 +1,15 @@
+id: duolingo
+name: Duolingo
+type: aplicativo
+area: Humanidades
+topic: Idiomas
+level: básico
+language: português
+cost: gratuito com parte paga
+url: https://pt.duolingo.com/
+verified: true
+note: Lições curtas diárias no celular ou no navegador, com curso de inglês para quem fala português. O Super Duolingo é pago
+  e tira anúncios e o limite de erros.
+curation_note: Abriu em 2026-12-02 num navegador automatizado (Playwright). A página do Super lista o que a versão grátis
+  tem e o que é pago.
+added: '2026-12-02'

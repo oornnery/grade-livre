@@ -1,0 +1,14 @@
+id: hellotalk
+name: HelloTalk
+type: aplicativo
+area: Humanidades
+topic: Idiomas
+language: vários idiomas
+cost: gratuito com parte paga
+url: https://www.hellotalk.com/
+verified: true
+note: 'Aplicativo de troca de idiomas: você ajuda alguém com português e pratica inglês com nativos, por texto e voz. Há assinatura
+  paga com recursos extras.'
+curation_note: Abriu em 2026-12-02 (curl). O FAQ da página fala de versão gratuita e assinaturas premium. É uma rede social
+  com desconhecidos; vale o cuidado de sempre com dados pessoais.
+added: '2026-12-02'

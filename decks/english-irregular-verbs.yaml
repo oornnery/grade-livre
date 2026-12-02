@@ -1,0 +1,175 @@
+id: english-irregular-verbs
+title: Inglês, verbos irregulares
+description: O passado dos verbos irregulares mais comuns, com uma frase curta e a tradução.
+resources:
+- curso-em-video-ingles-para-iniciantes-modulo-1
+- curso-em-video-ingles-para-iniciantes-modulo-2
+- curso-em-video-ingles-para-iniciantes-modulo-3
+- curso-em-video-ingles-para-iniciantes-modulo-4
+- englishbay-gramatica
+- professor-kenny-ingles-para-iniciantes
+- professor-merson-curso-de-ingles-basico
+- kultivi-ingles-rui-ventura
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: be
+  front: Passado de be (ser, estar)
+  back: was / were — I was tired = eu estava cansado; they were here = eles estavam aqui
+- id: have
+  front: Passado de have (ter)
+  back: had — I had a dog = eu tinha um cachorro
+- id: do
+  front: Passado de do (fazer)
+  back: did — I did my homework = eu fiz minha lição de casa
+- id: say
+  front: Passado de say (dizer)
+  back: said — she said no = ela disse não
+- id: go
+  front: Passado de go (ir)
+  back: went — I went home = eu fui para casa
+- id: get
+  front: Passado de get (conseguir, ficar, chegar)
+  back: got — I got a job = eu consegui um emprego
+- id: make
+  front: Passado de make (fazer, criar)
+  back: made — I made a cake = eu fiz um bolo
+- id: know
+  front: Passado de know (saber, conhecer)
+  back: knew — I knew = eu sabia
+- id: think
+  front: Passado de think (pensar, achar)
+  back: thought — I thought so = eu achei que sim
+- id: take
+  front: Passado de take (pegar, levar)
+  back: took — I took the bus = eu peguei o ônibus
+- id: see
+  front: Passado de see (ver)
+  back: saw — I saw her = eu a vi
+- id: come
+  front: Passado de come (vir)
+  back: came — he came late = ele veio tarde
+- id: give
+  front: Passado de give (dar)
+  back: gave — she gave me a book = ela me deu um livro
+- id: find
+  front: Passado de find (encontrar, achar)
+  back: found — I found my keys = eu achei minhas chaves
+- id: tell
+  front: Passado de tell (contar, dizer a alguém)
+  back: told — he told me = ele me contou
+- id: feel
+  front: Passado de feel (sentir)
+  back: felt — I felt better = eu me senti melhor
+- id: become
+  front: Passado de become (tornar-se)
+  back: became — she became a doctor = ela se tornou médica
+- id: leave
+  front: Passado de leave (sair, deixar)
+  back: left — we left early = nós saímos cedo
+- id: put
+  front: Passado de put (pôr, colocar)
+  back: put — I put it on the table = eu coloquei na mesa (igual ao presente)
+- id: mean
+  front: Passado de mean (significar, querer dizer)
+  back: meant — I meant it = eu falei sério
+- id: keep
+  front: Passado de keep (manter, guardar)
+  back: kept — I kept the receipt = eu guardei o recibo
+- id: let
+  front: Passado de let (deixar, permitir)
+  back: let — they let me in = eles me deixaram entrar (igual ao presente)
+- id: begin
+  front: Passado de begin (começar)
+  back: began — the class began at nine = a aula começou às nove
+- id: bring
+  front: Passado de bring (trazer)
+  back: brought — I brought food = eu trouxe comida
+- id: write
+  front: Passado de write (escrever)
+  back: wrote — I wrote a letter = eu escrevi uma carta
+- id: sit
+  front: Passado de sit (sentar)
+  back: sat — we sat down = nós sentamos
+- id: stand
+  front: Passado de stand (ficar de pé)
+  back: stood — he stood up = ele se levantou
+- id: hear
+  front: Passado de hear (ouvir)
+  back: heard — I heard a noise = eu ouvi um barulho
+- id: run
+  front: Passado de run (correr)
+  back: ran — she ran fast = ela correu rápido
+- id: pay
+  front: Passado de pay (pagar)
+  back: paid — I paid the bill = eu paguei a conta
+- id: meet
+  front: Passado de meet (encontrar, conhecer alguém)
+  back: met — we met in 2020 = nós nos conhecemos em 2020
+- id: lose
+  front: Passado de lose (perder)
+  back: lost — I lost my phone = eu perdi meu celular
+- id: understand
+  front: Passado de understand (entender)
+  back: understood — I understood = eu entendi
+- id: speak
+  front: Passado de speak (falar)
+  back: spoke — he spoke English = ele falou inglês
+- id: read
+  front: Passado de read (ler)
+  back: read — I read the book = eu li o livro (mesma escrita, pronúncia "red")
+- id: spend
+  front: Passado de spend (gastar, passar tempo)
+  back: spent — I spent all my money = eu gastei todo o meu dinheiro
+- id: buy
+  front: Passado de buy (comprar)
+  back: bought — I bought a car = eu comprei um carro
+- id: send
+  front: Passado de send (enviar)
+  back: sent — I sent an email = eu enviei um e-mail
+- id: build
+  front: Passado de build (construir)
+  back: built — they built a house = eles construíram uma casa
+- id: fall
+  front: Passado de fall (cair)
+  back: fell — I fell asleep = eu caí no sono
+- id: sell
+  front: Passado de sell (vender)
+  back: sold — he sold his bike = ele vendeu a bicicleta
+- id: eat
+  front: Passado de eat (comer)
+  back: ate — we ate pizza = nós comemos pizza
+- id: drink
+  front: Passado de drink (beber)
+  back: drank — I drank water = eu bebi água
+- id: sleep
+  front: Passado de sleep (dormir)
+  back: slept — I slept well = eu dormi bem
+- id: drive
+  front: Passado de drive (dirigir)
+  back: drove — she drove to work = ela foi dirigindo para o trabalho
+- id: win
+  front: Passado de win (ganhar, vencer)
+  back: won — we won the game = nós ganhamos o jogo
+- id: teach
+  front: Passado de teach (ensinar)
+  back: taught — she taught me = ela me ensinou
+- id: catch
+  front: Passado de catch (pegar, apanhar)
+  back: caught — I caught a cold = eu peguei um resfriado
+- id: forget
+  front: Passado de forget (esquecer)
+  back: forgot — I forgot = eu esqueci
+- id: choose
+  front: Passado de choose (escolher)
+  back: chose — I chose the blue one = eu escolhi o azul
+- id: break
+  front: Passado de break (quebrar)
+  back: broke — I broke a glass = eu quebrei um copo
+- id: cut
+  front: Passado de cut (cortar)
+  back: cut — I cut my finger = eu cortei o dedo (igual ao presente)
+- id: grow
+  front: Passado de grow (crescer)
+  back: grew — I grew up in Recife = eu cresci em Recife

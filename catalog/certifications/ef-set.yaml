@@ -1,0 +1,18 @@
+id: ef-set
+name: EF SET
+type: certificação
+institution: EF Education First
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+language: vários idiomas
+cost: gratuito
+exam_cost: gratuito
+exam_checked_at: '2026-12-02'
+url: https://www.efset.org/pt/
+note: 'Teste online de inglês com resultado na escala do CEFR e certificado gratuito: 50 minutos (leitura e escuta) ou 90
+  minutos (as quatro habilidades).'
+curation_note: 'Página oficial conferida em 2026-12-02 (curl): ''É grátis'', certificado gratuito, 50 e 90 minutos.'
+verified: true
+added: '2026-12-02'

@@ -1,0 +1,17 @@
+id: professor-merson
+name: Professor Merson (canal)
+type: canal
+institution: Professor Merson
+professors:
+- Emerson (Professor Merson)
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+language: português
+url: https://www.youtube.com/@professormerson
+verified: true
+note: Aulas longas para ouvir, gramática do básico ao intermediário e frases com tradução e pronúncia.
+curation_note: Canal UCmQG2N72mfyZtF1aUM0qkWA conferido pela API em 2026-12-02 (61 mil inscritos). A descrição aponta cursos
+  e materiais em bio.professormerson.com, não conferidos. Indicação do usuário.
+added: '2026-12-02'
