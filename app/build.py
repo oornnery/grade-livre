@@ -32,7 +32,7 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Aulas abertas de universidades, organizadas por disciplina e em trilhas de estudo.">
+<meta name="description" content="Cursos gratuitos de universidades e professores, por disciplina e em trilhas, com cards para revisar.">
 {title}
 {links}
 <link rel="stylesheet" href="assets/{css}">
