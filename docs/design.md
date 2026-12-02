@@ -81,7 +81,8 @@ Controls use three heights: 32, 36 and 40 px.
   assistant), the lesson's cards (the AI can draft some; the person removes
   what is wrong and saves them in "Meus cards", a deck kept in the browser), and the course's lessons on
   the side (below on a phone). The course page opens with a "Continuar: aula N" card; the playlist is only a link.
-- **Trail page, "Gerar com IA"**: a skills map (goal, groups, areas, skills, drawn as a tree) and a weekly study plan
+- **Trail page, "Gerar com IA"**: a skills map (goal, groups, areas, skills, drawn as a tree), a checklist of 15 to 20 things to master
+  (saved in the browser and ticked one by one) and a weekly study plan
   that links the trail's own steps. Generated texts may name an icon from a fixed set (`[cloud]`, `[terminal]`…); the
   site draws its own SVG for it, the model never writes SVG.
 - **Assistant panel** (`aipanel`): "Perguntar" in the top bar, a round button above the tab bar on phones. Opens on

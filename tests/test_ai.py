@@ -327,3 +327,23 @@ def test_site_draws_the_icons_the_model_may_name():
     block = js[js.index("const TOPIC_ICONS = {") : js.index("};", js.index("const TOPIC_ICONS = {"))]
     assert re.findall(r"^  (\w+): '", block, re.M) == ai.ICONS.split()
     assert all(f"[{i}]" in ai.TASKS["skills"] for i in ai.ICONS.split())
+
+
+def test_trails_that_hold_a_matching_resource_are_suggested(tmp_path):
+    data = {
+        "resources": [{"id": "sip", "name": "Curso Básico de VoIP e SIP", "subject": "VoIP"}],
+        "trails": [
+            {"id": "net", "title": "Redes", "description": "Da base ao roteamento.", "steps": [{"resource": "sip", "module": "VoIP"}]}
+        ],
+    }
+    (tmp_path / "data.json").write_text(json.dumps(data), encoding="utf-8")
+    ai._cache.clear()
+    text = ai.context(tmp_path, {"question": "quero aprender sip"})
+    assert "[Redes](#trail-net), módulo VoIP" in text
+
+
+def test_site_links_lessons_whose_video_id_has_capitals():
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert "(#[A-Za-z0-9~_-]+|https:" in js
