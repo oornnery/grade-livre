@@ -1,0 +1,176 @@
+# TODO
+
+What was left for later. The RFxx codes are the requirements in the
+[product document](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb); decisions are in [docs/decisions.md](docs/decisions.md).
+
+## Before the first commit
+
+- [x] Choose the name and run `scripts/rename.py`: Grade Livre (was Trilha Aberta)
+  - Domains on 2026-12-02: gradelivre and ementaaberta available in .com.br, .org.br, .com, .org and .dev;
+    campusaberto.com.br and trilhaaberta.com.br already registered (the second since 2026-10-18)
+- [ ] Register the domain
+- [ ] Create the GitHub repository; enable secret scanning with push protection, Dependabot alerts and protection for `main`
+- [ ] Choose the licenses: MIT for the code, CC BY 4.0 for the catalog data
+- [ ] Pin the CI Actions by commit SHA
+
+## Next version: indexable pages (Astro + FastAPI)
+
+- [x] First step (`web/`, Astro): one static page per resource (RF04), trail and subject, `/trails/` and
+  `/subjects/` indexes, title, description, canonical and Open Graph per page, `sitemap.xml` and `robots.txt` (RF24),
+  built from `dist/data.json` and served next to the single page
+- [x] Upgrade Astro to 7.4.14 (every 5.x release had open advisories); CI runs `npm audit` on `web/`
+- [ ] Long cache for `/_astro/` in `app/main.py` (the file names carry a hash); today only `/assets/` gets one hour
+- [ ] Link the single page to the static pages (trail, subject, resource), so crawlers also reach them from `/`
+- [ ] The curriculum grid (`trailGrid`) on the static trail page; today it has the strip and the steps
+- [ ] Send the sitemap to Google Search Console once the domain is live
+- [ ] Institution, professor and area pages (RF09)
+- [ ] Share image and structured course data per page (RF24)
+- [ ] Static search tolerant of accents and typos, with Pagefind or MiniSearch (RF02)
+- [ ] Filter by institution and duration (RF03); today there are area, topic, level, translation and group
+- [ ] Official YouTube player on the course page, with the list of lectures in curation order (RF05, RF06)
+- [ ] Move the single page's views to Astro one by one (home, explore with search and filters, map, review, my trails,
+  suggestion form), then retire `site/index.html` and make the hash routes redirect to the real URLs
+- [ ] Suggest and report button opening the GitHub issue form (RF16, RF20); today it generates text to copy
+- [ ] Warn when the suggested URL is already in the catalog (RF18)
+
+## Account and progress
+
+- [ ] FastAPI with Google and GitHub login, accounts with the same email merged (RF10)
+- [ ] Progress, lists, saved trails and reviews on the server (RF11–RF13, RF15); today they stay in the browser
+- [ ] Mark lectures as watched one by one (RF11); today the status is per course
+- [ ] Import progress from the browser on first login
+- [ ] Likes on the server; today only in the artifact and the browser
+- [ ] Export data and delete the account (RF23); today only "Apagar meus dados" (Delete my data) in the browser
+
+## Legal, privacy and security
+
+A survey of what the law and the services' terms require, by phase. Not a legal opinion: review with a lawyer
+before charging or adding ads.
+
+### Before launch
+- [ ] State who is responsible for the site (individual or CNPJ) and a visible contact email; registro.br requires
+  a CPF or CNPJ for a .br domain
+- [ ] Privacy policy (LGPD, Lei 13.709/2018, the Brazilian data protection law): what data it collects, for what, legal basis, for how long,
+  who it is shared with, data subject rights and how to exercise them, data protection officer contact (art. 41)
+- [ ] Terms of use: the site only indexes, each resource belongs to its author, rules for suggestions and comments
+- [ ] Takedown channel for anyone who holds rights over a resource (Lei 9.610/1998, the Brazilian Copyright Act), with a response deadline
+- [ ] The privacy policy cites Google's, because the site uses the YouTube Data API and the YouTube player (required by
+  the API terms)
+- [ ] Cloudflare Web Analytics without cookies: no banner needed; note this in the policy
+- [ ] Repository licenses: MIT for the code, CC BY 4.0 for the data; attribution to the lists used (free-programming-books
+  CC BY 4.0, coding-interview-university CC BY-SA 4.0) in a NOTICE file and on the "Fontes" (Sources) page
+- [ ] Accessibility: the Lei Brasileira de Inclusão (Brazilian Inclusion Law, Lei 13.146/2015, art. 63) requires accessible sites; audit against
+  WCAG 2.1 AA (contrast, keyboard, screen reader)
+- [ ] Trademarks: names and logos of universities and companies only as references, without suggesting a partnership
+
+### With login
+- [ ] Update the policy: email and name from Google or GitHub, progress, likes, opens
+- [ ] Minimum age and rule for minors (LGPD art. 14; decide 13, 16 or 18)
+- [ ] Export and delete the account from the profile itself (LGPD art. 18)
+- [ ] Keep access logs for 6 months if the site belongs to a legal entity with economic purposes (Marco Civil
+  da Internet, the Brazilian Internet Civil Framework, Lei 12.965/2014, art. 15); with restricted access
+- [ ] Where the data lives: VPS in Brazil or abroad (international transfer, LGPD art. 33)
+- [ ] Incident response plan: notify the ANPD and the data subjects within 3 business days when there is relevant
+  risk (Resolução CD/ANPD 15/2024)
+- [ ] HttpOnly, Secure, SameSite session cookie; the cookie banner is only needed for non-essential cookies
+
+### With payment (supporter plan)
+- [ ] CNPJ (does MEI cover an internet service? check the activity code) and issuing invoices (nota fiscal)
+- [ ] Código de Defesa do Consumidor (CDC, the Consumer Protection Code): 7-day right of withdrawal (art. 49), cancellation as easy as
+  subscribing, clear price and renewal
+- [ ] Decreto 7.962/2013 (e-commerce decree): name, CNPJ, address and contact visible on the site
+- [ ] Card data only at the provider (Mercado Pago or Stripe), never on the server
+
+### With ads
+- [ ] Cookie consent banner before loading the ad script (LGPD)
+- [ ] AdSense policies: enough original content per page, nothing near the player or the review
+- [ ] Adjust the CSP only for the ad domain
+
+### Ongoing security
+- [ ] Enable secret scanning, Dependabot alerts and protection for `main` on GitHub
+- [ ] Pin the Actions by SHA
+- [ ] Database backup (once there is one) outside the VPS, with a restore test
+- [ ] Weekly link check (`scripts/check_links.py`) and playlist check in CI
+
+## Support and ads
+
+- [ ] Donations: Pix, GitHub Sponsors or Apoia.se, with a link in the footer and on the "Sobre" (About) page
+- [ ] Supporter plan at R$ 5/month or R$ 50/year, without ads (Mercado Pago or Stripe, with Pix)
+- [ ] Ads only once there is search traffic: one block per catalog page, cookie notice, CSP adjusted only for that
+
+## Pending steps in the trails
+
+Steps the trail needs and for which there is no resource in the catalog yet (17). On the site they show as a dashed
+orange box, with the "Indicar material" (Suggest a resource) button. Found a good resource: create the YAML in `catalog/` and replace
+`pending:` with `resource:` in the trail. `uv run task validate` lists the missing ones.
+
+- [ ] "Programação do zero": "Testes automatizados com pytest, em português" (Programming from scratch: automated testing with pytest, in Portuguese)
+- [ ] "Python": "Testes com pytest, em português" (Python: testing with pytest, in Portuguese)
+- [ ] "Algoritmos e estruturas de dados": "Operações bit a bit" (Algorithms and data structures: bitwise operations)
+- [ ] "Ciência da Computação": "Computação e sociedade" (Computer Science: computing and society)
+- [ ] "C": "Valgrind e vazamentos de memória" (C: Valgrind and memory leaks)
+- [ ] "Bancos de dados e SQL": "Funções de janela (window functions)" (Databases and SQL: window functions)
+- [ ] "Java": "Coleções, exceções e streams" (Java: collections, exceptions and streams)
+- [ ] "Kotlin": "Kotlin para Android" (Kotlin: Kotlin for Android)
+- [ ] "PHP": "Laravel"
+- [ ] "C#": "ASP.NET Core"
+- [ ] "Física básica": "Óptica (Física IV)" (Basic physics: optics, Physics IV)
+- [ ] "Física básica": "Física experimental" (Basic physics: experimental physics)
+- [ ] "Economia": "História econômica do Brasil" (Economics: economic history of Brazil)
+- [ ] "Economia": "Economia brasileira contemporânea" (Economics: contemporary Brazilian economy)
+- [ ] "Direito": "Processo penal" (Law: criminal procedure)
+- [ ] "Direito": "Direito internacional" (Law: international law)
+- [ ] "Bases da saúde": "Microbiologia e parasitologia médicas" (Health foundations: medical microbiology and parasitology)
+
+## Catalog
+
+- [ ] Review the 100 resources marked "não verificado" (unverified)
+- [ ] Empty the queue of 1,852 playlists marked "a revisar" (to review)
+- [ ] Process `build/pending-links.txt` with the YouTube quota (scheduled task): 126 channels and playlists, the long
+  courses from the "do these" video (freeCodeCamp: Python, data structures, MERN, SQL, Git, networking, operating systems;
+  Berkeley's CS162) and the YouTube channels @softwarewithnick and @localhostvicky
+- [ ] Check the 52 resources taken from free-programming-books (added as "não verificado")
+- [ ] Check the @localhostvicky profile: topic, language and whether it points to free resources
+- [ ] Malmons Lab (malware analysis labs in game form; 4 of 10 free): find the official address
+  and confirm what is free before cataloging
+- [ ] VoIP, SIP, Asterisk and telecom channels in Portuguese; a "VoIP e telecom" module in the networking trail
+- [ ] Check Web Security Academy, OffSec Proving Grounds Play and Cybrary (added without checking)
+- [ ] Find the current address of the book "Kali Linux Revealed"
+- [ ] Review the 107 cards (they are drafts) and create decks for the trails that have none
+- [ ] Weekly CI job: resync playlists and flag removed or private videos (RF21)
+- [ ] Weekly CI job: check for broken links
+
+## V1
+
+- [ ] User-created trails, publish and unpublish (RF25); copy a trail with credit (RF26)
+- [ ] Prerequisite map per trail (RF27); today there are the general map and the grid
+- [ ] Rating from 1 to 5 and a short review (RF28)
+- [ ] User confirms or corrects the translation status (RF29)
+- [ ] Notes per lecture with video timestamp (RF30)
+- [ ] Weekly goal and email reminder (RF31)
+- [ ] Optional public profile (RF32)
+- [ ] Import a trail from a Markdown file in a public repository (RF33)
+- [ ] Read-only public API and JSON export (RF34)
+
+## Estudo+ plan (R$ 20/month): AI assistant (V2)
+
+Order: per-video lessons and progress (free) → login and synced progress → payment and supporter plan → Estudo+ →
+web research and deep research.
+
+- [ ] Chat with tools in FastAPI (Messages API tool loop): catalog search, open trail/resource, the user's progress;
+  Haiku 5.5 for questions, Sonnet 5.5 for research and generation, Opus 5.5 only for deep research
+- [ ] Web search and fetch with cited sources; pirate domains blocked; fetched text is data, never instructions
+- [ ] Artifacts next to the chat: mind map (markmap or Mermaid), card deck (Anki export), study guide, quiz, FAQ
+- [ ] Per-video generation shared with everyone after curation review; generated in batch (50% off)
+- [ ] Notebook: the student's own notes and PDFs as sources, private to them
+- [ ] Caption sources: partner channels authorizing their own captions (OAuth); open course material (no "NC" in paid
+  features); never scraped YouTube transcripts
+- [ ] Quotas per plan (≈30 web research/month, ≈40 video generations/month), per-minute limits, daily spending cap
+- [ ] Priority queue for Estudo+ suggestions and trail requests
+- [ ] Privacy policy: text sent to an AI provider; CDC art. 49 seven-day withdrawal for subscriptions
+
+## To decide
+
+- [ ] For-profit or non-profit project (association, company or mixed)
+- [ ] Minimum age to create an account: 16 or 18
+- [ ] Time and money per month, which set the MVP timeline
