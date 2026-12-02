@@ -11,9 +11,6 @@ sources:
 steps:
 - resource: rapadura-dev-kotlin-basico
   module: Fundamentos
-- resource: devaria-kotlin-2021
-  module: Fundamentos
-  required: false
 - resource: kotlin-docs
   module: Fundamentos
   required: false

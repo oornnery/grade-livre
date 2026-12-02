@@ -34,6 +34,6 @@ steps:
 - resource: intensivo-gitflow
   module: Cursos
   required: true
-- resource: desbravando-ci-cd
+- pending: CI/CD
   module: Cursos
-  required: true
+  comment: Os vídeos do curso indicado pela Universidade Livre ficaram privados.

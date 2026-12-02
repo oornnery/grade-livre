@@ -44,8 +44,6 @@ steps:
   module: Contêineres e nuvem
 - resource: curso-de-introducao-ao-kubernetes
   module: Contêineres e nuvem
-- resource: desbravando-ci-cd
-  module: Contêineres e nuvem
 - resource: aws-skill-builder
   module: Contêineres e nuvem
   required: false

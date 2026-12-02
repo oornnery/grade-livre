@@ -29,9 +29,9 @@ steps:
 - resource: teoria-e-ferramentas-de-comando-e-controle
   module: Cursos
   required: true
-- resource: curso-python-para-pentesters
+- pending: Python para pentesters
   module: Cursos
-  required: true
+  comment: O curso indicado pela Universidade Livre saiu do YouTube.
 - resource: overthewire-bandit
   module: Prática
   required: true
