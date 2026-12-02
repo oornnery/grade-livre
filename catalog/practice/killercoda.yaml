@@ -1,0 +1,15 @@
+id: killercoda
+name: Killercoda
+type: laboratório
+institution: Killercoda
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://killercoda.com/
+verified: true
+note: Cenários de Linux, Kubernetes e DevOps num terminal de verdade no navegador. A sessão gratuita dura uma hora e pode
+  ser reiniciada; o plano pago tira o limite.
+curation_note: Visto num reel sobre prática de Linux, enviado em 2/12/2026. Abriu em 2026-12-02.
+added: '2026-12-02'

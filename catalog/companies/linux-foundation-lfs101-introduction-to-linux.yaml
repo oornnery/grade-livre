@@ -1,0 +1,15 @@
+id: linux-foundation-lfs101-introduction-to-linux
+name: Introduction to Linux (LFS101)
+type: curso
+institution: Linux Foundation
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: inglês
+cost: gratuito
+url: https://training.linuxfoundation.org/training/introduction-to-linux/
+verified: true
+note: Curso gratuito de introdução ao Linux, com cerca de 60 horas, do uso da linha de comando à administração básica.
+  Prepara para o Linux Essentials e o LPIC-1.
+curation_note: Visto num reel sobre prática de Linux, enviado em 2/12/2026. Abriu em 2026-12-02. O reel diz 90 dias de acesso.
+added: '2026-12-02'
