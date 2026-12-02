@@ -504,6 +504,8 @@ details > summary.lnk::-webkit-details-marker { display: none }
 .answer:empty { display: none }
 .answer ul, .answer ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px }
 #aiform { margin-top: 10px }
+.pub { white-space: nowrap }
+.fpub { margin-top: 24px }
 .lprog { display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; gap: 10px; align-items: center }
 .lprog .bar { height: 4px }
 .lprog .lnk { white-space: nowrap }
@@ -538,7 +540,9 @@ details > summary.lnk::-webkit-details-marker { display: none }
   </div>
 </header>
 
-<main class="wrap" id="app"><p class="loading">Carregando o catálogo…</p></main>
+<main class="wrap" id="app"><p class="loading">Carregando o catálogo…</p>
+  <noscript><p>O app precisa de JavaScript. Sem ele, veja as <a href="/trails/">trilhas</a> e as <a href="/subjects/">disciplinas</a>.</p></noscript>
+</main>
 
 <footer class="site">
   <div class="wrap fgrid">
@@ -560,6 +564,7 @@ details > summary.lnk::-webkit-details-marker { display: none }
       <p>Algum link infringe direito seu? <a href="#suggest" data-act="mode" data-v="problem">Peça a retirada</a>.</p>
     </div>
   </div>
+  <div class="wrap fpub" id="fpub"><p class="small">Páginas para buscadores e para compartilhar: <a href="/trails/">trilhas</a> · <a href="/subjects/">disciplinas</a> · <a href="/sitemap.xml">mapa do site</a></p></div>
   <div class="wrap"><p class="fbase">Os materiais pertencem aos seus autores e instituições. Aqui só tem links para a fonte original; nada é copiado.</p></div>
 </footer>
 
@@ -789,6 +794,9 @@ function stepFrac(id) {
 }
 /* A lesson opens in the player on this page; inside the artifact (no iframes) and for videos that do not embed, on YouTube */
 const ytWatch = (r, vid, i) => `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}${r.youtube_playlist ? "&list=" + encodeURIComponent(r.youtube_playlist) + (i != null ? "&index=" + (i + 1) : "") : ""}`;
+/* Static, indexable pages built by web/ (Astro). They exist only on the served site, not in the artifact preview. */
+const slugOf = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const pub = path => window.claude ? "" : `<a class="lnk sm pub" href="${esc(path)}">Página pública</a>`;
 const lessonLink = (r, v) => `href="#lesson-${esc(r.id)}~${esc(v[0])}"`;
 /* The "Aulas" block: progress, next lesson and every lesson with its "vista" checkbox */
 function lessonsBlock(r, cur = "") {
@@ -1246,7 +1254,7 @@ const pool0 = () => X.subject ? (bySubject[X.subject] || []) : X.group === "mapp
 function exploreFilters() {
   const pool = pool0();
   const sub = bySubject[X.subject] || [];
-  $("#xsubject").innerHTML = X.subject ? `<div class="sechead"><h2>${esc(X.subject)}</h2><span class="row-btns" style="align-items:center">${SEQ[X.subject] ? `<button class="lnk sm" data-act="subject" data-v="${esc(SEQ[X.subject])}">Depois: ${esc(SEQ[X.subject])}</button>` : ""}<button class="btn small" data-act="subject" data-v="">Voltar ao catálogo</button></span></div>` + pickBlock(X.subject) : "";
+  $("#xsubject").innerHTML = X.subject ? `<div class="sechead"><h2>${esc(X.subject)}</h2><span class="row-btns" style="align-items:center">${SEQ[X.subject] ? `<button class="lnk sm" data-act="subject" data-v="${esc(SEQ[X.subject])}">Depois: ${esc(SEQ[X.subject])}</button>` : ""}${D.resources.some(r => r.subject === X.subject) ? pub(`/subjects/${slugOf(X.subject)}/`) : ""}<button class="btn small" data-act="subject" data-v="">Voltar ao catálogo</button></span></div>` + pickBlock(X.subject) : "";
   $("#xgroupf").hidden = !!X.subject;
   if ($("#xq").value !== X.q) $("#xq").value = X.q;
   const opts = (key, all) => { const v = [...new Set(pool.filter(r => key !== "topic" || !X.area || r.area === X.area).map(r => r[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt")); return `<option value="">${all}</option>` + v.map(x => `<option ${x === X[key === "translation" ? "transl" : key] ? "selected" : ""}>${esc(x)}</option>`).join(""); };
@@ -1331,7 +1339,7 @@ function viewMaterial(id, cur = "") {
     ${tagsFor(r)}
     ${r.note ? `<p class="lead">${esc(r.note)}</p>` : ""}
     ${(r.via || []).filter(p => byId[p]).length ? `<p class="small muted">Indicado por ${r.via.filter(p => byId[p]).map(p => `<a href="#res-${esc(p)}">${esc(byId[p].name)}</a>`).join(", ")}</p>` : ""}
-    <div class="row-btns" style="align-items:center"><div class="seg" role="group" aria-label="Meu status">${Object.entries(STATUS).map(([k, l]) => `<button type="button" data-act="status" data-id="${esc(id)}" data-v="${k}" aria-pressed="${st === k}">${l}</button>`).join("")}</div>${likeBtn(id)}</div>
+    <div class="row-btns" style="align-items:center"><div class="seg" role="group" aria-label="Meu status">${Object.entries(STATUS).map(([k, l]) => `<button type="button" data-act="status" data-id="${esc(id)}" data-v="${k}" aria-pressed="${st === k}">${l}</button>`).join("")}</div>${likeBtn(id)}${r.mapped ? "" : pub(`/resources/${r.id}/`)}</div>
   </section>
   <div class="mlayout">
     <div class="blocks">
@@ -1397,7 +1405,7 @@ function subjectAreas() {
 function viewSubjects() {
   const areas = subjectAreas();
   return `
-  <section><h1>Disciplinas</h1><p class="lead">O número é quantas fontes cada disciplina tem.</p>
+  <section><h1>Disciplinas</h1><p class="lead">O número é quantas fontes cada disciplina tem. ${pub("/subjects/")}</p>
   ${listFinder("Buscar disciplina", selectField("larea", "Área", "Todas", AREA_ORDER.filter(a => areas[a]).map(a => [a, areas[a].length]), LF.area) + sortField(["rel", "liked", "opened", "name"]))}</section>
   <div id="lres">${subjectsResults()}</div>`;
 }
@@ -1670,7 +1678,7 @@ function platformsResults() {
 }
 function viewTrails() {
   return `
-  <section><h1>Trilhas</h1><p class="lead">Disciplinas em ordem, com aula, prática e revisão em cada etapa.</p>
+  <section><h1>Trilhas</h1><p class="lead">Disciplinas em ordem, com aula, prática e revisão em cada etapa. ${pub("/trails/")}</p>
   ${listFinder("Buscar trilha", sortField(["rel", "liked", "name"]))}</section>
   <div id="lres">${trailsResults()}</div>
   ${topBlock("trails", "Trilhas mais curtidas")}
@@ -1695,6 +1703,7 @@ function viewTrail(id) {
     <div class="row-btns">
       <button class="btn ${saved ? "" : "primary"}" data-act="save-trail" data-v="${esc(id)}">${saved ? "Remover das minhas trilhas" : "Salvar trilha"}</button>
       ${likeBtn("t:" + id)}
+      ${pub(`/trails/${t.id}/`)}
       <a class="lnk" href="#suggest" data-act="adjust-trail" data-v="${esc(id)}">Propor ajuste</a>
     </div>
   </section>
@@ -2111,6 +2120,7 @@ document.addEventListener("submit", e => {
 });
 
 /* ---------- Start ---------- */
+if (window.claude) $("#fpub")?.remove();
 fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; index(); route(); initLikes(); })
   .catch(() => { app.innerHTML = `<section class="empty"><h1>Não foi possível carregar o catálogo</h1><p>Recarregue a página. Se o erro continuar, os dados estão fora do ar.</p></section>`; });
 </script>

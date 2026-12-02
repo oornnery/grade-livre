@@ -20,7 +20,7 @@ What was left for later. The RFxx codes are the requirements in the
 - [ ] Long cache for `/_astro/` in `app/main.py` (the file names carry a hash), as `/assets/` already has
 - [ ] YouTube data in the published image: refresh `build/youtube/` in CI (key as a secret) and let it into the
   build context; today the image has no curation queue, video counts or lesson lists ([deploy](docs/deploy.md))
-- [ ] Link the single page to the static pages (trail, subject, resource), so crawlers also reach them from `/`
+- [x] Link the single page to the static pages (trail, subject, resource), so crawlers also reach them from `/`
 - [ ] The curriculum grid (`trailGrid`) on the static trail page; today it has the strip and the steps
 - [ ] Send the sitemap to Google Search Console once the domain is live
 - [ ] Institution, professor and area pages (RF09)

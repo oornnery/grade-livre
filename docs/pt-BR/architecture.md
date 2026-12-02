@@ -48,7 +48,11 @@ visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main
 - O app de página única cuida de `/` e das suas rotas com hash (`#trail-<id>`, `#res-<id>`, `#explore`…). As páginas
   estáticas ficam em `/trails/<id>/`, `/subjects/<slug>/` (kebab case ASCII do nome da disciplina) e
   `/resources/<id>/`, com `/trails/` e `/subjects/` como índices. Elas não têm script: os links para o app
-  (`/#trail-<id>`, "Abrir no app") levam aonde ficam o progresso, as curtidas e o salvamento.
+  (`/#trail-<id>`, "Abrir no app") levam aonde ficam o progresso, as curtidas e o salvamento. No outro sentido, o
+  app liga cada material, trilha e disciplina à sua página estática ("Página pública"), o rodapé liga `/trails/`,
+  `/subjects/` e `/sitemap.xml`, e um bloco `<noscript>` faz o mesmo, para que os buscadores cheguem às páginas a
+  partir de `/`. `slugOf` no app e `slug` em `web/src/lib/catalog.ts` precisam continuar sendo a mesma função.
+  Dentro da prévia no artifact esses links ficam escondidos.
 - O Astro lê o JSON que `scripts/build_data.py` escreve; o YAML só é lido e validado em Python.
   `web/scripts/sync-css.mjs` copia o bloco `<style>` e os links de fontes de `site/index.html` antes de cada build,
   para que os dois fiquem iguais. O Astro junta esse CSS num único arquivo linkado (`/_astro/site.<hash>.css`), nunca

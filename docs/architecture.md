@@ -47,7 +47,10 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
 - The single-page app owns `/` and its hash routes (`#trail-<id>`, `#res-<id>`, `#explore`…). The static pages
   live at `/trails/<id>/`, `/subjects/<slug>/` (ASCII kebab case of the subject name) and `/resources/<id>/`, with
   `/trails/` and `/subjects/` as indexes. They have no script: links to the app (`/#trail-<id>`, "Abrir no app")
-  are where progress, likes and saving happen.
+  are where progress, likes and saving happen. The other way round, the app links each resource, trail and subject
+  to its static page ("Página pública"), the footer links `/trails/`, `/subjects/` and `/sitemap.xml`, and a
+  `<noscript>` block does the same, so crawlers reach the pages from `/`. `slugOf` in the app and `slug` in
+  `web/src/lib/catalog.ts` must stay the same function. Inside the artifact preview these links are hidden.
 - Astro reads the JSON that `scripts/build_data.py` writes; the YAML is parsed and validated only in Python.
   `web/scripts/sync-css.mjs` copies the `<style>` block and the font links of `site/index.html` before each build,
   so both look the same. Astro bundles that CSS into one linked file (`/_astro/site.<hash>.css`), never inline.
