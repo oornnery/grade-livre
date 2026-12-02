@@ -1,0 +1,205 @@
+<title>Grade Livre shadcn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product UI, shadcn/ui conventions as asked
+   IDEA a quiet component kit: neutral zinc surfaces, 1px borders, the catalog's real data doing the talking
+   PICTURE the trail cards: each step drawn as a segment, required/optional/pending at a glance
+   COLOUR zinc neutrals, near-black primary, one green for brand and progress, amber for pending
+   TYPE Geist + Geist Mono for counts
+   LAYOUT header, left-aligned hero with search+filters, catalog items in two columns, carousel, trails grid; phone stacks with a tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#09090b);--fg:light-dark(#09090b,#fafafa);--card:light-dark(#fff,#0c0c0e);--muted:light-dark(#f4f4f5,#18181b);--mfg:light-dark(#71717a,#a1a1aa);--border:light-dark(#e4e4e7,#27272a);--input:light-dark(#e4e4e7,#2f2f33);--primary:light-dark(#18181b,#fafafa);--pfg:light-dark(#fafafa,#18181b);--brand:light-dark(#16a34a,#22c55e);--brand-soft:light-dark(#dcfce7,#052e16);--warn:light-dark(#d97706,#f59e0b);--ring:light-dark(#a1a1aa,#52525b);--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media(min-width:860px){body{padding-bottom:0}}
+a{color:inherit;text-decoration:none}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header .wrap{height:56px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.mark{width:22px;height:22px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.mark i{border-radius:3px;background:var(--fg)}.mark i:nth-child(2){background:var(--brand)}.mark i:nth-child(3){background:var(--border)}
+nav.top{display:flex;gap:2px;flex:1}
+nav.top a{padding:6px 10px;border-radius:8px;color:var(--mfg);font-size:14px}
+nav.top a:hover{color:var(--fg);background:var(--muted)}nav.top a.on{color:var(--fg)}
+.cmd{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 10px;border:1px solid var(--border);border-radius:8px;color:var(--mfg);background:var(--bg);width:220px;font-size:13px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.cmd span{flex:1;text-align:left}
+kbd{font:500 11px "Geist Mono",monospace;border:1px solid var(--border);background:var(--muted);border-radius:5px;padding:1px 5px;color:var(--mfg)}
+@media(max-width:860px){nav.top{display:none}.cmd{width:auto;flex:1;margin-left:auto;max-width:240px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;font:500 14px Geist,sans-serif;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn.p{background:var(--primary);color:var(--pfg)}.btn.p:hover{opacity:.9}
+.btn.o{background:var(--bg);border-color:var(--border);color:var(--fg);box-shadow:0 1px 2px rgb(0 0 0/.04)}.btn.o:hover{background:var(--muted)}
+.btn.g{background:transparent;color:var(--fg)}.btn.g:hover{background:var(--muted)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}.btn.icon{width:32px;padding:0}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 45%,transparent);border-color:var(--ring)}
+.badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;border:1px solid var(--border);color:var(--fg);white-space:nowrap}
+.badge.s{background:var(--muted);border-color:transparent}
+.badge.w{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.badge.b{color:var(--brand);background:var(--brand-soft);border-color:transparent}
+.num{font-family:"Geist Mono",monospace;font-size:12px;color:var(--mfg)}
+.mock{border-bottom:1px solid var(--border);background:var(--muted);color:var(--mfg);font-size:12.5px;padding-block:7px}
+.hero{padding-block:48px 28px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.035em;font-weight:600;margin:0;max-width:17ch}
+.lead{color:var(--mfg);font-size:16px;max-width:56ch;margin:14px 0 24px}
+.search{max-width:680px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.field{position:relative;flex:1 1 280px;display:flex;align-items:center}
+.field svg{position:absolute;left:12px;color:var(--mfg)}
+.field kbd{position:absolute;right:10px}
+input[type=search]{width:100%;height:40px;border:1px solid var(--input);border-radius:8px;background:var(--bg);color:var(--fg);font:15px Geist,sans-serif;padding:0 40px 0 36px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+input::placeholder{color:var(--mfg)}
+.bar .btn{height:40px}
+@media(max-width:560px){.bar .btn.p{flex:1}}
+.count{min-width:18px;height:18px;border-radius:9px;background:var(--primary);color:var(--pfg);font-size:11px;display:inline-grid;place-items:center;padding:0 5px}
+.pop{margin-top:8px;border:1px solid var(--border);border-radius:var(--r);background:var(--card);box-shadow:0 4px 16px -4px rgb(0 0 0/.08);padding:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+label.l{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.sel{position:relative}.sel svg{position:absolute;right:10px;top:10px;color:var(--mfg);pointer-events:none}
+select{appearance:none;width:100%;height:36px;border:1px solid var(--input);border-radius:8px;background:var(--bg);color:var(--fg);font:14px Geist,sans-serif;padding:0 30px 0 10px}
+.popfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.chk input{appearance:none;width:16px;height:16px;border:1px solid var(--primary);border-radius:4px;display:grid;place-items:center;margin:0}
+.chk input:checked{background:var(--primary)}
+.chk input:checked::after{content:"";width:8px;height:4px;border:2px solid var(--pfg);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.facts{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:18px;color:var(--mfg);font-size:13px}
+.facts b{color:var(--fg);font-weight:500;font-family:"Geist Mono",monospace}
+section{padding-block:28px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0}
+.sh p{margin:2px 0 0;color:var(--mfg)}
+.sh a{color:var(--mfg);font-size:13px;display:inline-flex;align-items:center;gap:4px}.sh a:hover{color:var(--fg)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.items{grid-template-columns:minmax(0,1fr)}}
+.item{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--card);transition:background .15s}
+.item:hover{background:var(--muted)}
+.ico{width:36px;height:36px;border-radius:8px;background:var(--muted);display:grid;place-items:center;flex:none}
+.item .t{font-weight:500}.item .d{color:var(--mfg);font-size:13px}
+.item>div{flex:1}.item>svg:last-child{color:var(--mfg)}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+@media(min-width:1000px){.car{grid-auto-columns:calc((100% - 36px)/4)}}
+@media(max-width:560px){.car{grid-auto-columns:78%}}
+.card{scroll-snap-align:start;border:1px solid var(--border);border-radius:var(--r);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.card .t{font-weight:600;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .who{color:var(--mfg);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .note{color:var(--mfg);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.card .foot{display:flex;gap:6px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.trails{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+@media(max-width:560px){.trails{grid-template-columns:minmax(0,1fr)}}
+.trail{padding:18px;gap:10px}
+.trail .t{font-size:16px}
+.trail .d{color:var(--mfg);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.steps{display:flex;gap:3px;margin-top:4px}
+.steps i{flex:1;height:8px;border-radius:2px;background:var(--fg);opacity:.85}
+.steps i.opt{background:transparent;border:1px dashed var(--ring);opacity:1}
+.steps i.pen{background:var(--warn);opacity:1}
+.steps i.done{background:var(--brand);opacity:1}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mfg);font-size:12.5px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:8px;border-radius:2px;background:var(--fg)}
+.legend i.opt{background:none;border:1px dashed var(--ring)}.legend i.pen{background:var(--warn)}.legend i.done{background:var(--brand)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags a{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;font-weight:500;background:var(--card)}
+.tags a:hover{background:var(--muted)}
+footer{border-top:1px solid var(--border);margin-top:28px;padding-block:36px 28px;color:var(--mfg);font-size:13.5px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:24px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child,.fg>div:last-child{grid-column:1/-1}}
+.fg h3{font-size:13px;font-weight:500;color:var(--fg);margin:0 0 10px}
+.fg a{display:block;padding:3px 0}.fg a.logo{display:flex;padding:0}.fg a:hover{color:var(--fg)}
+.fg p{margin:0 0 8px}
+.base{border-top:1px solid var(--border);margin-top:24px;padding-top:16px;font-size:12.5px}
+.tab{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:11px;color:var(--mfg)}
+.tab a.on{color:var(--fg)}.tab svg.i{width:20px;height:20px;stroke-width:1.75}
+@media(min-width:860px){.tab{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header><div class="wrap">
+  <a class="logo" href="#"><span class="mark"><i></i><i></i><i></i><i></i></span>Grade Livre</a>
+  <nav class="top"><a href="#">Trilhas</a><a href="#">Disciplinas</a><a href="#">Mapa</a><a href="#">Livros</a><a href="#">Repositórios</a><a href="#">Plataformas</a><a href="#">Perfis</a></nav>
+  <button class="cmd" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar…</span><kbd>/</kbd></button>
+</div></header>
+<div class="mock"><div class="wrap">Mock do estilo shadcn com os dados reais do catálogo. Os links não navegam; o filtro, o carrossel e o tema funcionam.</div></div>
+
+<main>
+<div class="wrap hero">
+  <h1>Aulas abertas de universidades, organizadas para estudar.</h1>
+  <p class="lead">Cursos gratuitos da USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras, separados por disciplina e em trilhas. Sem cadastro.</p>
+  <form class="search" id="sf">
+    <div class="bar">
+      <label class="field"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="q" placeholder="Cálculo, redes, anatomia, Python…" aria-label="Buscar"><kbd>/</kbd></label>
+      <button class="btn o" type="button" id="ft" aria-expanded="false" aria-controls="pop"><svg class="i" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>Filtros<span class="count" id="fc" hidden>0</span></button>
+      <button class="btn p" type="submit">Buscar</button>
+    </div>
+    <div class="pop" id="pop" hidden>
+      <div class="grid4" id="sels"></div>
+      <div class="popfoot"><label class="chk"><input type="checkbox" id="ver"> Só verificados</label><span><button class="btn g sm" type="button" id="clr">Limpar</button> <button class="btn p sm" type="submit">Aplicar</button></span></div>
+    </div>
+  </form>
+  <div class="facts" id="facts"></div>
+</div>
+
+<section class="wrap"><div class="sh"><div><h2>Catálogo</h2><p>Tudo o que está indexado, por tipo.</p></div><a href="#">Ver tudo <svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div><div class="items" id="items"></div></section>
+
+<section class="wrap"><div class="sh"><div><h2>Destaques</h2><p>Escolhidos pela curadoria.</p></div><span><button class="btn o icon sm" id="prev" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button> <button class="btn o icon sm" id="next" aria-label="Próximo"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></span></div><div class="car" id="car"></div></section>
+
+<section class="wrap"><div class="sh"><div><h2>Trilhas</h2><p>Disciplinas em ordem, com prática e revisão.</p></div><a href="#" id="alltr">Todas <svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div><div class="trails" id="trails"></div>
+<div class="legend"><span><i></i>obrigatória</span><span><i class="opt"></i>optativa</span><span><i class="done"></i>concluída</span><span><i class="pen"></i>pendente</span></div></section>
+
+<section class="wrap"><div class="sh"><div><h2>Disciplinas</h2><p>As que têm mais fontes.</p></div><a href="#">Todas <svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div><div class="tags" id="tags"></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="logo" href="#"><span class="mark"><i></i><i></i><i></i><i></i></span>Grade Livre</a><p style="margin-top:10px;max-width:32ch">Aulas abertas de universidades, com curadoria e organizadas para estudar.</p></div>
+    <div><h3>Catálogo</h3><a href="#">Trilhas</a><a href="#">Disciplinas</a><a href="#">Mapa</a><a href="#">Livros</a><a href="#">Plataformas</a></div>
+    <div><h3>Projeto</h3><a href="#">Sobre</a><a href="#">Fontes e licenças</a><a href="#">Indicar material</a><a href="#">Reportar problema</a></div>
+    <div><h3>Responsável</h3><p>Mantido por @oornnery. Catálogo e trilhas abertos no GitHub.</p><p>Algum link infringe direito seu? Peça a retirada.</p></div>
+  </div>
+  <div class="base">Os materiais pertencem aos autores e instituições. Aqui só tem links para a fonte original.</div>
+</div></footer>
+
+<nav class="tab"><a class="on" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a><a href="#"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Explorar</a><a href="#"><svg class="i" viewBox="0 0 24 24"><path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.65-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9L8.1 3.45a2 2 0 0 1 1.8 0z"/><path d="M15 5.76v15M9 3.24v15"/></svg>Mapa</a><a href="#"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Trilhas</a><a href="#"><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Revisar</a></nav>
+
+<script>
+{
+const D = {"F": [{"n": "Go por Exemplo", "i": "Comunidade Go Brasil", "s": "Go", "note": "Go explicado em programas curtos comentados, em português.", "g": "Livros e plataformas", "pt": false, "v": true, "lang": ""}, {"n": "Pense em Python", "i": "Allen Downey (tradução)", "s": "Python", "note": "Tradução do Think Python, com arquivos, exceções e classes.", "g": "Livros e plataformas", "pt": false, "v": true, "lang": ""}, {"n": "Cálculo I (Aulas USP)", "i": "USP", "s": "Cálculo I", "note": "Disciplina de Cálculo I gravada e publicada no Canal USP.", "g": "Universidades BR", "pt": false, "v": true, "lang": ""}, {"n": "Física I (Aulas USP)", "i": "USP - Instituto de Física", "s": "Mecânica", "note": "Disciplina gravada em 2017 pelo Canal USP.", "g": "Universidades BR", "pt": false, "v": true, "lang": ""}, {"n": "MC202 - Estruturas de Dados", "i": "Unicamp - Instituto de Computação", "s": "Estruturas de dados", "note": "Aulas da disciplina MC202 do IC-Unicamp (listas, árvores, heaps, hashing, grafos).", "g": "Universidades BR", "pt": false, "v": true, "lang": ""}, {"n": "Curso de Python 3 – Mundo 1: Fundamentos", "i": "Curso em Vídeo", "s": "Python", "note": "Primeiro dos três mundos do curso de Python, em 48 aulas. Exercícios na playlist Exercícios de Python 3.", "g": "Cursos livres", "pt": false, "v": true, "lang": ""}, {"n": "3Blue1Brown – Essence of Linear Algebra", "i": "3Blue1Brown", "s": "Álgebra linear", "note": "Série visual que dá intuição geométrica a vetores, matrizes, determinantes e autovetores; bom complemento a 18.06. Edição de 2016.", "g": "Internacionais", "pt": false, "v": true, "lang": "inglês"}, {"n": "CS50x em Português", "i": "Harvard (CS50)", "s": "Programação", "note": "Aulas do CS50x dubladas em português, publicadas no canal oficial do CS50.", "g": "Internacionais", "pt": true, "v": true, "lang": "português"}, {"n": "mlcourse.ai – Open Machine Learning Course", "i": "OpenDataScience (Yury Kashnitsky)", "s": "Machine learning", "note": "Machine learning com Python, do Pandas ao gradient boosting. Cada tópico tem artigo, videoaula e tarefa com solução.", "g": "Internacionais", "pt": false, "v": true, "lang": "inglês"}, {"n": "The Missing Semester of Your CS Education", "i": "MIT", "s": "Linux", "note": "As ferramentas que os cursos de computação não ensinam. A edição de 2026 tem nove aulas: shell, ambiente de linha de comando, ambiente de desenvolvimento, depuração e profiling, Git, empacotar e publicar código, programação com agentes de IA, o que vai além do código e qualidade de código. Cada aula tem vídeo e notas.", "g": "Internacionais", "pt": false, "v": true, "lang": "inglês"}, {"n": "Learn Arduino", "i": "Projeto independente", "s": "Sistemas embarcados", "note": "Aulas interativas de Arduino sobre uma placa desenhada: cada lição explica as peças, mostra o circuito e traz o código. Tem interface em português.", "g": "Prática", "pt": false, "v": true, "lang": "vários idiomas"}, {"n": "Protocol Explorer", "i": "Projeto independente", "s": "Redes", "note": "Mostra passo a passo os pacotes de HTTP, TCP, DNS e outros protocolos entre cliente, roteador e servidor, com a camada OSI de cada um.", "g": "Prática", "pt": false, "v": true, "lang": "inglês"}], "T": [{"t": "Programação do zero", "d": "Lógica, algoritmos e Python até o intermediário, em português, com exercício em cada etapa.", "steps": [1, 1, 1, 1, 1, 0, 0, 0, 1, 2, 1, 1, 0, 0, 0, 0, 0, 0], "mods": 4}, {"t": "Algoritmos", "d": "Lógica de programação e os primeiros algoritmos, com exercício em cada etapa.", "steps": [1, 0, 1, 1, 0, 1, 0, 0, 0, 0], "mods": 4}, {"t": "Python", "d": "Da sintaxe a orientação a objetos, testes e projetos, com cursos em português.", "steps": [1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0], "mods": 6}, {"t": "Algoritmos e estruturas de dados", "d": "Complexidade, listas, árvores, tabelas de espalhamento, ordenação, grafos e projeto de algoritmos, como numa disciplina de faculdade.", "steps": [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 2, 0, 0, 0, 0, 0], "mods": 7}, {"t": "Ciência da Computação", "d": "O bacharelado inteiro, com disciplinas de universidades brasileiras e cursos de fora.", "steps": [1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 2, 0, 1, 1, 0, 0, 0], "mods": 9}, {"t": "JavaScript", "d": "A linguagem, os conceitos que mais confundem e JavaScript no servidor com Node.", "steps": [1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0], "mods": 5}], "S": [["Redes", 40], ["Desenvolvimento web", 35], ["Programação", 32], ["Python", 31], ["Segurança", 25], ["Algoritmos", 21], ["Estatística", 21], ["Bancos de dados", 21], ["Machine learning", 19], ["Telecomunicações", 18], ["Linux", 17], ["Álgebra linear", 17], ["Inteligência artificial", 17], ["VoIP", 15], ["DevOps", 14], ["Estruturas de dados", 13]], "C": {"res": 1037, "trails": 35, "cards": 107, "subjects": 92, "books": 60, "repos": 146, "plat": 184, "social": 4, "links": 156}, "A": ["Administração", "Biologia", "Computação", "Direito", "Economia", "Educação", "Engenharia", "Física", "Humanidades", "Matemática", "Multidisciplinar", "Química", "Saúde"], "Gs": ["Universidades BR", "Cursos livres", "Internacionais", "Empresas", "Repositórios"]};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ic = p => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const fmt = n => n.toLocaleString("pt-BR");
+const C = D.C;
+$("#facts").innerHTML = `<span><b>${fmt(C.res)}</b> materiais</span><span><b>${C.trails}</b> trilhas</span><span><b>${C.subjects}</b> disciplinas</span><span><b>${C.cards}</b> cards de revisão</span>`;
+const ITEMS = [
+  ["Disciplinas", `${C.subjects} disciplinas, cada uma com várias fontes`, C.subjects, '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>'],
+  ["Mapa", `${C.links} ligações entre as disciplinas`, C.links, '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.3 7.2 15.6 7.6M7 8.3l1.4 7.3M16.5 10l-5.6 6.4"/>'],
+  ["Livros", "Livros e bibliotecas abertas", C.books, '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'],
+  ["Repositórios", "Guias, roadmaps e exercícios no GitHub", C.repos, '<path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>'],
+  ["Plataformas", "Sites para praticar e tirar certificado", C.plat, '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'],
+  ["Perfis", "Quem dá dicas de estudo nas redes", C.social, '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
+];
+$("#items").innerHTML = ITEMS.map(([t, d, n, p]) => `<a class="item" href="#"><span class="ico">${ic(p)}</span><div><div class="t">${t}</div><div class="d">${esc(d)}</div></div><span class="num">${fmt(n)}</span>${ic('<path d="m9 18 6-6-6-6"/>')}</a>`).join("");
+const check = ic('<path d="M20 6 9 17l-5-5"/>');
+$("#car").innerHTML = D.F.map(r => `<a class="card" href="#"><div><span class="badge">${esc(r.s || r.g)}</span></div><div class="t">${esc(r.n)}</div><div class="who">${esc(r.i)}</div><div class="note">${esc(r.note)}</div><div class="foot">${r.lang ? `<span class="badge s">${esc(r.lang[0].toUpperCase() + r.lang.slice(1))}</span>` : ""}${r.v ? `<span class="badge b">${check.replace('class="i"', 'class="i" style="width:12px;height:12px"')}Conferido</span>` : ""}</div></a>`).join("");
+const step = (k, i) => `<i class="${k === 2 ? "pen" : k === 0 ? "opt" : i < 3 ? "done" : ""}"></i>`;
+$("#trails").innerHTML = D.T.map((t, ti) => { const pen = t.steps.filter(k => k === 2).length; const done = ti === 0 ? 3 : 0; return `<a class="card trail" href="#"><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div><div class="steps">${t.steps.map((k, i) => step(k, ti === 0 ? i : 99)).join("")}</div><div class="tfoot"><span class="num">${done ? `${done}/${t.steps.length} concluídas` : `${t.steps.length} etapas`} · ${t.mods} ${t.mods === 1 ? "módulo" : "módulos"}</span>${pen ? `<span class="badge w">${pen} pendente</span>` : '<span class="badge s">Completa</span>'}</div></a>`; }).join("");
+$("#tags").innerHTML = D.S.map(([s, n]) => `<a href="#">${esc(s)}<span class="num">${n}</span></a>`).join("");
+/* filters */
+const chev = ic('<path d="m6 9 6 6 6-6"/>');
+const SELS = [["Tipo", "Catálogo inteiro", D.Gs], ["Área", "Todas", D.A], ["Nível", "Todos", ["básico", "intermediário", "avançado"]], ["Ordenar", "Relevância", ["Mais curtidos", "Mais acessados", "Mais recentes", "A a Z"]]];
+$("#sels").innerHTML = SELS.map(([l, all, o], i) => `<div><label class="l" for="s${i}">${l}</label><div class="sel"><select id="s${i}"><option value="">${all}</option>${o.map(v => `<option>${esc(v)}</option>`).join("")}</select>${chev}</div></div>`).join("");
+const count = () => { const n = [...document.querySelectorAll("#sels select")].filter(s => s.value).length + ($("#ver").checked ? 1 : 0); $("#fc").textContent = n; $("#fc").hidden = !n; };
+$("#ft").addEventListener("click", () => { const open = $("#pop").hidden; $("#pop").hidden = !open; $("#ft").setAttribute("aria-expanded", open); });
+$("#sf").addEventListener("change", count);
+$("#clr").addEventListener("click", () => { document.querySelectorAll("#sels select").forEach(s => s.value = ""); $("#ver").checked = false; count(); });
+$("#sf").addEventListener("submit", e => { e.preventDefault(); $("#pop").hidden = true; $("#ft").setAttribute("aria-expanded", false); });
+/* carousel */
+const car = $("#car"), by = d => { const c = car.querySelector(".card"); car.scrollBy({ left: d * (c.offsetWidth + 12), behavior: "smooth" }); };
+$("#prev").addEventListener("click", () => by(-1)); $("#next").addEventListener("click", () => by(1));
+car.addEventListener("keydown", e => { if (e.key === "ArrowRight") by(1); if (e.key === "ArrowLeft") by(-1); });
+document.addEventListener("keydown", e => { if (e.key === "/" && !e.target.matches("input,select")) { e.preventDefault(); $("#q").focus(); } });
+}
+</script>
