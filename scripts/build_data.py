@@ -7,13 +7,15 @@ Outputs (outside git, rebuilt on every publish):
 - data.json: validated catalog, trails and decks, with the video count of each playlist.
 - videos.json: the lessons of each playlist (title, duration, embeddable), when build/youtube/videos.json exists
   (scripts/map_videos.py); data.json then gets the count (`vn`) and total seconds (`vs`) of each resource.
-- mapped.json: playlists from mapped channels that are not in the catalog yet, with a suggested
+- mapped.json: playlists from mapped channels (build/youtube/channels/) that are not in the catalog yet, with a suggested
   area and subject. It is the curation queue: nothing in it was reviewed by a person.
 
-Data from the YouTube API (titles, counts) may be kept for 30 days at most;
-run scripts/map_youtube.py and scripts/check_playlists.py before each publish.
+Data from the YouTube API (titles, counts) may be kept for 30 days at most: channel files, playlists.json and
+videos.json entries older than that (by checked_at / fetched_at), or without a date, are left out with a warning.
+Run scripts/map_youtube.py, scripts/check_playlists.py and scripts/map_videos.py before each publish.
 """
 
+import datetime
 import json
 import pathlib
 import re
@@ -25,6 +27,7 @@ from subjects import NEXT, subject_of
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 YT = ROOT / "build" / "youtube"
+KEEP_DAYS = 30
 
 # area names are shown on the site, so they stay in Portuguese
 AREAS = [
@@ -54,6 +57,17 @@ def area_of(text):
     return ""
 
 
+def cutoff():
+    """The oldest date API data may have here, as in scripts/map_videos.py: the terms allow 30 days."""
+    return (datetime.date.today() - datetime.timedelta(days=KEEP_DAYS)).isoformat()
+
+
+def stale(n, what):
+    if n:
+        print(f"warning: left out {n} {what} older than {KEEP_DAYS} days or without a date; run the YouTube scripts again",
+              file=sys.stderr)
+
+
 def lessons(resources):
     """{resource_id: [[video_id, title, seconds, embeddable], ...]} from build/youtube/videos.json, without the
     videos curation hides (`skip`). Adds to each resource its video count (`vn`) and total seconds (`vs`), so the
@@ -62,10 +76,13 @@ def lessons(resources):
     if not path.exists():
         return {}
     fetched = json.loads(path.read_text(encoding="utf-8"))["resources"]
+    oldest = cutoff()
+    fresh = {k: v for k, v in fetched.items() if v.get("fetched_at", "") >= oldest}
+    stale(len(fetched) - len(fresh), "playlists of videos.json")
     out = {}
     for r in resources:
         skip = set(r.get("skip", []))
-        videos = [[v["id"], v["t"], v["s"], v["e"]] for v in fetched.get(r["id"], {}).get("videos", []) if v["id"] not in skip]
+        videos = [[v["id"], v["t"], v["s"], v["e"]] for v in fresh.get(r["id"], {}).get("videos", []) if v["id"] not in skip]
         if videos:
             out[r["id"]] = videos
             r["vn"], r["vs"] = len(videos), sum(v[2] for v in videos)
@@ -79,9 +96,13 @@ def main(out: pathlib.Path | None = None) -> None:
     tmp.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "validate.py"), "--export", str(tmp)], check=True)
     data = json.loads(tmp.read_text(encoding="utf-8"))
-    counts = {}
+    counts, oldest = {}, cutoff()
     if (YT / "playlists.json").exists():
-        counts = json.loads((YT / "playlists.json").read_text(encoding="utf-8"))["playlists"]
+        checked = json.loads((YT / "playlists.json").read_text(encoding="utf-8"))
+        if checked.get("checked_at", "") >= oldest:
+            counts = checked["playlists"]
+        else:
+            stale(1, "playlists.json")
     for r in data["resources"]:
         s = r.get("subject") or subject_of(r["name"], r.get("area"))
         if s:
@@ -90,12 +111,13 @@ def main(out: pathlib.Path | None = None) -> None:
         if c:
             r["videos"] = c["videos"]
     known = {r["youtube_playlist"] for r in data["resources"] if r.get("youtube_playlist")}
-    mapped, seen, dates = [], set(), set()
-    for path in sorted(YT.glob("*.json")):
-        if path.name in ("playlists.json", "videos.json"):
-            continue
+    mapped, seen, dates, old = [], set(), set(), 0
+    for path in sorted((YT / "channels").glob("*.json")):
         channel = json.loads(path.read_text(encoding="utf-8"))
-        dates.add(channel.get("checked_at", ""))
+        if channel.get("checked_at", "") < oldest:
+            old += 1
+            continue
+        dates.add(channel["checked_at"])
         foreign = channel["channel"] in FOREIGN_CHANNELS
         for p in channel["playlists"]:
             pid, title, n = p["youtube_playlist"], p["title"].strip(), p["videos"]
@@ -115,6 +137,7 @@ def main(out: pathlib.Path | None = None) -> None:
             if subject:
                 item["s"] = subject
             mapped.append(item)
+    stale(old, "channel files")
     mapped.sort(key=lambda m: (m["a"], m["c"], -m["v"]))
     data["generated_at"] = max(dates) if dates else ""
     data["next"] = NEXT

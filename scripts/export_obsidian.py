@@ -66,9 +66,9 @@ def main():
     def link(rid):
         return f"[[{names[rid]}]]"
 
-    # Materiais
+    # Resources
     for r in resources:
-        lines = ["---", "tipo: material", f'grupo: {r["group"]}', f'area: {r.get("area", "")}']
+        lines = ["---", "type: resource", f'grupo: {r["group"]}', f'area: {r.get("area", "")}']
         for k, label in (("topic", "tema"), ("level", "nivel"), ("language", "idioma"), ("translation", "traducao"), ("videos", "videos")):
             if r.get(k):
                 lines.append(f"{label}: {json.dumps(r[k], ensure_ascii=False)}")
@@ -106,9 +106,9 @@ def main():
             lines += [f"## Na fila de curadoria ({len(queue[s])})",
                       *[f'- [{m["n"]}](https://www.youtube.com/playlist?list={m["p"]}): {m["c"]}, {m["v"]} vídeos' for m in queue[s]], ""]
         (TARGET / "Matérias" / f"{fname(s)}.md").write_text("\n".join(lines), encoding="utf-8")
-    # Trilhas
+    # Trails
     for t in data["trails"]:
-        lines = ["---", "tipo: trilha", "---", f'# {t["title"]}', "", t["description"], ""]
+        lines = ["---", "type: trail", "---", f'# {t["title"]}', "", t["description"], ""]
         module, n_module = None, 0
         for i, s in enumerate(t["steps"], 1):
             if s.get("module") and s["module"] != module:
@@ -141,9 +141,9 @@ def main():
     for inst, items in by_institution.items():
         lines = ["---", "type: institution", "---", f"# {inst}", "", *[f'- {link(r["id"])}' for r in items]]
         (TARGET / "Instituições" / f"{fname(inst)}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    # Baralhos
+    # Decks
     for d in data["decks"]:
-        lines = ["---", "tipo: baralho", "---", f'# {d["title"]}', "", "#flashcards", "",
+        lines = ["---", "type: deck", "---", f'# {d["title"]}', "", "#flashcards", "",
                  "Reforça: " + ", ".join(link(x) for x in d["resources"] if x in names), ""]
         lines += [f'{c["front"]}::{c["back"]}' for c in d["cards"]]
         (TARGET / "Baralhos" / f'{fname(d["title"])}.md').write_text("\n".join(lines) + "\n", encoding="utf-8")

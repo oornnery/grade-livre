@@ -80,7 +80,7 @@ SUBJECTS = [
     ("Patologia", "Saúde", r"patologia|pathology"),
     ("Farmacologia", "Saúde", r"farmacologia|pharmacology"),
     ("Epidemiologia", "Saúde", r"epidemiologia|epidemiology|inferencia causal"),
-    # Economia, administração e direito
+    # Economics, business and law
     ("Microeconomia", "Economia", r"microeconomia|microeconomics|14\.01"),
     ("Macroeconomia", "Economia", r"macroeconomia|macroeconomics|14\.02"),
     ("Economia monetária", "Economia", r"monetaria|financ|15\.401"),
@@ -91,7 +91,7 @@ SUBJECTS = [
     ("Direito civil", "Direito", r"direito civil"),
     ("Direito administrativo", "Direito", r"administrativo"),
     ("Introdução ao direito", "Direito", r"introducao ao (estudo do )?direito|teoria geral do direito|filosofia do direito"),
-    # Humanidades e educação
+    # Humanities and education
     ("Filosofia", "Humanidades", r"filosofia|philosophy|etica|ethics|justice"),
     ("História", "Humanidades", r"historia|history"),
     ("Sociologia", "Humanidades", r"sociologia|ciencia politica|political|democracia"),

@@ -45,7 +45,11 @@ video, so `check_captions.py` skips what was checked in the last 30 days. When t
 and keep what they already did.
 
 What the API returns stays in `build/youtube/`, outside git: the API terms do not allow storing titles and counts
-for more than 30 days. The catalog keeps only what curation wrote.
+for more than 30 days. The catalog keeps only what curation wrote. `map_youtube.py` writes one file per channel,
+`build/youtube/channels/<channel id>.json`; `check_playlists.py` writes `build/youtube/playlists.json`, marks a
+missing playlist `verified: false` with a line in `curation_note` (removed when it comes back) and prints the
+channel as a suggestion for resources without `institution`, never writing it. `scripts/build_data.py` leaves out,
+with a warning, channel files, `playlists.json` and `videos.json` entries older than 30 days or without a date.
 
 ### Lessons (videos)
 

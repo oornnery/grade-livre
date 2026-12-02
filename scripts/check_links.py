@@ -11,6 +11,7 @@ Prints one line per broken link. Polite: a few requests at a time, a browser Use
 """
 
 import concurrent.futures
+import os
 import pathlib
 import re
 import subprocess
@@ -28,7 +29,12 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Sa
 def status(url):
     gh = re.match(r"https://github\.com/([\w.-]+/[\w.-]+)", url)
     if gh:
-        r = subprocess.run(["git", "ls-remote", f"https://github.com/{gh.group(1)}", "HEAD"], capture_output=True, timeout=60)
+        try:
+            # a private or missing repository must fail, not wait for a password
+            r = subprocess.run(["git", "ls-remote", f"https://github.com/{gh.group(1)}", "HEAD"], capture_output=True, timeout=60,
+                               env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        except subprocess.TimeoutExpired:
+            return "timeout"
         return 200 if r.returncode == 0 else 404
     for method in ("HEAD", "GET"):
         req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})

@@ -8,7 +8,7 @@ Usage:
 The key comes only from the environment and goes in the X-Goog-Api-Key header, never in the URL.
 Without the variable, calls go out without a key (useful when a proxy injects the credential).
 
-Output goes to build/youtube/ (outside git). Titles and descriptions from the API may not be kept
+Output goes to build/youtube/channels/<channel id>.json (outside git). Titles and descriptions from the API may not be kept
 for more than 30 days, so they never enter the repository: curators pick playlists and write the YAML
 with their own data (playlist id, area, level, note).
 
@@ -22,13 +22,14 @@ import pathlib
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "build" / "youtube"
+OUT = ROOT / "build" / "youtube" / "channels"
 API = "https://www.googleapis.com/youtube/v3/"
 KEY = os.environ.get("YOUTUBE_API_KEY", "")
 MIN_VIDEOS = 6  # smaller playlists are rarely complete courses
@@ -49,7 +50,12 @@ def call(resource, **params):
             if e.code in (429, 500, 503) and attempt < 3:
                 time.sleep(2**attempt)
                 continue
-            sys.exit(f"Erro {e.code} em {resource}: {body}")
+            sys.exit(f"API error {e.code} in {resource}: {body}")
+        except urllib.error.URLError as e:
+            if attempt < 3:
+                time.sleep(2**attempt)
+                continue
+            sys.exit(f"Network error in {resource}: {e.reason}")
 
 
 def paginate(resource, **params):
@@ -86,7 +92,11 @@ def map_channel(ref, known):
     if not cid:
         print(f"  channel not found: {ref}")
         return None
-    info = call("channels", part="snippet,statistics", id=cid)["items"][0]
+    items = call("channels", part="snippet,statistics", id=cid).get("items", [])
+    if not items:  # deleted or suspended
+        print(f"  channel gone: {ref} ({cid})")
+        return None
+    info = items[0]
     playlists = []
     for p in paginate("playlists", part="snippet,contentDetails,status", channelId=cid):
         n = p["contentDetails"]["itemCount"]
@@ -118,8 +128,7 @@ def main():
         print(f"Mapping {ref}")
         result = map_channel(ref, known)
         if result:
-            name = re.sub(r"[^a-z0-9]+", "-", result["channel"].lower()).strip("-") or result["channel_id"]
-            (OUT / f"{name}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+            (OUT / f"{result['channel_id']}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
             new = sum(not p["in_catalog"] for p in result["playlists"])
             print(f"  {len(result['playlists'])} playlists with {MIN_VIDEOS}+ videos, {new} not in the catalog")
     print(f"Quota used: about {spent} units")

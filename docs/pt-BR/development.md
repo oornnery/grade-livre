@@ -45,7 +45,11 @@ vídeo, então `check_captions.py` pula o que foi conferido nos últimos 30 dias
 e guardam o que já fizeram.
 
 O que a API devolve fica em `build/youtube/`, fora do git: os termos da API não permitem guardar títulos e contagens
-por mais de 30 dias. O catálogo guarda só o que a curadoria escreveu.
+por mais de 30 dias. O catálogo guarda só o que a curadoria escreveu. `map_youtube.py` escreve um arquivo por canal,
+`build/youtube/channels/<id do canal>.json`; `check_playlists.py` escreve `build/youtube/playlists.json`, marca uma
+playlist sumida como `verified: false` com uma linha em `curation_note` (removida quando ela volta) e mostra o canal
+como sugestão para recursos sem `institution`, sem nunca escrevê-lo. `scripts/build_data.py` deixa de fora, com um
+aviso, arquivos de canal, `playlists.json` e entradas de `videos.json` com mais de 30 dias ou sem data.
 
 ### Aulas (vídeos)
 

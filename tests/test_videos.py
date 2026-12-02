@@ -129,6 +129,7 @@ def test_targets_put_trail_resources_first():
 def test_lessons_hide_skipped_videos(monkeypatch):
     mod = b.build_data()
     monkeypatch.setattr(mod, "YT", FIXTURE)
+    monkeypatch.setattr(mod, "cutoff", lambda: "2026-11-01")  # the fixture's fetched_at stays inside the 30 days
     resources = [{"id": "curso-em-video-python-mundo-1", "skip": ["fakeVideo02"]}, {"id": "no-videos"}]
     out = mod.lessons(resources)
     assert [v[0] for v in out["curso-em-video-python-mundo-1"]] == ["fakeVideo01", "fakeVideo03", "fakeVideo04"]
@@ -140,6 +141,7 @@ def test_lessons_hide_skipped_videos(monkeypatch):
 def test_build_writes_videos_json_and_counts(tmp_path, monkeypatch):
     mod = b.build_data()
     monkeypatch.setattr(mod, "YT", FIXTURE)
+    monkeypatch.setattr(mod, "cutoff", lambda: "2026-11-01")
     mod.main(tmp_path)
     videos = json.loads((tmp_path / "videos.json").read_text(encoding="utf-8"))
     assert set(videos) == {"curso-em-video-python-mundo-1", "curso-em-video-python-mundo-2"}, "only catalog resources"
