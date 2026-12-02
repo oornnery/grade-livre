@@ -62,6 +62,7 @@ export const GROUPS: Record<string, string> = {
   books: "Livros e plataformas",
   social: "Perfis nas redes",
   certifications: "Certificações",
+  documentaries: "Documentários e palestras",
 };
 export const AREA_ORDER = ["Computação", "Matemática", "Física", "Química", "Biologia", "Saúde", "Engenharia", "Economia", "Administração", "Direito", "Humanidades", "Educação", "Multidisciplinar"];
 
@@ -109,6 +110,7 @@ export function verb(r: Resource) {
   if (r.group === "practice") return { block: "Praticar", label: "Abrir plataforma" };
   if (r.group === "books") return { block: "Ler e estudar", label: "Abrir site" };
   if (r.group === "certifications") return { block: "Certificar", label: "Ver certificação" };
+  if (r.group === "documentaries") return { block: "Assistir", label: "Assistir" };
   return { block: "Estudar", label: "Abrir site" };
 }
 

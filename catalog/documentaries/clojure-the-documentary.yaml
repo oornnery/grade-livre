@@ -1,0 +1,16 @@
+id: clojure-the-documentary
+name: 'Clojure: The Documentary'
+type: documentário
+institution: CultRepo
+area: Computação
+topic: Programação
+language: inglês
+translation: não confirmada
+cost: gratuito
+url: https://www.youtube.com/watch?v=Y24vK_QDLFg
+verified: true
+note: Rich Hickey e o Clojure, um Lisp para a JVM, e as empresas que o usam, como o Nubank, que apoiou o filme. 1h06.
+curation_note: 'Do canal oficial da CultRepo (antiga Honeypot), playlist Documentaries for Developers, conferido em 02/12/2026;
+  duração da página da playlist. Título no YouTube: "How One Programmer''s Pet Project Changed the Way We Think About Software";
+  clojure.org o chama de Clojure: The Official Documentary (estreia em 16/04/2026).'
+added: '2026-12-02'

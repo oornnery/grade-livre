@@ -1,0 +1,15 @@
+id: ruby-on-rails-the-documentary
+name: 'Ruby on Rails: The Documentary'
+type: documentário
+institution: CultRepo
+area: Computação
+topic: Desenvolvimento web
+language: inglês
+translation: não confirmada
+cost: gratuito
+url: https://www.youtube.com/watch?v=HDKUEXBF3B4
+verified: true
+note: DHH conta como o Rails saiu do Basecamp e mudou o jeito de fazer aplicações web. 44 min.
+curation_note: Do canal oficial da CultRepo (antiga Honeypot), playlist Documentaries for Developers, conferido em 02/12/2026;
+  duração da página da playlist.
+added: '2026-12-02'

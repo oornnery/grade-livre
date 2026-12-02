@@ -585,7 +585,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
       <a href="#map" data-nav="map">Mapa</a>
       <details class="menu" id="moremenu"><summary data-nav="more">Mais</summary>
         <div class="menupop">
-          <a href="#books" data-nav="books">Livros</a><a href="#repos" data-nav="repos">Repositórios</a><a href="#platforms" data-nav="platforms">Plataformas</a><a href="#social" data-nav="social">Perfis</a>
+          <a href="#books" data-nav="books">Livros</a><a href="#repos" data-nav="repos">Repositórios</a><a href="#platforms" data-nav="platforms">Plataformas</a><a href="#social" data-nav="social">Perfis</a><a href="#docs" data-nav="docs">Documentários</a>
           <hr><a href="#mine" data-nav="mine">Minhas trilhas</a><a href="#review" data-nav="review">Revisar cards</a><a href="#start" data-nav="start">Por onde começar</a>
           <hr><a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a>
         </div>
@@ -660,6 +660,7 @@ const ICONS = {
   review: '<rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>', mine: '<path d="M6 3h12v18l-6-4-6 4z"/>', info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
   doc: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/>',
+  docs: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/>',
   plus: '<path d="M5 12h14M12 5v14"/>', prev: '<path d="m15 18-6-6 6-6"/>', check: '<path d="M20 6 9 17l-5-5"/>',
 };
 const icon = (k, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
@@ -678,7 +679,8 @@ const GROUPS = {
   "curricula": "Currículos e roadmaps",
   "books": "Livros e plataformas",
   "social": "Perfis nas redes",
-  "certifications": "Certificações"
+  "certifications": "Certificações",
+  "documentaries": "Documentários e palestras"
 };
 const GROUP_ORDER = Object.keys(GROUPS);
 GROUPS.mapped = "Aguardando revisão";
@@ -1368,6 +1370,7 @@ function verb(r) {
   if (r.group === "practice") return { label: "Abrir plataforma", block: "Praticar", kind: "site" };
   if (r.group === "books") return { label: "Abrir site", block: "Ler e estudar", kind: "site" };
   if (r.group === "certifications") return { label: "Ver certificação", block: "Certificar", kind: "site" };
+  if (r.group === "documentaries") return { label: "Assistir", block: "Assistir", kind: "site" };
   return { label: "Abrir site", block: "Estudar", kind: "site" };
 }
 const STATUS = { want: "Quero estudar", studying: "Estudando", done: "Concluído" };
@@ -1568,6 +1571,7 @@ function viewMore() {
     ["repos", "#repos", "Repositórios", "Guias, roadmaps e exercícios no GitHub", nRepos],
     ["platforms", "#platforms", "Plataformas", "Sites para praticar e tirar certificado", nPlat],
     ["social", "#social", "Perfis", "Quem dá dicas de estudo nas redes", D.resources.filter(r => r.group === "social").length],
+    ["docs", "#docs", "Documentários", "A história das linguagens, ferramentas e hackers", D.resources.filter(r => r.group === "documentaries").length],
   ].map(row).join("")}</div></section>
   <section><div class="sechead"><h2>Estudo</h2></div><div class="items">${[
     ["compass", "#start", "Por onde começar", "Três perguntas e uma trilha para você", null],
@@ -1633,7 +1637,7 @@ function viewHome() {
       </div>
       <div class="fpanel" id="hpanel" ${FOPEN ? "" : "hidden"}>${heroFilters()}</div>
     </form>
-    <div class="shortcuts"><a class="btn small" href="#start">${icon("compass")}Não sei por onde começar</a>${[["map", "Mapa"], ["books", "Livros"], ["repos", "Repositórios"], ["platforms", "Plataformas"], ["social", "Perfis"]].map(([k, l]) => `<a class="btn small ghost" href="#${k}">${icon(k)}${l}</a>`).join("")}</div>
+    <div class="shortcuts"><a class="btn small" href="#start">${icon("compass")}Não sei por onde começar</a>${[["map", "Mapa"], ["books", "Livros"], ["repos", "Repositórios"], ["platforms", "Plataformas"], ["social", "Perfis"], ["docs", "Documentários"]].map(([k, l]) => `<a class="btn small ghost" href="#${k}">${icon(k)}${l}</a>`).join("")}</div>
     <p class="facts"><span><b>${D.resources.length.toLocaleString("pt-BR")}</b>materiais</span><span><b>${D.trails.length}</b>trilhas</span><span><b>${Object.keys(bySubject).length}</b>disciplinas</span><span><b>${D.decks.reduce((n, b) => n + b.cards.length, 0)}</b>cards de revisão</span></p>
   </section>
   ${studying.length || savedTrails.length ? `
@@ -1773,7 +1777,7 @@ function viewMaterial(id, cur = "") {
       <section class="block"><header><h2>${esc(plUrl ? "Assistir" : v.block)}</h2></header>${study}</section>
       ${lessonsBlock(r, cur)}
       ${lessonsOf(r.id).length > 3 ? `<section class="block" id="lgen">${courseGen(id)}</section>` : ""}
-      ${r.group !== "practice" ? `
+      ${!["practice", "documentaries"].includes(r.group) ? `
       <section class="block"><header><h2>Onde praticar</h2></header>
         ${practice.length ? `<div class="links">${practice.map(a => `<a href="#res-${esc(a.id)}"><span class="nm">${esc(a.name)}</span><span class="meta">${esc(a.type)}</span></a>`).join("")}</div>`
           : `<p class="muted small">Nenhuma ainda. <a href="#suggest" data-act="suggest-practice" data-v="${esc(id)}">Sugerir uma</a></p>`}
@@ -1788,10 +1792,11 @@ function viewMaterial(id, cur = "") {
       <section class="block"><header><h2>Serve de prática para</h2></header>
         <div class="links">${usedBy.map(a => `<a href="#res-${esc(a.id)}"><span class="nm">${esc(a.name)}</span><span class="meta">${esc(GROUPS[a.group])}</span></a>`).join("")}</div>
       </section>` : ""}
+      ${decks.length || r.group !== "documentaries" ? `
       <section class="block"><header><h2>Revisar</h2></header>
         ${decks.length ? decks.map(b => { const s = deckStats(b); return `<div class="access"><div><div style="font-weight:600">${esc(b.title)}</div><div class="deckcount"><span><b>${s.total}</b>cards</span><span class="due"><b>${s.waiting}</b>pendentes</span></div></div><a class="btn primary" href="#deck-${esc(b.id)}">Revisar</a></div>`; }).join("")
           : `<p class="muted small">Ainda sem cards. <a href="#suggest" data-act="propose-cards" data-v="${esc(id)}">Propor cards</a></p>`}
-      </section>
+      </section>` : ""}
     </div>
     <aside class="aside">
       ${trails.length ? `<div class="panel"><h3>Nas trilhas</h3><div class="links">${trails.map(t => { const i = t.steps.findIndex(e => e.resource === id); const nx = t.steps[i + 1] && byId[t.steps[i + 1].resource]; return `<a href="#trail-${esc(t.id)}"><span class="nm">${esc(t.title)}</span><span class="meta">etapa ${i + 1}/${t.steps.length}</span></a>${nx ? `<p class="small muted" style="padding-bottom:8px">Depois: <a href="#res-${esc(nx.id)}">${esc(nx.name)}</a></p>` : ""}`; }).join("")}</div></div>` : ""}
@@ -2102,6 +2107,19 @@ function socialResults() {
   const ws = qWords(LF.q), items = D.resources.filter(r => r.group === "social" && (!LF.topic || r.topic === LF.topic) && rHit(r, ws));
   return items.length ? countLine(items.length, "perfil", "perfis") + sectionList(items, "topic") : noneHere();
 }
+/* Documentaries and talks: only official free copies (the producer's channel, the film's own release) */
+function viewDocs() {
+  const base = D.resources.filter(r => r.group === "documentaries");
+  return `
+  <section><h1>Documentários e palestras</h1><p class="lead">A história das linguagens, das ferramentas e dos hackers, contada por quem fez. Só cópias oficiais e gratuitas.</p>
+  ${listFinder("Buscar documentário ou tema", topicField(base) + sortField())}</section>
+  <div id="lres">${docsResults()}</div>
+  <section><p class="small muted">Conhece um documentário ou palestra gratuita? <a href="#suggest" data-act="mode" data-v="material">Indique</a>.</p></section>`;
+}
+function docsResults() {
+  const ws = qWords(LF.q), items = D.resources.filter(r => r.group === "documentaries" && (!LF.topic || r.topic === LF.topic) && rHit(r, ws));
+  return items.length ? countLine(items.length, "título", "títulos") + sectionList(items, "topic") : noneHere();
+}
 const repoBase = () => D.resources.filter(r => r.group === "study-repos" || r.group === "curricula");
 function viewRepos() {
   return `
@@ -2145,7 +2163,7 @@ function trailsResults() {
   const ws = qWords(LF.q), list = D.trails.filter(t => hits(ws, t.title, t.description));
   return list.length ? `${countLine(list.length, "trilha", "trilhas")}<section><div class="trows">${sortBy(list, SORT, t => "t:" + t.id, t => t.title).map(trailCard).join("")}</div></section>` : noneHere();
 }
-const LISTS = { trails: trailsResults, subjects: subjectsResults, books: booksResults, repos: reposResults, platforms: platformsResults, social: socialResults };
+const LISTS = { trails: trailsResults, subjects: subjectsResults, books: booksResults, repos: reposResults, platforms: platformsResults, social: socialResults, docs: docsResults };
 function viewTrail(id) {
   const t = D.trails.find(x => x.id === id);
   if (!t) return viewMissing();
@@ -2539,6 +2557,7 @@ function route() {
   else if (h === "repos") html = viewRepos(), nav = "repos";
   else if (h === "platforms") html = viewPlatforms(), nav = "platforms";
   else if (h === "social") html = viewSocial(), nav = "social";
+  else if (h === "docs") html = viewDocs(), nav = "docs";
   else if (h === "books") html = viewBooks(), nav = "books";
   else if (h === "sources") html = viewSources();
   else if (h === "more") html = viewMore();

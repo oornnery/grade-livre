@@ -1,0 +1,15 @@
+id: ember-the-documentary
+name: 'Ember.js: The Documentary'
+type: documentário
+institution: CultRepo
+area: Computação
+topic: Desenvolvimento web
+language: inglês
+translation: não confirmada
+cost: gratuito
+url: https://www.youtube.com/watch?v=Cvz-9ccflKQ
+verified: true
+note: A origem do Ember e da sua comunidade de código aberto. 25 min.
+curation_note: Do canal oficial da CultRepo (antiga Honeypot), playlist Documentaries for Developers, conferido em 02/12/2026;
+  duração da página da playlist.
+added: '2026-12-02'

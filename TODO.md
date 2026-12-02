@@ -163,6 +163,12 @@ The current list: `uv run task validate` (prints every pending step with its tra
   and confirm what is free before cataloging
 - [x] VoIP, SIP, Asterisk and telecom channels in Portuguese; a "VoIP e telecom" module in the networking trail
 - [ ] Confirm the free tier of OffSec Proving Grounds Play and Cybrary
+- [x] Documentaries and talks (`catalog/documentaries/`, page `#docs`): the CultRepo films (Python, C++, Java, Node.js,
+  React, Vue, Angular, Vite, Kubernetes and more), The Internet's Own Boy and DEF CON: The Documentary, and three talks
+- [ ] Documentaries left out because they are only on paid streaming: Citizenfour, Zero Days, Cyberbunker, Deep Web
+  (2015) and We Are Legion. Add one if its makers release a free official copy
+- [ ] Confirm the Grace Hopper lecture page at nsa.gov (403 from a cloud session) and the YouTube copy NSA posted
+- [ ] More talks: official uploads of classic conference talks (Strange Loop, PyCon, Python Brasil, BSides)
 - [ ] Find the current address of the book "Kali Linux Revealed"
 - [ ] Review the 258 cards (they are drafts) and create decks for the trails that have none
 - [ ] Weekly CI job: resync playlists and flag removed or private videos (RF21)

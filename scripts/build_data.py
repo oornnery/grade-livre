@@ -116,7 +116,8 @@ def main(out: pathlib.Path | None = None) -> None:
         else:
             stale(1, "playlists.json")
     for r in data["resources"]:
-        s = r.get("subject") or subject_of(r["name"], r.get("area"))
+        # a documentary about Python is not another Python course: no subject, so it never shows up as an alternative
+        s = r.get("subject") or (subject_of(r["name"], r.get("area")) if r.get("group") != "documentaries" else None)
         if s:
             r["subject"] = s
         c = counts.get(r.get("youtube_playlist") or "")
