@@ -9,13 +9,14 @@ What is implemented today.
   `.dockerignore`, and a test fails if something that looks like a key shows up in the catalog.
 - **Strict CSP.** No inline script or style in the served HTML: the build splits the blocks into files, and the
   static pages of `web/` have no script and link their CSS (`tests/test_web.py` checks). Scripts only from the site
-  itself and from cdnjs (d3); styles and fonts from Google Fonts. `frame-ancestors 'none'`, `object-src 'none'`,
-  `base-uri 'none'`.
+  itself, cdnjs (d3) and www.youtube.com (IFrame API); frames only from www.youtube-nocookie.com; styles and fonts
+  from Google Fonts. `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'none'`.
 - **Headers:** `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; HSTS in production.
   No `server` header.
 - **Container:** non-root user (10001), read-only file system, no capabilities, `no-new-privileges`, port only on
   `127.0.0.1`.
-- **Dependencies:** `pip-audit` and `bandit` in CI; Dependabot for pip, Actions and Docker.
+- **Dependencies:** `pip-audit`, `bandit` and `npm audit` (web/) in CI; Dependabot for pip, npm (web/), Actions and
+  Docker.
 - **Third-party content:** catalog names, notes and links are escaped before they become HTML; external links only
   `http(s)`, with `rel="noopener noreferrer"`.
 - **Nothing downloaded:** the project only indexes. Videos play in the official player; books and courses open at

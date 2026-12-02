@@ -21,7 +21,7 @@ In the VPS Tunnel, the chosen domain points to `http://localhost:8003`. A rate l
 git clone https://github.com/oornnery/grade-livre.git && cd grade-livre
 docker compose -f docker/compose.yml pull
 docker compose -f docker/compose.yml up -d
-curl -s http://127.0.0.1:8003/healthz       # {"ok":true,"recursos":971}
+curl -s http://127.0.0.1:8003/healthz       # {"ok":true,"resources":<count>}
 ```
 
 The container runs as user 10001, with no capabilities, with `no-new-privileges` and `/tmp` in memory. The health

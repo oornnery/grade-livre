@@ -64,18 +64,20 @@ site/index.html  a interface inteira; também publicada como artifact
 web/             Astro: as páginas estáticas (src/pages/), o layout delas e o índice do catálogo (src/lib/catalog.ts)
   scripts/sync-css.mjs   copia o CSS e os links de fontes de site/index.html para src/generated/
 scripts/
-  validate.py           schemas, ids duplicados e links; --export gera build/catalog.json
+  validate.py           schemas, ids duplicados e links; --export <arquivo> grava o catálogo unificado em JSON (usado pelo build_data.py)
   subjects.py          as disciplinas padronizadas (regex) e a sequência entre elas
   build_data.py        data.json, mapped.json e videos.json
   map_youtube.py    lista as playlists dos canais do catálogo
   map_videos.py     lista os vídeos de cada playlist do catálogo (título, duração, incorporável)
   check_playlists.py, check_captions.py   confirmam playlists e legendas em português
+  check_links.py    links do catálogo que não abrem mais (toda semana na CI)
   export_anki.py, export_obsidian.py        um .apkg por baralho e um vault do Obsidian
   rename.py          muda o nome do projeto
 schema/          material, trilha e baralho (JSON Schema)
+design/tokens.json   cores, fontes, raio e alturas de controles (tests/test_tokens.py mantém site/index.html igual)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml
 docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
-.github/         CI, Dependabot, formulários de issue
+.github/         CI, checagem semanal de links, tags de versão, Dependabot, formulários de issue
 ```
 
 ## Dados

@@ -21,7 +21,7 @@ No Tunnel da VPS, o domínio escolhido aponta para `http://localhost:8003`. Uma 
 git clone https://github.com/oornnery/grade-livre.git && cd grade-livre
 docker compose -f docker/compose.yml pull
 docker compose -f docker/compose.yml up -d
-curl -s http://127.0.0.1:8003/healthz       # {"ok":true,"recursos":971}
+curl -s http://127.0.0.1:8003/healthz       # {"ok":true,"resources":<count>}
 ```
 
 O contêiner roda como usuário 10001, sem capabilities, com `no-new-privileges` e `/tmp` em memória. O health check

@@ -43,8 +43,8 @@
 - **Página inicial:** um carrossel de cartões pequenos com as escolhas da curadoria (`featured`), seguido de "Mais
   curtidos" e "Mais acessados" (pessoas distintas que abriram o link), como listas simples que só aparecem quando têm
   dados. Abas de destaques foram testadas e removidas.
-- **Nomes:** "Disciplinas" em vez de "Matérias". Menu: Trilhas, Disciplinas, Mapa, Livros, Repositórios, Plataformas,
-  Perfis.
+- **Nomes:** "Disciplinas" em vez de "Matérias". Menu: Trilhas, Disciplinas, Explorar, Mapa, Mais (Livros,
+  Repositórios, Plataformas, Perfis, Minhas trilhas, Revisar cards) e Indicar.
 - **Busca e filtros:** Trilhas, Disciplinas, Livros, Repositórios, Plataformas, Perfis e a página Explorar têm o mesmo
   bloco: um campo de busca e um botão "Filtros" que abre tema, área, idioma e ordenação (relevância, mais curtidos, mais
   acessados, mais recentes pelo campo `added`, A a Z). Os filtros começam fechados; o número no botão diz quantos estão
@@ -57,3 +57,5 @@
   ficam só nos arquivos gerados (`build/youtube/videos.json`, `dist/videos.json`), dentro da regra dos 30 dias; o
   catálogo guarda só a lista `skip` da curadoria. O vídeo é incorporado (player de privacidade aprimorada, IFrame API
   para marcar como visto no fim) só no site servido; o artifact bloqueia iframes, então lá ele abre no YouTube.
+- **Tokens de design:** `design/tokens.json` guarda cores, fontes, raio e alturas de controles; um teste mantém o
+  `site/index.html` igual.

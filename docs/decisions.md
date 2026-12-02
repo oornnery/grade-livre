@@ -43,8 +43,8 @@ English · [Português](pt-BR/decisions.md)
   to the profile (`via`); the catalog does not try to copy the profiles.
 - **Home page:** a carousel of small cards with curation's picks (`featured`), followed by "Mais curtidos" (most liked) and "Mais acessados" (most opened: distinct people who opened the link), as plain lists
   that only show up when they have data. Featured tabs were tested and removed.
-- **Names:** "Disciplinas" instead of "Matérias" (both mean subjects). Menu: Trilhas, Disciplinas, Mapa, Livros,
-  Repositórios, Plataformas, Perfis.
+- **Names:** "Disciplinas" instead of "Matérias" (both mean subjects). Menu: Trilhas, Disciplinas, Explorar, Mapa,
+  Mais (Livros, Repositórios, Plataformas, Perfis, Minhas trilhas, Revisar cards) and Indicar.
 - **Search and filters:** Trilhas, Disciplinas, Livros, Repositórios, Plataformas, Perfis and the Explore page have
   the same block: a search field and a "Filtros" (filters) button that opens topic, area, language and sorting
   (relevance, most liked, most opened, most recent by the `added` field, A to Z). Filters start closed; the number on
@@ -57,3 +57,5 @@ English · [Português](pt-BR/decisions.md)
   API and live only in generated files (`build/youtube/videos.json`, `dist/videos.json`) under the 30-day rule; the
   catalog keeps only curation's `skip` list. The video is embedded (privacy-enhanced player, IFrame API to mark it
   watched at the end) only on the served site; the artifact blocks iframes, so there it opens on YouTube.
+- **Design tokens:** `design/tokens.json` holds colors, fonts, radius and control heights; a test keeps
+  `site/index.html` in sync.

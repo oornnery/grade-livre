@@ -20,6 +20,7 @@ Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`, també
 | `task build` | valida e escreve o site em `dist/`, com as páginas estáticas de `web/dist/` se tiverem sido geradas |
 | `task web` | gera as páginas estáticas (`web/`, Astro; precisa de Node 22 e npm) e as adiciona a `dist/` |
 | `task check` | ruff, ty, bandit, validação do catálogo e pytest: o que a CI roda |
+| `task lint` / `format` / `types` / `sec` / `test` | os passos do `check`, um a um |
 | `task validate` | só o catálogo, as trilhas e os baralhos |
 | `task audit` | vulnerabilidades conhecidas nas dependências |
 | `task anki` | um `.apkg` por baralho em `build/anki/` |
@@ -60,7 +61,7 @@ uv run --env-file .env python scripts/map_videos.py --refresh curso-em-video-pyt
 ```
 
 Cada chamada custa 1 unidade: `playlistItems` lista 50 vídeos por chamada e `videos.list` dá 50 durações por chamada,
-então cerca de 1 unidade a cada 50 vídeos para a lista e mais 1 a cada 50 para as durações. Os ~17.900 vídeos das 511
+então cerca de 1 unidade a cada 50 vídeos para a lista e mais 1 a cada 50 para as durações. Os ~18.300 vídeos de 509 das 511
 playlists custam cerca de 900 a 1.000 unidades; os ~10.400 das trilhas, cerca de 550. Entradas buscadas nos últimos 7
 dias são mantidas, a não ser com `--refresh`, e entradas com mais de 30 dias são descartadas. Quando a cota acaba, o
 script salva o que tem e sai com 0; a próxima execução continua dali. Ele mostra as unidades gastas.

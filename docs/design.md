@@ -29,6 +29,9 @@ The reference is the curriculum grid (grade curricular), drawn with the shadcn/u
 | `--warn` | `#b45309` | `#f59e0b` | pending, "não verificado" (not verified) |
 | `--like` | `#e11d48` | `#fb7185` | likes |
 
+The values live in `design/tokens.json` (also area colors, shadows, fonts, radius, control heights);
+`tests/test_tokens.py` fails if the `:root` blocks of `site/index.html` differ.
+
 The current menu item only changes to `--fg`. The 13 area colors (`--g1`…`--g13`) are only for the map.
 
 ## Type
@@ -47,7 +50,7 @@ Controls use three heights: 32, 36 and 40 px.
 
 ## Components
 
-- **Grid** (`gradeTrilha`), on the page of a trail with more than one module: one numbered column per module; one box per step with code, subject and institution.
+- **Grid** (`trailGrid`), on the page of a trail with more than one module: one numbered column per module; one box per step with code, subject and institution.
   On a phone the columns scroll sideways, one at a time.
 - **Strip** (`trailCard`): one segment per trail step, with the same convention as the grid. A step started lesson
   by lesson fills its segment in green from the left, by the share of lessons watched. The grid box of such a step

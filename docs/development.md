@@ -20,6 +20,7 @@ Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`, also
 | `task build` | validates and writes the site to `dist/`, with the static pages of `web/dist/` if they were built |
 | `task web` | builds the static pages (`web/`, Astro; needs Node 22 and npm) and adds them to `dist/` |
 | `task check` | ruff, ty, bandit, catalog validation and pytest: what CI runs |
+| `task lint` / `format` / `types` / `sec` / `test` | the single steps of `check` |
 | `task validate` | only the catalog, the trails and the decks |
 | `task audit` | known vulnerabilities in the dependencies |
 | `task anki` | one `.apkg` per deck in `build/anki/` |
@@ -60,9 +61,9 @@ uv run --env-file .env python scripts/map_videos.py --refresh curso-em-video-pyt
 ```
 
 Each call costs 1 unit: `playlistItems` lists 50 videos per call and `videos.list` gives 50 durations per call, so
-about 1 unit per 50 videos for the list plus 1 per 50 for the durations. The ~17,900 videos of the 511 playlists cost
-about 900 to 1,000 units; the ~10,400 of the trails, about 550. Entries fetched in the last 7 days are kept unless
-`--refresh`, and entries older than 30 days are dropped. When the quota runs out the script saves what it has and
+about 1 unit per 50 videos for the list plus 1 per 50 for the durations. The ~18,300 videos in 509 of the 511
+playlists cost about 900 to 1,000 units; the ~10,400 of the trails, about 550. Entries fetched in the last 7 days are
+kept unless `--refresh`, and entries older than 30 days are dropped. When the quota runs out the script saves what it has and
 exits 0; the next run continues from there. It prints the units it spent.
 
 `scripts/build_data.py` turns that file into `dist/videos.json` (without the ids in each resource's `skip`) and adds

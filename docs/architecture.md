@@ -62,18 +62,20 @@ site/index.html  the whole interface; also published as an artifact
 web/             Astro: the static pages (src/pages/), their layout and the catalog index (src/lib/catalog.ts)
   scripts/sync-css.mjs   copies the CSS and font links of site/index.html into src/generated/
 scripts/
-  validate.py           schemas, duplicate ids and links; --export generates build/catalog.json
+  validate.py           schemas, duplicate ids and links; --export <file> writes the merged catalog as JSON (used by build_data.py)
   subjects.py          the standardized subjects (regex) and the sequence between them
   build_data.py        data.json, mapped.json and videos.json
   map_youtube.py    lists the playlists of the catalog's channels
   map_videos.py     lists the videos of each catalog playlist (title, duration, embeddable)
   check_playlists.py, check_captions.py   confirm playlists and Portuguese captions
+  check_links.py    catalog links that no longer open (weekly in CI)
   export_anki.py, export_obsidian.py        an .apkg per deck and an Obsidian vault
   rename.py          changes the project name
 schema/          resource, trail and deck (JSON Schema)
+design/tokens.json   colors, fonts, radius and control heights (tests/test_tokens.py keeps site/index.html in sync)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml
 docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
-.github/         CI, Dependabot, issue forms
+.github/         CI, weekly link check, version tags, Dependabot, issue forms
 ```
 
 ## Data

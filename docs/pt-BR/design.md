@@ -29,6 +29,9 @@ A referência é a grade curricular, desenhada com o visual do shadcn/ui: neutro
 | `--warn` | `#b45309` | `#f59e0b` | pendente, "não verificado" |
 | `--like` | `#e11d48` | `#fb7185` | curtidas |
 
+Os valores ficam em `design/tokens.json` (também as cores de área, sombras, fontes, raio e alturas de controles);
+`tests/test_tokens.py` falha se os blocos `:root` de `site/index.html` forem diferentes.
+
 O item atual do menu só muda para `--fg`. As 13 cores de área (`--g1`…`--g13`) são só para o mapa.
 
 ## Tipografia
@@ -47,7 +50,7 @@ Os controles usam três alturas: 32, 36 e 40 px.
 
 ## Componentes
 
-- **Grade** (`gradeTrilha`), na página de uma trilha com mais de um módulo: uma coluna numerada por módulo; uma caixa por etapa com código, disciplina e instituição.
+- **Grade** (`trailGrid`), na página de uma trilha com mais de um módulo: uma coluna numerada por módulo; uma caixa por etapa com código, disciplina e instituição.
   No celular as colunas rolam para o lado, uma de cada vez.
 - **Faixa** (`trailCard`): um segmento por etapa da trilha, com a mesma convenção da grade. Uma etapa começada aula
   por aula preenche o seu segmento de verde a partir da esquerda, pela fração de aulas vistas. A caixa dessa etapa na
@@ -57,7 +60,7 @@ Os controles usam três alturas: 32, 36 e 40 px.
   "12 de 40 aulas · 3 h 20 de 14 h", uma barra, o botão "Próxima aula" e a lista: número, título, duração em Geist
   Mono (1:02:05, 25:00), um selo com o número de cards quando há cards da aula, e a caixa "vista". A lista rola
   dentro do bloco depois de uns 34 rem. No site a aula toca no player de privacidade aprimorada do bloco "Assistir";
-  no artefato ela abre no YouTube, em outra aba.
+  no artifact ela abre no YouTube, em outra aba.
 - **Lista de entradas**: link + uma linha de descrição, separados por uma linha fina.
 - **Busca com filtros** (`finder`): campo de busca e botão "Filtros" lado a lado; o painel abre embaixo, fechado por
   padrão, com o número de filtros ativos no botão. Igual em todas as listas e na página Explorar.
