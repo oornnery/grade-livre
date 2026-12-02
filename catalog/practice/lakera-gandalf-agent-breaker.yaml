@@ -1,0 +1,15 @@
+id: lakera-gandalf-agent-breaker
+name: Gandalf Agent Breaker
+type: jogo
+institution: Lakera
+area: Computação
+topic: Segurança
+level: básico
+language: inglês
+cost: gratuito
+url: https://play.lakera.ai/agent-breaker
+verified: true
+note: Desafios de injeção de prompt contra agentes de IA, fase por fase, para entender como modelos de linguagem são
+  enganados e como se defender.
+curation_note: Visto num post sobre sites de prática de segurança, enviado em 2/12/2026. gandalf.lakera.ai redireciona para esta página; abriu em 2026-12-02.
+added: '2026-12-02'
