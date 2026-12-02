@@ -1,0 +1,14 @@
+id: gilson-just-wireshark-para-voip
+name: Wireshark para Voz sobre IP
+type: curso/playlist
+institution: Gilson Just
+area: Computação
+topic: VoIP
+subject: VoIP
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLcagp2RIs1UIESFUu9QJ0l_nRxIjDrnwm
+youtube_playlist: PLcagp2RIs1UIESFUu9QJ0l_nRxIjDrnwm
+verified: true
+note: Análise de chamadas SIP e RTP no Wireshark.
+curation_note: Achado por busca na API do YouTube em 2026-12-02.
+added: '2026-12-02'

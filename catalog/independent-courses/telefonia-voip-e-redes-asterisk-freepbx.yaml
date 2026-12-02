@@ -1,0 +1,14 @@
+id: telefonia-voip-e-redes-asterisk-freepbx
+name: Treinamento Asterisk e FreePBX
+type: curso/playlist
+institution: Telefonia VoIP e Redes
+area: Computação
+topic: VoIP
+subject: VoIP
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLlMFrbn9vCYTmEI8rjtdHtQDNQi8r20T1
+youtube_playlist: PLlMFrbn9vCYTmEI8rjtdHtQDNQi8r20T1
+verified: true
+note: 'Asterisk e FreePBX do básico ao intermediário: ramais, troncos e filas.'
+curation_note: Achado por busca na API do YouTube em 2026-12-02.
+added: '2026-12-02'

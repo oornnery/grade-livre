@@ -1,0 +1,14 @@
+id: redes-plus-curso-asterisk
+name: Curso Asterisk
+type: curso/playlist
+institution: Redes Plus
+area: Computação
+topic: VoIP
+subject: VoIP
+level: básico
+url: https://www.youtube.com/playlist?list=PLXXiznRYETLfnWuAQHrMayGDPnBhSBICb
+youtube_playlist: PLXXiznRYETLfnWuAQHrMayGDPnBhSBICb
+verified: true
+note: Instalação e configuração de um PABX Asterisk.
+curation_note: Achado por busca na API do YouTube em 2026-12-02.
+added: '2026-12-02'
