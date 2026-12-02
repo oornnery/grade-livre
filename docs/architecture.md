@@ -73,7 +73,7 @@ app/
   build.py       generates dist/: validates, runs scripts/build_data.py, splits CSS and JS out of site/index.html,
                  copies the static pages from web/dist/
   main.py        create_app(): files from dist/, security headers, /healthz, /api/ask, /api/cards, rebuild in dev
-  accounts.py    sign-in with Google or GitHub (one account per verified e-mail), sessions, the saved study state
+  accounts.py    sign-in with Google or GitHub (linked from "Conta"; a Gmail joins its account), sessions, the saved study state
                  (one JSON per account with a version: a stale save gets 409), logout and account deletion; SQLite
   ai.py          the study assistant: resolves the page ids in dist/data.json, adds matching catalog items,
                  asks OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) and streams the text; read-only tools

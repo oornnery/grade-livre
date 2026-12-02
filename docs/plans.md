@@ -51,9 +51,8 @@ Start with 1. Keep the global daily cap (`AI_DAILY_CAP`) and the OpenRouter mont
 
 A free budget invites people to open several accounts. In order, from least to most invasive:
 
-- Already in place: only verified e-mails sign in, one account per e-mail, and a global daily cap.
-- Count free AI per account and per address together: a second account on the same connection shares the address
-  limit. Today a signed-in person is counted only by account.
+- Already in place: only verified e-mails sign in, one account per e-mail, a global daily cap, and free AI counted
+  per account and per address together, so a second account on the same connection shares the address limit.
 - Keep the free budget small enough that farming accounts isn't worth the trouble; the paid tiers are where the real
   budget is.
 - New accounts get the free budget after a few days, or after some study activity (lessons watched, notes).

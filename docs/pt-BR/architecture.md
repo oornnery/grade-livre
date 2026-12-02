@@ -77,7 +77,7 @@ app/
   build.py       gera dist/: valida, roda scripts/build_data.py, separa CSS e JS de site/index.html,
                  copia as páginas estáticas de web/dist/
   main.py        create_app(): arquivos de dist/, cabeçalhos de segurança, /healthz, /api/ask, /api/cards, rebuild em dev
-  accounts.py    login com Google ou GitHub (uma conta por e-mail confirmado), sessões, o estado de estudo salvo
+  accounts.py    login com Google ou GitHub (ligados em "Conta"; um Gmail entra na sua conta), sessões, o estado de estudo salvo
                  (um JSON por conta com versão: um salvamento atrasado recebe 409), sair e excluir a conta; SQLite
   ai.py          o assistente de estudos: resolve os ids da página em dist/data.json, junta materiais do catálogo
                  que combinam, pergunta ao OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) e devolve o texto em

@@ -5,9 +5,10 @@ English · [Português](pt-BR/decisions.md)
 ## 2026-12-02
 
 - **Accounts:** progress is saved only with an account, through Google or GitHub; without one, nothing is kept, not
-  even in the browser. One account per verified e-mail, so both providers lead to the same progress. The state is
-  one JSON per account with a version number, and a save from a device that missed a newer one is refused (409)
-  instead of overwriting it. SQLite on a Docker volume. The AI stays open without an account, with a larger daily
+  even in the browser. Google and GitHub lead to the same progress once linked from "Conta"; a Gmail address joins
+  the account with that e-mail on its own, other e-mails never do (an old or recycled address must not open someone
+  else's account). The state is one JSON per account with a version number; a save from a device that missed a newer
+  one is refused (409), and the browser joins both copies and saves again, so neither device loses work. SQLite on a Docker volume. The AI stays open without an account, with a larger daily
   limit per account. The claude.ai preview keeps progress in the browser, since it has no server.
 - **Look:** shadcn/ui style (zinc neutrals, Geist, 1px borders), approved from a mock of the home page. Green
   stays only for brand and progress. It replaces the green Atkinson theme, which read as generic.

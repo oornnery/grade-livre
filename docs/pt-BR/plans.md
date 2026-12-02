@@ -52,9 +52,8 @@ Começar pelo 1. Manter o teto diário geral (`AI_DAILY_CAP`) e o limite mensal 
 
 Um orçamento grátis convida a abrir várias contas. Em ordem, do menos ao mais invasivo:
 
-- Já existe: só entra e-mail confirmado, uma conta por e-mail e um teto diário geral.
-- Contar a IA grátis por conta e por endereço ao mesmo tempo: uma segunda conta na mesma conexão divide o limite do
-  endereço. Hoje quem entrou é contado só pela conta.
+- Já existe: só entra e-mail confirmado, uma conta por e-mail, um teto diário geral, e a IA grátis contada por conta
+  e por endereço ao mesmo tempo, então uma segunda conta na mesma conexão divide o limite do endereço.
 - Manter o orçamento grátis pequeno, para que criar contas não compense; o orçamento de verdade fica nas faixas pagas.
 - Conta nova ganha o orçamento grátis depois de alguns dias, ou depois de algum estudo (aulas vistas, anotações).
 - O GitHub informa a data de criação da conta: uma conta criada há minutos pode esperar pelo orçamento.

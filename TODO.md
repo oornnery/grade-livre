@@ -63,10 +63,10 @@ With login (progress saved only in the account), without payments or ads; donati
 
 ## Account and progress
 
-- [x] FastAPI with Google and GitHub login, accounts with the same email merged (RF10)
+- [x] FastAPI with Google and GitHub login, linked from "Conta"; a Gmail joins the account with its e-mail (RF10)
 - [x] Progress, lists, saved trails and reviews on the server (RF11–RF13, RF15): one JSON per account, with versions
 - [x] Mark lectures as watched one by one (RF11): `S.watched`, in the browser; trail progress weighted by duration
-- [x] Import progress from the browser on first login
+- [x] Import progress from the browser on first login (joined with the account, removed only once saved)
 - [ ] Public like counts on the server; today each account keeps its own likes, and only the artifact counts everyone
 - [x] Export data and delete the account from the profile itself (RF23, LGPD art. 18): "Conta" page
 
@@ -132,7 +132,7 @@ before charging or adding ads.
 - [ ] Paid tiers for more AI and no ads (draft in [docs/plans.md](docs/plans.md)): R$ 5 without ads, R$ 15–20 with a
   larger AI budget and a choice of model; Mercado Pago or Stripe, with Pix
 - [ ] AI budget per account, metered on the server from the cost OpenRouter returns (docs/plans.md, "How to meter")
-- [ ] Count free AI per account and per address together, so extra accounts on one connection share the limit
+- [x] Count free AI per account and per address together, so extra accounts on one connection share the limit
 - [ ] Confirm in the YouTube Developer Policies the rules on ads next to YouTube content and on subscriptions
 - [ ] Ads only once there is search traffic: one block per catalog page, cookie notice, CSP adjusted only for that
 
