@@ -1,0 +1,76 @@
+# Grade Livre
+
+English · [Português](README.pt-BR.md)
+
+Open university lectures, curated and organized for study.
+
+Free courses from USP, Unicamp, Univesp, UFMG, MIT, Stanford and others, sorted by subject and into trails, with
+spaced-repetition cards. The site only indexes: each item leads to the original page and nothing is downloaded. The
+whole catalog is text in this repository, and anyone can suggest a resource or a change through an issue.
+
+| | |
+| --- | --- |
+| Resources | 1,037: subjects, courses, repositories, practice platforms, books and profiles that give tips |
+| Subjects | 92, each with several sources |
+| Trails | 35, from "Programação do zero" (programming from scratch) to Ruby, with 17 steps still without a resource |
+| Review cards | 107, in 12 decks, exportable to Anki |
+| Playlists to review | 1,852, found on the channels through the YouTube API |
+
+![The home page](docs/screenshots/home-light.png)
+
+<p>
+  <img src="docs/screenshots/trail-dark.png" alt="A trail, with the module grid" width="49%">
+  <img src="docs/screenshots/resource-light.png" alt="A subject page" width="49%">
+</p>
+<p>
+  <img src="docs/screenshots/map-dark.png" alt="The subject map" width="49%">
+  <img src="docs/screenshots/phone-home.png" alt="The home page on a phone" width="24%">
+  <img src="docs/screenshots/phone-review.png" alt="Card review on a phone" width="24%">
+</p>
+
+## Run
+
+Needs [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run task dev        # http://127.0.0.1:8000
+uv run task check      # what CI runs
+```
+
+Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`.
+
+## How it is built
+
+The catalog is YAML validated by JSON Schema. A script generates the site data, and a minimal FastAPI app serves the
+page with a strict CSP. Progress stays in the browser; there are no accounts yet. In production it is a container on
+the VPS, behind a Cloudflare Tunnel, with the image published by CI to GHCR. Astro already generates one static,
+indexable page per subject, trail and resource next to the single page (`uv run task web`); the next version moves
+the rest of the interface to Astro and puts login and progress in a FastAPI API.
+
+## Docs
+
+| Document | What it has |
+| --- | --- |
+| [Architecture](docs/architecture.md) | the path of the data and of a request, the code, the next version |
+| [Catalog](docs/catalog.md) | what gets in, the fields, duplicates, the YouTube queue |
+| [Development](docs/development.md) | tasks, YouTube scripts, how to change the interface |
+| [Deploy](docs/deploy.md) | the VPS, the compose file, updating and rolling back |
+| [Design](docs/design.md) | colors, type, the grid, text rules |
+| [Security](docs/security.md) | what is implemented; rules in [SECURITY.md](SECURITY.md) |
+| [Decisions](docs/decisions.md) | stack, priority, ads, support |
+| [TODO](TODO.md) | what was left for later |
+| [Market research](docs/market-research.md) | competitors and viability |
+
+The product document, with personas, requirements and roadmap, is on
+[claude.ai](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb) (private for now).
+
+## Contribute
+
+Suggest a resource, adjust a trail or propose cards through the issue forms. To change the catalog directly, see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+To be decided: MIT for the code and CC BY 4.0 for the catalog data. The indexed resources belong to their authors
+and institutions.
