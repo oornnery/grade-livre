@@ -1,0 +1,14 @@
+id: sippulse-curso-sip
+name: Curso SIP
+type: curso/playlist
+institution: SipPulse
+area: Computação
+topic: VoIP
+subject: VoIP
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLTQ4DjcJYm3zPnanhSnkVJHgvWF3niKDt
+youtube_playlist: PLTQ4DjcJYm3zPnanhSnkVJHgvWF3niKDt
+verified: true
+note: O protocolo SIP do registro à chamada, por uma empresa brasileira de VoIP.
+curation_note: Playlist da fila de links pendentes, conferida pela API em 2026-12-02.
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: hacker-education-python-seguranca
+name: Python para Segurança da Informação
+type: curso/playlist
+institution: Hacker Education
+area: Computação
+topic: Segurança
+subject: Segurança
+level: intermediário
+url: https://www.youtube.com/playlist?list=PLMXwiZ2ZVrrvt0Q_A8hGAr68hG1tjSym2
+youtube_playlist: PLMXwiZ2ZVrrvt0Q_A8hGAr68hG1tjSym2
+verified: true
+note: Python aplicado a ferramentas de segurança.
+curation_note: Playlist da fila de links pendentes, conferida pela API em 2026-12-02.
+added: '2026-12-02'

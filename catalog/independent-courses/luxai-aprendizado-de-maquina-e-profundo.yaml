@@ -1,0 +1,14 @@
+id: luxai-aprendizado-de-maquina-e-profundo
+name: Aprendizado de Máquina e Aprendizado Profundo
+type: curso/playlist
+institution: Projeto Residência em TIC 13 (LuxAI)
+area: Computação
+topic: Machine learning
+subject: Machine learning
+level: intermediário
+url: https://www.youtube.com/playlist?list=PL7Od71iXIaNm5lURBew0RRnc4a7Ay4ljU
+youtube_playlist: PL7Od71iXIaNm5lURBew0RRnc4a7Ay4ljU
+verified: true
+note: Machine learning e redes neurais, em aulas de um programa de residência em TIC.
+curation_note: Playlist da fila de links pendentes, conferida pela API em 2026-12-02.
+added: '2026-12-02'

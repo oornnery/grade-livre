@@ -1,0 +1,15 @@
+id: freecodecamp-ethical-hacking
+name: Ethical Hacking
+type: curso/playlist
+institution: freeCodeCamp
+area: Computação
+topic: Segurança
+subject: Segurança
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PLWKjhJtqVAbnklGh3FNRLECx_2D_vK3mu
+youtube_playlist: PLWKjhJtqVAbnklGh3FNRLECx_2D_vK3mu
+verified: true
+note: Cursos longos de hacking ético e pentest.
+curation_note: Playlist da fila de links pendentes, conferida pela API em 2026-12-02.
+added: '2026-12-02'
