@@ -152,3 +152,10 @@ def test_check_links_git_never_prompts_and_times_out(monkeypatch):
 
     monkeypatch.setattr(mod.subprocess, "run", slow)
     assert mod.status("https://github.com/owner/repo") == "timeout"
+
+
+def test_subjects_of_math_in_other_areas_and_statistical_mechanics():
+    s = load_script("subjects").subject_of
+    assert s("Eixo de Computação | Cálculo I - Libras", "Computação") == "Cálculo I"
+    assert s("Termodinâmica e Mecânica Estatística", "Física") == "Termodinâmica"
+    assert s("Fenômenos de Transporte", "Engenharia") == "Mecânica dos fluidos"

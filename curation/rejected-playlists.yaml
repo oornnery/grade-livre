@@ -450,6 +450,8 @@
   reason: not_course
 - playlist: PL8B24C31197EC371C
   reason: duplicate
+- playlist: PL8EAF844326CBB2E3
+  reason: duplicate
 - playlist: PL8FA464AAC2525E7C
   reason: not_course
 - playlist: PL8FB14A2200B87185
@@ -620,6 +622,8 @@
   reason: not_course
 - playlist: PLC78S5WU-NUMfrAjSQmo76TBYmhJRh3ip
   reason: not_course
+- playlist: PLC982848AA3D1C969
+  reason: duplicate
 - playlist: PLCAC754A5ACF1F6E6
   reason: not_course
 - playlist: PLCDO8oMmhbxsSr-eU-JQYKl3G3AgvsH8D
@@ -1572,6 +1576,8 @@
   reason: not_course
 - playlist: PLbMP1JcGBmSHHAsJ3PDd5TiK8xGaUFgrn
   reason: not_course
+- playlist: PLbMVogVj5nJQ7AafWW-MEk0T4f6t0ySPr
+  reason: duplicate
 - playlist: PLbMVogVj5nJQ9-OJPLXXPjMMuwc0VvQCs
   reason: bad_comments
 - playlist: PLbMVogVj5nJS5_OAyPwcOUcUIYiCzVGqa

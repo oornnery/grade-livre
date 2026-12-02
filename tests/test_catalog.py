@@ -50,3 +50,13 @@ def test_no_youtube_view_counts_in_the_catalog():
 
     for f in ROOT.joinpath("catalog").rglob("*.yaml"):
         assert not re.search(r"\d[\d.]* visualiza", f.read_text(encoding="utf-8")), f
+
+
+def test_no_two_resources_share_name_and_institution():
+    """Their pages would have the same title; usually it is the same course uploaded twice."""
+    seen = {}
+    for f in ROOT.joinpath("catalog").rglob("*.yaml"):
+        r = yaml.safe_load(f.read_text(encoding="utf-8"))
+        key = (r["name"].strip().lower(), str(r.get("institution", "")).strip().lower())
+        assert key not in seen, f"{f.name} and {seen[key]}"
+        seen[key] = f.name
