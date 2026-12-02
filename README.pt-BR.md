@@ -10,11 +10,13 @@ cards de repetição espaçada. O site só indexa: cada item leva à página ori
 
 | | |
 | --- | --- |
-| Materiais | 1.037: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas |
+| Materiais | Mais de 1.000: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas |
 | Disciplinas | 92, cada uma com várias fontes |
-| Trilhas | 35, de "Programação do zero" a Ruby, com 17 etapas ainda sem material |
+| Trilhas | Mais de 40, de "Programação do zero" a Ruby, algumas com etapas ainda sem material |
 | Cards de revisão | 107, em 12 baralhos, exportáveis para o Anki |
-| Playlists a revisar | 1.852, encontradas nos canais pela API do YouTube |
+| Playlists a revisar | encontradas nos canais pela API do YouTube, à espera de curadoria |
+
+`uv run task validate` mostra os números atuais.
 
 ![A página inicial](docs/screenshots/home-light.png)
 

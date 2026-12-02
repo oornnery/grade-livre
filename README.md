@@ -10,11 +10,13 @@ whole catalog is text in this repository, and anyone can suggest a resource or a
 
 | | |
 | --- | --- |
-| Resources | 1,037: subjects, courses, repositories, practice platforms, books and profiles that give tips |
+| Resources | 1,000+: subjects, courses, repositories, practice platforms, books and profiles that give tips |
 | Subjects | 92, each with several sources |
-| Trails | 35, from "Programação do zero" (programming from scratch) to Ruby, with 17 steps still without a resource |
+| Trails | 40+, from "Programação do zero" (programming from scratch) to Ruby, some with steps still without a resource |
 | Review cards | 107, in 12 decks, exportable to Anki |
-| Playlists to review | 1,852, found on the channels through the YouTube API |
+| Playlists to review | found on the channels through the YouTube API, waiting for curation |
+
+`uv run task validate` prints the current counts.
 
 ![The home page](docs/screenshots/home-light.png)
 
