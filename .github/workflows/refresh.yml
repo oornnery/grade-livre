@@ -41,7 +41,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha
       # build/youtube/ goes into the context (docker/Dockerfile.dockerignore) and the site stage builds the lessons
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/Dockerfile
