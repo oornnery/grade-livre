@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJR65WP0IQaDCBtCRq_HAuI_
 youtube_playlist: PLbMVogVj5nJR65WP0IQaDCBtCRq_HAuI_
 verified: true
-note: Aulas de Introduction to Organometallic Chemistry, do NPTEL.
+note: 'Química organometálica: carbonilos e outros ligantes, carbenos, complexos de alquila, alcenos e hidretos, eliminação
+  redutiva e acoplamento oxidativo, metátese, complexos alila e ciclopentadienila, analogia isolobal e catálise, incluindo
+  polimerização e catálise assimétrica.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

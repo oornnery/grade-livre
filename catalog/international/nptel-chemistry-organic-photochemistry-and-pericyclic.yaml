@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLA1A08D1AF30B1FA3
 youtube_playlist: PLA1A08D1AF30B1FA3
 verified: true
-note: Aulas de Organic Photochemistry and Pericyclic Reactions, do NPTEL.
+note: 'Fotoquímica orgânica (clivagens, abstração de hidrogênio, Paterno-Büchi, rearranjo di-π-metano, oxigênio singlete)
+  e reações pericíclicas: sigmatrópicas, cicloadições, Diels-Alder, eletrocíclicas e queletrópicas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

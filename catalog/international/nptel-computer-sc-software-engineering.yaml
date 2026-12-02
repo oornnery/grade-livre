@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL8751DA481F0F0D17
 youtube_playlist: PL8751DA481F0F0D17
 verified: true
-note: Aulas de Software Engineering, do NPTEL.
+note: 'Engenharia de software: fases do ciclo de vida, requisitos e especificação formal, modelagem de processos e dados,
+  projeto e padrões, arquitetura, testes, métricas e qualidade, evolução, métodos ágeis, reúso e gestão de projetos (escopo,
+  estimativa, qualidade e configuração).'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

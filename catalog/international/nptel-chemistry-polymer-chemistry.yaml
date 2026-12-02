@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJT0slH3tuas5BIp1DG8ZpMj
 youtube_playlist: PLbMVogVj5nJT0slH3tuas5BIp1DG8ZpMj
 verified: true
-note: Aulas de Polymer Chemistry, do NPTEL.
+note: 'Química de polímeros: polimerização por etapas, radicalar, iônica e por abertura de anel, copolimerização, estereoquímica,
+  soluções e dimensões de cadeia, determinação de massa molar, estados amorfo e cristalino (Tg e Tm), propriedades mecânicas,
+  aditivos e blendas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

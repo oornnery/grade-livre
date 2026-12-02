@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTvV6PaBMpvjBwfT4FzqcN8
 youtube_playlist: PLbMVogVj5nJTvV6PaBMpvjBwfT4FzqcN8
 verified: true
-note: Aulas de Cryogenic Engineering, do NPTEL.
+note: Propriedades de fluidos criogênicos e de materiais em baixa temperatura, sistemas de liquefação e refrigeração, separação
+  de gases, criorresfriadores Stirling, isolamento, vácuo, instrumentação e segurança.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

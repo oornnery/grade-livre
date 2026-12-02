@@ -9,6 +9,7 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL683876BE6097A1C2
 youtube_playlist: PL683876BE6097A1C2
 verified: true
-note: Aulas de 5.80 Small-Molecule Spectroscopy and Dynamics, do MIT.
+note: 'Espectroscopia de moléculas pequenas: hamiltonianos efetivos, teoria de perturbação, momento angular, espectros rotacionais,
+  vibracionais e eletrônicos e dinâmica intramolecular. Pede mecânica quântica.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
 added: '2026-12-02'

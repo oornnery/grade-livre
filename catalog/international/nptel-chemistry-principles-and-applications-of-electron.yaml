@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTdC-wb4DGVL3o3QKPDE_CU
 youtube_playlist: PLbMVogVj5nJTdC-wb4DGVL3o3QKPDE_CU
 verified: true
-note: Aulas de Principles and Applications of Electron Paramagnetic Resonance Spectroscopy, do NPTEL.
+note: 'Espectroscopia de ressonância paramagnética eletrônica (EPR): história, interação hiperfina, instrumentação, descrição
+  quântica, análise e registro de espectros de primeira e segunda ordem, fotoquímica, interações anisotrópicas e relaxação
+  de spin.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

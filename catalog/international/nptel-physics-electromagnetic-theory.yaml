@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSKsAlDEbNwKZY6zD0EbGMF
 youtube_playlist: PLbMVogVj5nJSKsAlDEbNwKZY6zD0EbGMF
 verified: true
-note: Aulas de Electromagnetic Theory, do NPTEL.
+note: Cálculo vetorial, eletrostática e equação de Laplace com técnicas de solução, dielétricos, magnetostática e materiais
+  magnetizados, indução, equações de Maxwell e leis de conservação, ondas, guias de onda, cavidades e radiação.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

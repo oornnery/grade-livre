@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSd25WnSU144ZyGmsqjuKr3
 youtube_playlist: PLbMVogVj5nJSd25WnSU144ZyGmsqjuKr3
 verified: true
-note: Aulas de Theory of Computation, do NPTEL.
+note: Autômatos finitos, expressões regulares e minimização de estados, gramáticas livres de contexto e autômatos de pilha,
+  máquinas de Turing, decidibilidade e problema da parada.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLBE9407EA64E2C318
 youtube_playlist: PLBE9407EA64E2C318
 verified: true
-note: Aulas de Highlights of Calculus, do MIT.
+note: 'Série curta de Gilbert Strang com as ideias centrais do cálculo: derivadas e integrais, regras de derivação, exponencial
+  e logaritmo, aproximação linear, séries de potências e equações diferenciais de movimento e crescimento.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

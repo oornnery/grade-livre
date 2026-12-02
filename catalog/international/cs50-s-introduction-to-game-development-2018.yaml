@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLhQjrBD2T383Vx9-4vJYFsJbvZ_D17Qzh
 youtube_playlist: PLhQjrBD2T383Vx9-4vJYFsJbvZ_D17Qzh
 verified: true
-note: Aulas de CS50's Introduction to Game Development 2018, do CS50, de Harvard.
+note: Desenvolvimento de jogos recriando clássicos, de Pong e Flappy Bird a Mario, Zelda, Angry Birds e Pokémon, com Lua e
+  LÖVE em 2D e Unity em 3D. Pede saber programar.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

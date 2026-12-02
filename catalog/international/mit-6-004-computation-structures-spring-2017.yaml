@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2
 youtube_playlist: PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2
 verified: true
-note: Aulas de 6.004 Computation Structures, do MIT.
+note: 'Do bit ao computador: informação e codificação, MOSFETs e portas lógicas, lógica combinacional e sequencial, máquinas
+  de estado, conjunto de instruções e montagem, compiladores e procedimentos, memória e cache, pipeline, memória virtual,
+  sistema operacional e paralelismo, com exemplos resolvidos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61EZllk7zwgvPbI4kbnKhWz
 youtube_playlist: PLUl4u3cNGP61EZllk7zwgvPbI4kbnKhWz
 verified: true
-note: Aulas de 6.5630 Advanced Topics in Cryptography, do MIT.
+note: Provas interativas e protocolo sum-check, protocolo GKR, PCPs e argumentos interativos, paradigma de Fiat-Shamir, provas
+  de conhecimento zero e argumentos sucintos não interativos (SNARGs e BARGs). Pede criptografia de pós-graduação.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

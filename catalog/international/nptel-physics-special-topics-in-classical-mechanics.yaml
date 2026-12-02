@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLB368471AD70B8A6B
 youtube_playlist: PLB368471AD70B8A6B
 verified: true
-note: Aulas de Special Topics in Classical Mechanics, do NPTEL.
+note: 'Tópicos de mecânica clássica: equações de movimento, osciladores e ondas, problema de Kepler, pseudoforças, relatividade
+  especial, campos e lei de Gauss, fluidos, eletrodinâmica clássica e sistemas caóticos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

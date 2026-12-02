@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62xuxL4CQpy8uo2MeM4a3YD
 youtube_playlist: PLUl4u3cNGP62xuxL4CQpy8uo2MeM4a3YD
 verified: true
-note: Aulas de 6.849 Geometric Folding Algorithms, do MIT.
+note: 'Algoritmos de dobradura com Erik Demaine: dobras simples e padrões de vincos, projeto de origami, tesselações, complexidade,
+  dobrar e cortar, articulações e rigidez, dissecções articuladas, planificação de poliedros e cadeias de proteínas, com aulas
+  expositivas e sessões de exercícios.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

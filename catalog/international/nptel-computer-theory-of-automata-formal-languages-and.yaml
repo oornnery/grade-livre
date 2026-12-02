@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL85CF9F4A047C7BF7
 youtube_playlist: PL85CF9F4A047C7BF7
 verified: true
-note: Aulas de Theory of Automata, Formal Languages and Computation, do NPTEL.
+note: 'Teoria da computação: gramáticas e formas normais, autômatos finitos e expressões regulares, Myhill-Nerode, máquinas
+  de Moore e Mealy, autômatos de pilha, máquinas de Turing, decidibilidade e correspondência de Post, NP-completude e tópicos
+  como computação por membranas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

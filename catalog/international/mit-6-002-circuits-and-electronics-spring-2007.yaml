@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL9F74AFA03AA06A11
 youtube_playlist: PL9F74AFA03AA06A11
 verified: true
-note: Aulas de 6.002 Circuits and Electronics, do MIT.
+note: 'Circuitos e eletrônica com Anant Agarwal: leis de Kirchhoff e análise nodal, abstração digital, MOSFETs e amplificadores,
+  modelo de pequenos sinais, circuitos de primeira e segunda ordem, amplificadores operacionais e energia em CMOS.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

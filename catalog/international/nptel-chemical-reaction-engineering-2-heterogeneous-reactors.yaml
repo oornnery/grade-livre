@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRQWgDF67gauqRaUeW7feKQ
 youtube_playlist: PLbMVogVj5nJRQWgDF67gauqRaUeW7feKQ
 verified: true
-note: Aulas de Chemical Reaction Engineering 2 (Heterogeneous Reactors), do NPTEL.
+note: 'Cinética de reações gás-sólido não catalíticas (modelo de núcleo não reagido) e catalíticas, e projeto de reatores
+  heterogêneos: leito fixo, leito fluidizado e reatores de lama. Continuação de Reaction Engineering 1.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

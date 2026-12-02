@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63ctJIEC1UnZ0btsphnnoHR
 youtube_playlist: PLUl4u3cNGP63ctJIEC1UnZ0btsphnnoHR
 verified: true
-note: Aulas de 18.S096 Topics in Mathematics w Applications in Finance, do MIT.
+note: 'Matemática para finanças com palestras de profissionais do mercado: álgebra linear e probabilidade, processos estocásticos
+  e cálculo de Itô, regressão e séries temporais, valor em risco, volatilidade, teoria de carteiras e modelos de fatores,
+  opções, juros e risco de crédito.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

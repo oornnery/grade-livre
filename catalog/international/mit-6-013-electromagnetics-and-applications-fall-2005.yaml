@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL502E7BF2CF94D753
 youtube_playlist: PL502E7BF2CF94D753
 verified: true
-note: Aulas de 6.013 Electromagnetics and Applications, do MIT.
+note: 'Eletromagnetismo para engenharia com Markus Zahn: equações de Maxwell, campos eletroquasiestáticos e magnetoquasiestáticos,
+  campos em materiais, forças e energia, ondas e linhas de transmissão.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

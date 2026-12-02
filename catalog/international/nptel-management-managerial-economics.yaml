@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRTAVF4-tueujAFiLKIV3Mo
 youtube_playlist: PLbMVogVj5nJRTAVF4-tueujAFiLKIV3Mo
 verified: true
-note: Aulas de Managerial Economics, do NPTEL.
+note: 'Economia aplicada a decisões de empresas: demanda e comportamento do consumidor, elasticidade e previsão de demanda,
+  produção e custos, estruturas de mercado (concorrência, monopólio, oligopólio), teoria dos jogos e formação de preços.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

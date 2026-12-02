@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTLfYTwvct_SlLaxv1b50Vk
 youtube_playlist: PLbMVogVj5nJTLfYTwvct_SlLaxv1b50Vk
 verified: true
-note: Aulas de Advanced Complex Analysis, do NPTEL.
+note: 'Análise complexa avançada: zeros e limites de funções analíticas, teoremas da função inversa e implícita, superfícies
+  de Riemann, continuação analítica, princípio do máximo, lema de Schwarz-Pick e métrica hiperbólica, Arzelà-Ascoli e o teorema
+  da aplicação de Riemann. Pede um primeiro curso de análise complexa.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

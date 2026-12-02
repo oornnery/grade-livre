@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL84B277E20A2617DC
 youtube_playlist: PL84B277E20A2617DC
 verified: true
-note: Aulas de Engineering Mechanics, do NPTEL.
+note: Equilíbrio, treliças, atrito e propriedades de superfícies, movimento de partículas com vínculos e arrasto, momento,
+  trabalho e energia, rotação, movimento harmônico simples e referenciais acelerados e em rotação.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

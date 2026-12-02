@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62JTiv0epD_FMmUV6Y7wMv_
 youtube_playlist: PLUl4u3cNGP62JTiv0epD_FMmUV6Y7wMv_
 verified: true
-note: Aulas de Vibrations and Waves Problem Solving Help Videos, do MIT.
+note: 'Vídeos de resolução de problemas de vibrações e ondas: oscilador harmônico simples, amortecido e forçado, osciladores
+  acoplados, ondas progressivas e estacionárias, ondas eletromagnéticas, radiação de cargas aceleradas e interferência. Complementa
+  as aulas de 8.03.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

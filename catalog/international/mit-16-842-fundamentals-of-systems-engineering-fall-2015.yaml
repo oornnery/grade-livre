@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60jIMmB53zl6awCKMnABhYx
 youtube_playlist: PLUl4u3cNGP60jIMmB53zl6awCKMnABhYx
 verified: true
-note: Aulas de 16.842 Fundamentals of Systems Engineering, do MIT.
+note: 'Engenharia de sistemas: requisitos, linguagens de modelagem, arquitetura e geração de conceitos, seleção e espaço de
+  trocas, otimização multidisciplinar, MBSE, integração e interfaces, verificação e validação, operação e ciclo de vida. Inclui
+  vídeos do professor sobre como a disciplina foi ensinada.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

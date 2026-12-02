@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL02F0C1794E621BD0
 youtube_playlist: PL02F0C1794E621BD0
 verified: true
-note: Aulas de Fundamentals of Transport Processes, do NPTEL.
+note: Grupos adimensionais e descrição contínua, transporte unidirecional de calor, massa e momento em coordenadas cartesianas,
+  cilíndricas e esféricas, equações de conservação, equação de difusão e transporte com número de Péclet alto.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63HkEHvYaNJiO0UCUmY0Ts7
 youtube_playlist: PLUl4u3cNGP63HkEHvYaNJiO0UCUmY0Ts7
 verified: true
-note: Aulas de 8.334 Statistical Mechanics II, do MIT.
+note: 'Transições de fase e fenômenos críticos: abordagem de Landau-Ginzburg, hipótese de escala, grupo de renormalização
+  perturbativo e no espaço real, expansões em série, spins contínuos em baixa temperatura e dinâmica dissipativa. Segue 8.333.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

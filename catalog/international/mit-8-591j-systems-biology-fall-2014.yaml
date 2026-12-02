@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63OI3pSKo8Ha_DFBMxm23xO
 youtube_playlist: PLUl4u3cNGP63OI3pSKo8Ha_DFBMxm23xO
 verified: true
-note: Aulas de 8.591J Systems Biology, do MIT.
+note: Redes de regulação gênica e seus motivos, biestabilidade e osciladores, expressão gênica estocástica, quimiotaxia e
+  robustez, formação de padrões, evolução experimental e paisagens de aptidão, jogos evolutivos e ecologia de populações.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

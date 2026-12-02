@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62FPGcyFJkzhqq9c5cHCK32
 youtube_playlist: PLUl4u3cNGP62FPGcyFJkzhqq9c5cHCK32
 verified: true
-note: Aulas de 8.421 Atomic and Optical Physics I, do MIT.
+note: 'Física atômica e óptica para a pós-graduação com Wolfgang Ketterle: ressonância, estrutura atômica, átomos em campos
+  externos, interação átomo-luz, alargamento de linhas, excitação de dois fótons e coerência.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

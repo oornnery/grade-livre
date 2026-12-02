@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLB3953F4F875AB0B3
 youtube_playlist: PLB3953F4F875AB0B3
 verified: true
-note: Aulas de 5.112 Principles of Chemical Science, do MIT.
+note: 'Química geral para quem já viu o básico na escola: estrutura atômica, tabela periódica, ligações e geometria molecular,
+  termodinâmica, equilíbrio, ácidos e bases, eletroquímica, metais de transição e cinética.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

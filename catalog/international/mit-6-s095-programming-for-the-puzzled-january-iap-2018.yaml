@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62QumaaZtCCjkID-NgqrleA
 youtube_playlist: PLUl4u3cNGP62QumaaZtCCjkID-NgqrleA
 verified: true
-note: Aulas de 6.S095 Programming for the Puzzled, do MIT.
+note: 'Programação em Python por quebra-cabeças: cada aula parte de um enigma (rainhas no tabuleiro, sudoku, ladrilhos, agendamento)
+  e chega a um algoritmo, como busca exaustiva, recursão, backtracking e dividir para conquistar.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

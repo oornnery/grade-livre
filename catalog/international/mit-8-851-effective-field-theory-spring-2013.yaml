@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60TvpbO5toEWC8y8w51dtvm
 youtube_playlist: PLUl4u3cNGP60TvpbO5toEWC8y8w51dtvm
 verified: true
-note: Aulas de 8.851 Effective Field Theory, do MIT.
+note: 'Teorias de campo efetivas para a pós-graduação com Iain Stewart: contagem de potências, grupo de renormalização de
+  operadores, lagrangianas quirais, teoria efetiva de quarks pesados (HQET), renormalons, ajuste fino e teoria efetiva soft-collinear
+  (SCET) com aplicações ao LHC. Pede teoria quântica de campos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

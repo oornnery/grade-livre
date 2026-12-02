@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61KHzhg3JIJdK08JLSlcLId
 youtube_playlist: PLUl4u3cNGP61KHzhg3JIJdK08JLSlcLId
 verified: true
-note: Aulas de MAS.S62 Cryptocurrency Engineering and Design, do MIT.
+note: 'Como o Bitcoin funciona: assinaturas e hashes, prova de trabalho, transações e UTXO, carteiras, forks, taxas, SegWit,
+  Lightning Network, privacidade, transações confidenciais e outros mecanismos de consenso.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

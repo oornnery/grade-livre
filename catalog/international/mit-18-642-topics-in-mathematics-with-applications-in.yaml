@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP601Q2jo-J_3raNCMMs6Jves
 youtube_playlist: PLUl4u3cNGP601Q2jo-J_3raNCMMs6Jves
 verified: true
-note: Aulas de 18.642 Topics in Mathematics with Applications in Finance, do MIT.
+note: 'Matemática para finanças: mercados e títulos, álgebra linear e probabilidade, processos estocásticos, regressão e séries
+  temporais, PCA, gestão de carteiras, volatilidade, Black-Scholes, cálculo estocástico e aprendizado de máquina, com palestras
+  de profissionais do mercado.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

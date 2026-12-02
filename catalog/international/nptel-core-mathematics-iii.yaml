@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL7A8749D363875113
 youtube_playlist: PL7A8749D363875113
 verified: true
-note: Aulas de Core - Mathematics - III, do NPTEL.
+note: Equações diferenciais ordinárias de primeira ordem e lineares de ordem superior, soluções em série e funções de Bessel,
+  transformada de Laplace, problemas de contorno e Sturm-Liouville, séries e transformadas de Fourier e EDPs do calor, da
+  onda e de Laplace.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

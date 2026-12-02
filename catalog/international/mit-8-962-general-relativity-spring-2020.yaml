@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP629n_3fX7HmKKgin_rqGzbx
 youtube_playlist: PLUl4u3cNGP629n_3fX7HmKKgin_rqGzbx
 verified: true
-note: Aulas de 8.962 General Relativity, do MIT.
+note: 'Relatividade geral para a pós-graduação com Scott Hughes: tensores e geometria, princípio da equivalência, geodésicas
+  e curvatura, equação de Einstein, gravidade linearizada e ondas gravitacionais, cosmologia, estrelas compactas e buracos
+  negros.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

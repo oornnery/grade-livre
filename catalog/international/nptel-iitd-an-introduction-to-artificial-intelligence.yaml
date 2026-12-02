@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNB_YJCruBFjhF79f5ZHyBuz
 youtube_playlist: PLp6ek2hDcoNB_YJCruBFjhF79f5ZHyBuz
 verified: true
-note: Aulas de An Introduction to Artificial Intelligence, do NPTEL (IIT Delhi).
+note: Busca cega e heurística, busca local, jogos e poda alfa-beta, satisfação de restrições, lógica e SAT, probabilidade
+  e redes bayesianas com inferência e aprendizado. As aulas finais estão sem título na lista.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

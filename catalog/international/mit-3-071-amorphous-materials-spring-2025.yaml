@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLMFCFeCMp5Zc
 youtube_playlist: PLMFCFeCMp5Zc
 verified: true
-note: Aulas de 3.071 Amorphous Materials, do MIT.
+note: 'Vidros e materiais amorfos: teorias de formação de vidro, viscosidade e conformação, viscoelasticidade, propriedades
+  mecânicas e têmpera, vidros metálicos, propriedades elétricas e ópticas, fibras ópticas, memória por mudança de fase e caracterização.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

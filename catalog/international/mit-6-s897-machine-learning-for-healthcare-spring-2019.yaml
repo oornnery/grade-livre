@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60B0PQXVQyGNdCyCTDU1Q5j
 youtube_playlist: PLUl4u3cNGP60B0PQXVQyGNdCyCTDU1Q5j
 verified: true
-note: Aulas de 6.S897 Machine Learning for Healthcare, do MIT.
+note: 'Aprendizado de máquina na saúde: dados clínicos, estratificação de risco, séries fisiológicas, PLN de prontuários,
+  imagem cardíaca e patologia, diagnóstico diferencial, inferência causal, aprendizado por reforço, progressão de doenças,
+  regulação, equidade, robustez e interpretabilidade.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL35721A60B7B57386
 youtube_playlist: PL35721A60B7B57386
 verified: true
-note: Aulas de 16.885J Aircraft Systems Engineering, do MIT.
+note: Engenharia de sistemas aeroespaciais com o ônibus espacial como estudo de caso, em aulas dadas por engenheiros que participaram
+  do projeto e da operação.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

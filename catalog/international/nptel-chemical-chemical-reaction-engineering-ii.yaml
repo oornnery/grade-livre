@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQErn57Jr7pt_1ncHS-c6ib
 youtube_playlist: PLbMVogVj5nJQErn57Jr7pt_1ncHS-c6ib
 verified: true
-note: Aulas de Chemical Reaction Engineering II, do NPTEL.
+note: 'Reatores químicos heterogêneos: catálise e equação de taxa, desativação de catalisadores, difusão intrapartícula e
+  fator de efetividade, leitos fixo e fluidizado, reações gás-líquido e fluido-sólido, distribuição de tempos de residência
+  e reatores não ideais.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

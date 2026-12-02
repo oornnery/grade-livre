@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL30D1917C52D9F9B9
 youtube_playlist: PL30D1917C52D9F9B9
 verified: true
-note: Aulas de Physics I, do NPTEL.
+note: 'Oscilações e ondas: oscilador harmônico, amortecido e forçado, osciladores acoplados, ondas eletromagnéticas, interferência,
+  coerência e difração, equação de onda e ondas estacionárias, terminando em efeito Compton, dualidade onda-partícula e tunelamento.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

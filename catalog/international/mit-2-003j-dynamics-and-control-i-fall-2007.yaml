@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP625kC6m4A452AAK35yvDXha
 youtube_playlist: PLUl4u3cNGP625kC6m4A452AAK35yvDXha
 verified: true
-note: Aulas de 2.003J Dynamics and Control I, do MIT.
+note: 'Começo de um curso de dinâmica: cinemática em referenciais móveis, velocidade angular, graus de liberdade, impulso
+  e momento, sistemas de partículas e corpos rígidos. A lista não traz o curso inteiro.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: desativados).'
 added: '2026-12-02'

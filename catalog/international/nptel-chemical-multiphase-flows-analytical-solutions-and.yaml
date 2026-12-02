@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRsXU2WZyMTIDq6tPCjlQB3
 youtube_playlist: PLbMVogVj5nJRsXU2WZyMTIDq6tPCjlQB3
 verified: true
-note: Aulas de Multiphase flows:Analytical solutions and Stability Analysis, do NPTEL.
+note: 'Escoamentos multifásicos tratados com análise de escala, equações de Navier-Stokes, perturbação e estabilidade linear:
+  microcanais, jatos capilares, convecção de Marangoni, canais curvos e digitação viscosa. Pede mecânica dos fluidos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

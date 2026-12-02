@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRiUhnP3bleX5Kp3ljZaX1C
 youtube_playlist: PLbMVogVj5nJRiUhnP3bleX5Kp3ljZaX1C
 verified: true
-note: Aulas de Introductory Quantum Chemistry, do NPTEL.
+note: 'Química quântica introdutória: dualidade onda-partícula e postulados, partícula na caixa e tunelamento, oscilador harmônico,
+  átomo de hidrogênio e orbitais, momento angular e spin, método variacional e átomo de hélio, orbitais moleculares de H2
+  e diatômicas e teoria de Hückel.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

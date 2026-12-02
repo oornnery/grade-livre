@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61PT7wdAKtEHco5jJADfM6O
 youtube_playlist: PLUl4u3cNGP61PT7wdAKtEHco5jJADfM6O
 verified: true
-note: Aulas de Atmosphere, Ocean and Climate Dynamics, do MIT.
+note: 'Experimentos de laboratório em tanque giratório que ilustram a dinâmica da atmosfera e do oceano: força de Coriolis,
+  Taylor-Proudman, circulação de Hadley, camadas de Ekman, instabilidade baroclínica, giros oceânicos e circulação termohalina.
+  Não traz aulas expositivas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

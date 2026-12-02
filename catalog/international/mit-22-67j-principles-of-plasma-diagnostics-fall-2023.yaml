@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61wK-NwYKZMuABl_eHBmhu4
 youtube_playlist: PLUl4u3cNGP61wK-NwYKZMuABl_eHBmhu4
 verified: true
-note: Aulas de 22.67J Principles of Plasma Diagnostics, do MIT.
+note: 'Diagnósticos de plasma: medidas magnéticas e sonda de Langmuir, interferometria, Faraday e refletometria, emissão de
+  radiação e ciclotrônica, bolometria, espectroscopia de linhas, imagem de prótons, partículas neutras, diagnósticos nucleares
+  e espalhamento Thomson.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

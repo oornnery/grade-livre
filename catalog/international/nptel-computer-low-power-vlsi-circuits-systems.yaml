@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLB3F0FC99B5D89571
 youtube_playlist: PLB3F0FC99B5D89571
 verified: true
-note: Aulas de Low Power VLSI Circuits & Systems, do NPTEL.
+note: 'Transistores MOS, inversores e lógicas CMOS estática, dinâmica e de transistor de passagem, seguidos das fontes de
+  consumo e das técnicas para reduzi-lo: escala de tensão, capacitância chaveada, fuga, lógica adiabática e sistemas a bateria.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

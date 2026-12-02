@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63jpW5Wg3MpmJIei_PCS_03
 youtube_playlist: PLUl4u3cNGP63jpW5Wg3MpmJIei_PCS_03
 verified: true
-note: Aulas de 2.57 Nano-to-Micro Transport Processes, do MIT.
+note: 'Transporte de energia em nanoescala: mecânica quântica e níveis de energia em cristais, fônons e estatística, ondas
+  e formalismo de Landauer, equação de Boltzmann, transporte de elétrons e efeitos termoelétricos, efeitos de tamanho, junção
+  PN e células fotovoltaicas e fenômenos em líquidos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

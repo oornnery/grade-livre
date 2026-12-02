@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60hI9ATjSFgLZpbNJ7myAg6
 youtube_playlist: PLUl4u3cNGP60hI9ATjSFgLZpbNJ7myAg6
 verified: true
-note: Aulas de RES.6-012 Introduction to Probability, do MIT.
+note: 'Aulas e exercícios resolvidos em vídeos curtos: modelos de probabilidade, condicionamento e independência, variáveis
+  aleatórias discretas e contínuas, inferência bayesiana e estimação, teoremas limite, processos de Bernoulli e Poisson e
+  cadeias de Markov.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

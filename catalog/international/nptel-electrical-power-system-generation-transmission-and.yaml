@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLD4ED2FAF3C155625
 youtube_playlist: PLD4ED2FAF3C155625
 verified: true
-note: Aulas de Power System Generation, Transmission and Distribution (Encapsulated from earlier Video), do NPTEL.
+note: 'Sistemas elétricos de potência: fontes convencionais e renováveis, armazenamento, linhas de transmissão e compensação,
+  cabos e isoladores, HVDC, controle automático de geração, fluxo de carga (Newton-Raphson e desacoplado), otimização da operação
+  e despacho de unidades.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

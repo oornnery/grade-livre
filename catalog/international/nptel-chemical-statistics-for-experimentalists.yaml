@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTfgt1USjonqSC8wcvx70s-
 youtube_playlist: PLbMVogVj5nJTfgt1USjonqSC8wcvx70s-
 verified: true
-note: Aulas de Statistics for Experimentalists, do NPTEL.
+note: Distribuições de probabilidade, análise exploratória, distribuições amostrais, intervalos de confiança e testes de hipótese,
+  blocos e aleatorização, planejamentos fatoriais completos e fracionados, regressão, superfície de resposta e planejamentos
+  ótimos.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

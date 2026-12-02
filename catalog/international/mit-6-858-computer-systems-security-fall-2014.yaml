@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh
 youtube_playlist: PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh
 verified: true
-note: Aulas de 6.858 Computer Systems Security, do MIT.
+note: Modelos de ameaça, estouro de buffer e defesas, separação de privilégios e sandboxing, segurança web, execução simbólica,
+  segurança de redes e TLS, canais laterais, autenticação, anonimato, celulares e economia da segurança.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

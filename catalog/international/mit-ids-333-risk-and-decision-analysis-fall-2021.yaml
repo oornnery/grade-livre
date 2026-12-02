@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62jwhTqp8_1kwrkDkxZhpQC
 youtube_playlist: PLUl4u3cNGP62jwhTqp8_1kwrkDkxZhpQC
 verified: true
-note: Aulas de IDS.333 Risk and Decision Analysis, do MIT.
+note: 'Análise de risco e decisão em projetos de engenharia: incerteza nas previsões e a falácia da média, simulação de Monte
+  Carlo, flexibilidade e opções reais, árvores de decisão, valor da informação e análise de utilidade, com casos como estacionamento,
+  dessalinização e GNL.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

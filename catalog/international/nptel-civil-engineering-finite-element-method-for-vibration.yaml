@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJT5ExFh0t6hYnyAlHSpbRWV
 youtube_playlist: PLbMVogVj5nJT5ExFh0t6hYnyAlHSpbRWV
 verified: true
-note: Aulas de Finite Element method for vibration and Stability analyses, do NPTEL.
+note: Equações de movimento pelo princípio de Hamilton, elementos finitos para barras, vigas, estado plano, axissimetria e
+  placas, amortecimento, integração no tempo, redução de modelo, estabilidade e bifurcação, e análise inversa de sensibilidade.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

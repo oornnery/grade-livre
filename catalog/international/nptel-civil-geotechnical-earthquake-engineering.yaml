@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRNzx4KtSTVj7qr9OxwY3IF
 youtube_playlist: PLbMVogVj5nJRNzx4KtSTVj7qr9OxwY3IF
 verified: true
-note: Aulas de Geotechnical Earthquake Engineering, do NPTEL.
+note: 'Geotecnia sísmica: teoria de vibrações, sismologia, movimento forte do solo, propagação de ondas, propriedades dinâmicas
+  do solo, análise de perigo sísmico, resposta do local e projeto sísmico de obras geotécnicas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

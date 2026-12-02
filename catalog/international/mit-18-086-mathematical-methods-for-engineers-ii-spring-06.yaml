@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL3A13781649466805
 youtube_playlist: PL3A13781649466805
 verified: true
-note: Aulas de 18.086 Mathematical Methods for Engineers II, do MIT.
+note: 'Métodos numéricos para equações diferenciais: diferenças finitas, estabilidade, equações do calor e da onda, leis de
+  conservação, equação de Poisson, métodos iterativos, multigrid e gradiente conjugado. Segue 18.085.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQWowhOG0-K-yI-bwRRmm3C
 youtube_playlist: PLbMVogVj5nJQWowhOG0-K-yI-bwRRmm3C
 verified: true
-note: Aulas de Probability Theory and Applications, do NPTEL.
+note: Contagem, probabilidade condicional, variáveis aleatórias e funções geradoras, desigualdades e teoremas limite, cadeias
+  de Markov e passeios aleatórios, filas, confiabilidade e processos de Poisson.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

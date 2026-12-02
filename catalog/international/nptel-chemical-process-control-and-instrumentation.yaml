@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLF404D44A280B5C77
 youtube_playlist: PLF404D44A280B5C77
 verified: true
-note: Aulas de Process Control and Instrumentation, do NPTEL.
+note: 'Modelagem matemática e comportamento dinâmico de processos químicos, controle por realimentação e seus ajustes, esquemas
+  avançados de controle e instrumentação: princípios de medição, pressão, temperatura e vazão.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

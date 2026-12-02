@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTTGvVQL5ks-woI_vqDTKXF
 youtube_playlist: PLbMVogVj5nJTTGvVQL5ks-woI_vqDTKXF
 verified: true
-note: Aulas de Engineering Fracture Mechanics, do NPTEL.
+note: Falhas reais e seus aprendizados, critério de Griffith e taxa de liberação de energia, campos de tensão na ponta da
+  trinca e fator de intensidade de tensão, zona plástica, ensaios de tenacidade, fadiga e lei de Paris, integral J e CTOD.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQWq-TfjKUEXgPhiNLFBFT2
 youtube_playlist: PLbMVogVj5nJQWq-TfjKUEXgPhiNLFBFT2
 verified: true
-note: Aulas de Advanced Chemical Reaction Engineering (PG), do NPTEL.
+note: 'Engenharia de reações para a pós-graduação: equações de projeto e reatores com reciclo, desativação de catalisadores,
+  balanço de energia e estabilidade, distribuição de tempos de residência, reações gás-sólido, balanço populacional e reações
+  ambientais, com exemplos resolvidos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

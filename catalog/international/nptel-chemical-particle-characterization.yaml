@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL1FB61CA43389A7BC
 youtube_playlist: PL1FB61CA43389A7BC
 verified: true
-note: Aulas de Particle Characterization, do NPTEL.
+note: 'Caracterização de partículas: forma e tamanho (análise de imagem, espalhamento de luz, distribuições), superfície e
+  adesão, remoção de partículas, coesão e escoabilidade, arrasto e transporte, composição química e nanopartículas, com aplicações
+  práticas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

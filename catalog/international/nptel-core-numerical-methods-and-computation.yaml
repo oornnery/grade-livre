@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL6E313980EF23CA6E
 youtube_playlist: PL6E313980EF23CA6E
 verified: true
-note: Aulas de Numerical Methods and Computation, do NPTEL.
+note: Erros e instabilidade numérica, equações não lineares, sistemas lineares, interpolação e aproximação, e derivação e
+  integração numéricas.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

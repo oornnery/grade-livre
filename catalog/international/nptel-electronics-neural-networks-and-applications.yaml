@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL3EA65335EAC29EE8
 youtube_playlist: PL3EA65335EAC29EE8
 verified: true
-note: Aulas de Neural Networks and Applications, do NPTEL.
+note: Neurônio artificial e gradiente descendente, regras de aprendizado, memória associativa, dimensão VC, perceptron e backpropagation,
+  redes RBF e regularização, PCA e mapas auto-organizáveis.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

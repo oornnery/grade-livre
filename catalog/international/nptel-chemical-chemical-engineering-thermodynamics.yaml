@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJTO1s7e0idZEW9dy8KYfLL5
 youtube_playlist: PLbMVogVj5nJTO1s7e0idZEW9dy8KYfLL5
 verified: true
-note: Aulas de Chemical Engineering Thermodynamics, do NPTEL.
+note: 'Termodinâmica para engenharia química: segunda lei, substâncias puras, refrigeração, misturas e Gibbs-Duhem, modelos
+  de solução, equilíbrio líquido-vapor e líquido-líquido, equilíbrio de reações e base molecular.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

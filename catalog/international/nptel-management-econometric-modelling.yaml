@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLABBE3EC0B7E2130D
 youtube_playlist: PLABBE3EC0B7E2130D
 verified: true
-note: Aulas de Econometric Modelling, do NPTEL.
+note: 'Econometria: modelos uni, bi e multivariados, ANOVA, abordagem matricial, multicolinearidade, autocorrelação e heteroscedasticidade,
+  variáveis dummy, logit e probit, dados em painel, equações simultâneas e estruturais e séries temporais com raiz unitária.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

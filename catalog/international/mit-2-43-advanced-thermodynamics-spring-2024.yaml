@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP6309d0oJDiVo1CvxUQXJ2il
 youtube_playlist: PLUl4u3cNGP6309d0oJDiVo1CvxUQXJ2il
 verified: true
-note: Aulas de 2.43 Advanced Thermodynamics, do MIT.
+note: 'Termodinâmica a partir de estados, energia e entropia: potenciais e estabilidade, exergia, misturas e paradoxo de Gibbs,
+  equilíbrio líquido-vapor, reações e afinidade, e termodinâmica fora do equilíbrio com relações de Onsager, difusão e efeitos
+  termoelétricos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

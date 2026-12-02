@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61hsJNdULdudlRL493b-XZf
 youtube_playlist: PLUl4u3cNGP61hsJNdULdudlRL493b-XZf
 verified: true
-note: Aulas de 6.851 Advanced Data Structures, do MIT.
+note: Estruturas persistentes e retroativas, estruturas geométricas, otimalidade dinâmica, modelos de memória e estruturas
+  cache-oblivious, dicionários e fusion trees, árvores estáticas, strings, estruturas sucintas e grafos dinâmicos. Pede algoritmos
+  em nível de pós-graduação.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

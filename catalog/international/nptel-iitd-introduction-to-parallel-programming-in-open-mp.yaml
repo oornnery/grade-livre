@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNBAyEJmxsOowMYNTKsUmTZ8
 youtube_playlist: PLp6ek2hDcoNBAyEJmxsOowMYNTKsUmTZ8
 verified: true
-note: Aulas de Introduction to parallel Programming in Open MP, do NPTEL (IIT Delhi).
+note: 'Programação paralela: arquiteturas de memória compartilhada e distribuída, consistência de memória, threads, tarefas
+  e locks em OpenMP, comunicação coletiva em MPI e algoritmos paralelos em grafos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

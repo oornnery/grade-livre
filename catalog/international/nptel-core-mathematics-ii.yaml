@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLDBD58EC94ED8697F
 youtube_playlist: PLDBD58EC94ED8697F
 verified: true
-note: Aulas de Core - Mathematics - II, do NPTEL.
+note: Variáveis complexas (integração de contorno, fórmula de Cauchy, séries de Taylor e Laurent, resíduos e integrais reais)
+  e álgebra linear (matrizes, determinantes, sistemas, transformações lineares, autovalores, diagonalização e formas quadráticas).
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

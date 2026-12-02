@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62Ie7F_tTAhhXoX5_Cl8meG
 youtube_playlist: PLUl4u3cNGP62Ie7F_tTAhhXoX5_Cl8meG
 verified: true
-note: Aulas de 18.100B Real Analysis, do MIT.
+note: Números reais e escrita de provas, sequências e séries, continuidade, espaços métricos e compacidade, derivadas e teorema
+  de Taylor, integral de Riemann, convergência uniforme e existência e unicidade para EDOs.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

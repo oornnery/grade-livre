@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62uI_DWNdWoIMsgPcLGOx-V
 youtube_playlist: PLUl4u3cNGP62uI_DWNdWoIMsgPcLGOx-V
 verified: true
-note: Aulas de RES.LL-005 Mathematics of Big Data and Machine Learning, do MIT.
+note: Arrays associativos como base matemática para dados em tabelas, grafos e texto, com análise de dados estruturados e
+  não estruturados, grafos de lei de potência e de Kronecker, e uma demonstração depois de cada aula.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

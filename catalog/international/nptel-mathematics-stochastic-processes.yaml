@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSdK0QYFHb-dNHwMstca4OM
 youtube_playlist: PLbMVogVj5nJSdK0QYFHb-dNHwMstca4OM
 verified: true
-note: Aulas de Stochastic Processes, do NPTEL.
+note: 'Processos estocásticos: classificação e exemplos, cadeias de Markov em tempo discreto e contínuo, distribuições estacionárias,
+  filas e redes de filas, redes de Petri, movimento browniano, cálculo de Itô, renovação e processos de ramificação.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

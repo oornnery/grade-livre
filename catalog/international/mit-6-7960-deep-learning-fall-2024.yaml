@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8
 youtube_playlist: PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8
 verified: true
-note: Aulas de 6.7960 Deep Learning, do MIT.
+note: Treino de redes neurais, teoria de aproximação e generalização, arquiteturas (convolucionais, grafos, transformers,
+  memória), aprendizado de representações, modelos generativos, transferência, leis de escala e modelos de linguagem. Pede
+  cálculo, álgebra linear e aprendizado de máquina.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61FVzAxBP09w2FMQgknTOqu
 youtube_playlist: PLUl4u3cNGP61FVzAxBP09w2FMQgknTOqu
 verified: true
-note: Aulas de 22.01 Introduction to Nuclear Engineering and Ionizing Radiation, do MIT.
+note: 'Introdução à engenharia nuclear e à radiação ionizante: estabilidade e reações nucleares, decaimento radioativo, interação
+  da radiação com a matéria, reatores e transporte de nêutrons, Chernobyl, danos em materiais, dosimetria e efeitos biológicos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

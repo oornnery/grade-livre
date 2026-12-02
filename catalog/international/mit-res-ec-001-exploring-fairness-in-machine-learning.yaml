@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP63IFQn8FklBOUhYVcmaxpOX
 youtube_playlist: PLUl4u3cNGP63IFQn8FklBOUhYVcmaxpOX
 verified: true
-note: Aulas de RES.EC-001 Exploring Fairness in Machine Learning, do MIT.
+note: 'Ética e justiça em aprendizado de máquina para desenvolvimento internacional: critérios de justiça, atributos protegidos
+  e estudos de caso com dados sobre viés de gênero, saúde e demografia.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

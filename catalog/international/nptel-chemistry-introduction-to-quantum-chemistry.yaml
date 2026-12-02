@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQiyoA6AQ9qLJT8TxcSTwi4
 youtube_playlist: PLbMVogVj5nJQiyoA6AQ9qLJT8TxcSTwi4
 verified: true
-note: Aulas de Introduction to Quantum Chemistry, do NPTEL.
+note: Começa pela matemática necessária (álgebra linear, equações diferenciais e séries de potências) e segue para o oscilador
+  harmônico, partícula em caixa de uma e duas dimensões e partícula no anel.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

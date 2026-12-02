@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLB8D1F86227F088BB
 youtube_playlist: PLB8D1F86227F088BB
 verified: true
-note: Aulas de Probability Methods in Civil Engineering, do NPTEL.
+note: 'Probabilidade aplicada à engenharia civil: axiomas, variáveis aleatórias e suas funções, distribuições conjuntas, cópulas,
+  modelos normal, lognormal, gama e de extremos, estimação, testes de hipótese e regressão.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

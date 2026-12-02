@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60Do91PdN978llIsvjKW0au
 youtube_playlist: PLUl4u3cNGP60Do91PdN978llIsvjKW0au
 verified: true
-note: Aulas de 8.701 Introduction to Nuclear and Particle Physics, do MIT.
+note: 'Física nuclear e de partículas para a pós-graduação: férmions, bósons e simetrias, diagramas de Feynman, QED, QCD,
+  interação fraca, Higgs, neutrinos, estabilidade e decaimentos nucleares e instrumentação. Pede mecânica quântica.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61Zc3rR6wVM0kpsiyIq0fk8
 youtube_playlist: PLUl4u3cNGP61Zc3rR6wVM0kpsiyIq0fk8
 verified: true
-note: Aulas de 8.20 Introduction to Special Relativity, do MIT.
+note: 'Relatividade especial em aulas curtas: história, eventos e luz, transformação de Lorentz, diagramas de espaço-tempo,
+  paradoxo dos gêmeos, efeito Doppler, quadrivetores, colisões e decaimentos, campos elétrico e magnético e uma introdução
+  à relatividade geral.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

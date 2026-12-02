@@ -7,7 +7,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL8_xPU5epJdfCxbRzxuchTfgOH1I2Ibht
 youtube_playlist: PL8_xPU5epJdfCxbRzxuchTfgOH1I2Ibht
 verified: true
-note: Aulas de BEM1105x Course, do Caltech.
+note: 'Derivativos financeiros: contratos básicos e relações de não arbitragem, apreçamento neutro ao risco e árvore binomial,
+  cálculo de Itô e Black-Scholes-Merton, opções exóticas, volatilidade estocástica, hedge, taxas de juros e risco de crédito.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

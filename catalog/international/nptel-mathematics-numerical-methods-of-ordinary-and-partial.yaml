@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRILpJJO7KrZa8Ttj4_ZAgl
 youtube_playlist: PLbMVogVj5nJRILpJJO7KrZa8Ttj4_ZAgl
 verified: true
-note: Aulas de Numerical methods of Ordinary and Partial, do NPTEL.
+note: 'Solução numérica de equações diferenciais: métodos de passo único e multipasso, estabilidade, preditor-corretor, problemas
+  de contorno por diferenças finitas e tiro, e diferenças finitas para EDPs parabólicas, elípticas e hiperbólicas, com tutoriais.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

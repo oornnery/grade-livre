@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJS1MaQpZC8Szg7FzBlnSWpT
 youtube_playlist: PLbMVogVj5nJS1MaQpZC8Szg7FzBlnSWpT
 verified: true
-note: Aulas de Process Integration, do NPTEL.
+note: 'Integração energética de processos pelo método pinch: curvas compostas, metas de energia, área e custo, projeto de
+  redes de trocadores, problemas com múltiplos pinches, integração de turbinas a gás, colunas de destilação, bombas de calor
+  e fornos, com o software HINT.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

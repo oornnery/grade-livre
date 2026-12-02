@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL36EC6A6180271B0F
 youtube_playlist: PL36EC6A6180271B0F
 verified: true
-note: Aulas de 3.091SC Introduction to Solid State Chemistry, do MIT.
+note: 'Química voltada a materiais: estrutura atômica, ligações, cristais e defeitos, vidros, diagramas de fase, difusão,
+  soluções, polímeros e bioquímica, com resolução de questões das provas.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

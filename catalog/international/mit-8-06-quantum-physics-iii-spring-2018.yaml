@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP60Zcz8LnCDFI8RPqRhJbb4L
 youtube_playlist: PLUl4u3cNGP60Zcz8LnCDFI8RPqRhJbb4L
 verified: true
-note: Aulas de 8.06 Quantum Physics III, do MIT.
+note: 'Terceira parte da quântica do MIT: teoria de perturbação, estrutura fina e efeito Zeeman, WKB, transições e interação
+  com a luz, aproximação adiabática e fase de Berry, espalhamento e partículas idênticas. Pede 8.05.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

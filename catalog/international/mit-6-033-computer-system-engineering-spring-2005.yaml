@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL6535748F59DCA484
 youtube_playlist: PL6535748F59DCA484
 verified: true
-note: Aulas de 6.033 Computer System Engineering, do MIT.
+note: 'Projeto de sistemas computacionais: modularidade e nomes, cliente-servidor e virtualização, sistemas operacionais,
+  desempenho, redes, tolerância a falhas, atomicidade e transações e segurança. Pede programação e estruturas de computadores.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

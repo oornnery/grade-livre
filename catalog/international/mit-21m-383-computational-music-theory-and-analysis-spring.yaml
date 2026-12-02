@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62vSB2sI0W8lQFKsmS2-A6R
 youtube_playlist: PLUl4u3cNGP62vSB2sI0W8lQFKsmS2-A6R
 verified: true
-note: Aulas de 21M.383 Computational Music Theory and Analysis, do MIT.
+note: 'Análise musical com programação em Python e a biblioteca music21: representação de altura, duração e métrica, MusicXML,
+  intervalos, estudos de corpus e estatística, cognição musical, composição algorítmica e aprendizado de máquina.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

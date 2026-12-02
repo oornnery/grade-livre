@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRdd1G38L_8GzxvcW11zMwN
 youtube_playlist: PLbMVogVj5nJRdd1G38L_8GzxvcW11zMwN
 verified: true
-note: Aulas de Analog Circuits, do NPTEL.
+note: 'Circuitos analógicos: modelos de pequenos sinais e polarização, amplificadores BJT e MOS, cascode, resposta em frequência,
+  amplificador diferencial, realimentação, circuitos com amplificador operacional, filtros ativos, osciladores e conversores
+  AD/DA.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

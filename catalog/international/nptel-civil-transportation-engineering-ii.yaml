@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL05C6EFB31D920568
 youtube_playlist: PL05C6EFB31D920568
 verified: true
-note: Aulas de Transportation Engineering II, do NPTEL.
+note: 'Engenharia ferroviária e aeroportuária: via permanente (rodas, trilhos, lastro, tensões), traçado e velocidades, aparelhos
+  de mudança de via e sinalização; depois planejamento de aeroportos, pistas, pátios, terminais e auxílios visuais.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

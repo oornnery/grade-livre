@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRrrhcrAIIJs1W0qgH5axqO
 youtube_playlist: PLbMVogVj5nJRrrhcrAIIJs1W0qgH5axqO
 verified: true
-note: Aulas de Chemical Reaction Engineering 1 (Homogeneous Reactors), do NPTEL.
+note: Cinética de reações homogêneas e projeto de reatores ideais (batelada, tubular e de mistura), associação e reciclo,
+  reações múltiplas, reatores não isotérmicos e adiabáticos e distribuição de tempos de residência.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

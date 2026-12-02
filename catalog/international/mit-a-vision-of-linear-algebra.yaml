@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61iQEFiWLE21EJCxwmWvvek
 youtube_playlist: PLUl4u3cNGP61iQEFiWLE21EJCxwmWvvek
 verified: true
-note: Aulas de A Vision of Linear Algebra, do MIT.
+note: 'Série curta de Gilbert Strang que revê álgebra linear a partir do espaço coluna: os quatro subespaços, ortogonalidade,
+  autovalores, valores singulares, núcleo e fatorações de matrizes. Serve como revisão para quem já viu a matéria.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

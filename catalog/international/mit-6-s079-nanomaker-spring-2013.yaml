@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP6262ZsDa1WLEEO2wDck58CB
 youtube_playlist: PLUl4u3cNGP6262ZsDa1WLEEO2wDck58CB
 verified: true
-note: Aulas de 6.S079 Nanomaker, do MIT.
+note: 'Experimentos de nanotecnologia em laboratório: espectrômetro de CD, holografia, LED, microfluídica em papel e em PDMS,
+  dopagem, piezoeletricidade e células fotovoltaicas de silício.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

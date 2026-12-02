@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNB3jiva0_CRJ-1wmTOo98E0
 youtube_playlist: PLp6ek2hDcoNB3jiva0_CRJ-1wmTOo98E0
 verified: true
-note: Aulas de Introduction to Methods of Applied Mathematics, do NPTEL (IIT Delhi).
+note: 'Métodos de matemática aplicada: EDOs de primeira e segunda ordem, soluções por série, funções de Green, operadores
+  adjuntos e problemas de Sturm-Liouville, transformada de Laplace, séries e transformada de Fourier aplicadas a equações
+  diferenciais.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ33dr4EWxBZwm6t_3_C745S
 youtube_playlist: PLEAYkSg4uSQ33dr4EWxBZwm6t_3_C745S
 verified: true
-note: Aulas de Introduction to Computer Architecture, do NPTEL.
+note: Representação de dados em bits, linguagem de montagem (ARM e x86), lógica digital, aritmética computacional, projeto
+  de processador, pipeline e sistemas de memória.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL13CB8C2EDA4453ED
 youtube_playlist: PL13CB8C2EDA4453ED
 verified: true
-note: Aulas de 3.320 Atomistic Computer Modeling of Materials, do MIT.
+note: 'Simulação de materiais na escala atômica: potenciais empíricos, métodos de primeiros princípios (Hartree-Fock e DFT),
+  dinâmica molecular e Monte Carlo.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

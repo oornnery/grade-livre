@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL1BFC82F3A63B4172
 youtube_playlist: PL1BFC82F3A63B4172
 verified: true
-note: Aulas de Water & Wastewater Engineering, do NPTEL.
+note: Qualidade da água, tratamento de água (sedimentação, coagulação, filtração, desinfecção), tratamento de esgoto por lodos
+  ativados, lagoas e processos anaeróbios, tratamento de lodo, reúso, tratamento avançado e industrial, e redes de distribuição
+  e coleta.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

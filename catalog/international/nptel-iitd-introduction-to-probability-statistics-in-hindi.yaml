@@ -9,7 +9,8 @@ language: hindi
 url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNBzqis32o5KRFQjeTy6IN47
 youtube_playlist: PLp6ek2hDcoNBzqis32o5KRFQjeTy6IN47
 verified: true
-note: Aulas de Introduction to Probability & Statistics (in Hindi), do NPTEL (IIT Delhi).
+note: 'Probabilidade e estatística introdutórias, em híndi: experimentos aleatórios, axiomas, cálculo de probabilidades, variáveis
+  aleatórias, função de distribuição, esperança e variância.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

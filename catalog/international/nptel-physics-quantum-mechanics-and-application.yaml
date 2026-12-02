@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSkpUzNjD9D-QVHeRtBT2fv
 youtube_playlist: PLbMVogVj5nJSkpUzNjD9D-QVHeRtBT2fv
 verified: true
-note: Aulas de Quantum Mechanics and Application, do NPTEL.
+note: Dualidade onda-partícula e equação de Schrödinger, poço e partícula livre, oscilador harmônico e notação de Dirac, momento
+  angular e spin, átomo de hidrogênio, teoria de perturbação e aproximação WKB.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

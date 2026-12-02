@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSew0dIborypi2sjPU2Azz6
 youtube_playlist: PLbMVogVj5nJSew0dIborypi2sjPU2Azz6
 verified: true
-note: Aulas de Chemical Technology, do NPTEL.
+note: 'Indústrias de processos químicos: carvão e gaseificação, papel, açúcar e fermentação, refino de petróleo e craqueamento,
+  dessulfurização, olefinas e seus derivados, polímeros e fibras sintéticas, e corantes.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLD2AE32F507F10481
 youtube_playlist: PLD2AE32F507F10481
 verified: true
-note: Aulas de 6.172 Performance Engineering of Software Systems, do MIT.
+note: 'Como fazer programas rodarem mais rápido: medição e profiling, otimizações de bits, laços e compilador, hierarquia
+  de memória e cache, programação multicore com Cilk, sincronização e alocação de memória. Pede algoritmos e programação em
+  C.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

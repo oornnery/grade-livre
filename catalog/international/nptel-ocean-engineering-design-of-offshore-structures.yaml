@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJS3htQZwqRTRIDTyvzOA5gH
 youtube_playlist: PLbMVogVj5nJS3htQZwqRTRIDTyvzOA5gH
 verified: true
-note: Aulas de Design of Offshore Structures, do NPTEL.
+note: Cargas em estruturas offshore, plataformas fixas com convés e jaqueta, dimensionamento de membros tubulares de aço e
+  de juntas tubulares para cargas estáticas e cíclicas, plataformas autoelevatórias e projeto contra cargas acidentais.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

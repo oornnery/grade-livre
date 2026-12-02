@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62-vPzt_GMdZRflJPjNdspG
 youtube_playlist: PLUl4u3cNGP62-vPzt_GMdZRflJPjNdspG
 verified: true
-note: Aulas de RES.10-S95 Physics of COVID-19 Transmission, do MIT.
+note: 'Física da transmissão da COVID-19 pelo ar: formação de gotículas e aerossóis, carga viral, transmissão em sala bem
+  misturada, filtragem e ventilação, modelos epidemiológicos, diretrizes de segurança, eventos de superespalhamento e jatos
+  respiratórios.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

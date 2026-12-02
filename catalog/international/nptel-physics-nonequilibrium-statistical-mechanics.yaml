@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQqNx0ElSk3Ip04Ofg7B22W
 youtube_playlist: PLbMVogVj5nJQqNx0ElSk3Ip04Ofg7B22W
 verified: true
-note: Aulas de Nonequilibrium Statistical Mechanics, do NPTEL.
+note: 'Mecânica estatística fora do equilíbrio com V. Balakrishnan: modelo de Langevin, teoria da resposta linear, mobilidade
+  dinâmica, equações de Fokker-Planck, Langevin generalizada, equação de Boltzmann para gases diluídos, fenômenos críticos
+  e processo de Wiener.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

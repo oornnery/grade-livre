@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL2EB5662A0D455A81
 youtube_playlist: PL2EB5662A0D455A81
 verified: true
-note: Aulas de Mathematical Logic, do NPTEL.
+note: Lógica proposicional (sintaxe, semântica, formas normais, resolução, cálculo axiomático, compacidade e tableaux) e lógica
+  de primeira ordem (quantificadores, formas prenex e de Skolem, teorema de Herbrand, resolução e tableaux).
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

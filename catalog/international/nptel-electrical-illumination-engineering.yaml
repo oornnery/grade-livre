@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJThs8VThC-DA8CZYsmaQypX
 youtube_playlist: PLbMVogVj5nJThs8VThC-DA8CZYsmaQypX
 verified: true
-note: Aulas de Illumination Engineering, do NPTEL.
+note: 'Luminotécnica: olho e visão, leis da iluminação e fotometria, lâmpadas incandescentes e de descarga, sistemas de iluminação,
+  ofuscamento e cor, projeto de iluminação interna, esportiva e viária e cálculos luminotécnicos.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

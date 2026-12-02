@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSGlf9sluucwobyr_zz6glD
 youtube_playlist: PLbMVogVj5nJSGlf9sluucwobyr_zz6glD
 verified: true
-note: Aulas de Ordinary Differential Equations and Applications, do NPTEL.
+note: 'Equações diferenciais ordinárias com rigor: equações lineares de primeira e segunda ordem, existência e unicidade (Picard,
+  Peano, ponto fixo), soluções por série, sistemas e plano de fase, estabilidade e Lyapunov, órbitas periódicas e Poincaré-Bendixson.
+  Pede álgebra linear e análise.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

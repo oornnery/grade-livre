@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQtuLxDm2M3KdUTuB4ZOdXT
 youtube_playlist: PLbMVogVj5nJQtuLxDm2M3KdUTuB4ZOdXT
 verified: true
-note: Aulas de Advanced Foundation Engineering, do NPTEL.
+note: Investigação do subsolo, fundações rasas (capacidade de carga, recalque, radier), estacas e tubulões, muros de arrimo
+  e cortinas, solo reforçado, projeto sísmico de muros e interação solo-fundação. Pede mecânica dos solos.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

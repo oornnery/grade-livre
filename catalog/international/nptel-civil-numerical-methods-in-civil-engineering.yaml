@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQm1Cg-96yKjNyrVIhGJUqZ
 youtube_playlist: PLbMVogVj5nJQm1Cg-96yKjNyrVIhGJUqZ
 verified: true
-note: Aulas de Numerical Methods in Civil Engineering, do NPTEL.
+note: Análise de erros, sistemas lineares e métodos iterativos, autovalores, equações não lineares, gradiente conjugado, soluções
+  analíticas de EDPs, interpolação, polinômios ortogonais e splines, e equações integrais.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLEF394C3A35DE8BC7
 youtube_playlist: PLEF394C3A35DE8BC7
 verified: true
-note: Aulas de Engineering Chemistry 1, do NPTEL.
+note: 'Química quântica introdutória: partícula na caixa, oscilador harmônico e vibração molecular, átomo de hidrogênio (soluções
+  radial e angular) e aproximação de Born-Oppenheimer.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

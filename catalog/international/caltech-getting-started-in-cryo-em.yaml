@@ -8,7 +8,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PL8_xPU5epJdctoHdQjpfHmd_z9WvGxK8-
 youtube_playlist: PL8_xPU5epJdctoHdQjpfHmd_z9WvGxK8-
 verified: true
-note: Aulas de Getting Started in Cryo-EM, do Caltech.
+note: 'Introdução à criomicroscopia eletrônica com Grant Jensen: o microscópio (canhão, coluna, filtros, vácuo), transformadas
+  de Fourier, contraste e função de transferência, preparo de amostras e dose, tomografia, análise de partícula única e cristalografia
+  2D.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

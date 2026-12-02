@@ -9,7 +9,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRh2TrRASgdICq0O5WfW_x0
 youtube_playlist: PLbMVogVj5nJRh2TrRASgdICq0O5WfW_x0
 verified: true
-note: Aulas de Chemical Engineering Principles of CVD Processes, do NPTEL.
+note: 'Deposição química a vapor: fundamentos e projeto de reatores, equilíbrio químico e escoamento, fenômenos de transporte,
+  estrutura e medição de filmes, CVD de metais, silício e revestimentos e síntese de filmes nanoestruturados.'
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

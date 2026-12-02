@@ -8,7 +8,8 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP61kdPAOC7CzFjJZ8f1eMUxs
 youtube_playlist: PLUl4u3cNGP61kdPAOC7CzFjJZ8f1eMUxs
 verified: true
-note: Aulas de 6.003 Signals and Systems, do MIT.
+note: Sistemas em tempo discreto e contínuo, realimentação e polos, transformadas Z e de Laplace, convolução, resposta em
+  frequência e Bode, séries e transformadas de Fourier, amostragem, quantização e modulação.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'

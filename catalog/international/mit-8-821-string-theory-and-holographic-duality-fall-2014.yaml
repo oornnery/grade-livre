@@ -9,7 +9,9 @@ language: inglês
 url: https://www.youtube.com/playlist?list=PLUl4u3cNGP633VWvZh23bP6dG80gW34SU
 youtube_playlist: PLUl4u3cNGP633VWvZh23bP6dG80gW34SU
 verified: true
-note: Aulas de 8.821 String Theory and Holographic Duality, do MIT.
+note: Buracos negros e sua termodinâmica, princípio holográfico, expansão de N grande, cordas no gauge de cone de luz, D-branas
+  e correspondência AdS/CFT com funções de correlação, laços de Wilson, temperatura finita e entropia de emaranhamento. Pede
+  teoria quântica de campos e relatividade geral.
 curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
   (comentários: ok).'
 added: '2026-12-02'
