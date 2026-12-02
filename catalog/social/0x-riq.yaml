@@ -2,10 +2,12 @@ id: 0x-riq
 name: '@0x_riq'
 type: perfil no Instagram
 area: Computação
-topic: A conferir
+topic: Segurança
 url: https://www.instagram.com/0x_riq/
-verified: false
-note: Indicado pela comunidade. O conteúdo ainda não foi conferido.
-curation_note: Indicado em 2/12/2026. O Instagram não mostra os posts sem login; conferir assunto, idioma e se os vídeos apontam
-  para material gratuito. Handle na fila do YouTube (build/pending-links.txt).
+verified: true
+note: 'Dicas curtas de carreira em TI e cibersegurança: certificações, OSINT e Burp Suite. Muitos posts pedem um comentário
+  para mandar o link. Também no YouTube.'
+curation_note: 'Conferido em 02/12/2026 pelo canal do YouTube do mesmo criador (https://www.youtube.com/channel/UCWYdyCuC0KSjPoiCgozFamg):
+  títulos e playlists. O Instagram não mostra os posts sem login.'
 added: '2026-12-02'
+language: inglês
