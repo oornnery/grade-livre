@@ -1508,7 +1508,7 @@ function drawMap() {
     if (mapSel && nb.has(mapSel)) setTimeout(() => window.__mapFocus(mapSel), 600);
   };
   if (window.d3) return go2();
-  const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"; sc.onload = go2;
+  const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"; sc.integrity = "sha384-su5kReKyYlIFrI62mbQRKXHzFobMa7BHp1cK6julLPbnYcCW9NIZKJiTODjLPeDh"; sc.crossOrigin = "anonymous"; sc.onload = go2;
   sc.onerror = () => { const w = $("#mapwrap"); if (w) w.innerHTML = `<p class="empty" style="padding:20px">Não foi possível carregar o desenho do mapa. Use a página <a href="#subjects">Disciplinas</a>.</p>`; };
   document.head.appendChild(sc);
 }
