@@ -1,0 +1,17 @@
+id: gitmastery
+name: GitMastery
+type: jogo
+institution: GitMastery
+area: Computação
+topic: Git
+subject: Git
+level: básico
+language: inglês
+cost: gratuito
+url: https://gitmastery.me/
+verified: true
+note: Desafios interativos de comandos e conceitos do Git, com retorno visual e trilhas por dificuldade, num ambiente seguro
+  para errar.
+curation_note: Visto num reel enviado em 2/12/2026. O site diz que é gratuito, de código aberto e mantido por patrocinadores;
+  abriu em 2026-12-02.
+added: '2026-12-02'

@@ -1,0 +1,16 @@
+id: hacksplaining
+name: Hacksplaining
+type: exercícios interativos
+institution: Hacksplaining
+area: Computação
+topic: Segurança
+level: básico
+language: inglês
+cost: gratuito com parte paga
+url: https://www.hacksplaining.com/lessons
+verified: true
+note: Mais de 45 lições interativas de programação segura, de SQL injection, XSS e CSRF a injeção de prompt em LLMs. Você
+  faz o ataque passo a passo e depois vê como defender o código. O treinamento para equipes é pago.
+curation_note: Visto num reel sobre sites de cibersegurança, enviado em 2/12/2026. A página diz que as lições são gratuitas;
+  abriu em 2026-12-02.
+added: '2026-12-02'
