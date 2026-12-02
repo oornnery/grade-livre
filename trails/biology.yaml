@@ -53,9 +53,9 @@ steps:
 - resource: fisiologia-vegetal-licenciatura-em-ciencias-biologicas-unive
   module: Botânica
   required: true
-- pending: Microbiologia geral
+- resource: univesp-microbiologia-e-imunologia-licenciatura-em-biologia-15-bimestre
   module: Microbiologia
-  comment: O catálogo só tem microbiologia agrícola; falta a disciplina geral.
+  comment: Univesp, em português.
 - resource: microbiologia-agricola-ufrj-prof-caio-rachid
   module: Microbiologia
   required: false

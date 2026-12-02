@@ -33,9 +33,9 @@ steps:
   required: true
 - resource: fisica-moderna
   module: Física moderna
-- pending: Óptica (Física IV)
+- resource: univesp-optica-licenciatura-em-fisica-11-bimestre
   module: Física moderna
-  comment: Falta uma disciplina de óptica física e geométrica.
+  comment: Univesp, em português.
 - pending: Física experimental
   module: Laboratório
   comment: 'Falta material de laboratório: medidas, erros e relatórios.'

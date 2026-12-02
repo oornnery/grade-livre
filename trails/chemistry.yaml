@@ -26,9 +26,9 @@ steps:
   module: Química geral
   required: false
   comment: 'Prática: simulações de átomos, ligações e reações.'
-- pending: Química Orgânica I
+- resource: univesp-quimica-organica-i-licenciatura-em-quimica-12-bimestre
   module: Química orgânica
-  comment: Falta uma disciplina completa de estrutura, nomenclatura e estereoquímica.
+  comment: Univesp, em português.
 - resource: prof-luiz-claudio-a-barbosa-quimica-organica-canal
   module: Química orgânica
   required: false
@@ -47,9 +47,9 @@ steps:
 - resource: eletroquimica-fundamental-e-aplicada-aulas-ufvjm
   module: Físico-química
   required: false
-- pending: Química inorgânica
+- resource: univesp-quimica-inorganica-licenciatura-em-quimica-11-bimestre
   module: Química inorgânica e analítica
-  comment: Falta uma disciplina além da básica, com simetria e compostos de coordenação.
+  comment: Univesp, em português.
 - resource: quimica-analitica-prof-marcinho-lima
   module: Química inorgânica e analítica
   required: true
