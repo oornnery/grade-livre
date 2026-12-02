@@ -1,0 +1,13 @@
+id: usp-sistema-terra
+name: Sistema Terra (Aulas USP)
+type: curso/playlist
+institution: USP
+area: Multidisciplinar
+topic: Geociências
+level: graduação
+url: https://www.youtube.com/playlist?list=PLAudUnJeNg4sIh0ST5C1tftWs95FgzCwX
+youtube_playlist: PLAudUnJeNg4sIh0ST5C1tftWs95FgzCwX
+verified: true
+note: 'Introdução às geociências: tectônica de placas, minerais, rochas e tempo geológico.'
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02. Playlist conferida pela API.
+added: '2026-12-02'
