@@ -1,0 +1,17 @@
+id: t-pot
+name: T-Pot
+type: laboratório
+institution: Deutsche Telekom Security
+area: Computação
+topic: Segurança
+level: intermediário
+language: inglês
+license: GPL-3.0
+cost: gratuito
+url: https://github.com/telekom-security/tpotce
+github: telekom-security/tpotce
+note: Plataforma de honeypots de código aberto, com painéis para ver os ataques que chegam. Rode numa máquina isolada.
+verified: true
+curation_note: Visto num reel de projetos de cibersegurança para um fim de semana, enviado em 2/12/2026. Repositório confirmado
+  com git ls-remote em 2026-12-02.
+added: '2026-12-02'

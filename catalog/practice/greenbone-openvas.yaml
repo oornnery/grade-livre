@@ -1,0 +1,15 @@
+id: greenbone-openvas
+name: OpenVAS (Greenbone Community Edition)
+type: laboratório
+institution: Greenbone
+area: Computação
+topic: Segurança
+level: intermediário
+language: inglês
+cost: gratuito
+url: https://greenbone.github.io/docs/latest/
+note: Scanner de vulnerabilidades de código aberto. Use só em máquinas e redes suas ou com autorização.
+verified: true
+curation_note: Visto num reel de projetos de cibersegurança para um fim de semana, enviado em 2/12/2026. Documentação abriu
+  em 2026-12-02.
+added: '2026-12-02'
