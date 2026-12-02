@@ -9,3 +9,5 @@ verified: true
 curation_note: Indicado no currículo de Ciência da Computação da Universidade Livre (Embarcados). Canal e número de aulas
   ainda não conferidos pela API.
 institution: WR Kits
+skip:
+- QJ_xeoSlQNY

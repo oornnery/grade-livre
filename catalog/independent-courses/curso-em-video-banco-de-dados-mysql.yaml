@@ -11,3 +11,5 @@ url: https://www.youtube.com/playlist?list=PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r
 youtube_playlist: PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r
 verified: true
 note: Introdução a bancos de dados e SQL com MySQL, em 19 aulas.
+skip:
+- U_A2kwUfmlw
