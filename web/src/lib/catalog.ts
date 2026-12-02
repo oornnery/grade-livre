@@ -23,6 +23,8 @@ export type Resource = {
   license?: string;
   cost?: string;
   free_certificate?: boolean;
+  exam_cost?: string;
+  exam_checked_at?: string;
   videos?: number;
   youtube_playlist?: string;
   practice?: string[];
@@ -59,6 +61,7 @@ export const GROUPS: Record<string, string> = {
   curricula: "Currículos e roadmaps",
   books: "Livros e plataformas",
   social: "Perfis nas redes",
+  certifications: "Certificações",
 };
 export const AREA_ORDER = ["Computação", "Matemática", "Física", "Química", "Biologia", "Saúde", "Engenharia", "Economia", "Administração", "Direito", "Humanidades", "Educação", "Multidisciplinar"];
 
@@ -82,6 +85,10 @@ export function hours(s: number) {
 }
 
 // The badge line under a resource, as tagsFor() in site/index.html.
+const MONTHS = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+// prices change: the tag says when the curation saw it (as examCost in site/index.html)
+const examCost = (r: Resource) =>
+  `exame ${r.exam_cost}${r.exam_checked_at ? ` em ${MONTHS[+r.exam_checked_at.slice(5, 7) - 1]} ${r.exam_checked_at.slice(0, 4)}` : ""}`;
 export function tags(r: Resource): { text: string; flag: string } {
   const p: string[] = [];
   if (r.topic || r.area) p.push(r.topic || r.area);
@@ -90,6 +97,7 @@ export function tags(r: Resource): { text: string; flag: string } {
   if (!isPortuguese(r)) p.push(r.translation && r.translation !== "não confirmada" ? `${r.language}, ${r.translation}` : r.language!);
   if (r.cost && r.cost !== "gratuito") p.push(r.cost);
   if (r.free_certificate) p.push("certificado gratuito");
+  if (r.exam_cost) p.push(examCost(r));
   return { text: p.join(" · "), flag: r.verified ? "" : "não verificado" };
 }
 
@@ -100,6 +108,7 @@ export function verb(r: Resource) {
   if (/github\.com|gitlab\.com/.test(u)) return { block: "Estudar", label: "Abrir repositório" };
   if (r.group === "practice") return { block: "Praticar", label: "Abrir plataforma" };
   if (r.group === "books") return { block: "Ler e estudar", label: "Abrir site" };
+  if (r.group === "certifications") return { block: "Certificar", label: "Ver certificação" };
   return { block: "Estudar", label: "Abrir site" };
 }
 

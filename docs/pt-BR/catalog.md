@@ -26,6 +26,7 @@ Plataformas com parte paga entram com `cost: gratuito com parte paga`, e a nota 
 | `practice` | exercícios, juízes online, CTFs, simuladores, jogos |
 | `books` | livros abertos, documentação e plataformas de cursos |
 | `social` | perfis em redes sociais que dão dicas de estudo |
+| `certifications` | certificações com exame gratuito ou barato e material oficial de estudo gratuito |
 
 ## Campos
 
@@ -40,6 +41,7 @@ Os campos aceitos estão em `schema/resource.schema.json`. As chaves são em ing
 | `topic` | um agrupamento mais amplo; agrupa os complementos |
 | `language`, `translation` | o idioma original e o que existe em português: dublagem, legendas oficiais, legendas automáticas |
 | `translation_checked_at` | data em que as legendas foram conferidas pela API; vale por 30 dias |
+| `exam_cost`, `exam_checked_at` | numa certificação: o preço do exame como aparece no site ("gratuito", "US$ 99") e a data em que foi conferido na página oficial; o site mostra os dois, porque preços e programas de exame grátis mudam |
 | `verified` | `true` quando alguém confirmou que o link abre e é o material certo |
 | `note` | aparece no site: o que o material cobre, em uma ou duas frases |
 | `curation_note` | interna: dúvidas em aberto, de onde veio a sugestão, o que falta conferir |

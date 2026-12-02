@@ -34,3 +34,11 @@ def test_step_has_resource_or_pending():
     for bad in ({"module": "M"}, {"resource": "x", "pending": "Tema"}):
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate({**base, "steps": [bad]}, schema)
+
+
+def test_certifications_say_what_the_exam_costs_and_when_it_was_checked():
+    """Exam prices and free-exam programs change: each certification carries the price and the date it was seen."""
+    for path in (ROOT / "catalog" / "certifications").glob("*.yaml"):
+        r = yaml.safe_load(path.read_text(encoding="utf-8"))
+        assert r.get("exam_cost") and r.get("exam_checked_at"), path.name
+        assert r.get("cost"), path.name  # free study material; "gratuito com parte paga" when the exam is paid

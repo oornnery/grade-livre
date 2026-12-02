@@ -1,0 +1,18 @@
+id: isc2-certified-in-cybersecurity
+name: ISC2 Certified in Cybersecurity (CC)
+type: certificação
+institution: ISC2
+area: Computação
+topic: Segurança
+level: básico
+language: inglês
+cost: gratuito com parte paga
+exam_cost: US$ 199
+exam_checked_at: '2026-12-02'
+url: https://www.isc2.org/certifications/cc
+note: 'Certificação de entrada em segurança da ISC2: princípios, continuidade, controle de acesso, redes e operações. O programa
+  que dava o exame de graça foi encerrado em 2026; a prova não tem versão em português.'
+curation_note: Preço conferido na página oficial em 2026-12-02. O 1MCC (exame grátis) fechou para novos inscritos em 2026-05-20;
+  códigos já emitidos valem até 2026-12-31 (relatado pela pesquisa, a confirmar).
+verified: true
+added: '2026-12-02'

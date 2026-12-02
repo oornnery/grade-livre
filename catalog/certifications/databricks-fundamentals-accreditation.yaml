@@ -1,0 +1,20 @@
+id: databricks-fundamentals-accreditation
+name: Databricks, Fundamentals e Generative AI Fundamentals
+type: certificação
+institution: Databricks
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+cost: gratuito
+exam_cost: gratuito
+exam_checked_at: '2026-12-02'
+url: https://www.databricks.com/learn/training/generative-ai-fundamentals-accreditation
+free_certificate: true
+note: Credenciais gratuitas de fundamentos de lakehouse e IA generativa, com curso curto e questionário. É uma acreditação,
+  não um exame supervisionado.
+practice:
+- databricks-academy-treinamento-gratuito
+curation_note: Preço conferido na página oficial em 2026-12-02. A página responde que é gratuita.
+verified: true
+added: '2026-12-02'

@@ -1,0 +1,18 @@
+id: google-associate-cloud-engineer
+name: Google Associate Cloud Engineer
+type: certificação
+institution: Google Cloud
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: intermediário
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 125
+exam_checked_at: '2026-12-02'
+url: https://cloud.google.com/learn/certification/cloud-engineer
+note: 'Certificação técnica de entrada do Google Cloud: implantar, monitorar e manter projetos. Prova em português.'
+practice:
+- google-skills-antigo-google-cloud-skills-boost
+curation_note: Preço conferido na página oficial em 2026-12-02. Renovação US$ 75.
+verified: true
+added: '2026-12-02'

@@ -645,7 +645,8 @@ const GROUPS = {
   "practice": "Prática",
   "curricula": "Currículos e roadmaps",
   "books": "Livros e plataformas",
-  "social": "Perfis nas redes"
+  "social": "Perfis nas redes",
+  "certifications": "Certificações"
 };
 const GROUP_ORDER = Object.keys(GROUPS);
 GROUPS.mapped = "Aguardando revisão";
@@ -1150,6 +1151,7 @@ function verb(r) {
   if (/github\.com|gitlab\.com/.test(u)) return { label: "Abrir repositório", block: "Estudar", kind: "repo" };
   if (r.group === "practice") return { label: "Abrir plataforma", block: "Praticar", kind: "site" };
   if (r.group === "books") return { label: "Abrir site", block: "Ler e estudar", kind: "site" };
+  if (r.group === "certifications") return { label: "Ver certificação", block: "Certificar", kind: "site" };
   return { label: "Abrir site", block: "Estudar", kind: "site" };
 }
 const STATUS = { want: "Quero estudar", studying: "Estudando", done: "Concluído" };
@@ -1182,6 +1184,9 @@ function schedule(st, g) {
 const ivlLabel = d => d === 0 ? "agora" : d === 1 ? "1 dia" : d < 30 ? `${d} dias` : d < 365 ? `${Math.round(d / 30)} mês${Math.round(d / 30) > 1 ? "es" : ""}` : `${(d / 365).toFixed(1)} ano`;
 
 /* ---------- Components ---------- */
+const MONTHS = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+// prices change: the tag says when the curation saw it
+const examCost = r => `exame ${r.exam_cost}${r.exam_checked_at ? ` em ${MONTHS[+r.exam_checked_at.slice(5, 7) - 1]} ${r.exam_checked_at.slice(0, 4)}` : ""}`;
 function tagsFor(r, opts = {}) {
   const p = [];
   if (opts.group) p.push(GROUPS[r.group]);
@@ -1191,6 +1196,7 @@ function tagsFor(r, opts = {}) {
   if (r.language && r.language !== "português") p.push(r.translation && r.translation !== "não confirmada" ? `${r.language}, ${r.translation}` : r.language);
   if (r.cost && r.cost !== "gratuito") p.push(r.cost);
   if (r.free_certificate) p.push("certificado gratuito");
+  if (r.exam_cost) p.push(examCost(r));
   const flag = r.mapped ? "aguardando revisão" : !r.verified ? "não verificado" : "";
   return `<p class="meta"><span>${esc(p.join(" · "))}</span>${flag ? `<span class="flag">${flag}</span>` : ""}</p>`;
 }
@@ -1862,11 +1868,11 @@ function reposResults() {
     (curricula.length ? `<section><h2 style="font-size:26px">Currículos e roadmaps</h2></section>${sectionList(curricula, "topic")}` : "") +
     (studied.length ? `<section><h2 style="font-size:26px">Para estudar e praticar</h2></section>${sectionList(studied, "topic")}` : "");
 }
-const PLATFORM_GROUPS = { "practice": "Para praticar", "companies": "Empresas e fundações", "books": "Livros e plataformas de cursos" };
+const PLATFORM_GROUPS = { "certifications": "Certificações gratuitas e baratas", "practice": "Para praticar", "companies": "Empresas e fundações", "books": "Livros e plataformas de cursos" };
 const platformBase = () => D.resources.filter(r => PLATFORM_GROUPS[r.group]);
 function viewPlatforms() {
   return `
-  <section><h1>Plataformas</h1><p class="lead">Exercícios, jogos, juízes online, cursos gratuitos de empresas e livros abertos.</p>
+  <section><h1>Plataformas</h1><p class="lead">Exercícios, jogos, juízes online, certificações gratuitas ou baratas, cursos gratuitos de empresas e livros abertos.</p>
   ${listFinder("Buscar plataforma ou tema", topicField(platformBase()) + sortField() + checks(ptBox(), `<label class="chk"><input type="checkbox" id="lcert" ${LF.cert ? "checked" : ""}> Com certificado gratuito</label>`, `<a class="lnk sm" href="#map" data-act="map-of" data-v="platforms">Ver no mapa</a>`))}</section>
   <div id="lres">${platformsResults()}</div>
   ${topBlock("practice,companies,books", "Plataformas mais curtidas")}`;

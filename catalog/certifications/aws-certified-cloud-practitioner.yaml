@@ -1,0 +1,19 @@
+id: aws-certified-cloud-practitioner
+name: AWS Certified Cloud Practitioner
+type: certificação
+institution: Amazon Web Services
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: básico
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 100
+exam_checked_at: '2026-12-02'
+url: https://aws.amazon.com/certification/certified-cloud-practitioner/
+note: 'Certificação de entrada da AWS: conceitos de nuvem, serviços, segurança e preços. Prova em português.'
+practice:
+- aws-skill-builder
+- aws-educate
+curation_note: Preço conferido na página oficial em 2026-12-02.
+verified: true
+added: '2026-12-02'

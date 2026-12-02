@@ -1,0 +1,18 @@
+id: google-cloud-generative-ai-leader
+name: Google Cloud Generative AI Leader
+type: certificação
+institution: Google Cloud
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+cost: gratuito com parte paga
+exam_cost: US$ 99
+exam_checked_at: '2026-12-02'
+url: https://cloud.google.com/learn/certification/generative-ai-leader
+note: Certificação sobre IA generativa no trabalho e no Google Cloud, sem programação.
+practice:
+- google-skills-antigo-google-cloud-skills-boost
+curation_note: Preço conferido na página oficial em 2026-12-02.
+verified: true
+added: '2026-12-02'

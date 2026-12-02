@@ -1,0 +1,19 @@
+id: microsoft-sc-900
+name: Microsoft Security, Compliance, and Identity Fundamentals (SC-900)
+type: certificação
+institution: Microsoft
+area: Computação
+topic: Segurança
+level: básico
+language: vários idiomas
+cost: gratuito com parte paga
+exam_cost: US$ 99
+exam_checked_at: '2026-12-02'
+url: https://learn.microsoft.com/pt-br/credentials/certifications/security-compliance-and-identity-fundamentals/
+note: Fundamentos de segurança, conformidade e identidade nos serviços da Microsoft. Prova em português; o preço varia por
+  país e estudantes têm desconto.
+practice:
+- microsoft-learn
+curation_note: Preço conferido na página oficial em 2026-12-02. A página diz US$ 99 com preço conforme o país da prova.
+verified: true
+added: '2026-12-02'
