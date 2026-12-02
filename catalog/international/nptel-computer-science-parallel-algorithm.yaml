@@ -1,0 +1,15 @@
+id: nptel-computer-science-parallel-algorithm
+name: Computer Science - Parallel Algorithm
+type: curso/playlist
+institution: NPTEL
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLbMVogVj5nJRB0iSf-k-zv95LA6ExPf6_
+youtube_playlist: PLbMVogVj5nJRB0iSf-k-zv95LA6ExPf6_
+verified: true
+note: Aulas de Parallel Algorithm, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

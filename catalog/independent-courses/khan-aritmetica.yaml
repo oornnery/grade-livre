@@ -1,0 +1,14 @@
+id: khan-aritmetica
+name: Aritmética
+type: curso/playlist
+institution: Khan Academy Brasil
+area: Matemática
+topic: Cálculo e análise
+language: português
+url: https://www.youtube.com/playlist?list=PLTtZUJqLYbClkcrqjmstoUisP-91fB3mh
+youtube_playlist: PLTtZUJqLYbClkcrqjmstoUisP-91fB3mh
+verified: true
+note: Aulas de Aritmética, da Khan Academy.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

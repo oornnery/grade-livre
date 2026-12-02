@@ -1,0 +1,13 @@
+id: oracle-linux-administration
+name: Oracle Linux Administration
+type: curso/playlist
+institution: Oracle
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+url: https://www.youtube.com/playlist?list=PLKCk3OyNwIzudpBGlZLk8EPuQ8Hkzu74k
+youtube_playlist: PLKCk3OyNwIzudpBGlZLk8EPuQ8Hkzu74k
+verified: true
+note: Aulas de Oracle Linux Administration, da Oracle.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
+added: '2026-12-02'

@@ -1,0 +1,15 @@
+id: google-machine-learning-crash-course
+name: Machine Learning Crash Course
+type: curso/playlist
+institution: Google for Developers
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+url: https://www.youtube.com/playlist?list=PLOU2XLYxmsILTKLltkh859KJ9BizDvd_S
+youtube_playlist: PLOU2XLYxmsILTKLltkh859KJ9BizDvd_S
+verified: true
+note: Aulas de Machine Learning Crash Course, do Google.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

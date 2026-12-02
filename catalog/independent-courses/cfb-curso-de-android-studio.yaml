@@ -1,0 +1,14 @@
+id: cfb-curso-de-android-studio
+name: Curso de Android Studio
+type: curso/playlist
+institution: CFBCursos
+area: Computação
+topic: Kotlin
+language: português
+url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhKFaIEC-3ODcoHUEqXjG73
+youtube_playlist: PLx4x_zx8csUhKFaIEC-3ODcoHUEqXjG73
+verified: true
+note: Aulas de Android Studio, do canal CFBCursos.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

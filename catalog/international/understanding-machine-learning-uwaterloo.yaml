@@ -1,0 +1,17 @@
+id: understanding-machine-learning-uwaterloo
+name: Understanding Machine Learning - Shai Ben David | UWaterloo
+type: curso/playlist
+institution: UWaterloo
+professors:
+- Shai Ben David
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ10pun3cgUU0-IK0oTEv0Nu
+youtube_playlist: PLEAYkSg4uSQ10pun3cgUU0-IK0oTEv0Nu
+verified: true
+note: Aulas de Understanding Machine Learning, de UWaterloo.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

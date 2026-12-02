@@ -1,0 +1,14 @@
+id: impa-mini-courses-svan-2016
+name: Mini Courses - SVAN 2016
+type: curso/playlist
+institution: IMPA
+area: Matemática
+level: pós
+language: português
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTTR8sH8rJindqSX9IeobHE-
+youtube_playlist: PLo4jXE-LdDTTR8sH8rJindqSX9IeobHE-
+verified: true
+note: Aulas de Mini Courses, do IMPA.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: desativados).'
+added: '2026-12-02'

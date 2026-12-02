@@ -1,0 +1,17 @@
+id: convolutional-neural-networks-for-visual-recognition
+name: Convolutional Neural Networks for Visual Recognition - Fei Fei Li | Stanford University
+type: curso/playlist
+institution: Stanford University
+professors:
+- Fei Fei Li
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ0XeM4JICgGxaFJGSeRC3Ig
+youtube_playlist: PLEAYkSg4uSQ0XeM4JICgGxaFJGSeRC3Ig
+verified: true
+note: Aulas de Convolutional Neural Networks for Visual Recognition, de Stanford.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: desativados).'
+added: '2026-12-02'

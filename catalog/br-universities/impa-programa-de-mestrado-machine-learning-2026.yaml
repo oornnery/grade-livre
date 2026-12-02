@@ -1,0 +1,15 @@
+id: impa-programa-de-mestrado-machine-learning-2026
+name: 'Programa de Mestrado: Machine Learning (2026)'
+type: curso/playlist
+institution: IMPA
+area: Computação
+topic: IA e dados
+level: pós
+language: português
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTRLGDL59SkkLPBHVmYphuqI
+youtube_playlist: PLo4jXE-LdDTRLGDL59SkkLPBHVmYphuqI
+verified: true
+note: Aulas de Machine Learning, do IMPA.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: desativados).'
+added: '2026-12-02'

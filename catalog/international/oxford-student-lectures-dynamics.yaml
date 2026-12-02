@@ -1,0 +1,15 @@
+id: oxford-student-lectures-dynamics
+name: Student Lectures - Dynamics
+type: curso/playlist
+institution: University of Oxford
+area: Matemática
+topic: Equações diferenciais
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PL4d5ZtfQonW05M9uV32C7wHdkmBIP9xSn
+youtube_playlist: PL4d5ZtfQonW05M9uV32C7wHdkmBIP9xSn
+verified: true
+note: Aulas de Dynamics, de Oxford.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

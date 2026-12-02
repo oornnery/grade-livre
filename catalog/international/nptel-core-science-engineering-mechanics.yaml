@@ -1,0 +1,15 @@
+id: nptel-core-science-engineering-mechanics
+name: Core Science - Engineering Mechanics
+type: curso/playlist
+institution: NPTEL
+area: Engenharia
+topic: Mecânica
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PL84B277E20A2617DC
+youtube_playlist: PL84B277E20A2617DC
+verified: true
+note: Aulas de Engineering Mechanics, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

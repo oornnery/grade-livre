@@ -1,0 +1,14 @@
+id: programador-lhama-assincronismo-em-python-e-fastapi
+name: Assincronismo em Python (e FastAPI)
+type: curso/playlist
+institution: Programador Lhama
+area: Computação
+topic: Python
+language: português
+url: https://www.youtube.com/playlist?list=PLAgbpJQADBGJserIipQ04-bZjRrqjvJmV
+youtube_playlist: PLAgbpJQADBGJserIipQ04-bZjRrqjvJmV
+verified: true
+note: Aulas de Assincronismo em Python (e FastAPI), do canal Programador Lhama.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

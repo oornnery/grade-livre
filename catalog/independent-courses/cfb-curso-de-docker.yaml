@@ -1,0 +1,14 @@
+id: cfb-curso-de-docker
+name: Curso de Docker
+type: curso/playlist
+institution: CFBCursos
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: português
+url: https://www.youtube.com/playlist?list=PLx4x_zx8csUghdJDl3jbRYDr4FJ5y2o8-
+youtube_playlist: PLx4x_zx8csUghdJDl3jbRYDr4FJ5y2o8-
+verified: true
+note: Aulas de Docker, do canal CFBCursos.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

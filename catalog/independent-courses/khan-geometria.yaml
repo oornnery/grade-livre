@@ -1,0 +1,14 @@
+id: khan-geometria
+name: Geometria
+type: curso/playlist
+institution: Khan Academy Brasil
+area: Matemática
+topic: Geometria
+language: português
+url: https://www.youtube.com/playlist?list=PL5099CD7A78A147F4
+youtube_playlist: PL5099CD7A78A147F4
+verified: true
+note: Aulas de Geometria, da Khan Academy.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

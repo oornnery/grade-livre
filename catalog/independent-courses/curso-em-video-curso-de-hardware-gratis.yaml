@@ -1,0 +1,14 @@
+id: curso-em-video-curso-de-hardware-gratis
+name: Curso de Hardware Grátis
+type: curso/playlist
+institution: Curso em Vídeo
+area: Computação
+topic: Arquitetura e sistemas
+language: português
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dn1JHgN9wpbIUhzZmycYQXW
+youtube_playlist: PLHz_AreHm4dn1JHgN9wpbIUhzZmycYQXW
+verified: true
+note: Aulas de Hardware Grátis, do canal Curso em Vídeo.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

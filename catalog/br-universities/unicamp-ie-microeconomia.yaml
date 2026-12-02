@@ -1,0 +1,14 @@
+id: unicamp-ie-microeconomia
+name: Microeconomia
+type: curso/playlist
+institution: Unicamp - Instituto de Economia
+area: Economia
+topic: Microeconomia
+language: português
+url: https://www.youtube.com/playlist?list=PLHK-p1PtwCjzRbadK6lSsFUOVhvaVbXSf
+youtube_playlist: PLHK-p1PtwCjzRbadK6lSsFUOVhvaVbXSf
+verified: true
+note: Aulas de Microeconomia, do Instituto de Economia da Unicamp.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

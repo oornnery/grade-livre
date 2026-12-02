@@ -1,0 +1,13 @@
+id: oracle-linux-virtualization
+name: Oracle Linux Virtualization
+type: curso/playlist
+institution: Oracle
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+url: https://www.youtube.com/playlist?list=PLKCk3OyNwIzsJNkpkvwfc85-l2llQMF63
+youtube_playlist: PLKCk3OyNwIzsJNkpkvwfc85-l2llQMF63
+verified: true
+note: Aulas de Oracle Linux Virtualization, da Oracle.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
+added: '2026-12-02'

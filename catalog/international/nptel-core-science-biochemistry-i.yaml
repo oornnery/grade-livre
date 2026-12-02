@@ -1,0 +1,15 @@
+id: nptel-core-science-biochemistry-i
+name: Core Science - Biochemistry I
+type: curso/playlist
+institution: NPTEL
+area: Química
+topic: Bioquímica
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PL06FB41A69C7D618D
+youtube_playlist: PL06FB41A69C7D618D
+verified: true
+note: Aulas de Biochemistry I, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

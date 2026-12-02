@@ -1,0 +1,14 @@
+id: google-cloud-spanner-database-unlimited
+name: 'Spanner: Database Unlimited'
+type: curso/playlist
+institution: Google Cloud
+area: Computação
+topic: Bancos de dados e SQL
+language: inglês
+url: https://www.youtube.com/playlist?list=PLIivdWyY5sqJPSoX2R4mRq_wyg0JTjrAG
+youtube_playlist: PLIivdWyY5sqJPSoX2R4mRq_wyg0JTjrAG
+verified: true
+note: 'Aulas de Spanner: Database Unlimited, do Google Cloud.'
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

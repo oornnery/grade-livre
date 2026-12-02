@@ -1,0 +1,14 @@
+id: ifsp-gru-python
+name: Python
+type: curso/playlist
+institution: IFSP Guarulhos
+area: Computação
+topic: Python
+language: português
+url: https://www.youtube.com/playlist?list=PLcVra1Tm36YUAQOY-Qo0BGnDMXk5bVHkg
+youtube_playlist: PLcVra1Tm36YUAQOY-Qo0BGnDMXk5bVHkg
+verified: true
+note: Aulas de Python, do IFSP.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

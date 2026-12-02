@@ -1,0 +1,17 @@
+id: nlp-with-deep-learning-stanford-onlinehub
+name: NLP with Deep Learning - Christopher Manning | Stanford OnlineHub
+type: curso/playlist
+institution: Stanford OnlineHub
+professors:
+- Christopher Manning
+area: Computação
+topic: IA e dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ14yXHZWAXiDQ36wEZ_dw1u
+youtube_playlist: PLEAYkSg4uSQ14yXHZWAXiDQ36wEZ_dw1u
+verified: true
+note: Aulas de NLP with Deep Learning, de Stanford OnlineHub.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

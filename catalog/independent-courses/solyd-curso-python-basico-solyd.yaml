@@ -1,0 +1,15 @@
+id: solyd-curso-python-basico-solyd
+name: Curso Python Básico - Solyd
+type: curso/playlist
+institution: Solyd Offensive Security
+area: Computação
+topic: Python
+level: básico
+language: português
+url: https://www.youtube.com/playlist?list=PLp95aw034Wn_WtEmlepaDrw8FU8R5azcm
+youtube_playlist: PLp95aw034Wn_WtEmlepaDrw8FU8R5azcm
+verified: true
+note: Aulas de Python Básico, do canal Solyd Offensive Security.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

@@ -1,0 +1,14 @@
+id: cfb-curso-de-lua
+name: Curso de Lua
+type: curso/playlist
+institution: CFBCursos
+area: Computação
+topic: Programação
+language: português
+url: https://www.youtube.com/playlist?list=PLx4x_zx8csUhdMczA1OSq9rM7N48L6OLU
+youtube_playlist: PLx4x_zx8csUhdMczA1OSq9rM7N48L6OLU
+verified: true
+note: Aulas de Lua, do canal CFBCursos.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

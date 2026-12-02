@@ -1,0 +1,14 @@
+id: filipe-morelli-curso-de-mongodb
+name: Curso de MongoDB
+type: curso/playlist
+institution: Filipe Morelli Developer
+area: Computação
+topic: Bancos de dados e SQL
+language: português
+url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbCYlLs6_atAXyJNjevqylBQ
+youtube_playlist: PLWhiA_CuQkbCYlLs6_atAXyJNjevqylBQ
+verified: true
+note: Aulas de MongoDB, do canal Filipe Morelli Developer.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

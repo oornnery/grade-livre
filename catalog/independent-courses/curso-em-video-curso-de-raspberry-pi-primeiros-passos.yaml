@@ -1,0 +1,14 @@
+id: curso-em-video-curso-de-raspberry-pi-primeiros-passos
+name: 'Curso de Raspberry Pi: primeiros passos'
+type: curso/playlist
+institution: Curso em Vídeo
+area: Computação
+level: básico
+language: português
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dnGZ_nudmN4rvyLk2fHFRzy
+youtube_playlist: PLHz_AreHm4dnGZ_nudmN4rvyLk2fHFRzy
+verified: true
+note: 'Aulas de Raspberry Pi: primeiros passos, do canal Curso em Vídeo.'
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

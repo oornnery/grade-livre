@@ -1,0 +1,14 @@
+id: boson-curso-de-windows-server-2008-r2
+name: Curso de Windows Server 2008 R2
+type: curso/playlist
+institution: Bóson Treinamentos
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: português
+url: https://www.youtube.com/playlist?list=PLucm8g_ezqNoaPtUltTB5NCFh0S9g8YEk
+youtube_playlist: PLucm8g_ezqNoaPtUltTB5NCFh0S9g8YEk
+verified: true
+note: Aulas de Windows Server 2008 R2, do canal Bóson Treinamentos.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

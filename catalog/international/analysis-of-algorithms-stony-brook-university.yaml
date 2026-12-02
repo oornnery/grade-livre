@@ -1,0 +1,17 @@
+id: analysis-of-algorithms-stony-brook-university
+name: Analysis of Algorithms - Steven Skienna | Stony Brook University
+type: curso/playlist
+institution: Stony Brook University
+professors:
+- Steven Skienna
+area: Computação
+topic: Algoritmos e estruturas de dados
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLEAYkSg4uSQ2u-x2VBi6FmgShY4z2kUoP
+youtube_playlist: PLEAYkSg4uSQ2u-x2VBi6FmgShY4z2kUoP
+verified: true
+note: Aulas de Analysis of Algorithms, de Stony Brook University.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

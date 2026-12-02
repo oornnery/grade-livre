@@ -1,0 +1,14 @@
+id: cisco-cybersecurity-awareness
+name: Cybersecurity Awareness
+type: curso/playlist
+institution: Cisco
+area: Computação
+topic: Segurança
+language: inglês
+url: https://www.youtube.com/playlist?list=PL2AuQ_ZjCjsqSR0qg82uIZZPl5rzgm5a3
+youtube_playlist: PL2AuQ_ZjCjsqSR0qg82uIZZPl5rzgm5a3
+verified: true
+note: Aulas de Cybersecurity Awareness, da Cisco.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

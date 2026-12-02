@@ -1,0 +1,15 @@
+id: nptel-chemical-fluid-mechanics
+name: Chemical - Fluid Mechanics
+type: curso/playlist
+institution: NPTEL
+area: Química
+topic: Engenharia química
+level: graduação
+language: inglês
+url: https://www.youtube.com/playlist?list=PLbMVogVj5nJQqyKLjvvgAC38ThsmjCJad
+youtube_playlist: PLbMVogVj5nJQqyKLjvvgAC38ThsmjCJad
+verified: true
+note: Aulas de Fluid Mechanics, do NPTEL.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

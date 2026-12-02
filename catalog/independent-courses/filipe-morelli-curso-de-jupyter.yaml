@@ -1,0 +1,14 @@
+id: filipe-morelli-curso-de-jupyter
+name: Curso de Jupyter
+type: curso/playlist
+institution: Filipe Morelli Developer
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: português
+url: https://www.youtube.com/playlist?list=PLWhiA_CuQkbDuvf9RnQVLREvx4fbClCat
+youtube_playlist: PLWhiA_CuQkbDuvf9RnQVLREvx4fbClCat
+verified: true
+note: Aulas de Jupyter, do canal Filipe Morelli Developer.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

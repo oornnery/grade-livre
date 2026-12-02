@@ -1,0 +1,15 @@
+id: impa-curso-hyperbolic-conservation-laws
+name: 'Curso: Hyperbolic Conservation Laws'
+type: curso/playlist
+institution: IMPA
+area: Computação
+topic: Linux, ferramentas e DevOps
+level: pós
+language: português
+url: https://www.youtube.com/playlist?list=PLo4jXE-LdDTTg8Z4iGDNOSDA74rcwoU2a
+youtube_playlist: PLo4jXE-LdDTTg8Z4iGDNOSDA74rcwoU2a
+verified: true
+note: Aulas de Hyperbolic Conservation Laws, do IMPA.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: desativados).'
+added: '2026-12-02'

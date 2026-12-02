@@ -1,0 +1,14 @@
+id: google-cloud-cloud-certifications
+name: Cloud Certifications
+type: curso/playlist
+institution: Google Cloud
+area: Computação
+topic: Linux, ferramentas e DevOps
+language: inglês
+url: https://www.youtube.com/playlist?list=PLIivdWyY5sqIvA6e-_W2T3iO1-fPdvaYL
+youtube_playlist: PLIivdWyY5sqIvA6e-_W2T3iO1-fPdvaYL
+verified: true
+note: Aulas de Cloud Certifications, do Google Cloud.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

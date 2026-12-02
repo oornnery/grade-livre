@@ -1,0 +1,14 @@
+id: univesp-musica
+name: Música
+type: curso/playlist
+institution: Univesp
+area: Humanidades
+topic: Música
+language: português
+url: https://www.youtube.com/playlist?list=PLxI8Can9yAHcGOVGEmvhUk79NH94XkFYb
+youtube_playlist: PLxI8Can9yAHcGOVGEmvhUk79NH94XkFYb
+verified: true
+note: Aulas de Música, da Univesp.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube
+  (comentários: ok).'
+added: '2026-12-02'

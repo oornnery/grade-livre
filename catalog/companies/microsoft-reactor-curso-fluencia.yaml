@@ -1,0 +1,12 @@
+id: microsoft-reactor-curso-fluencia
+name: Curso fluêncIA
+type: curso/playlist
+institution: Microsoft Reactor
+area: Computação
+language: português
+url: https://www.youtube.com/playlist?list=PLmsFUfdnGr3xW76PdxpyPSPi6SCVbLihD
+youtube_playlist: PLmsFUfdnGr3xW76PdxpyPSPi6SCVbLihD
+verified: true
+note: Aulas de fluêncIA, do Microsoft Reactor.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
+added: '2026-12-02'

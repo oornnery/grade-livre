@@ -1,0 +1,13 @@
+id: columbia-continuing-education-math-camp
+name: Continuing Education | Math Camp
+type: curso/playlist
+institution: Columbia University
+area: Matemática
+topic: Cálculo e análise
+language: inglês
+url: https://www.youtube.com/playlist?list=PLDD613FD445373CB9
+youtube_playlist: PLDD613FD445373CB9
+verified: true
+note: Aulas de Continuing Education, de Columbia.
+curation_note: 'Fila de revisão de 2026-12-02: aceita; curso em ordem, alcance e comentários conferidos pela API do YouTube.'
+added: '2026-12-02'
