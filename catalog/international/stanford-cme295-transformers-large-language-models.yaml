@@ -12,6 +12,8 @@ language: inglês
 translation: não confirmada
 url: https://cme295.stanford.edu/syllabus/2025/
 verified: true
-note: 'Transformers e LLMs de ponta a ponta: atenção, pré-treinamento, ajuste fino (SFT, LoRA), RLHF/DPO, raciocínio, agentes
-  e avaliação; duas playlists aparecem atribuídas ao curso (PLoROMvodv4rObv1FMizXqumgVVdzX4_05 e PLoROMvodv4rOCXd21gf0CF4xr35yINeOy)
-  e não foi possível confirmar qual é a oficial. Edição de 2025.'
+note: 'Transformers e LLMs de ponta a ponta: atenção, pré-treinamento, ajuste fino, RLHF, raciocínio e agentes. Edição de
+  2025.'
+curation_note: 'Nota completa anterior: Transformers e LLMs de ponta a ponta: atenção, pré-treinamento, ajuste fino (SFT,
+  LoRA), RLHF/DPO, raciocínio, agentes e avaliação; duas playlists aparecem atribuídas ao curso (PLoROMvodv4rObv1FMizXqumgVVdzX4_05
+  e PLoROMvodv4rOCXd21gf0CF4xr35yINeOy) e não foi possível confirmar qual é a oficial. Edição de 2025.'

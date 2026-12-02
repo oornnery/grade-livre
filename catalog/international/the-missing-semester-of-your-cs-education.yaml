@@ -12,11 +12,13 @@ license: CC BY-NC-SA 4.0
 free_certificate: false
 url: https://missing.csail.mit.edu/
 verified: true
-note: 'As ferramentas que os cursos de computação não ensinam. A edição de 2026 tem nove aulas: shell, ambiente de linha de
-  comando, ambiente de desenvolvimento, depuração e profiling, Git, empacotar e publicar código, programação com agentes de
-  IA, o que vai além do código e qualidade de código. Cada aula tem vídeo e notas.'
-curation_note: URL e programa da edição de 2026 conferidos num vídeo enviado em 2/12/2026. A tradução em português (missing-semester-pt.github.io)
-  é da edição antiga e não foi conferida.
+note: 'As ferramentas que os cursos de computação não ensinam: shell, Git, depuração, empacotamento e programação com IA.
+  Cada aula tem vídeo e notas.'
+curation_note: 'URL e programa da edição de 2026 conferidos num vídeo enviado em 2/12/2026. A tradução em português (missing-semester-pt.github.io)
+  é da edição antiga e não foi conferida. Nota completa anterior: As ferramentas que os cursos de computação não ensinam.
+  A edição de 2026 tem nove aulas: shell, ambiente de linha de comando, ambiente de desenvolvimento, depuração e profiling,
+  Git, empacotar e publicar código, programação com agentes de IA, o que vai além do código e qualidade de código. Cada aula
+  tem vídeo e notas.'
 via:
 - softwarewithnick
 added: '2026-12-02'
