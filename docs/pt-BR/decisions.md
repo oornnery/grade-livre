@@ -59,3 +59,13 @@
   para marcar como visto no fim) só no site servido; o artifact bloqueia iframes, então lá ele abre no YouTube.
 - **Tokens de design:** `design/tokens.json` guarda cores, fontes, raio e alturas de controles; um teste mantém o
   `site/index.html` igual.
+- **Páginas legais:** "Privacidade" (`#privacy`) e "Termos de uso" (`#terms`) na página única, com links no rodapé,
+  na página "Mais" e no rodapé das páginas estáticas. Elas descrevem só o que o site faz hoje: sem conta, progresso no
+  localStorage do navegador, sem cookies, estatísticas nem anúncios, os terceiros que o navegador acessa (Google
+  Fonts, cdnjs no mapa, player de privacidade aprimorada do YouTube) e o que uma pergunta à IA envia. Elas mudam antes
+  de existirem login, anúncios ou planos. Não é parecer jurídico: passam por um advogado antes de cobrar.
+- **Deploy sem CI:** enquanto o GitHub Actions está sem créditos, a VPS gera a imagem
+  (`docker compose -f docker/compose.yml up -d --build`) com as aulas que ela mesma mapeou (`task videos`), atrás do
+  Caddy, e o cron as renova nos dias 1 e 15 para ficar dentro dos 30 dias dos termos da API. `build/youtube/` é a única
+  parte de `build/` que o build do Docker vê. O `.github/workflows/refresh.yml` faz o mesmo na CI quando houver
+  créditos, com os dados no cache do Actions, nunca no git.

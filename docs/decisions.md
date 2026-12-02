@@ -59,3 +59,13 @@ English · [Português](pt-BR/decisions.md)
   watched at the end) only on the served site; the artifact blocks iframes, so there it opens on YouTube.
 - **Design tokens:** `design/tokens.json` holds colors, fonts, radius and control heights; a test keeps
   `site/index.html` in sync.
+- **Legal pages:** "Privacidade" (`#privacy`) and "Termos de uso" (`#terms`) in the single page, linked from the
+  footer, the "Mais" page and the static pages' footer. They describe only what the site does today: no account,
+  progress in the browser's localStorage, no cookies, analytics or ads, the third parties the browser reaches (Google
+  Fonts, cdnjs on the map, YouTube's privacy-enhanced player) and what an AI question sends. They change before login,
+  ads or plans exist. Not a legal opinion: reviewed by a lawyer before charging.
+- **Deploy without CI:** while GitHub Actions has no credits, the VPS builds the image itself
+  (`docker compose -f docker/compose.yml up -d --build`) with the lessons it mapped (`task videos`), behind Caddy, and
+  cron refreshes them on the 1st and the 15th to stay inside the 30 days of the API terms. `build/youtube/` is the
+  only part of `build/` the Docker build sees. `.github/workflows/refresh.yml` does the same in CI when there are
+  credits, keeping the data in the Actions cache, never in git.

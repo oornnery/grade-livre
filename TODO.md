@@ -18,8 +18,11 @@ What was left for later. The RFxx codes are the requirements in the
   built from `dist/data.json` and served next to the single page
 - [x] Upgrade Astro to 7.4.14 (every 5.x release had open advisories); CI runs `npm audit` on `web/`
 - [ ] Long cache for `/_astro/` in `app/main.py` (the file names carry a hash), as `/assets/` already has
-- [ ] YouTube data in the published image: refresh `build/youtube/` in CI (key as a secret) and let it into the
-  build context; today the image has no curation queue, video counts or lesson lists ([deploy](docs/deploy.md))
+- [x] YouTube data in the published image: `build/youtube/` is let into the build context; the VPS maps it itself
+  (`task videos`, cron on the 1st and 15th) and `.github/workflows/refresh.yml` does it in CI with the key as a
+  secret, keeping it in the Actions cache ([deploy](docs/deploy.md))
+- [ ] Turn on `.github/workflows/refresh.yml` once Actions has credits: add the `YOUTUBE_API_KEY` secret and run it
+  once by hand
 - [x] Link the single page to the static pages (trail, subject, resource), so crawlers also reach them from `/`
 - [ ] The curriculum grid (`trailGrid`) on the static trail page; today it has the strip and the steps
 - [ ] Send the sitemap to Google Search Console once the domain is live
@@ -29,7 +32,8 @@ What was left for later. The RFxx codes are the requirements in the
 - [ ] Filter by institution and duration (RF03); today there are area, topic, level, translation and group
 - [x] Official YouTube player on the course page, with the list of lectures in playlist order (RF05, RF06): the
   privacy-enhanced player on the served site; in the artifact each lesson opens on YouTube
-- [ ] The lesson list on the static resource pages (`web/`), read from `dist/videos.json`
+- [x] The lesson list on the static resource pages (`web/`), read from `dist/videos.json`; each lesson opens the
+  app's lesson page
 - [ ] Move the single page's views to Astro one by one (home, explore with search and filters, map, review, my trails,
   suggestion form), then retire `site/index.html` and make the hash routes redirect to the real URLs
 - [ ] Suggest and report button opening the GitHub issue form (RF16, RF20); today it generates text to copy
@@ -50,15 +54,23 @@ A survey of what the law and the services' terms require, by phase. Not a legal 
 before charging or adding ads.
 
 ### Before launch
-- [ ] State who is responsible for the site (individual or CNPJ) and a visible contact email; registro.br requires
-  a CPF or CNPJ for a .br domain
-- [ ] Privacy policy (LGPD, Lei 13.709/2018, the Brazilian data protection law): what data it collects, for what, legal basis, for how long,
-  who it is shared with, data subject rights and how to exercise them, data protection officer contact (art. 41)
-- [ ] Terms of use: the site only indexes, each resource belongs to its author, rules for suggestions and comments
-- [ ] Takedown channel for anyone who holds rights over a resource (Lei 9.610/1998, the Brazilian Copyright Act), with a response deadline
-- [ ] The privacy policy cites Google's, because the site uses the YouTube Data API and the YouTube player (required by
-  the API terms)
-- [ ] Cloudflare Web Analytics without cookies: no banner needed; note this in the policy
+- [ ] The controller's name, a contact e-mail and, once selling, the CNPJ on the privacy page and in the footer;
+  today they say "Mantido por @oornnery" with contact by GitHub issue or private report. registro.br requires a CPF
+  or CNPJ for a .br domain
+- [x] Privacy policy (LGPD, Lei 13.709/2018, the Brazilian data protection law): `#privacy` in the single page, with
+  what stays in the browser, no cookies or analytics, the third parties, the AI questions, legal basis, the art. 18
+  rights and how to exercise them
+- [ ] In the privacy policy: data protection officer contact (art. 41) and how long the server's access logs are
+  kept (`docker/compose.yml` rotates them at 3 × 10 MB)
+- [ ] Keep `#privacy` true as the AI assistant changes (provider, what is sent, limits) and before login, ads or plans
+- [x] Terms of use: `#terms`, free service that only indexes, rights belong to the authors, takedown through
+  "Reportar problema", no warranty for third-party content or AI answers, acceptable use, Brazilian law
+- [ ] Takedown channel for anyone who holds rights over a resource (Lei 9.610/1998, the Brazilian Copyright Act):
+  "Reportar problema" exists; a response deadline is still to be set and stated in `#terms`
+- [x] The privacy policy cites Google's and the YouTube Terms of Service, because the site uses the YouTube Data API
+  and the YouTube player (required by the API terms)
+- [ ] Cloudflare Web Analytics without cookies: no banner needed; `#privacy` says there are no analytics, so update it
+  first
 - [ ] Repository licenses: MIT for the code, CC BY 4.0 for the data; attribution to the lists used (free-programming-books
   CC BY 4.0, coding-interview-university CC BY-SA 4.0) in a NOTICE file and on the "Fontes" (Sources) page
 - [ ] Accessibility: the Lei Brasileira de Inclusão (Brazilian Inclusion Law, Lei 13.146/2015, art. 63) requires accessible sites; audit against
