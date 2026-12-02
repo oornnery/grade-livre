@@ -71,7 +71,8 @@ app/
   ai.py          o assistente de estudos: resolve os ids da página em dist/data.json, junta materiais do catálogo
                  que combinam, pergunta ao OpenRouter (OPENROUTER_API_KEY, OPENROUTER_MODEL) e devolve o texto em
                  streaming; ferramentas só de leitura (search_catalog, get_trail, get_resource) rodam aqui, até 3
-                 rodadas; cards da aula em JSON (/api/cards, conferidos por clean_cards); limites por endereço
+                 rodadas; tarefas fixas da aula (TASKS: anotações, resumo, mapa mental, exercícios, glossário;
+                 o navegador manda só a chave, sem ferramentas nem raciocínio); cards da aula em JSON (/api/cards, conferidos por clean_cards); limites por endereço
   __main__.py    python -m app serve [--reload] | build
 site/index.html  a interface inteira; também publicada como artifact
 web/             Astro: as páginas estáticas (src/pages/), o layout delas e o índice do catálogo (src/lib/catalog.ts)

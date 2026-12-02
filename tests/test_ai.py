@@ -259,3 +259,44 @@ def test_site_uses_the_same_cards_prompt():
     found = re.search(r'const AI_CARDS = ("(?:[^"\\]|\\.)*");', js)
     assert found
     assert json.loads(found.group(1)) == ai.CARDS
+
+
+def test_tasks_send_our_instruction_without_tools(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, text=sse("- Python\n  - variáveis"))
+
+    mock_provider(monkeypatch, handler)
+    body = {"task": "mindmap", "resource": "py1", "lesson": "bbbbbbbbbbb", "history": [{"role": "user", "content": "x"}]}
+    assert client.post("/api/ask", json=body).text == "- Python\n  - variáveis"
+    sent = seen["body"]["messages"]
+    assert sent[-1] == {"role": "user", "content": ai.TASKS["mindmap"]}
+    assert len(sent) == 3 and "tools" not in seen["body"]  # no history, no catalog lookups
+    assert 'aula 2 de 2, "Variáveis"' in sent[1]["content"]
+    assert client.post("/api/ask", json={"task": "rm -rf", "lesson": "bbbbbbbbbbb"}).status_code == 400
+    assert client.post("/api/ask", json={"task": "summary"}).status_code == 400  # tasks are about a lesson
+
+
+def test_site_uses_the_same_tasks():
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    line = next(x for x in js.splitlines() if x.startswith("const AI_TASKS = "))
+    assert json.loads(line.removeprefix("const AI_TASKS = ").removesuffix(";")) == ai.TASKS
+
+
+def test_an_empty_answer_says_so(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, text="data: [DONE]\n\n")  # all the tokens went into thinking
+
+    mock_provider(monkeypatch, handler)
+    res = client.post("/api/ask", json={"task": "summary", "resource": "py1", "lesson": "bbbbbbbbbbb"})
+    assert "não escreveu nada" in res.text
+    assert seen["body"]["reasoning"] == {"enabled": False}
