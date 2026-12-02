@@ -9,10 +9,11 @@ What is implemented today.
   `.dockerignore`, and a test fails if something that looks like a key shows up in the catalog.
 - **Strict CSP.** No inline script or style in the served HTML: the build splits the blocks into files, and the
   static pages of `web/` have no script and link their CSS (`tests/test_web.py` checks). Scripts only from the site
-  itself, cdnjs (d3) and www.youtube.com (IFrame API); frames only from www.youtube-nocookie.com; styles and fonts
-  from Google Fonts. `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'none'`.
-- **Headers:** `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; HSTS in production.
-  No `server` header.
+  itself and three exact external sources: d3 7.8.5 on cdnjs, YouTube's IFrame API (`/iframe_api`) and the widget
+  script it loads (`/s/player/`); frames only from www.youtube-nocookie.com; styles and fonts from Google Fonts.
+  `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'none'`.
+- **Headers:** `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; HSTS unless
+  `ENVIRONMENT=development`, which only `task dev` and `docker/compose.dev.yml` set. No `server` header.
 - **Container:** non-root user (10001), read-only file system, no capabilities, `no-new-privileges`, port only on
   `127.0.0.1`.
 - **Dependencies:** `pip-audit`, `bandit` and `npm audit` (web/) in CI; Dependabot for pip, npm (web/), Actions and

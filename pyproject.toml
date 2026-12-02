@@ -1,6 +1,6 @@
 [project]
 name = "grade-livre"
-version = "0.6.4"
+version = "0.6.5"
 description = "Open catalog of university courses, organized by subject and into study trails"
 requires-python = ">=3.13"
 dependencies = [
@@ -49,7 +49,7 @@ include = ["app", "tests"]
 build = { cmd = "python -m app build", help = "validate the catalog and write the site to dist/" }
 # the Astro pages read dist/data.json, so the site is built before them and again after, to copy them into dist/
 web = { cmd = "python -m app build && npm --prefix web ci && npm --prefix web run build && python -m app build", help = "build the static pages (web/, Astro) and add them to dist/" }
-dev = { cmd = "python -m app serve --reload", help = "run the site, rebuilding it when the interface or the catalog changes" }
+dev = { cmd = "ENVIRONMENT=development python -m app serve --reload", help = "run the site, rebuilding it when the interface or the catalog changes" }
 validate = { cmd = "python scripts/validate.py", help = "check the catalog, trails and decks against the schemas" }
 test = { cmd = "pytest", help = "the test suite" }
 lint = { cmd = "ruff check app scripts tests", help = "lint and security rules" }

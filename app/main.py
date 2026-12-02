@@ -12,16 +12,18 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.build import ROOT, build_if_stale
 
 DIST = Path(os.environ.get("DIST_DIR", ROOT / "dist"))
-DEVELOPMENT = os.environ.get("ENVIRONMENT", "development") == "development"
+# Development (rebuild on change, no HSTS) is opt-in: `uv run task dev` and docker/compose.dev.yml set it.
+DEVELOPMENT = os.environ.get("ENVIRONMENT") == "development"
 
-# Scripts and styles only from the site itself, d3 (the map) from cdnjs and fonts from Google Fonts.
-# style-src-attr allows the inline style attributes the interface sets (bar widths, colours); never <style> or <script>.
-# Lessons play in YouTube's privacy-enhanced player (frame-src), and its IFrame API (script-src www.youtube.com, which
-# also serves the widget script it loads) tells the page when a video ends, to mark it as watched.
+# Scripts only from the site itself and three exact external sources: d3 7.8.5 (the map) from cdnjs, YouTube's IFrame
+# API and the widget script it loads from /s/player/, which tell the page when a video ends, to mark it as watched.
+# Styles from the site and Google Fonts. style-src-attr allows the inline style attributes the interface sets (bar
+# widths, colours); never <style> or <script>. Lessons play in YouTube's privacy-enhanced player (frame-src).
 CSP = "; ".join(
     [
         "default-src 'self'",
-        "script-src 'self' https://cdnjs.cloudflare.com https://www.youtube.com",
+        "script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js https://www.youtube.com/iframe_api"
+        " https://www.youtube.com/s/player/",
         "frame-src https://www.youtube-nocookie.com",
         "style-src 'self' https://fonts.googleapis.com",
         "style-src-attr 'unsafe-inline'",
@@ -55,7 +57,8 @@ class Security(BaseHTTPMiddleware):
         if path.endswith(".json") or path in ("/", "/index.html"):
             response.headers["Cache-Control"] = "no-cache"
         elif path.startswith("/assets/"):
-            response.headers["Cache-Control"] = "public, max-age=3600"
+            # the build puts a content hash in these file names (app.<hash>.js), so a new build is a new URL
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
         return response
 
 

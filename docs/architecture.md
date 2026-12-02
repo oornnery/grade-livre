@@ -17,7 +17,7 @@ scripts/build_data.py ───────────────► dist/data
         │                              dist/mapped.json ◄─┤
         │                              dist/videos.json ◄─┘  (lessons: videos.json minus `skip`; vn, vs in data.json)
         ▼
-app/build.py: site/index.html ──► dist/index.html + dist/assets/app.css, app.js   (CSS and JS split out for the CSP)
+app/build.py: site/index.html ──► dist/index.html + dist/assets/app.<hash>.css, app.<hash>.js   (split out for the CSP)
         │     + web/dist/ ──────► dist/trails/, subjects/, resources/, sitemap.xml, robots.txt, _astro/
         │           ▲
         │           │ astro build in web/ (uv run task web): reads dist/data.json and the <style> of site/index.html
@@ -28,6 +28,10 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
                                                               └─ dist/  (the app at /, the static pages, assets, JSON)
 ```
 
+- The build writes into a temporary folder inside `dist/` and moves the result in only when validation and the data
+  worked, so an invalid YAML keeps the last good site. It replaces only the names a build writes (listed in
+  `dist/.build`). The CSS and JS names carry a content hash and are served with `Cache-Control: immutable`; HTML and
+  JSON with `no-cache`.
 - The browser downloads `data.json` once and does everything on the client: search, filters, map (d3), trails, review.
 - Progress, saved trails, reviews and study days stay in `localStorage`. There are no accounts and no database.
 - Lessons: `videos.json` (`{resource_id: [[video_id, title, seconds, embeddable], ...]}`) loads once, on the first
@@ -85,7 +89,7 @@ docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
 | `catalog/<group>/<id>.yaml` | one resource: name, institution, subject, language, translation, license, link, note | curation, by pull request |
 | `trails/<id>.yaml` | modules and steps in order, required or elective, comment | curation |
 | `decks/<id>.yaml` | questions and answers, linked to resources | curation |
-| `build/youtube/` | the channels' playlists, titles and counts | scripts, with the API key |
+| `build/youtube/` | `channels/<channel id>.json` (each channel's playlists), `playlists.json` (counts), `videos.json` (lessons) | scripts, with the API key |
 | `dist/data.json` | catalog + subjects + sequences, ready for the site | `build_data.py` |
 | `dist/mapped.json` | playlists found and not yet reviewed | `build_data.py` |
 | `dist/videos.json` | the lessons of each playlist: id, title, seconds, embeddable; only when `build/youtube/videos.json` exists | `build_data.py` |
