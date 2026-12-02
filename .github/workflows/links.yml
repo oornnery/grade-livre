@@ -1,0 +1,41 @@
+name: links
+# Once a week, checks that the catalog links still open. Broken links go into one issue labelled "links":
+# updated while it is open, created again when it was closed. Nothing in the repository changes.
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@v7
+        with: { version: "0.13.7" }
+      - run: uv sync --frozen
+      - name: check links
+        run: uv run python scripts/check_links.py > broken.txt
+      - name: report in an issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ ! -s broken.txt ]; then echo "every link opens"; exit 0; fi
+          {
+            echo "Links do catálogo que não abriram na conferência de $(date -u +%F)."
+            echo "Status, arquivo e link; confira no navegador antes de mudar o catálogo."
+            echo
+            echo '```'
+            cat broken.txt
+            echo '```'
+          } > body.md
+          gh label create links --color d97706 --description "Links quebrados no catálogo" 2>/dev/null || true
+          issue=$(gh issue list --label links --state open --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file body.md
+          else
+            gh issue create --title "Links quebrados no catálogo" --label links --body-file body.md
+          fi
