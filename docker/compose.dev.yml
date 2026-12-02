@@ -1,0 +1,26 @@
+# Development: docker compose -f docker/compose.dev.yml up --build
+# The code, the interface and the catalog are mounted; the site rebuilds when one of them changes: http://localhost:8000
+# Settings: the repository's .env if there is one (see .env.example); without it, the defaults.
+name: grade-livre-dev
+
+services:
+  app:
+    build: { context: .., dockerfile: docker/Dockerfile, target: dev }
+    env_file: [{ path: ../.env, required: false }]
+    environment: { HOST: 0.0.0.0 }
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ../app:/srv/app:ro
+      - ../site:/srv/site:ro
+      - ../catalog:/srv/catalog:ro
+      - ../trails:/srv/trails:ro
+      - ../decks:/srv/decks:ro
+      - ../schema:/srv/schema:ro
+      - ../scripts:/srv/scripts:ro
+      - ../build/youtube:/srv/build/youtube:ro
+      # the static pages, when built on the host with `uv run task web`
+      - ../web/dist:/srv/web/dist:ro
+      - dev-dist:/srv/dist
+
+volumes:
+  dev-dist:

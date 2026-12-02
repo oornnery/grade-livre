@@ -1,0 +1,17 @@
+# Build context = repository root; only the code, the interface, web/, the catalog and the uv files go in the image.
+.git
+.venv
+.env
+.env.*
+.ruff_cache
+.pytest_cache
+**/__pycache__
+build
+dist
+docker
+tests
+docs
+**/node_modules
+web/dist
+web/.astro
+web/src/generated

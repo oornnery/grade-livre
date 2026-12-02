@@ -1,0 +1,15 @@
+# Production: docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
+# The image comes from GitHub (CI publishes it on every push to main). Settings: .env at the repository root.
+# Behind a Cloudflare Tunnel or a reverse proxy pointing the domain to localhost:8003.
+name: grade-livre
+
+services:
+  site:
+    image: ghcr.io/oornnery/grade-livre:${TAG:-latest}
+    env_file: [{ path: ../.env, required: false }]
+    ports: ["127.0.0.1:8003:8000"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
