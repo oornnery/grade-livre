@@ -1,0 +1,102 @@
+# Arquitetura
+
+[English](../architecture.md) · Português
+
+O catálogo é dado versionado no git; o site é gerado a partir dele. Hoje o site é uma página única mais páginas
+estáticas e indexáveis geradas pelo Astro (uma por trilha, disciplina e material, com sitemap), todas servidas por um
+app FastAPI mínimo. A migração leva as telas da página única para o Astro, uma a uma ([decisões](decisions.md)).
+
+## Hoje
+
+```
+YAML (catalog/, trails/, decks/)                  YouTube Data API
+        │                                                 │
+        │ scripts/validate.py  (schema/, ids, links)      │ scripts/map_youtube.py, check_*.py
+        ▼                                                 ▼
+scripts/build_data.py ───────────────► dist/data.json      build/youtube/  (fora do git: termos da API, 30 dias)
+        │                              dist/mapped.json ◄─┘
+        ▼
+app/build.py: site/index.html ──► dist/index.html + dist/assets/app.css, app.js   (CSS e JS separados por causa da CSP)
+        │     + web/dist/ ──────► dist/trails/, subjects/, resources/, sitemap.xml, robots.txt, _astro/
+        │           ▲
+        │           │ astro build em web/ (uv run task web): lê dist/data.json e o <style> de site/index.html
+        ▼
+visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main.py
+                                                                ├─ cabeçalhos: CSP, HSTS, nosniff, COOP
+                                                                ├─ /healthz
+                                                                └─ dist/  (o app em /, as páginas estáticas, assets, JSON)
+```
+
+- O navegador baixa o `data.json` uma vez e faz tudo no cliente: busca, filtros, mapa (d3), trilhas, revisão.
+- Progresso, trilhas salvas, revisões e dias de estudo ficam no `localStorage`. Não há contas nem banco de dados.
+- Na prévia publicada como artifact, curtidas e acessos (quantas pessoas abriram cada material) usam o banco do
+  artifact, em `likes` e `opens`: cada pessoa escreve só a própria lista. No site servido, as curtidas ficam no
+  navegador.
+- Em desenvolvimento, `app/main.py` refaz o site quando a interface ou o catálogo mudam. Ele copia as páginas
+  estáticas de `web/dist/` como estão; `uv run task web` as refaz.
+- O app de página única cuida de `/` e das suas rotas com hash (`#trail-<id>`, `#res-<id>`, `#explore`…). As páginas
+  estáticas ficam em `/trails/<id>/`, `/subjects/<slug>/` (kebab case ASCII do nome da disciplina) e
+  `/resources/<id>/`, com `/trails/` e `/subjects/` como índices. Elas não têm script: os links para o app
+  (`/#trail-<id>`, "Abrir no app") levam aonde ficam o progresso, as curtidas e o salvamento.
+- O Astro lê o JSON que `scripts/build_data.py` escreve; o YAML só é lido e validado em Python.
+  `web/scripts/sync-css.mjs` copia o bloco `<style>` e os links de fontes de `site/index.html` antes de cada build,
+  para que os dois fiquem iguais. O Astro junta esse CSS num único arquivo linkado (`/_astro/site.<hash>.css`), nunca
+  inline.
+- Cada página tem título próprio ("<name> · Grade Livre"), meta description, URL canônica e tags Open Graph, com o
+  domínio de `SITE_URL` (padrão `https://gradelivre.com.br`).
+
+## Código
+
+```
+app/
+  build.py       gera dist/: valida, roda scripts/build_data.py, separa CSS e JS de site/index.html,
+                 copia as páginas estáticas de web/dist/
+  main.py        create_app(): arquivos de dist/, cabeçalhos de segurança, /healthz, rebuild em dev
+  __main__.py    python -m app serve [--reload] | build
+site/index.html  a interface inteira; também publicada como artifact
+web/             Astro: as páginas estáticas (src/pages/), o layout delas e o índice do catálogo (src/lib/catalog.ts)
+  scripts/sync-css.mjs   copia o CSS e os links de fontes de site/index.html para src/generated/
+scripts/
+  validate.py           schemas, ids duplicados e links; --export gera build/catalog.json
+  subjects.py          as disciplinas padronizadas (regex) e a sequência entre elas
+  build_data.py        data.json e mapped.json
+  map_youtube.py    lista as playlists dos canais do catálogo
+  check_playlists.py, check_captions.py   confirmam playlists e legendas em português
+  export_anki.py, export_obsidian.py        um .apkg por baralho e um vault do Obsidian
+  rename.py          muda o nome do projeto
+schema/          material, trilha e baralho (JSON Schema)
+catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml
+docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
+.github/         CI, Dependabot, formulários de issue
+```
+
+## Dados
+
+| Arquivo | O que tem | Quem escreve |
+| --- | --- | --- |
+| `catalog/<group>/<id>.yaml` | um material: nome, instituição, disciplina, idioma, tradução, licença, link, nota | curadoria, por pull request |
+| `trails/<id>.yaml` | módulos e etapas em ordem, obrigatória ou eletiva, comentário | curadoria |
+| `decks/<id>.yaml` | perguntas e respostas, ligadas a materiais | curadoria |
+| `build/youtube/` | as playlists dos canais, títulos e contagens | scripts, com a chave da API |
+| `dist/data.json` | catálogo + disciplinas + sequências, pronto para o site | `build_data.py` |
+| `dist/mapped.json` | playlists encontradas e ainda não revisadas | `build_data.py` |
+| `web/dist/` | as páginas estáticas, copiadas para `dist/` | `npm run build` em `web/` |
+
+Duplicatas não são apagadas: materiais da mesma disciplina (`subject`) aparecem como alternativas; do mesmo tema,
+como complementos ([catálogo](catalog.md)).
+
+## Próxima versão
+
+As páginas estáticas acima são o primeiro passo. Depois, as telas da página única (explorar com busca, mapa,
+revisão, a grade da trilha, formulário de sugestão) passam para o Astro, e as rotas com hash dão lugar a URLs reais.
+
+```
+YAML ──► Astro (build) ──► uma página por disciplina, trilha e curso + sitemap + índice de busca
+                               │
+visitante → Cloudflare → Tunnel → contêiner ─┬─ páginas estáticas
+                                             └─ /api  FastAPI: login Google/GitHub, progresso, curtidas,
+                                                      apoio (pagamento), depois o agente de IA
+                                                      SQLite no volume do contêiner
+```
+
+O catálogo continua no git; o banco guarda só contas, progresso, curtidas e pagamentos de apoio.

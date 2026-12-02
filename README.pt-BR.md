@@ -1,0 +1,76 @@
+# Grade Livre
+
+[English](README.md) · Português
+
+Aulas universitárias abertas, com curadoria e organizadas para estudo.
+
+Cursos gratuitos da USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras, separados por disciplina e em trilhas, com
+cards de repetição espaçada. O site só indexa: cada item leva à página original e nada é baixado. O catálogo inteiro
+é texto neste repositório, e qualquer pessoa pode sugerir um material ou uma mudança por uma issue.
+
+| | |
+| --- | --- |
+| Materiais | 1.037: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas |
+| Disciplinas | 92, cada uma com várias fontes |
+| Trilhas | 35, de "Programação do zero" a Ruby, com 17 etapas ainda sem material |
+| Cards de revisão | 107, em 12 baralhos, exportáveis para o Anki |
+| Playlists a revisar | 1.852, encontradas nos canais pela API do YouTube |
+
+![A página inicial](docs/screenshots/home-light.png)
+
+<p>
+  <img src="docs/screenshots/trail-dark.png" alt="Uma trilha, com a grade de módulos" width="49%">
+  <img src="docs/screenshots/resource-light.png" alt="A página de uma disciplina" width="49%">
+</p>
+<p>
+  <img src="docs/screenshots/map-dark.png" alt="O mapa de disciplinas" width="49%">
+  <img src="docs/screenshots/phone-home.png" alt="A página inicial no celular" width="24%">
+  <img src="docs/screenshots/phone-review.png" alt="Revisão de cards no celular" width="24%">
+</p>
+
+## Rodar
+
+Precisa do [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run task dev        # http://127.0.0.1:8000
+uv run task check      # o que a CI roda
+```
+
+Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`.
+
+## Como é feito
+
+O catálogo é YAML validado por JSON Schema. Um script gera os dados do site, e um app FastAPI mínimo serve a página
+com uma CSP estrita. O progresso fica no navegador; ainda não há contas. Em produção, é um contêiner na VPS, atrás de
+um Cloudflare Tunnel, com a imagem publicada pela CI no GHCR. O Astro já gera uma página estática e indexável por
+disciplina, trilha e material, ao lado da página única (`uv run task web`); a próxima versão leva o resto da
+interface para o Astro e coloca login e progresso numa API FastAPI.
+
+## Documentação
+
+| Documento | O que tem |
+| --- | --- |
+| [Arquitetura](docs/pt-BR/architecture.md) | o caminho dos dados e de uma requisição, o código, a próxima versão |
+| [Catálogo](docs/pt-BR/catalog.md) | o que entra, os campos, duplicatas, a fila do YouTube |
+| [Desenvolvimento](docs/pt-BR/development.md) | tarefas, scripts do YouTube, como mudar a interface |
+| [Deploy](docs/pt-BR/deploy.md) | a VPS, o arquivo compose, atualizar e voltar versão |
+| [Design](docs/pt-BR/design.md) | cores, tipografia, a grade, regras de texto |
+| [Segurança](docs/pt-BR/security.md) | o que está implementado; regras em [SECURITY.pt-BR.md](SECURITY.pt-BR.md) |
+| [Decisões](docs/pt-BR/decisions.md) | stack, prioridade, anúncios, apoio |
+| [TODO](TODO.md) | o que ficou para depois |
+| [Pesquisa de mercado](docs/pt-BR/market-research.md) | concorrentes e viabilidade |
+
+O documento de produto, com personas, requisitos e roadmap, está no
+[claude.ai](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb) (privado por enquanto).
+
+## Contribuir
+
+Sugira um material, ajuste uma trilha ou proponha cards pelos formulários de issue. Para mudar o catálogo
+diretamente, veja [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md).
+
+## Licença
+
+A definir: MIT para o código e CC BY 4.0 para os dados do catálogo. Os materiais indexados pertencem aos seus autores
+e instituições.

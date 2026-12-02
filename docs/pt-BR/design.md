@@ -1,0 +1,69 @@
+# Design
+
+[English](../design.md) · Português
+
+A referência é a grade curricular, desenhada com o visual do shadcn/ui: neutros discretos e uma cor por significado. O mock aprovado está em `docs/mocks/shadcn-home.html`.
+
+## Princípios
+
+- O estilo segue o shadcn/ui: superfícies neutras zinc, bordas de 1px, raio de 8–10px, botões primários quase pretos,
+  sombras quase invisíveis. A cor fica reservada para significado: verde para a marca e para o progresso, âmbar para
+  pendente, rosa para curtidas.
+- A peça que se destaca é a trilha: nos cards, um segmento por etapa; na página da trilha, a grade desenhada como um
+  fluxograma de curso. Sólido é obrigatória, tracejado é eletiva, verde é concluída, âmbar é pendente.
+- Cards para coisas que abrem (trilhas, destaques, seções do catálogo); listas longas de resultados são linhas.
+- A página inicial: busca com filtros, o catálogo em seis linhas, carrossel de destaques, trilhas, disciplinas.
+
+## Cor
+
+| Token | Claro | Escuro | Uso |
+| --- | --- | --- | --- |
+| `--bg` | `#ffffff` | `#09090b` | fundo, campos, botões outline |
+| `--surface` | `#ffffff` | `#0f0f11` | cards, painéis |
+| `--surface-2` | `#f4f4f5` | `#1c1c1f` | hover, badges secundários, blocos apagados |
+| `--fg` | `#09090b` | `#fafafa` | texto, etapas obrigatórias |
+| `--muted` | `#71717a` | `#a1a1aa` | texto secundário |
+| `--line` | `#e4e4e7` | `#27272a` | bordas |
+| `--accent` | `#18181b` | `#fafafa` | botões primários, chips ativos |
+| `--brand` | `#16a34a` | `#22c55e` | logo, progresso, concluído |
+| `--warn` | `#b45309` | `#f59e0b` | pendente, "não verificado" |
+| `--like` | `#e11d48` | `#fb7185` | curtidas |
+
+O item atual do menu só muda para `--fg`. As 13 cores de área (`--g1`…`--g13`) são só para o mapa.
+
+## Tipografia
+
+Geist em tudo, pesos 400, 500 e 600. Geist Mono para contagens, códigos (MC202, 6.006), meta das etapas e texto das issues.
+
+| Uso | Tamanho | Peso |
+| --- | --- | --- |
+| Título da home | 30–46 px, fluido, tracking −0.035em | 600 |
+| Título de página | 28–40 px, fluido | 600 |
+| Seção | 20 px | 600 |
+| Título de card | 15–16 px | 500–600 |
+| Corpo | 14 px, altura de linha 1.55 | 400 |
+
+Os controles usam três alturas: 32, 36 e 40 px.
+
+## Componentes
+
+- **Grade** (`gradeTrilha`), na página de uma trilha com mais de um módulo: uma coluna numerada por módulo; uma caixa por etapa com código, disciplina e instituição.
+  No celular as colunas rolam para o lado, uma de cada vez.
+- **Faixa** (`trailCard`): um segmento por etapa da trilha, com a mesma convenção da grade.
+- **Lista de entradas**: link + uma linha de descrição, separados por uma linha fina.
+- **Busca com filtros** (`finder`): campo de busca e botão "Filtros" lado a lado; o painel abre embaixo, fechado por
+  padrão, com o número de filtros ativos no botão. Igual em todas as listas e na página Explorar.
+- **Busca da home**: o mesmo bloco com os filtros do Explorar (tipo, área, nível, tradução, ordem, só verificados).
+  Os filtros escolhidos ali são aplicados quando a busca é enviada e seguem para o Explorar. Os chips de área embaixo
+  da busca foram removidos.
+- **Rodapé**: nome e uma frase, links do catálogo, links do projeto, mantenedor (com pedido de remoção) e a linha
+  dizendo que os materiais pertencem aos seus autores. Duas colunas no celular, quatro no computador.
+- **Carrossel** (`carousel`): quatro cards por linha no computador, dois no tablet, um e uma ponta do próximo no
+  celular, com botões de anterior/próximo; badge de disciplina, nome em uma linha, instituição, nota em duas linhas,
+  badges de idioma e "Conferido".
+
+## Texto
+
+Curto, direto, sem slogans. Cada frase afirma um fato. Nada de rótulo em negrito no meio da frase, nada de caixa alta
+em rótulos, nada de "Do X ao Y" em série. Um botão diz o que acontece ("Salvar trilha", "Abrir plataforma"). Um erro
+diz o que aconteceu e o que fazer.

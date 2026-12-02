@@ -1,0 +1,54 @@
+# Decisões
+
+[English](../decisions.md) · Português
+
+## 02/12/2026
+
+- **Visual:** estilo shadcn/ui (neutros zinc, Geist, bordas de 1px), aprovado a partir de um mock da página inicial. O
+  verde fica só na marca e no progresso. Ele substitui o tema verde com Atkinson, que parecia genérico.
+- **Nome:** Grade Livre. "Grade" é a grade curricular; o nome diz o que o site é: uma grade universitária aberta e
+  gratuita. Antes o projeto se chamava Trilha Aberta; o progresso salvo no navegador com o nome antigo é migrado.
+- **Stack:** o Astro gera uma página estática por disciplina, trilha e curso a partir dos arquivos YAML. O FastAPI fica
+  só com o que precisa de servidor: login com Google/GitHub, progresso, curtidas, pagamento e, mais tarde, o agente de
+  IA. SQLite no começo. Tudo em um único contêiner na VPS, como hoje.
+- **Primeiro passo do Astro:** páginas estáticas e indexáveis ao lado da página única, em `web/`: uma por trilha,
+  disciplina e material, os índices `/trails/` e `/subjects/`, `sitemap.xml` e `robots.txt`. O Astro lê o `data.json`
+  que o `scripts/build_data.py` grava; assim o YAML é lido e validado só em Python. Ele reaproveita o CSS do
+  `site/index.html`, então as duas têm a mesma aparência. A página única mantém as funções interativas (busca, mapa,
+  progresso, revisão, curtidas, sugestões) até cada tela migrar; as páginas estáticas apontam para ela ("Abrir no app").
+- **Prioridade:** depois do nome e do repositório vêm as páginas indexáveis (uma URL por disciplina, trilha e curso,
+  sitemap, título e descrição por página). Login e progresso salvo vêm em seguida.
+- **Anúncios:** só quando houver tráfego de busca. Um bloco discreto por página do catálogo, nunca na revisão nem perto
+  do vídeo, com aviso de cookies (LGPD).
+- **Apoio:** doações livres desde o lançamento (Pix, GitHub Sponsors ou Apoia.se). Com login, um plano de apoiador de
+  R$ 5/mês ou R$ 50/ano, que remove os anúncios.
+- **Plano Estudo+:** R$ 20/mês ou R$ 200/ano, com um assistente de IA na API do Claude: perguntas sobre a aula e a
+  trilha (Haiku 5.5), pesquisa na web com fontes citadas e geração de cartões, mapas mentais e roteiros de estudo por
+  vídeo (Sonnet 5.5, em lote para a geração compartilhada), pesquisa aprofundada ocasional (Opus 5.5). Cotas por mês;
+  meta de custo de IA ≤ US$ 1,50 por assinante. Cartões e mapas gerados para um vídeo são compartilhados com todos
+  depois da revisão da curadoria. Sem anúncios, prioridade nas sugestões. O modelo nunca recebe transcrições do YouTube
+  extraídas de páginas: as fontes são canais parceiros (OAuth nas legendas deles), material aberto de cursos (licenças
+  "NC" não entram em funções pagas) e as anotações e PDFs do próprio estudante, no estilo do NotebookLM.
+- **A YouTube Data API fica na cota gratuita:** 10.000 unidades/dia; mapear o catálogo inteiro custa ~1.000 unidades,
+  e a atualização semanal custa o mesmo. Um aumento de cota, se um dia for preciso, é um pedido de auditoria gratuito.
+- **Idioma do código:** pastas, arquivos, chaves YAML, ids, rotas, variáveis e comentários em inglês. Tudo o que aparece
+  para as pessoas no site fica em português.
+- **Idioma do repositório:** a documentação também fica em inglês, não só o código. O inglês é o padrão;
+  `README.pt-BR.md` e `docs/pt-BR/` são o espelho em português e mudam no mesmo commit.
+- **Fontes das trilhas:** OSSU e Universidade Livre (MIT), coding-interview-university (CC BY-SA 4.0),
+  free-programming-books (CC BY 4.0), Exercism (MIT) e a documentação oficial de cada linguagem. O roadmap.sh ficou de
+  fora: a licença dele proíbe reutilizar o conteúdo fora do uso pessoal.
+- **Perfis de redes sociais:** entram no grupo `social` do catálogo. Cada vídeo sugerido vira um material ligado ao
+  perfil (`via`); o catálogo não tenta copiar os perfis.
+- **Página inicial:** um carrossel de cartões pequenos com as escolhas da curadoria (`featured`), seguido de "Mais
+  curtidos" e "Mais acessados" (pessoas distintas que abriram o link), como listas simples que só aparecem quando têm
+  dados. Abas de destaques foram testadas e removidas.
+- **Nomes:** "Disciplinas" em vez de "Matérias". Menu: Trilhas, Disciplinas, Mapa, Livros, Repositórios, Plataformas,
+  Perfis.
+- **Busca e filtros:** Trilhas, Disciplinas, Livros, Repositórios, Plataformas, Perfis e a página Explorar têm o mesmo
+  bloco: um campo de busca e um botão "Filtros" que abre tema, área, idioma e ordenação (relevância, mais curtidos, mais
+  acessados, mais recentes pelo campo `added`, A a Z). Os filtros começam fechados; o número no botão diz quantos estão
+  ativos. Abas e fileiras de chips de filtro foram testadas e removidas.
+- **Nomes das disciplinas:** curtos e diretos ("Python", "Redes", "Algoritmos", "Estatística").
+- **Livros piratas:** sites e repositórios que distribuem cópias de livros pagos (WeLib, Libgen, Z-Library, Anna's
+  Archive, BibliotecaDev) não entram, mesmo quando sugeridos.
