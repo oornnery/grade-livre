@@ -36,6 +36,7 @@ name: Matemática Discreta
 type: curso/playlist
 institution: UFMG
 area: Matemática
+subject: Matemática discreta
 level: graduação
 url: https://www.youtube.com/playlist?list=...
 youtube_playlist: ...

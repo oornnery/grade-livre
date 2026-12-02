@@ -19,7 +19,9 @@ uv run task build          # only generates dist/
 uv run task web            # the static pages (web/, Astro; needs Node 22) and dist/ with them
 ```
 
-Run `uv run task check` before saying a change is done. CI runs the same, plus `pip-audit` and the image build.
+Run `uv run task check` before saying a change is done. CI runs `uv run task web`, `npm audit` on `web/` and the same
+check, plus `pip-audit` and the image build; a weekly job checks links and the `tags` workflow tags every version on
+`main`.
 
 ## Where things are
 
