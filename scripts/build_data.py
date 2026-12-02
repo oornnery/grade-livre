@@ -93,7 +93,8 @@ def lessons(resources):
     out = {}
     for r in resources:
         skip = set(r.get("skip", []))
-        videos = [[v["id"], v["t"], v["s"], v["e"]] for v in fresh.get(r["id"], {}).get("videos", []) if v["id"] not in skip]
+        # U+FFFD comes from titles broken at the source; the artifact refuses files that carry it
+        videos = [[v["id"], v["t"].replace("\ufffd", ""), v["s"], v["e"]] for v in fresh.get(r["id"], {}).get("videos", []) if v["id"] not in skip]
         if videos:
             out[r["id"]] = videos
             r["vn"], r["vs"] = len(videos), sum(v[2] for v in videos)

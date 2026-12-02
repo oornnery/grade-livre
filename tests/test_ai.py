@@ -362,3 +362,10 @@ def test_course_tasks_see_the_lessons_with_links(client, monkeypatch):
     assert client.post("/api/ask", json={"task": "course_plan", "resource": "py1"}).status_code == 200
     context = seen["body"]["messages"][1]["content"]
     assert "aula 2: [Variáveis](#lesson-py1~bbbbbbbbbbb)" in context
+
+
+def test_pronunciation_is_a_lesson_task_with_youglish_links(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    assert "youglish.com/pronounce/" in ai.TASKS["pronunciation"]
+    assert ai.SCOPE.get("pronunciation", "lesson") == "lesson"
+    assert client.post("/api/ask", json={"task": "pronunciation", "trail": "english"}).status_code == 400

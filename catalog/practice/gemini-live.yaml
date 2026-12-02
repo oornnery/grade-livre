@@ -1,0 +1,17 @@
+id: gemini-live
+name: Gemini Live
+type: aplicativo
+institution: Google
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+language: português
+cost: gratuito com parte paga
+url: https://gemini.google/br/overview/gemini-live/
+verified: true
+note: Conversa por voz com a IA do Google no celular. Peça para falar só em inglês, corrigir sua pronúncia e repetir
+  devagar. O plano gratuito inclui o Live; o Google AI Pro aumenta os limites.
+curation_note: Conferido em 2026-12-02 nas páginas do Gemini Live e de planos (gemini.google/br/subscriptions), que
+  listam o Live no plano sem custo.
+added: '2026-12-02'

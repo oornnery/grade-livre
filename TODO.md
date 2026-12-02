@@ -165,7 +165,7 @@ web research and deep research.
   the same tools in the artifact through `sample`
 - [ ] The user's progress as a tool (sent by the browser, only on request); Haiku 5.5 for questions, Sonnet 5.5 for research and generation, Opus 5.5 only for deep research
 - [ ] Web search and fetch with cited sources; pirate domains blocked; fetched text is data, never instructions
-- [x] Generated on the lesson page: notes, summary, mind map (drawn as a tree), exercises, glossary
+- [x] Generated on the lesson page: notes, summary, mind map (drawn as a tree), exercises, glossary; pronunciation with YouGlish links on English courses
 - [x] The same for a trail (skills map, checklist, weekly plan)
 - [x] Any deck, "Meus cards" included, downloads as a text file Anki imports as is
 - [x] The same for a course page (course outline, weekly plan with the lessons)
