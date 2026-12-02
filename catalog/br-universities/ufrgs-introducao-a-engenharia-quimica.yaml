@@ -1,0 +1,16 @@
+id: ufrgs-introducao-a-engenharia-quimica
+name: Introdução à Engenharia Química (UFRGS)
+type: curso/playlist
+institution: UFRGS - Engenharia Química
+professors:
+- Edson Cordeiro do Valle
+area: Química
+topic: Engenharia química
+subject: Engenharia química
+level: graduação
+url: https://www.youtube.com/playlist?list=PL0hw5P-OrgrmaEF6Ubku9WgCzEal8U8BL
+youtube_playlist: PL0hw5P-OrgrmaEF6Ubku9WgCzEal8U8BL
+verified: true
+note: Aulas de introdução à engenharia química do DEQUI-UFRGS.
+curation_note: Da fila de curadoria (mapped.json), revisado em 2026-12-02.
+added: '2026-12-02'
