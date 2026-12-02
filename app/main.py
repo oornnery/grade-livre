@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 
+from app import ai
 from app.build import ROOT, build_if_stale
 
 DIST = Path(os.environ.get("DIST_DIR", ROOT / "dist"))
@@ -76,5 +77,6 @@ def create_app() -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(Security)
     app.add_api_route("/healthz", healthz, methods=["GET"])
+    app.add_api_route("/api/ask", ai.endpoint(DIST), methods=["POST"])
     app.mount("/", StaticFiles(directory=DIST, html=True, check_dir=False), name="site")
     return app

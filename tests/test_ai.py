@@ -1,0 +1,102 @@
+"""The study assistant endpoint, with OpenRouter replaced by a mock transport."""
+
+import json
+
+import httpx
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from app import ai
+
+DATA = {
+    "resources": [
+        {"id": "py1", "name": "Curso de Python", "institution": "Curso em Vídeo", "subject": "Python", "verified": True},
+        {"id": "calc", "name": "Cálculo I", "institution": "USP", "subject": "Cálculo I"},
+    ],
+    "trails": [{"id": "python", "title": "Python", "description": "Da sintaxe a projetos.", "steps": [{"resource": "py1"}]}],
+}
+VIDEOS = {"py1": [["aaaaaaaaaaa", "Instalando o Python", 600, True], ["bbbbbbbbbbb", "Variáveis", 700, True]]}
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    (tmp_path / "data.json").write_text(json.dumps(DATA), encoding="utf-8")
+    (tmp_path / "videos.json").write_text(json.dumps(VIDEOS), encoding="utf-8")
+    ai._hits.clear()
+    ai._cache.clear()
+    app = FastAPI()
+    app.add_api_route("/api/ask", ai.endpoint(tmp_path), methods=["POST"])
+    return TestClient(app)
+
+
+def mock_provider(monkeypatch, handler):
+    real = httpx.AsyncClient
+    monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handler), **kw))
+
+
+def sse(*chunks):
+    lines = [f"data: {json.dumps({'choices': [{'delta': {'content': c}}]})}" for c in chunks]
+    return "\n\n".join([*lines, "data: [DONE]"]) + "\n\n"
+
+
+def test_off_without_a_key(client, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert client.post("/api/ask", json={"question": "oi"}).status_code == 503
+
+
+def test_empty_question(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    assert client.post("/api/ask", json={"question": "  "}).status_code == 400
+    assert client.post("/api/ask", content=b"not json").status_code == 400
+
+
+def test_streams_the_answer_with_the_page_context(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        seen["auth"] = request.headers["authorization"]
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, text=sse("Olá", ", mundo"))
+
+    mock_provider(monkeypatch, handler)
+    body = {
+        "question": "O que é uma variável em Python?",
+        "resource": "py1",
+        "lesson": "bbbbbbbbbbb",
+        "trail": "python",
+        "notes": "minha nota",
+    }
+    res = client.post("/api/ask", json=body)
+    assert res.status_code == 200
+    assert res.text == "Olá, mundo"
+    assert seen["auth"] == "Bearer test"
+    sent = "\n".join(m["content"] for m in seen["body"]["messages"])
+    assert "[Curso de Python](#res-py1)" in sent  # resolved from the id, not taken from the browser
+    assert 'aula 2 de 2, "Variáveis"' in sent
+    assert "minha nota" in sent
+    assert "[Python](#trail-python)" in sent
+    assert seen["body"]["stream"] is True
+
+
+def test_provider_error_becomes_a_message(client, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    mock_provider(monkeypatch, lambda request: httpx.Response(500, text="boom"))
+    res = client.post("/api/ask", json={"question": "oi"})
+    assert res.status_code == 200
+    assert "não respondeu" in res.text
+
+
+def test_limits_per_address():
+    ai._hits.clear()
+    assert all(ai.allowed("1.2.3.4", now=1000 + i) for i in range(ai.PER_MINUTE))
+    assert not ai.allowed("1.2.3.4", now=1000 + ai.PER_MINUTE)
+    assert ai.allowed("1.2.3.4", now=1000 + 120)  # a minute later
+    assert ai.allowed("5.6.7.8", now=1000)
+
+
+def test_catalog_matches():
+    found = ai.matches(DATA, "quero estudar cálculo")
+    assert [r["id"] for r in found] == ["calc"]
+    assert ai.matches(DATA, "?!") == []
