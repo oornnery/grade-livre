@@ -16,10 +16,13 @@ DEVELOPMENT = os.environ.get("ENVIRONMENT", "development") == "development"
 
 # Scripts and styles only from the site itself, d3 (the map) from cdnjs and fonts from Google Fonts.
 # style-src-attr allows the inline style attributes the interface sets (bar widths, colours); never <style> or <script>.
+# Lessons play in YouTube's privacy-enhanced player (frame-src), and its IFrame API (script-src www.youtube.com, which
+# also serves the widget script it loads) tells the page when a video ends, to mark it as watched.
 CSP = "; ".join(
     [
         "default-src 'self'",
-        "script-src 'self' https://cdnjs.cloudflare.com",
+        "script-src 'self' https://cdnjs.cloudflare.com https://www.youtube.com",
+        "frame-src https://www.youtube-nocookie.com",
         "style-src 'self' https://fonts.googleapis.com",
         "style-src-attr 'unsafe-inline'",
         "font-src https://fonts.gstatic.com",

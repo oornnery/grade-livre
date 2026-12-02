@@ -39,7 +39,9 @@ def test_page_has_no_inline_script_or_style(dist):
 def test_home_with_security_headers(client):
     r = client.get("/")
     assert r.status_code == 200
-    assert "script-src 'self'" in r.headers["content-security-policy"]
+    csp = r.headers["content-security-policy"]
+    assert "script-src 'self'" in csp
+    assert "frame-src https://www.youtube-nocookie.com;" in csp, "only the privacy-enhanced player may be framed"
     assert r.headers["x-content-type-options"] == "nosniff"
     assert "strict-transport-security" in r.headers
 

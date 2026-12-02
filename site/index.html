@@ -467,6 +467,28 @@ details > summary.lnk { list-style: none; display: inline }
 details > summary.lnk::-webkit-details-marker { display: none }
 .slide .tags .tag { height: 20px; font-size: 11.5px }
 .tag .ck { width: 12px; height: 12px }
+/* lessons of a playlist (videos.json) */
+.strip i.part { opacity: 1; background: linear-gradient(90deg, var(--brand) var(--f), color-mix(in srgb, var(--fg) 85%, transparent) var(--f)) }
+.strip i.o.part { background: linear-gradient(90deg, var(--brand) var(--f), transparent var(--f)) }
+.course .cbar { display: block; height: 3px; margin-top: 5px; border-radius: 2px; background: var(--surface-2); overflow: hidden }
+.course .cbar i { display: block; height: 100%; background: var(--brand) }
+.player.on { display: block; padding: 0; aspect-ratio: 16 / 9; overflow: hidden }
+.player.on iframe { display: block; width: 100%; height: 100%; border: 0 }
+.lessons { list-style: none; margin: 0; padding: 0; max-height: 34rem; overflow-y: auto; position: relative; border-top: 1px solid var(--line) }
+.lessons li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 6px; border-bottom: 1px solid var(--line) }
+.lessons li:last-child { border-bottom: 0 }
+.lessons li[aria-current] { background: var(--surface-2); border-radius: 6px }
+.lessons .ln { font: 500 12px var(--mono); color: var(--muted); padding-top: 2px; text-align: right }
+.lessons .lb { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
+.lessons .lb a { color: var(--fg); text-decoration: none; font-weight: 500; overflow-wrap: anywhere }
+.lessons .lb a:hover { text-decoration: underline }
+.lessons li.seen .lb a { color: var(--muted) }
+.lessons .lm { font: 12px var(--mono); color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+.lessons .lm .tag { font-family: var(--body); height: 20px }
+.lessons .chk { font-size: 13px; color: var(--muted); min-height: 0; padding-top: 1px }
+.lprog { display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; gap: 10px; align-items: center }
+.lprog .bar { height: 4px }
+.lprog .lnk { white-space: nowrap }
 </style>
 
 <header class="top">
@@ -581,6 +603,7 @@ try { // progress saved before the English rename: keep statuses, recent items a
 } catch (e) {}
 S.activity ||= {};
 S.likes ||= {};
+S.watched ||= {}; // lessons watched: { videoId: "YYYY-MM-DD" }
 const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.3 1.1 4.2 2.3h3C14.4 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg>`;
 const L = { counts: {}, mine: new Set(), ok: false, db: null, uid: null, queue: Promise.resolve() };
 const liked = id => L.ok ? L.mine.has(id) : !!S.likes[id];
@@ -698,12 +721,13 @@ function heatmap(weeks = 53) {
 
 /* ---------- Data ---------- */
 let D = null, M = null, byId = {}, decksByRes = {}, trailsByRes = {}, supportedBy = {}, bySubject = {};
-let SEQ = {};
+let SEQ = {}, cardsByVideo = {};
 function index() {
   SEQ = D.next || {};
   byId = {}; decksByRes = {}; trailsByRes = {}; supportedBy = {};
   for (const r of D.resources) byId[r.id] = r;
   for (const b of D.decks) for (const rid of b.resources) (decksByRes[rid] ||= []).push(b);
+  cardsByVideo = {}; for (const b of D.decks) for (const c of b.cards) if (c.video) cardsByVideo[c.video] = (cardsByVideo[c.video] || 0) + 1;
   D.trails.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   for (const t of D.trails) for (const e of t.steps) if (e.resource) (trailsByRes[e.resource] ||= []).push(t);
   for (const r of D.resources) for (const a of r.practice || []) (supportedBy[a] ||= []).push(r);
@@ -730,6 +754,75 @@ function loadMapped() {
     index();
   }).catch(() => {});
 }
+/* The lessons of each playlist (videos.json, from the YouTube API): [[videoId, title, seconds, embeddable], ...].
+   It loads on resource and trail pages, and on pages with trail cards once something was watched. */
+let V = null, videosP = null;
+const NEEDS_VIDEOS = h => h.startsWith("res-") || h.startsWith("trail-") || (["home", "", "trails", "mine"].includes(h) && Object.keys(S.watched).length > 0);
+function loadVideos() { return videosP ||= fetch("videos.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { V = j; }); }
+const lessonsOf = id => (V && V[id]) || [];
+const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
+const hours = s => { const h = Math.floor(s / 3600), m = Math.round(s / 60) % 60; return h ? `${h} h${m ? " " + String(m).padStart(2, "0") : ""}` : `${m} min`; };
+/* How much of a resource is done, 0 to 1: watched lessons over all lessons; a resource marked done counts as whole */
+function stepFrac(id) {
+  if (S.status[id] === "done") return 1;
+  const l = lessonsOf(id);
+  return l.length ? l.filter(v => S.watched[v[0]]).length / l.length : 0;
+}
+/* A lesson opens in the player on this page; inside the artifact (no iframes) and for videos that do not embed, on YouTube */
+const ytWatch = (r, vid) => `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}${r.youtube_playlist ? "&list=" + encodeURIComponent(r.youtube_playlist) : ""}`;
+function lessonLink(r, v) {
+  return window.claude || v[3] === false ? `href="${esc(ytWatch(r, v[0]))}" target="_blank" rel="noopener noreferrer"` : `href="#res-${esc(r.id)}~${esc(v[0])}"`;
+}
+/* The "Aulas" block: progress, next lesson and every lesson with its "vista" checkbox */
+function lessonsBlock(r, cur = "") {
+  const l = lessonsOf(r.id); if (!l.length) return "";
+  const seen = l.filter(v => S.watched[v[0]]), ni = l.findIndex(v => !S.watched[v[0]]), pct = Math.floor(seen.length / l.length * 100);
+  const sum = list => list.reduce((n, v) => n + v[2], 0);
+  return `<section class="block" id="lessons"><header><h2>Aulas</h2></header>
+    <div class="progress"><div class="lbl"><span>${seen.length} de ${l.length} aulas · ${hours(sum(seen))} de ${hours(sum(l))}</span><span class="num">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+    ${ni >= 0 ? `<div class="row-btns" style="align-items:center"><a class="btn primary small" ${lessonLink(r, l[ni])}>Próxima aula</a><span class="small muted">Aula ${ni + 1}: ${esc(l[ni][1])}</span></div>` : `<p class="small muted">Todas as aulas vistas.</p>`}
+    <ol class="lessons">${l.map((v, i) => { const on = !!S.watched[v[0]], nc = cardsByVideo[v[0]];
+      return `<li${on ? ' class="seen"' : ""}${v[0] === cur ? ' aria-current="true"' : ""}><span class="ln">${i + 1}</span><span class="lb"><a ${lessonLink(r, v)}>${esc(v[1])}</a><span class="lm">${clock(v[2])}${nc ? ` <span class="tag">${nc} ${nc === 1 ? "card" : "cards"}</span>` : ""}</span></span><label class="chk"><input type="checkbox" data-act="watch" data-r="${esc(r.id)}" data-v="${esc(v[0])}"${on ? " checked" : ""} aria-label="Aula ${i + 1} vista"> vista</label></li>`; }).join("")}</ol>
+  </section>`;
+}
+/* Marks a lesson as watched or not; all lessons watched make the resource done, unchecking one makes it "studying".
+   Updates the page in place, so a playing video keeps playing. */
+function setWatched(rid, vid, on) {
+  if (!!S.watched[vid] === on) return;
+  if (on) { S.watched[vid] = todayISO(); logStudy(1); } else delete S.watched[vid];
+  const l = lessonsOf(rid), all = l.length > 0 && l.every(v => S.watched[v[0]]);
+  if (all) S.status[rid] = "done";
+  else if (on ? S.status[rid] !== "done" : S.status[rid] === "done") S.status[rid] = "studying";
+  save();
+  const box = $("#lessons"), y = box?.querySelector(".lessons").scrollTop;
+  if (box && byId[rid]) { box.outerHTML = lessonsBlock(byId[rid], (location.hash.split("~")[1] || "")); $("#lessons .lessons").scrollTop = y; }
+  document.querySelectorAll("[data-act=status]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.status[rid]));
+  refreshDue();
+  if (all && on) toast("Todas as aulas vistas. Disciplina concluída");
+}
+/* A trail step's lessons: "12/40 aulas", a bar and a link to the first lesson not watched */
+function lessonLine(r) {
+  const l = lessonsOf(r.id); if (!l.length) return "";
+  const w = l.filter(v => S.watched[v[0]]).length, ni = l.findIndex(v => !S.watched[v[0]]), pct = Math.floor(w / l.length * 100);
+  return `<div class="lprog"><span class="small muted num">${w}/${l.length} aulas</span><div class="bar"><i style="width:${pct}%"></i></div>${ni >= 0 ? `<a class="lnk sm" ${lessonLink(r, l[ni])}>${w ? "Continuar" : "Começar"}: aula ${ni + 1}</a>` : ""}</div>`;
+}
+/* The privacy-enhanced YouTube player; the IFrame API, when it loads, marks the lesson as watched when it ends */
+let ytApi = null;
+function ytReady() {
+  return ytApi ||= new Promise(res => {
+    if (window.YT?.Player) return res(window.YT);
+    window.onYouTubeIframeAPIReady = () => res(window.YT);
+    const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.onerror = () => res(null); document.head.appendChild(sc);
+  });
+}
+function mountPlayer(rid, vid) {
+  const box = $("#player"), v = lessonsOf(rid).find(x => x[0] === vid);
+  if (!box || !v || window.claude || v[3] === false) return;
+  box.classList.add("on");
+  box.innerHTML = `<iframe id="ytp" title="${esc(v[1])}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?enablejsapi=1&amp;rel=0&amp;playsinline=1&amp;autoplay=1&amp;origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  ytReady().then(YT => { if (YT && $("#ytp")) new YT.Player("ytp", { events: { onStateChange: e => { if (e.data === YT.PlayerState.ENDED) setWatched(rid, vid, true); } } }); });
+  const row = $("#lessons li[aria-current]"), list = $("#lessons .lessons"); if (row && list) list.scrollTop = row.offsetTop - list.offsetTop - 40;
+}
 const inst = r => (r.institution || "").replace(/^GitHub · /, "");
 const who = r => [inst(r), (r.professors || []).join(", ")].filter(Boolean).join(" · ");
 function verb(r) {
@@ -745,10 +838,16 @@ const STATUS = { want: "Quero estudar", studying: "Estudando", done: "Concluído
 /* ---------- Spaced repetition ---------- */
 function cardState(deckId, cardId) { return (S.cards[deckId] || {})[cardId]; }
 function isDue(st, now = Date.now()) { return !st || st.due <= now; }
+/* A card tied to a lesson (video) stays locked until that lesson is watched, then it is due from that day */
+function cardDue(b, c, now = Date.now()) {
+  const st = cardState(b.id, c.id);
+  if (st) return isDue(st, now) ? "due" : "";
+  return !c.video ? "new" : S.watched[c.video] ? "due" : "locked";
+}
 function deckStats(b) {
-  let fresh = 0, today = 0;
-  for (const c of b.cards) { const st = cardState(b.id, c.id); if (!st) fresh++; else if (isDue(st)) today++; }
-  return { fresh, today, total: b.cards.length, waiting: fresh + today };
+  const n = { new: 0, due: 0, locked: 0, "": 0 };
+  for (const c of b.cards) n[cardDue(b, c)]++;
+  return { fresh: n.new, today: n.due, locked: n.locked, total: b.cards.length, waiting: n.new + n.due };
 }
 function totalDue() { return D ? D.decks.reduce((n, b) => n + deckStats(b).today, 0) : 0; }
 function schedule(st, g) {
@@ -823,10 +922,20 @@ function itemRow(r, nAlt = 0, group = false) {
     <div class="side" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">${likeBtn(r.id, true)}${st ? `<span class="small" style="color:var(--accent)">${esc(STATUS[st])}</span>` : ""}</div>
   </article>`;
 }
-function trailProgress(t) {
-  const n = t.steps.filter(e => e.resource).length, done = t.steps.filter(e => S.status[e.resource] === "done").length, missing = t.steps.length - n;
-  return { n, done, missing, pct: n ? Math.round(done / n * 100) : 0 };
+/* Progress of a list of steps, weighted by duration: a step weighs its lessons' total seconds (vs); one without
+   lessons weighs the median of the trail's steps (pool), or one hour */
+function progressOf(steps, pool = steps) {
+  const secs = pool.map(e => byId[e.resource]?.vs).filter(Boolean).sort((a, b) => a - b);
+  const median = secs.length ? secs[secs.length >> 1] : 3600;
+  let n = 0, done = 0, w = 0, got = 0;
+  for (const e of steps) {
+    if (!e.resource) continue;
+    const f = stepFrac(e.resource), wt = byId[e.resource]?.vs || median;
+    n++; if (f === 1) done++; w += wt; got += wt * f;
+  }
+  return { n, done, missing: steps.length - n, pct: w ? Math.floor(got / w * 100) : 0 };
 }
+const trailProgress = t => progressOf(t.steps);
 /* Home: most liked and most opened, as plain lists; each list shows only when it has data */
 function carousel() {
   const picks = D.resources.filter(r => r.featured);
@@ -854,12 +963,13 @@ function refreshHighlights() { const el = $("#highlights"); if (el) el.innerHTML
 function trailCard(t) {
   const p = trailProgress(t), saved = S.saved.includes(t.id), likes = likeCount("t:" + t.id);
   const mods = new Set(t.steps.map(e => e.module || "")).size;
-  const strip = t.steps.map(e => `<i class="${e.pending ? "p" : S.status[e.resource] === "done" ? "d" : e.required === false ? "o" : ""}"></i>`).join("");
+  const strip = t.steps.map(e => { const f = e.pending ? 0 : stepFrac(e.resource), part = f > 0 && f < 1;
+    return `<i class="${[e.pending ? "p" : f === 1 ? "d" : e.required === false ? "o" : "", part ? "part" : ""].join(" ").trim()}"${part ? ` style="--f:${Math.round(f * 100)}%"` : ""}></i>`; }).join("");
   return `<a class="trow" href="#trail-${esc(t.id)}">
     <h3>${esc(t.title)}</h3>
     <p class="muted small">${esc(t.description)}</p>
     <div class="strip" aria-hidden="true">${strip}</div>
-    <div class="tfoot"><span class="tmeta">${p.done ? `${p.done}/${p.n} concluídas` : `${p.n} etapas`} · ${mods} ${mods === 1 ? "módulo" : "módulos"}${saved ? " · salva" : ""}${likes ? ` · ${likes} ♥` : ""}</span>${p.missing ? `<span class="tag todo">${p.missing} ${p.missing === 1 ? "pendente" : "pendentes"}</span>` : `<span class="tag kind">Completa</span>`}</div>
+    <div class="tfoot"><span class="tmeta">${p.done ? `${p.done}/${p.n} concluídas` : `${p.n} etapas`}${p.pct ? ` · ${p.pct}%` : ""} · ${mods} ${mods === 1 ? "módulo" : "módulos"}${saved ? " · salva" : ""}${likes ? ` · ${likes} ♥` : ""}</span>${p.missing ? `<span class="tag todo">${p.missing} ${p.missing === 1 ? "pendente" : "pendentes"}</span>` : `<span class="tag kind">Completa</span>`}</div>
   </a>`;
 }
 const COURSE_CODE = /\b(?:[A-Z]{2,4}[ -]?(?!(?:19\d\d|20[0-3]\d)\b)\d{3,4}[A-Z]?|\d{1,2}\.\d{2,4}[A-Z]{0,2})\b/;
@@ -870,8 +980,8 @@ function trailGrid(t) {
   return `<div class="cgrid">${mods.map(([m, es], i) => `<div class="col"><h3><b>${i + 1}</b>${esc(m)}</h3>${es.map(e => {
     if (e.pending) return `<a class="course pending" href="#suggest" data-act="pending" data-v="${esc(t.id)}" data-w="${esc(e.pending)}"><span class="code">pendente</span><span class="dn">${esc(e.pending)}</span><span class="di">falta material: indicar</span></a>`;
     const r = byId[e.resource]; if (!r) return "";
-    const st = S.status[e.resource], code = (r.name.match(COURSE_CODE) || [""])[0];
-    return `<a class="course${st === "done" ? " done" : e.required === false ? " opt" : ""}" href="#res-${esc(r.id)}">${code ? `<span class="code">${esc(code)}</span>` : ""}<span class="dn">${esc(r.group === "curricula" || !r.subject || repeats[r.subject] > 1 ? r.name : r.subject)}</span><span class="di">${esc(inst(r) || r.type || "")}</span></a>`;
+    const f = stepFrac(e.resource), code = (r.name.match(COURSE_CODE) || [""])[0];
+    return `<a class="course${f === 1 ? " done" : e.required === false ? " opt" : ""}" href="#res-${esc(r.id)}">${code ? `<span class="code">${esc(code)}</span>` : ""}<span class="dn">${esc(r.group === "curricula" || !r.subject || repeats[r.subject] > 1 ? r.name : r.subject)}</span><span class="di">${esc(inst(r) || r.type || "")}</span>${f > 0 && f < 1 ? `<span class="cbar" aria-hidden="true"><i style="width:${Math.round(f * 100)}%"></i></span>` : ""}</a>`;
   }).join("")}</div>`).join("")}</div>`;
 }
 function deckCard(b) {
@@ -880,7 +990,7 @@ function deckCard(b) {
     <h3>${esc(b.title)}</h3>
     <p class="muted small">${esc(b.description || "")}</p>
     ${res.length ? `<p class="small">Reforça ${res.slice(0, 2).map(r => `<a href="#res-${esc(r.id)}">${esc(r.name)}</a>`).join(", ")}${res.length > 2 ? ` e mais ${res.length - 2}` : ""}</p>` : ""}
-    <div class="deckcount"><span><b>${s.total}</b>cards</span><span><b>${s.fresh}</b>novos</span><span class="due"><b>${s.today}</b>para hoje</span></div>
+    <div class="deckcount"><span><b>${s.total}</b>cards</span><span><b>${s.fresh}</b>novos</span><span class="due"><b>${s.today}</b>para hoje</span>${s.locked ? `<span><b>${s.locked}</b>após as aulas</span>` : ""}</div>
     <div class="row-btns"><a class="btn primary small" href="#deck-${esc(b.id)}">${s.waiting ? "Revisar agora" : "Rever cards"}</a></div>
   </div>`;
 }
@@ -1079,7 +1189,7 @@ function exploreResults() {
   if (X.dedup && !X.subject && grouped.length < rows.length) $("#xn").textContent = `${grouped.length} resultados (${rows.length} contando os repetidos)`;
 }
 
-function viewMaterial(id) {
+function viewMaterial(id, cur = "") {
   const r = byId[id];
   if (!r) return viewMissing();
   S.recent = [id, ...S.recent.filter(x => x !== id)].slice(0, 12); save();
@@ -1095,8 +1205,10 @@ function viewMaterial(id) {
   const host = url ? new URL(url).hostname.replace(/^www\./, "") : "";
   const plUrl = r.youtube_playlist ? "https://www.youtube.com/playlist?list=" + r.youtube_playlist : "";
   const siteExtra = plUrl && url && !/youtube\.com/.test(url) ? `<p class="small" style="text-align:center">Site do curso, com slides e exercícios: <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(host)}</a></p>` : "";
-  const watchUrl = plUrl || url;
-  const study = (v.kind === "video" || plUrl)
+  const watchUrl = plUrl || url, l = lessonsOf(id), ci = l.findIndex(x => x[0] === cur), lv = l[ci];
+  const study = lv
+    ? `<div class="player" id="player"><div class="inner"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><a class="btn primary" href="${esc(ytWatch(r, lv[0]))}" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a></div></div><p class="small"><span class="muted">Aula ${ci + 1} de ${l.length}:</span> ${esc(lv[1])}</p>`
+    : (v.kind === "video" || plUrl)
     ? `<div class="player"><div class="inner"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><p class="small muted">${r.youtube_playlist ? `Playlist${r.videos ? ` com ${r.videos} vídeos` : ""}` : r.type === "canal" ? "Canal com várias disciplinas" : "Vídeo"} no canal de origem</p>${watchUrl ? `<a class="btn primary" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer">Assistir no YouTube</a>` : ""}${siteExtra}</div></div>`
     : `<div class="access"><div style="min-width:0"><div class="nm" style="font-weight:600">${esc(host || "Link não informado")}</div><div class="u">${esc(url || "Ainda sem link.")}</div></div>${url ? `<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${v.label}</a>` : `<a class="btn" href="#suggest" data-act="report" data-v="${esc(id)}">Reportar</a>`}</div>`;
   let n = 1;
@@ -1114,6 +1226,7 @@ function viewMaterial(id) {
   <div class="mlayout">
     <div class="blocks">
       <section class="block"><header><h2>${esc(plUrl ? "Assistir" : v.block)}</h2></header>${study}</section>
+      ${lessonsBlock(r, cur)}
       ${r.group !== "practice" ? `
       <section class="block"><header><h2>Onde praticar</h2></header>
         ${practice.length ? `<div class="links">${practice.map(a => `<a href="#res-${esc(a.id)}"><span class="nm">${esc(a.name)}</span><span class="meta">${esc(a.type)}</span></a>`).join("")}</div>`
@@ -1483,7 +1596,7 @@ function viewTrail(id) {
   ${(() => { const dk = decksFor(t.steps.map(e => e.resource)), n = pend(dk); return dk.length ? `<div class="modrev" style="margin-left:0"><span>Para revisar: ${dk.length} ${dk.length === 1 ? "baralho" : "baralhos"}, ${n} ${n === 1 ? "card pendente" : "cards pendentes"}</span><a class="btn primary small" href="#review-${esc(t.id)}">Revisar agora</a></div>` : ""; })()}
   ${(() => { const mods = [...new Set(t.steps.map(e => e.module || ""))]; let num = 0; return mods.map((m, mi) => {
     const et = t.steps.filter(e => (e.module || "") === m), ids = et.map(e => e.resource);
-    const withResource = et.filter(e => e.resource).length, doneCount = et.filter(e => S.status[e.resource] === "done").length, pct = withResource ? Math.round(doneCount / withResource * 100) : 0;
+    const { n: withResource, done: doneCount, pct } = progressOf(et, t.steps);
     const dk = decksFor(ids), n = pend(dk);
     return `<section class="module">
     ${mods.length > 1 || m ? `<div class="modhead"><h2>${mods.length > 1 ? `Módulo ${mi + 1}: ` : ""}${esc(m || "Etapas")}</h2><div class="progress"><div class="lbl"><span>${withResource ? `${doneCount} de ${withResource}` : ""}${withResource && withResource < et.length ? ", " : ""}${withResource < et.length ? `${et.length - withResource} ${et.length - withResource === 1 ? "pendente" : "pendentes"}` : ""}</span><span class="num">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>` : ""}
@@ -1494,7 +1607,7 @@ function viewTrail(id) {
           <div><a class="btn small" href="#suggest" data-act="pending" data-v="${esc(t.id)}" data-w="${esc(e.pending)}">Indicar material</a></div>
         </div></li>`;
       const r = byId[e.resource]; if (!r) return "";
-      const done = S.status[r.id] === "done";
+      const done = stepFrac(r.id) === 1;
       const ap = (r.practice || []).map(a => byId[a]).filter(Boolean), dk = decksByRes[r.id] || [];
       return `<li class="step ${done ? "done" : ""}">
         <button class="mark" type="button" data-act="toggle-step" data-v="${esc(r.id)}" aria-pressed="${done}" aria-label="${done ? "Desmarcar" : "Marcar"} etapa ${i + 1} como concluída">${done ? "✓" : i + 1}</button>
@@ -1502,6 +1615,7 @@ function viewTrail(id) {
           <a class="t" href="#res-${esc(r.id)}">${esc(r.name)}</a>
           <p class="small muted">${esc(who(r))}</p>
           ${tagsFor(r, { kind: false }).replace('</span><', e.required === false ? ' · opcional</span><' : '</span><')}
+          ${lessonLine(r)}
           ${ap.length ? `<p class="practice">Para praticar: ${ap.map(a => `<a href="#res-${esc(a.id)}">${esc(a.name)}</a>`).join(", ")}</p>` : ""}
           ${e.comment ? `<p class="small">${esc(e.comment)}</p>` : ""}
           ${(() => { const o = alts(r).filter(a => !t.steps.some(x => x.resource === a.id)); return o.length ? `<p class="practice">Outras opções de ${esc(r.subject)}: ${o.slice(0, 2).map(a => `<a href="#res-${esc(a.id)}">${esc(a.name)}</a>`).join(", ")}${o.length > 2 ? ` e <a href="#explore" data-act="subject" data-v="${esc(r.subject)}">mais ${o.length - 2}</a>` : ""}</p>` : ""; })()}
@@ -1523,7 +1637,7 @@ function viewReview() {
 let Q = null;
 function buildQueue(key, decks) {
   const now = Date.now(), due = [], fresh = [];
-  for (const b of decks) for (const c of b.cards) { const st = cardState(b.id, c.id); if (!st) fresh.push([b.id, c.id]); else if (isDue(st, now)) due.push([b.id, c.id]); }
+  for (const b of decks) for (const c of b.cards) { const k = cardDue(b, c, now); if (k === "new") fresh.push([b.id, c.id]); else if (k === "due") due.push([b.id, c.id]); }
   Q = { key, decks: decks.map(b => b.id), queue: [...due, ...fresh.slice(0, 20)], shown: false, done: 0, wrong: 0 };
 }
 const decksFor = ids => D.decks.filter(b => b.resources.some(r => ids.includes(r)));
@@ -1595,7 +1709,8 @@ function importState(text) {
   let d; try { d = JSON.parse(text); } catch (e) { return "O texto não é um progresso válido."; }
   const st = d && d.app === "grade-livre" && d.state;
   if (!st || typeof st !== "object" || typeof st.status !== "object" || !Array.isArray(st.saved)) return "O arquivo não é um progresso do Grade Livre.";
-  S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, ...st }; save(); route(); toast("Progresso carregado"); return "";
+  S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, ...st };
+  if (!S.watched || typeof S.watched !== "object" || Array.isArray(S.watched)) S.watched = {}; save(); route(); toast("Progresso carregado"); return "";
 }
 function viewMine() {
   const savedTrails = S.saved.map(id => D.trails.find(t => t.id === id)).filter(Boolean);
@@ -1611,7 +1726,7 @@ function viewMine() {
   ${savedTrails.length ? `<section><h2>Trilhas salvas</h2><div class="trows">${savedTrails.map(trailCard).join("")}</div></section>` : ""}
   ${groups.filter(([, l]) => l.length).map(([k, l]) => `<section><div class="sechead"><h2>${esc(STATUS[k])}</h2><span class="muted small num">${l.length}</span></div><div class="list">${l.map(itemRow).join("")}</div></section>`).join("")}
   ${recent.length ? `<section><h2>Vistos recentemente</h2><div class="links panel">${recent.map(r => `<a href="#res-${esc(r.id)}"><span class="nm">${esc(r.name)}</span><span class="meta">${esc(GROUPS[r.group])}</span></a>`).join("")}</div></section>` : ""}
-  ${!empty || reviewed || recent.length ? `<section><h2>Dados neste navegador</h2><p class="small muted">${S.saved.length} trilhas salvas, ${Object.keys(S.status).length} disciplinas marcadas, ${reviewed} cards já revisados.</p><div id="wipe"><button class="btn small" data-act="wipe">Apagar meus dados</button></div></section>` : ""}
+  ${!empty || reviewed || recent.length ? `<section><h2>Dados neste navegador</h2><p class="small muted">${S.saved.length} trilhas salvas, ${Object.keys(S.status).length} disciplinas marcadas, ${Object.keys(S.watched).length} aulas vistas, ${reviewed} cards já revisados.</p><div id="wipe"><button class="btn small" data-act="wipe">Apagar meus dados</button></div></section>` : ""}
   <section><h2>Levar para outro aparelho</h2>
     <p class="small muted">Sem conta, o progresso só existe neste navegador. Baixe o arquivo aqui e carregue no outro aparelho.</p>
     <div class="row-btns"><button class="btn small" data-act="export">Baixar progresso</button><label class="btn small" for="importf">Carregar arquivo</label><input type="file" id="importf" accept="application/json,.json" hidden></div>
@@ -1731,21 +1846,24 @@ function route() {
   else if (h === "mine") html = viewMine();
   else if (h === "suggest") html = viewSuggest();
   else if (h === "about") html = viewAbout();
-  else if (h.startsWith("res-")) html = viewMaterial(h.slice(4)), nav = "explore";
+  else if (h.startsWith("res-")) { const [rid, vid = ""] = h.slice(4).split("~"); html = viewMaterial(rid, vid); nav = "explore"; if (vid) after = () => mountPlayer(rid, vid); }
   else if (h.startsWith("trail-")) html = viewTrail(h.slice(6)), nav = "trails";
   else if (h.startsWith("deck-")) { html = viewDeck(h.slice(5)); nav = "review"; after = renderStudy; }
   else if (h.startsWith("review-")) { html = viewTrailReview(h.slice(7)); nav = "trails"; after = renderStudy; }
   else html = viewMissing();
   if (!h.startsWith("deck-") && !h.startsWith("review-")) Q = null;
-  if (!M && NEEDS_MAPPED(h)) loadMapped().then(() => { if (M && (location.hash || "#home").slice(1) === h) { const y = window.scrollY; route(); window.scrollTo(0, y); } });
+  const again = () => { if ((location.hash || "#home").slice(1) === h) { const y = window.scrollY; route(); window.scrollTo(0, y); } };
+  if (!M && NEEDS_MAPPED(h)) loadMapped().then(() => M && again());
+  if (!V && NEEDS_VIDEOS(h)) loadVideos().then(again);
   app.innerHTML = html;
   after && after();
   document.querySelectorAll(".hmscroll").forEach(el => { el.scrollLeft = el.scrollWidth; });
   document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const mm = $("#moremenu"); if (mm) { mm.open = false; const inMore = !!mm.querySelector(`[data-nav="${nav}"]`); mm.querySelector("summary").toggleAttribute("aria-current", inMore); if (inMore) $(".tabbar [data-nav=more]")?.setAttribute("aria-current", "page"); }
-  const due = totalDue(), dot = $("#duedot"); dot.hidden = !due; dot.textContent = due > 99 ? "99+" : due;
+  refreshDue();
   const h1 = $("h1", app); document.title = h1 && h !== "home" && h !== "" ? `${h1.textContent} · Grade Livre` : "Grade Livre";
 }
+function refreshDue() { const due = totalDue(), dot = $("#duedot"); dot.hidden = !due; dot.textContent = due > 99 ? "99+" : due; }
 function go(hash) { if (location.hash === "#" + hash) route(); else location.hash = hash; window.scrollTo(0, 0); }
 window.addEventListener("hashchange", () => { FOPEN = false; route(); window.scrollTo(0, 0); });
 
@@ -1756,7 +1874,8 @@ function toast(msg) { let t = $(".toast"); if (!t) { t = document.createElement(
 // an external link opened from a resource page counts as one person opening it
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="http"]'), h = location.hash.slice(1);
-  if (a && h.startsWith("res-") && byId[h.slice(4)]) logOpen(h.slice(4));
+  const id = h.slice(4).split("~")[0];
+  if (a && h.startsWith("res-") && byId[id]) logOpen(id);
 });
 document.addEventListener("click", e => {
   const mm = $("#moremenu"); if (mm && mm.open && !e.target.closest("#moremenu")) mm.open = false;
@@ -1783,7 +1902,7 @@ document.addEventListener("click", e => {
     case "xmore": X.n += 30; exploreResults(); break;
     case "xclear": resetX(); route(); break;
     case "status": { const id = el.dataset.id; if (S.status[id] === v) delete S.status[id]; else { S.status[id] = v; logStudy(v === "done" ? 3 : 1); } save(); route(); toast(S.status[id] ? `Marcado como ${STATUS[v].toLowerCase()}` : "Status removido"); break; }
-    case "toggle-step": if (S.status[v] === "done") S.status[v] = "studying"; else { S.status[v] = "done"; logStudy(3); } save(); { const y = window.scrollY; route(); window.scrollTo(0, y); } break;
+    case "toggle-step": if (S.status[v] === "done") { S.status[v] = "studying"; if (stepFrac(v) === 1) toast("As aulas seguem marcadas como vistas. Desmarque uma na página da disciplina."); } else { S.status[v] = "done"; logStudy(3); } save(); { const y = window.scrollY; route(); window.scrollTo(0, y); } break;
     case "save-trail": if (S.saved.includes(v)) { S.saved = S.saved.filter(x => x !== v); toast("Trilha removida"); } else { S.saved.push(v); toast("Trilha salva em Minhas trilhas"); } save(); route(); break;
     case "show": Q.shown = true; renderStudy(); $(".grades button[data-v='3']")?.focus(); break;
     case "grade": grade(+v); break;
@@ -1803,7 +1922,7 @@ document.addEventListener("click", e => {
     case "export": exportFile(); break;
     case "import-text": { const msg = importState($("#importt").value); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; break; }
     case "wipe": $("#wipe").innerHTML = `<div class="confirm"><span>Apagar trilhas salvas, status e revisões deste navegador?</span><button class="btn small" data-act="wipe-yes">Apagar</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
-    case "wipe-yes": S = { status: {}, saved: [], cards: {}, recent: [] }; save(); route(); toast("Dados apagados"); break;
+    case "wipe-yes": S = { status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {} }; save(); route(); toast("Dados apagados"); break;
     case "wipe-no": route(); break;
   }
 });
@@ -1814,7 +1933,7 @@ function grade(g) {
   (S.cards[d] ||= {})[id] = st; logStudy(1);
   if (g === 1) { Q.queue.push(item); Q.wrong++; } else Q.done++;
   Q.shown = false; renderStudy();
-  const dot = $("#duedot"), due = totalDue(); dot.hidden = !due; dot.textContent = due;
+  refreshDue();
 }
 document.addEventListener("keydown", e => {
   if (e.target.matches("input, textarea, select")) return;
@@ -1845,6 +1964,7 @@ document.addEventListener("input", e => {
   else if (t.form && t.form.id === "sform") { F.v[t.name] = t.value; }
 });
 document.addEventListener("change", e => {
+  if (e.target.dataset.act === "watch") return setWatched(e.target.dataset.r, e.target.dataset.v, e.target.checked);
   if (e.target.id !== "importf" || !e.target.files[0]) return;
   e.target.files[0].text().then(t => { const msg = importState(t); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; });
 });
