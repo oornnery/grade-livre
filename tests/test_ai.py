@@ -128,3 +128,22 @@ def test_site_uses_the_same_stop_words():
     found = re.search(r'const AI_STOP = new Set\("([^"]+)"', js)
     assert found
     assert set(found.group(1).split()) == ai.STOP
+
+
+def test_site_uses_the_same_rules():
+    """The artifact asks Claude with AI_RULES; it must keep the server's scope and refusal."""
+    import re
+
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    found = re.search(r'const AI_RULES = ("(?:[^"\\]|\\.)*");', js)
+    assert found
+    assert json.loads(found.group(1)) == ai.SYSTEM
+
+
+def test_rules_keep_the_assistant_on_the_site():
+    sent = ai.messages(ai.Path("/nonexistent"), {"question": "Qual o placar do jogo?"})
+    assert sent[0]["content"] == ai.SYSTEM
+    assert "Só respondo sobre o Grade Livre e os seus estudos." in ai.SYSTEM
+    assert sent[-1] == {"role": "user", "content": "Qual o placar do jogo?"}

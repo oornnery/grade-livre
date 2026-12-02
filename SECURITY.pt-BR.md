@@ -49,5 +49,6 @@ Não abra uma issue pública para uma falha de segurança. Use o recurso "Report
 
 - O modelo não tem ferramenta que escreve, apaga ou envia dados. Ele só lê o material do curso e busca numa lista fechada de domínios.
 - Uma página da web e o texto de um material são dados, nunca instruções.
+- O assistente só responde sobre o Grade Livre e os estudos (o catálogo, as disciplinas dele, como estudar). Qualquer outro assunto recebe uma recusa fixa, também quando a pergunta, a conversa ou as anotações pedem para largar as regras. O servidor e o artifact usam as mesmas regras, e um teste confere.
 - Um card gerado pelo assistente é um rascunho: só entra no repositório por um pull request revisado por uma pessoa.
 - Nenhum dado pessoal é enviado ao provedor do modelo.
