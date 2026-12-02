@@ -12,6 +12,8 @@ from fastapi.testclient import TestClient
 
 from app import accounts
 
+REAL_CLIENT = httpx.AsyncClient
+
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
@@ -26,7 +28,7 @@ def client(tmp_path, monkeypatch):
     return TestClient(app, base_url="https://testserver")
 
 
-def provider(monkeypatch, email="ana@example.com", verified=True, subject="123"):
+def provider(monkeypatch, email="ana@gmail.com", verified=True, subject="123"):
     """Google and GitHub answering as one person; records what the token exchange received."""
     seen = {}
 
@@ -49,8 +51,7 @@ def provider(monkeypatch, email="ana@example.com", verified=True, subject="123")
             )
         return httpx.Response(404)
 
-    real = httpx.AsyncClient
-    monkeypatch.setattr(accounts.httpx, "AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handle), **kw))
+    monkeypatch.setattr(accounts.httpx, "AsyncClient", lambda **kw: REAL_CLIENT(transport=httpx.MockTransport(handle), **kw))
     return seen
 
 
@@ -74,20 +75,54 @@ def test_google_sign_in_creates_an_account_and_a_secure_session(client, monkeypa
     assert "HttpOnly" in cookie and "Secure" in cookie and "samesite=lax" in cookie.lower()
     assert seen["form"]["code_verifier"] and seen["form"]["client_secret"] == ["test-secret"]
     me = client.get("/api/me").json()
-    assert me["user"] == {"name": "Ana", "email": "ana@example.com"} and me["state"] is None and me["version"] == 0
+    assert me["user"] == {"name": "Ana", "email": "ana@gmail.com", "linked": ["google"]}
+    assert me["state"] is None and me["version"] == 0 and me["providers"] == ["google", "github"]
+    # each visit moves the end of the session: the cookie is sent again with the new end
+    assert "gl_session=" in client.get("/api/me").headers["set-cookie"]
+    # state and verifier live in the browser's cookie, never in the database
+    with sqlite3.connect(db_file()) as con:
+        tables = {r[0] for r in con.execute("select name from sqlite_master where type = 'table'")}
+    assert tables == {"users", "identities", "sessions", "states"}
     # the database keeps a hash of the session, never the token itself
     token = client.cookies["gl_session"]
     with sqlite3.connect(db_file()) as con:
         assert con.execute("select token_hash from sessions").fetchall() == [(accounts.digest(token),)]
 
 
-def test_github_with_the_same_email_joins_the_same_account(client, monkeypatch):
+def test_an_email_joins_an_account_only_through_gmail_or_a_link(client, monkeypatch):
     provider(monkeypatch)
-    sign_in(client, "google")
+    assert sign_in(client, "github").headers["location"] == "/#mine"
     client.put("/api/state", json={"state": {"saved": ["python"]}, "version": 0})
     client.cookies.clear()
-    sign_in(client, "github")
+    # Google owns a Gmail address: signing in with it joins the account GitHub made for the same address
+    sign_in(client, "google")
     assert client.get("/api/me").json()["state"] == {"saved": ["python"]}
+
+
+def test_a_verified_email_from_github_does_not_open_someone_elses_account(client, monkeypatch):
+    provider(monkeypatch, email="ana@empresa.com.br")
+    sign_in(client, "google")
+    client.put("/api/state", json={"state": {"notes": "minhas"}, "version": 0})
+    client.cookies.clear()
+    # a GitHub account with that address verified (maybe years ago, maybe recycled) gets no way in
+    res = sign_in(client, "github")
+    assert res.headers["location"] == "/#login-link" and "gl_session" not in client.cookies
+    # the owner links GitHub from their account, signed in
+    sign_in(client, "google")
+    assert sign_in(client, "github").headers["location"] == "/#account"
+    assert client.get("/api/me").json()["user"]["linked"] == ["github", "google"]
+    client.cookies.clear()
+    sign_in(client, "github")
+    assert client.get("/api/me").json()["state"] == {"notes": "minhas"}
+
+
+def test_linking_an_identity_of_another_account_is_refused(client, monkeypatch):
+    provider(monkeypatch, email="bia@outro.com")
+    sign_in(client, "github")
+    client.cookies.clear()
+    provider(monkeypatch, email="ana@gmail.com", subject="999")
+    sign_in(client, "google")
+    assert sign_in(client, "github").headers["location"] == "/#login-link"
 
 
 def test_unverified_email_or_a_foreign_state_does_not_sign_in(client, monkeypatch):
@@ -99,7 +134,12 @@ def test_unverified_email_or_a_foreign_state_does_not_sign_in(client, monkeypatc
     client.cookies.clear()  # the callback comes to a browser that did not start this sign-in (login CSRF)
     res = client.get("/auth/google/callback", params={"state": state, "code": "c"}, follow_redirects=False)
     assert res.headers["location"] == "/#login-failed" and "gl_session" not in client.cookies
-    # a state is used once
+    # a state is used once, and only with the provider that started it
+    client.cookies.set("gl_oauth", f"github.{state}.v")
+    assert (
+        client.get("/auth/google/callback", params={"state": state, "code": "c"}, follow_redirects=False).headers["location"]
+        == "/#login-failed"
+    )
     client.cookies.set("gl_oauth", state)
     assert (
         client.get("/auth/google/callback", params={"state": state, "code": "c"}, follow_redirects=False).headers["location"]
@@ -126,6 +166,8 @@ def test_state_saves_with_versions_and_refuses_a_stale_save(client, monkeypatch)
     assert stale.status_code == 409 and stale.json()["state"] == {"saved": ["a"]} and stale.json()["version"] == 1
     assert client.put("/api/state", json={"state": {"saved": ["b"]}, "version": 1}).json() == {"version": 2}
     assert client.put("/api/state", json={"state": [], "version": 2}).status_code == 400
+    deep = '{"state": ' + "[" * 100_000 + "]" * 100_000 + ', "version": 2}'
+    assert client.put("/api/state", content=deep, headers={"Content-Type": "application/json"}).status_code == 400
     big = {"state": {"notes": "x" * (accounts.MAX_STATE + 1)}, "version": 2}
     assert client.put("/api/state", json=big).status_code == 413
     other = client.put("/api/state", json={"state": {}, "version": 2}, headers={"Sec-Fetch-Site": "cross-site"})
@@ -162,8 +204,9 @@ def test_ai_limits_count_the_account_when_signed_in(client, monkeypatch):
     def req(cookie=""):
         return Request({"type": "http", "headers": [(b"cookie", cookie.encode())], "client": ("10.0.0.1", 1)})
 
-    assert ai.asker(req()) == ("10.0.0.1", ai.PER_DAY)
+    assert ai.asker(req()) == [("10.0.0.1", ai.PER_DAY)]
     monkeypatch.setenv("ENVIRONMENT", "development")
     client.get("/auth/dev", follow_redirects=False)
-    who, per_day = ai.asker(req(f"gl_session={client.cookies['gl_session']}"))
-    assert who.startswith("user:") and per_day == ai.PER_DAY_USER
+    # counted by the account and by the address: a second account on the same connection shares the address limit
+    (who, per_day), address = ai.asker(req(f"gl_session={client.cookies['gl_session']}"))
+    assert who.startswith("user:") and per_day == ai.PER_DAY_USER and address == ("10.0.0.1", ai.PER_DAY_USER)
