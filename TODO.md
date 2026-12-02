@@ -143,6 +143,8 @@ orange box, with the "Indicar material" (Suggest a resource) button. Found a goo
 - [ ] First real run of `uv run --env-file .env task videos` (~900–1,000 units; trails first with `--trails-only`),
   then rerun at least every 30 days before publishing (API terms)
 - [ ] Curate `skip` for the trail playlists: intros, trailers, duplicates and off-topic videos
+  (e.g. the "Seja APOIADOR" promo in Curso em Vídeo playlists). Mapped on 2026-12-02: 18,290 videos in 509 of 511
+  playlists (~14,900 h); `devaria-kotlin-2021` and `curso-python-para-pentesters` no longer exist on YouTube
 - [ ] Write per-lesson cards (`video` on each card), starting with the trail decks
 - [ ] Partnerships with channels for captions and lesson lists, where the playlist order or the automatic captions are
   not good enough
