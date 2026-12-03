@@ -138,3 +138,21 @@ process.stdout.write(JSON.stringify(out));"""
     assert out["hay"] == " fisica quantica calculo ii "
     assert out["online"] == -1
     assert out["accents"] == 0
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
+def test_map_grid_chains_keep_a_shared_tail_with_the_longest_chain():
+    """Two starts meet: the longer chain keeps the tail, the shorter points to where it joins; missing subjects drop."""
+    from app.build import ROOT
+
+    js = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    fn = re.search(r"^function gradeChains\(next, has\) \{.*?\n\}", js, re.S | re.M)
+    assert fn
+    nxt = {"A": "B", "B": "D", "C": "D", "D": "E", "E": "F", "X": "Y", "Y": "Z"}
+    script = fn.group(0) + f"\nprocess.stdout.write(JSON.stringify(gradeChains({json.dumps(nxt)}, s => s !== 'Y')))"
+    out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)  # noqa: S603, S607
+    assert out == [
+        {"items": ["A", "B", "D", "E", "F"], "join": ""},
+        {"items": ["C"], "join": "D"},
+        {"items": ["X", "Z"], "join": ""},
+    ]

@@ -52,6 +52,14 @@ Controls use three heights: 32, 36 and 40 px.
 
 - **Grid** (`trailGrid`), on the page of a trail with more than one module: one numbered column per module; one box per step with code, subject and institution.
   On a phone the columns scroll sideways, one at a time.
+- **Map** (`viewMap`), two tabs. "Grade" (`gradeView`, the default): per area, the study-order chains (`SEQ`) left to
+  right with arrows, one `.course` box per subject with an area stripe on the left; a chain that reaches a subject
+  already placed ends in "segue em X"; the area's subjects with no order yet follow in a grid. "Rede" (`drawMap`, d3):
+  the network, each area pulled to its own spot (the largest in the middle), arrows on the study order, names by zoom
+  (the largest always, more from 0.9x, all from 1.8x). Both show progress: done (green), studying (green outline or
+  bar) and next (dashed amber: the subject after a done one, not begun). On a phone the area filter folds under
+  "Áreas". `#map-<trail>` highlights a trail's subjects and dims the rest; the trail page links to it from "No mapa",
+  with the subjects that come before and after the trail.
 - **Strip** (`trailCard`): one segment per trail step, with the same convention as the grid. A step started lesson
   by lesson fills its segment in green from the left, by the share of lessons watched. The grid box of such a step
   gets a thin green line at the bottom, and the step on the trail page shows "12/40 aulas", a small bar and

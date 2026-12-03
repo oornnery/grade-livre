@@ -342,14 +342,49 @@ a.card:hover { background: var(--surface-2) }
 .mapwrap { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); height: min(72vh, 720px); min-height: 440px; overflow: hidden; touch-action: none; box-shadow: var(--shadow) }
 .mapwrap svg { width: 100%; height: 100%; display: block; cursor: grab }
 .mapwrap .lk { stroke: var(--edge); stroke-opacity: .9 }
-.mapwrap .lk.seq { stroke-width: 1.6 }
+.mapwrap .lk.seq { stroke: var(--ring); stroke-width: 1.6 }
+.mapwrap .arr { fill: var(--ring) }
+.mapwrap .nd.done circle { stroke: var(--brand); stroke-width: 3 }
+.mapwrap .nd.doing circle { stroke: var(--brand); stroke-width: 2.5; stroke-dasharray: 3 2 }
+.mapwrap .nd.next circle { stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: 3 2 }
+.mapwrap .nd.out, .mapwrap .lk.dim { opacity: .15 }
+.mapwrap .nd.out text { visibility: hidden }
+.mapwrap .nd text { display: none }
+.mapwrap .nd text.lb1, .mapwrap svg.z2 .nd text.lb2, .mapwrap svg.zin .nd text, .mapwrap .nd text.on { display: inline }
 .mapwrap .lk.trail { stroke-dasharray: 3 4 }
 .mapwrap .nd circle { stroke: var(--surface); stroke-width: 1.5; cursor: pointer }
-.mapwrap .nd text { font: 500 11px var(--body); fill: var(--fg); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; pointer-events: none }
+.mapwrap .nd text { font: 500 12px var(--body); fill: var(--fg); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; pointer-events: none }
 .mapwrap .dim { opacity: .15 }
 .mapwrap .hl circle { stroke: var(--fg); stroke-width: 2.5 }
 .maptools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px }
 .mapinfo { min-height: 110px }
+@media (max-width: 700px) { .mapwrap { height: 64vh; min-height: 380px } }
+.maphead { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between }
+.mapfind { flex: 0 1 300px; margin: 0 }
+.mapfilters > summary.lnk { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px }
+.mapfilters > summary.lnk::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg) }
+.mapfilters[open] > summary.lnk::after { transform: translateY(1px) rotate(-135deg) }
+.mapfilters > summary::-webkit-details-marker { display: none }
+.maptrail { margin: 0; font-size: 14px }
+#mgrid { display: grid; gap: 28px }
+.garea { display: grid; gap: 10px; margin: 0 }
+.garea h2 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 0 }
+.garea h2 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block }
+.garea > p { margin: 4px 0 0 }
+.gchain { list-style: none; margin: 0; padding: 2px 2px 6px; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x proximity }
+.gchain li { position: relative; flex: 1 0 140px; max-width: 200px; display: flex; scroll-snap-align: start }
+.gchain li + li::before { content: ""; position: absolute; left: -19px; top: 50%; width: 12px; border-top: 1.5px solid var(--ring) }
+.gchain li + li::after { content: ""; position: absolute; left: -9px; top: calc(50% - 3.25px); border-style: solid; border-width: 4px 0 4px 6px; border-color: transparent transparent transparent var(--ring) }
+.gchain li.gjoin { flex-basis: auto; align-items: center; white-space: nowrap }
+.gmore { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px }
+.gcard { width: 100%; text-align: left; font: inherit; cursor: pointer; align-content: start; box-shadow: inset 3px 0 0 var(--ac) }
+.gchain .gcard { min-height: 76px }
+.gcard.next { border-style: dashed; border-color: var(--warn) }
+.gcard.next .code { color: var(--warn); opacity: 1 }
+.gcard.out { opacity: .4 }
+.gcard.flash { outline: 2px solid var(--fg); outline-offset: 2px }
+.cgrid-key i.doing { background: var(--mark); border: 1px solid var(--brand); opacity: 1 }
+.cgrid-key i.next { background: none; border: 1px dashed var(--warn); opacity: 1 }
 .legend { display: flex; flex-wrap: wrap; gap: 8px }
 .legend button { display: inline-flex; align-items: center; gap: 6px; height: var(--ctl-sm); padding: 0 11px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; font-size: 13px; cursor: pointer; color: var(--fg); box-shadow: var(--shadow) }
 .legend button[aria-pressed="false"] { opacity: .45 }
@@ -911,7 +946,7 @@ const alts = r => r.subject ? bySubject[r.subject].filter(x => x.id !== r.id) : 
 const lang = r => r.language && r.language !== "português" ? `${r.language}${r.translation ? ", " + r.translation : ""}` : "português";
 /* The YouTube queue (mapped.json, ~300 KB) loads only on the pages that show it */
 let mappedP = null;
-const NEEDS_MAPPED = h => h === "explore" || h === "subjects" || h === "map" || h.startsWith("res-") || h.startsWith("trail-");
+const NEEDS_MAPPED = h => h === "explore" || h === "subjects" || h === "map" || h.startsWith("map-") || h.startsWith("res-") || h.startsWith("trail-");
 function loadMapped() {
   return mappedP ||= fetch("mapped.json").then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
@@ -924,7 +959,7 @@ function loadMapped() {
 /* The lessons of each playlist (videos.json, from the YouTube API): [[videoId, title, seconds, embeddable], ...].
    It loads on resource and trail pages, and on pages with trail cards once something was watched. */
 let V = null, videosP = null;
-const NEEDS_VIDEOS = h => h.startsWith("res-") || h.startsWith("lesson-") || h.startsWith("trail-") || (["home", "", "trails", "mine"].includes(h) && Object.keys(S.watched).length > 0);
+const NEEDS_VIDEOS = h => h.startsWith("res-") || h.startsWith("lesson-") || h.startsWith("trail-") || ((["home", "", "trails", "mine", "map"].includes(h) || h.startsWith("map-")) && Object.keys(S.watched).length > 0);
 function loadVideos() { return videosP ||= fetch("videos.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { V = j; }); }
 const lessonsOf = id => (V && V[id]) || [];
 const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
@@ -1854,22 +1889,87 @@ function subjectsResults() {
 }
 const AREA_ORDER = ["Computação", "Matemática", "Física", "Química", "Biologia", "Saúde", "Engenharia", "Economia", "Administração", "Direito", "Humanidades", "Educação", "Multidisciplinar"];
 const areaColor = a => `var(--g${AREA_ORDER.indexOf(a) + 1 || 13})`;
-let mapAreas = new Set(AREA_ORDER), mapSel = "", mapMode = "subjects";
-const MAP_MODES = { subjects: ["Só disciplinas", []], repos: ["+ Repositórios", ["study-repos", "curricula"]], platforms: ["+ Plataformas", ["practice", "companies", "books"]], all: ["Tudo do catálogo", null] };
+let mapAreas = new Set(AREA_ORDER), mapSel = "", mapMode = "subjects", mapView = "grid", mapTrail = "";
+const MAP_MODES = { subjects: ["Só disciplinas", []], repos: ["+ Repositórios", ["study-repos", "curricula"]], platforms: ["+ Plataformas", ["practice", "companies", "books"]] };
+const subjectArea = s => { const l = bySubject[s] || []; return (l.find(x => !x.mapped) || l[0] || {}).area || "Multidisciplinar"; };
+/* Where a person stands in a subject: done once one of its resources is whole, studying once one is begun */
+function subjectState(s) {
+  let st = "";
+  for (const r of bySubject[s] || []) { const f = stepFrac(r.id); if (f === 1) return "done"; if (f > 0 || S.status[r.id] === "studying") st = "doing"; }
+  return st;
+}
+/* Suggested next: the subject after a done one, while it is not begun */
+const nextUp = st => new Set(Object.entries(SEQ).filter(([a, b]) => st[a] === "done" && !st[b] && bySubject[b]).map(([, b]) => b));
+/* Study-order chains for the map's grid. Each start (a subject nothing leads to) walks forward until a subject already
+   placed, which the chain then points to ("join"); the longest chains go first, so a shared tail stays with the main
+   one. Subjects outside has() are skipped. */
+function gradeChains(next, has) {
+  const len = s => { const seen = new Set(); while (s && !seen.has(s)) { seen.add(s); s = next[s]; } return seen.size; };
+  const led = new Set(Object.values(next)), placed = new Set(), chains = [];
+  for (const s0 of Object.keys(next).filter(s => !led.has(s)).sort((a, b) => len(b) - len(a))) {
+    const items = []; let s = s0, join = "";
+    for (; s; s = next[s]) { if (placed.has(s)) { join = has(s) ? s : ""; break; } placed.add(s); if (has(s)) items.push(s); }
+    if (items.length) chains.push({ items, join });
+  }
+  return chains;
+}
+const trailSubjects = id => new Set((D.trails.find(t => t.id === id)?.steps || []).map(e => byId[e.resource]?.subject).filter(Boolean));
+const areaSum = () => `Áreas${mapAreas.size < AREA_ORDER.length ? `: ${mapAreas.size} de ${AREA_ORDER.length}` : ""}`;
 function viewMap() {
+  const t = mapTrail && D.trails.find(x => x.id === mapTrail), grid = mapView === "grid";
   return `
   <section><h1>Mapa</h1>
-  <p class="lead">Cada linha liga uma disciplina à seguinte na ordem de estudo. Toque numa disciplina para ver as fontes.</p></section>
+  <p class="lead">${grid ? "As disciplinas de cada área na ordem de estudo. Toque numa para ver os cursos." : "Cada linha liga duas disciplinas; a seta aponta a seguinte na ordem de estudo. Toque numa disciplina para ver as fontes."}</p>
+  ${t ? `<p class="maptrail">Disciplinas da trilha <a href="#trail-${esc(t.id)}">${esc(t.title)}</a> em destaque. <a class="lnk sm" href="#map">Ver todas</a></p>` : ""}</section>
   <section>
-    <div class="mapmode" role="group" aria-label="O que mostrar">${Object.entries(MAP_MODES).map(([k, [l]]) => `<button class="chip" data-act="map-mode" data-v="${k}" aria-pressed="${mapMode === k}">${l}</button>`).join("")}</div>
-    <div class="legend" id="mlegend">${AREA_ORDER.map(a => `<button type="button" data-act="map-area" data-v="${esc(a)}" aria-pressed="${mapAreas.has(a)}"><i style="background:${areaColor(a)}"></i>${esc(a)}</button>`).join("")}</div>
-    <div class="field" style="max-width:360px"><label for="mq">Encontrar disciplina</label><input id="mq" type="search" placeholder="Ex.: Cálculo, Redes, Anatomia" list="mlist" autocomplete="off"><datalist id="mlist">${Object.keys(bySubject).sort().map(a => `<option value="${esc(a)}">`).join("")}</datalist></div>
-    <div class="mapwrap" id="mapwrap"><div class="maptools"><button class="btn small" data-act="map-zoom" data-v="1.4" aria-label="Aproximar">+</button><button class="btn small" data-act="map-zoom" data-v="0.7" aria-label="Afastar">−</button><button class="btn small" data-act="map-fit">Centralizar</button></div><p class="loading" style="padding:20px">Desenhando o mapa…</p></div>
-    <div class="panel mapinfo" id="minfo"><p class="muted small">Toque ou passe o mouse numa disciplina.</p></div>
+    <div class="maphead"><div class="seg" role="group" aria-label="Forma do mapa">${[["grid", "Grade"], ["net", "Rede"]].map(([k, l]) => `<button type="button" data-act="map-view" data-v="${k}" aria-pressed="${mapView === k}">${l}</button>`).join("")}</div>
+      <div class="field mapfind"><label for="mq" class="sr">Encontrar disciplina</label><input id="mq" type="search" placeholder="Encontrar disciplina" list="mlist" autocomplete="off"><datalist id="mlist">${Object.keys(bySubject).sort().map(a => `<option value="${esc(a)}">`).join("")}</datalist></div></div>
+    ${grid ? "" : `<div class="mapmode" role="group" aria-label="O que mostrar">${Object.entries(MAP_MODES).map(([k, [l]]) => `<button class="chip" data-act="map-mode" data-v="${k}" aria-pressed="${mapMode === k}">${l}</button>`).join("")}</div>`}
+    <details class="mapfilters"${matchMedia("(min-width: 700px)").matches ? " open" : ""}><summary class="lnk sm" id="mfsum">${areaSum()}</summary>
+      <div class="legend" id="mlegend">${AREA_ORDER.map(a => `<button type="button" data-act="map-area" data-v="${esc(a)}" aria-pressed="${mapAreas.has(a)}"><i style="background:${areaColor(a)}"></i>${esc(a)}</button>`).join("")}</div></details>
+    ${grid ? `<div id="mgrid">${gradeView()}</div>` : `<div class="mapwrap" id="mapwrap"><div class="maptools"><button class="btn small" data-act="map-zoom" data-v="1.4" aria-label="Aproximar">+</button><button class="btn small" data-act="map-zoom" data-v="0.7" aria-label="Afastar">−</button><button class="btn small" data-act="map-fit">Centralizar</button></div><p class="loading" style="padding:20px">Desenhando o mapa…</p></div>
+    <div class="panel mapinfo" id="minfo"><p class="muted small">Toque ou passe o mouse numa disciplina.</p></div>`}
   </section>`;
 }
+/* The grid: per area, the study-order chains left to right, then the area's subjects with no order yet */
+function gradeView() {
+  const st = {}; for (const s in bySubject) st[s] = subjectState(s);
+  const nx = nextUp(st), only = mapTrail ? trailSubjects(mapTrail) : null, any = Object.values(st).some(Boolean);
+  const card = (s, out) => {
+    const c = st[s], n = bySubject[s].length, f = c === "doing" ? Math.max(...bySubject[s].map(r => stepFrac(r.id))) : 0;
+    const label = c === "done" ? "Concluída" : c === "doing" ? "Estudando" : nx.has(s) ? "Próxima" : "";
+    return `<button type="button" class="course gcard${c === "done" ? " done" : nx.has(s) ? " next" : ""}${out ? " out" : ""}" data-act="subject" data-v="${esc(s)}" data-s="${esc(s)}" style="--ac:${areaColor(subjectArea(s))}">${label ? `<span class="code">${label}</span>` : ""}<span class="dn">${esc(s)}</span><span class="di">${n} ${n === 1 ? "opção" : "opções"}</span>${f > 0 ? `<span class="cbar" aria-hidden="true"><i style="width:${Math.round(f * 100)}%"></i></span>` : ""}</button>`;
+  };
+  const chains = gradeChains(SEQ, s => !!bySubject[s]), inChain = new Set(chains.flatMap(c => c.items));
+  const html = AREA_ORDER.filter(a => mapAreas.has(a)).map(a => {
+    const mine = chains.filter(c => subjectArea(c.items[0]) === a && (!only || [...c.items, c.join].some(x => only.has(x))));
+    const rest = Object.keys(bySubject).filter(s => !inChain.has(s) && subjectArea(s) === a && (!only || only.has(s))).sort((x, y) => bySubject[y].length - bySubject[x].length || x.localeCompare(y));
+    if (!mine.length && !rest.length) return "";
+    return `<section class="garea"><h2><i style="background:${areaColor(a)}"></i>${esc(a)}</h2>
+      ${mine.map(c => `<ol class="gchain">${c.items.map(s => `<li>${card(s, only && !only.has(s))}</li>`).join("")}${c.join ? `<li class="gjoin"><button type="button" class="lnk sm" data-act="map-find" data-v="${esc(c.join)}">segue em ${esc(c.join)}</button></li>` : ""}</ol>`).join("")}
+      ${rest.length ? `<p class="small muted">${mine.length ? "Outras da área, ainda sem ordem" : "Ainda sem ordem entre elas"}</p><div class="gmore">${rest.map(s => card(s)).join("")}</div>` : ""}
+    </section>`;
+  }).join("");
+  const key = any ? `<p class="cgrid-key"><span><i class="done"></i>concluída</span><span><i class="doing"></i>estudando</span><span><i class="next"></i>próxima</span></p>` : `<p class="small muted">Quando você marca aulas ou cursos, o mapa mostra onde está e o que vem depois.</p>`;
+  return html ? key + html : `<p class="empty">Nenhuma área escolhida. <button class="lnk" data-act="map-all">Mostrar todas</button></p>`;
+}
+/* Finds a subject on the current map: on the grid, scrolls to its card (showing its area if hidden); on the network, focuses it */
+function mapFind(s) {
+  if (!bySubject[s]) return;
+  if (mapView !== "grid") return window.__mapFocus && window.__mapFocus(s);
+  if (!$("#mgrid")) return;
+  if (!mapAreas.has(subjectArea(s))) { mapAreas.add(subjectArea(s)); $("#mgrid").innerHTML = gradeView(); syncAreas(); }
+  const el = document.querySelector(`#mgrid [data-s="${CSS.escape(s)}"]`);
+  if (!el) { if (mapTrail) { go("map"); setTimeout(() => mapFind(s), 60); } return; }
+  el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  el.focus({ preventScroll: true }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+}
+function syncAreas() {
+  document.querySelectorAll("[data-act=map-area]").forEach(b => b.setAttribute("aria-pressed", mapAreas.has(b.dataset.v)));
+  const m = $("#mfsum"); if (m) m.textContent = areaSum();
+}
 function mapData() {
-  const nodes = Object.entries(bySubject).map(([id, l]) => ({ id, n: l.length, rev: l.filter(x => !x.mapped).length, area: (l.find(x => !x.mapped) || l[0]).area || "Multidisciplinar" }))
+  const nodes = Object.entries(bySubject).map(([id, l]) => ({ id, n: l.length, rev: l.filter(x => !x.mapped).length, area: subjectArea(id) }))
     .filter(n => mapAreas.has(n.area));
   const has = new Set(nodes.map(n => n.id)), links = new Map();
   const add = (a, b, kind) => { if (!has.has(a) || !has.has(b) || a === b) return; const k = a < b ? a + "|" + b : b + "|" + a; const o = links.get(k); if (!o || kind === "seq") links.set(k, { source: a, target: b, kind }); };
@@ -1877,7 +1977,7 @@ function mapData() {
   for (const [a, b] of Object.entries(SEQ)) add(a, b, "seq");
   const groups = MAP_MODES[mapMode][1];
   if (mapMode !== "subjects") {
-    const subjectNames = D.resources.filter(r => (groups === null || groups.includes(r.group)) && mapAreas.has(r.area || "Multidisciplinar"));
+    const subjectNames = D.resources.filter(r => groups.includes(r.group) && mapAreas.has(r.area || "Multidisciplinar"));
     for (const r of subjectNames) {
       const id = "r:" + r.id;
       nodes.push({ id, kind: "mat", rid: r.id, label: r.name, n: 1, rev: 1, area: r.area || "Multidisciplinar" }); has.add(id);
@@ -1895,26 +1995,36 @@ function drawMap() {
     const W = wrap.clientWidth, H = wrap.clientHeight, { nodes, links } = mapData();
     wrap.querySelectorAll("svg, .loading").forEach(e => e.remove());
     const svg = d3.select(wrap).insert("svg", ".maptools").attr("viewBox", [0, 0, W, H]).attr("role", "img").attr("aria-label", "Mapa das disciplinas e suas ligações");
+    svg.append("defs").append("marker").attr("id", "marr").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 6).attr("markerHeight", 6).attr("orient", "auto")
+      .append("path").attr("d", "M0,0L10,5L0,10z").attr("class", "arr");
     const g = svg.append("g");
-    mapSvg = svg; mapZoom = d3.zoom().scaleExtent([0.3, 4]).on("zoom", e => g.attr("transform", e.transform));
+    /* zoomed in far enough, every name shows */
+    mapSvg = svg; mapZoom = d3.zoom().scaleExtent([0.3, 4]).on("zoom", e => { g.attr("transform", e.transform); svg.classed("z2", e.transform.k >= 0.9).classed("zin", e.transform.k >= 1.8); });
     svg.call(mapZoom);
     const r = d => d.kind === "mat" ? 3.5 + Math.min(4, likeCount(d.rid)) : d.kind === "hub" ? 7 : 5 + Math.sqrt(d.n) * 2.6;
-    const link = g.append("g").selectAll("line").data(links).join("line").attr("class", d => "lk " + d.kind);
-    const node = g.append("g").selectAll("g").data(nodes).join("g").attr("class", "nd");
+    const st = {}; for (const n of nodes) if (!n.kind) st[n.id] = subjectState(n.id);
+    const nx = nextUp(st), only = mapTrail ? trailSubjects(mapTrail) : null, inSeq = new Set(Object.entries(SEQ).flat());
+    const out = d => only && !only.has(d.kind === "mat" ? byId[d.rid].subject : d.kind ? "" : d.id);
+    const link = g.append("g").selectAll("line").data(links).join("line").attr("class", d => "lk " + d.kind).attr("marker-end", d => d.kind === "seq" ? "url(#marr)" : null);
+    const node = g.append("g").selectAll("g").data(nodes).join("g").attr("class", d => `nd ${st[d.id] || (nx.has(d.id) ? "next" : "")}${out(d) ? " out" : ""}`);
     node.append("circle").attr("r", r).attr("fill", d => d.kind === "hub" ? "var(--surface)" : areaColor(d.area)).attr("stroke", d => d.kind === "hub" ? areaColor(d.area) : null).attr("stroke-width", d => d.kind === "hub" ? 2.5 : null).attr("fill-opacity", d => d.kind === "mat" ? 0.85 : 1);
-    const big = d => !d.kind && d.n >= 12 || d.kind === "hub";
-    node.append("text").attr("dy", d => -r(d) - 4).attr("text-anchor", "middle").text(d => d.label || d.id).attr("display", d => big(d) ? null : "none");
+    /* names by zoom: the largest subjects, hubs and the trail's always; the mid-sized and ordered ones from 0.9x; all from 1.8x */
+    const lb = d => d.kind === "hub" || !d.kind && (d.n >= 15 || only?.has(d.id)) ? "lb1" : !d.kind && (d.n >= 6 || inSeq.has(d.id)) ? "lb2" : "lb3";
+    node.append("text").attr("dy", d => -r(d) - 4).attr("text-anchor", "middle").text(d => d.label || d.id).attr("class", lb);
     const nb = new Map(nodes.map(n => [n.id, new Set([n.id])]));
+    /* each area pulls its subjects to its own spot: the largest in the middle, the others around it */
+    const areas = AREA_ORDER.filter(a => nodes.some(n => n.area === a)).sort((a, b) => nodes.filter(n => n.area === b).length - nodes.filter(n => n.area === a).length);
+    const spot = Object.fromEntries(areas.map((a, i) => { const t = 2 * Math.PI * (i - 1) / Math.max(1, areas.length - 1) - Math.PI / 2; return [a, i ? [W / 2 + W * 0.36 * Math.cos(t), H / 2 + H * 0.36 * Math.sin(t)] : [W / 2, H / 2]]; }));
     const sim = d3.forceSimulation(nodes)
-      .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.kind === "seq" ? 60 : d.kind === "mat" ? 28 : 90).strength(d => d.kind === "seq" ? 0.7 : d.kind === "mat" ? 0.9 : 0.25))
-      .force("charge", d3.forceManyBody().strength(d => d.kind === "mat" ? -30 : -170)).force("center", d3.forceCenter(W / 2, H / 2))
-      .force("collide", d3.forceCollide().radius(d => r(d) + 6)).force("x", d3.forceX(W / 2).strength(0.04)).force("y", d3.forceY(H / 2).strength(0.06));
+      .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.kind === "seq" ? 60 : d.kind === "mat" ? 28 : 90).strength(d => d.kind === "seq" ? 0.5 : d.kind === "mat" ? 0.9 : 0.15))
+      .force("charge", d3.forceManyBody().strength(d => d.kind === "mat" ? -30 : -110))
+      .force("collide", d3.forceCollide().radius(d => r(d) + 6)).force("x", d3.forceX(d => spot[d.area][0]).strength(d => d.kind === "mat" ? 0.02 : 0.14)).force("y", d3.forceY(d => spot[d.area][1]).strength(d => d.kind === "mat" ? 0.02 : 0.14));
     for (const l of links) { nb.get(l.source.id).add(l.target.id); nb.get(l.target.id).add(l.source.id); }
     const focus = id => {
       mapSel = id || "";
       node.classed("dim", d => id && !nb.get(id).has(d.id)).classed("hl", d => d.id === id);
-      node.select("text").attr("display", d => big(d) || (id && nb.get(id).has(d.id)) ? null : "none");
-      link.classed("dim", d => id && d.source.id !== id && d.target.id !== id);
+      node.select("text").classed("on", d => id && nb.get(id).has(d.id));
+      link.classed("dim", d => id ? d.source.id !== id && d.target.id !== id : out(d.source) || out(d.target));
       const box = $("#minfo"); if (!box) return;
       if (!id) { box.innerHTML = `<p class="muted small">Toque ou passe o mouse numa disciplina.</p>`; return; }
       const d = nodes.find(n => n.id === id), neighbors = [...nb.get(id)].filter(x => x !== id);
@@ -1922,7 +2032,7 @@ function drawMap() {
       if (d.kind === "hub") { box.innerHTML = `<h3>${esc(d.label)}</h3><p class="small muted">${neighbors.length} materiais sem disciplina específica neste tema.</p><div class="row-btns">${neighbors.slice(0, 14).map(v => `<button class="lnk sm" data-act="map-focus" data-v="${esc(v)}">${esc(nodes.find(n => n.id === v)?.label || v)}</button>`).join("")}</div>`; return; }
       const before = Object.entries(SEQ).filter(([a, b]) => b === id).map(([a]) => a).filter(a => bySubject[a]);
       const tr = D.trails.filter(t => t.steps.some(e => byId[e.resource]?.subject === id));
-      box.innerHTML = `<h3>${esc(id)}</h3><p class="small muted">${esc(d.area)} · ${d.rev} revisadas${d.n > d.rev ? ` e ${d.n - d.rev} na fila de curadoria` : ""}</p>
+      box.innerHTML = `<h3>${esc(id)}</h3><p class="small muted">${st[id] === "done" ? "Concluída · " : st[id] === "doing" ? "Estudando · " : nx.has(id) ? "Próxima sugerida · " : ""}${esc(d.area)} · ${d.rev} revisadas${d.n > d.rev ? ` e ${d.n - d.rev} na fila de curadoria` : ""}</p>
         <div class="row-btns"><button class="btn primary small" data-act="subject" data-v="${esc(id)}">Ver as ${d.n} opções</button>${SEQ[id] && bySubject[SEQ[id]] ? `<button class="btn small" data-act="map-focus" data-v="${esc(SEQ[id])}">Depois: ${esc(SEQ[id])}</button>` : ""}${before.map(a => `<button class="btn small" data-act="map-focus" data-v="${esc(a)}">Antes: ${esc(a)}</button>`).join("")}</div>
         ${tr.length ? `<p class="small">Nas trilhas: ${tr.map(t => `<a href="#trail-${esc(t.id)}">${esc(t.title)}</a>`).join(", ")}</p>` : ""}
         ${neighbors.length ? `<p class="small muted">Ligada a: ${neighbors.slice(0, 14).map(v => `<button class="lnk sm" data-act="map-focus" data-v="${esc(v)}">${esc(nodes.find(n => n.id === v)?.label || v)}</button>`).join("")}</p>` : ""}`;
@@ -1934,18 +2044,22 @@ function drawMap() {
     node.call(d3.drag().on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
       .on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; }).on("end", (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
     const fit = (ms = 500) => {
-      if (!nodes.length) return;
-      const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+      const shown = only ? nodes.filter(n => !out(n)) : nodes;
+      if (!shown.length) return;
+      const xs = shown.map(n => n.x), ys = shown.map(n => n.y);
       const x0 = Math.min(...xs) - 40, x1 = Math.max(...xs) + 40, y0 = Math.min(...ys) - 40, y1 = Math.max(...ys) + 40;
-      const k = Math.min(W / (x1 - x0), H / (y1 - y0), 1.6);
+      const k = Math.min(W / (x1 - x0), H / (y1 - y0), only ? 1.1 : 1.6);
       svg.transition().duration(ms).call(mapZoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
     };
     window.__mapFit = fit;
     let fitted = false;
     sim.on("end", () => { if (!fitted && !mapSel) { fitted = true; fit(); } });
     setTimeout(() => { if (!fitted && !mapSel) { fitted = true; fit(); } }, 1800);
-    sim.on("tick", () => { link.attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y); node.attr("transform", d => `translate(${d.x},${d.y})`); });
+    /* an arrow stops at the edge of the circle it points to */
+    const cut = (d, k) => { const dx = d.target.x - d.source.x, dy = d.target.y - d.source.y, c = d.kind === "seq" ? (r(d.target) + 2) / (Math.hypot(dx, dy) || 1) : 0; return k ? d.target.y - dy * c : d.target.x - dx * c; };
+    sim.on("tick", () => { link.attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => cut(d, 0)).attr("y2", d => cut(d, 1)); node.attr("transform", d => `translate(${d.x},${d.y})`); });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { sim.stop(); for (let i = 0; i < 300; i++) sim.tick(); sim.on("tick")(); fitted = true; fit(0); }
+    focus("");
     if (mapSel && nb.has(mapSel)) setTimeout(() => window.__mapFocus(mapSel), 600);
   };
   if (window.d3) return go2();
@@ -2164,6 +2278,18 @@ function trailsResults() {
   return list.length ? `${countLine(list.length, "trilha", "trilhas")}<section><div class="trows">${sortBy(list, SORT, t => "t:" + t.id, t => t.title).map(trailCard).join("")}</div></section>` : noneHere();
 }
 const LISTS = { trails: trailsResults, subjects: subjectsResults, books: booksResults, repos: reposResults, platforms: platformsResults, social: socialResults, docs: docsResults };
+/* The trail on the map: subjects that come before it in the study order and the ones to take after it */
+function trailAround(t) {
+  const mine = trailSubjects(t.id), before = new Set(), after = new Set();
+  if (!mine.size) return "";
+  for (const [a, b] of Object.entries(SEQ)) { if (mine.has(b) && !mine.has(a) && bySubject[a]) before.add(a); if (mine.has(a) && !mine.has(b) && bySubject[b]) after.add(b); }
+  const chips = set => `<div class="chips">${[...set].map(x => `<button class="chip" data-act="subject" data-v="${esc(x)}">${esc(x)}${subjectState(x) === "done" ? `<span class="n">concluída</span>` : ""}</button>`).join("")}</div>`;
+  return `<section><div class="sechead"><h2>No mapa</h2><a href="#map-${esc(t.id)}">${icon("map")}Ver a trilha no mapa</a></div>
+    ${before.size ? `<p class="small muted">Ajuda ter visto antes</p>${chips(before)}` : ""}
+    ${after.size ? `<p class="small muted">Para seguir depois</p>${chips(after)}` : ""}
+    ${before.size || after.size ? "" : `<p class="small muted">${mine.size} ${mine.size === 1 ? "disciplina" : "disciplinas"} desta trilha, na ordem de estudo de cada área.</p>`}
+  </section>`;
+}
 function viewTrail(id) {
   const t = D.trails.find(x => x.id === id);
   if (!t) return viewMissing();
@@ -2187,6 +2313,7 @@ function viewTrail(id) {
     ${trailGrid(t)}
     <p class="cgrid-key"><span><i></i>obrigatória</span><span><i class="opt"></i>optativa</span><span><i class="done"></i>concluída</span><span><i class="pending"></i>pendente</span></p>
   </section>` : ""}
+  ${trailAround(t)}
   ${savedChecklist(id)}
   <section class="block" id="lgen">${trailGen(id)}</section>
   ${(() => { const dk = decksFor(t.steps.map(e => e.resource)), n = pendingCards(dk); return dk.length ? `<div class="modrev" style="margin-left:0"><span>Para revisar: ${dk.length} ${dk.length === 1 ? "baralho" : "baralhos"}, ${n} ${n === 1 ? "card pendente" : "cards pendentes"}</span><a class="btn primary small" href="#review-${esc(t.id)}">Revisar agora</a></div>` : ""; })()}
@@ -2553,7 +2680,7 @@ function route() {
   else if (h === "explore") { html = viewExplore(); after = () => { exploreFilters(); exploreResults(); }; }
   else if (h === "trails") html = viewTrails();
   else if (h === "subjects") html = viewSubjects(), nav = "subjects";
-  else if (h === "map") { html = viewMap(); nav = "map"; after = drawMap; }
+  else if (h === "map" || h.startsWith("map-")) { mapTrail = D.trails.some(t => "map-" + t.id === h) ? h.slice(4) : ""; html = viewMap(); nav = "map"; if (mapView === "net") after = drawMap; }
   else if (h === "repos") html = viewRepos(), nav = "repos";
   else if (h === "platforms") html = viewPlatforms(), nav = "platforms";
   else if (h === "social") html = viewSocial(), nav = "social";
@@ -2640,11 +2767,14 @@ document.addEventListener("click", e => {
     case "ftoggle": FOPEN = !FOPEN; el.setAttribute("aria-expanded", FOPEN); $("#" + el.getAttribute("aria-controls")).hidden = !FOPEN; break;
     case "lclear": { const h = location.hash.slice(1); LF = LS[h] = { q: "", topic: "", area: "", pt: false, cert: false, sort: "rel" }; SORT = "rel"; route(); break; }
     case "map-mode": mapMode = v; document.querySelectorAll("[data-act=map-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); drawMap(); break;
-    case "map-area": if (mapAreas.has(v)) mapAreas.delete(v); else mapAreas.add(v); el.setAttribute("aria-pressed", mapAreas.has(v)); drawMap(); break;
+    case "map-area": if (mapAreas.has(v)) mapAreas.delete(v); else mapAreas.add(v); syncAreas(); if (mapView === "grid") $("#mgrid").innerHTML = gradeView(); else drawMap(); break;
+    case "map-all": mapAreas = new Set(AREA_ORDER); syncAreas(); $("#mgrid").innerHTML = gradeView(); break;
+    case "map-view": mapView = v; route(); break;
+    case "map-find": mapFind(v); break;
     case "map-focus": window.__mapFocus && window.__mapFocus(v); break;
     case "map-zoom": mapSvg && mapSvg.transition().duration(250).call(mapZoom.scaleBy, +v); break;
     case "map-fit": window.__mapFit && window.__mapFit(); break;
-    case "map-of": e.preventDefault(); mapMode = v; go("map"); break;
+    case "map-of": e.preventDefault(); mapMode = v; mapView = "net"; go("map"); break;
     case "subject": e.preventDefault(); resetX(); X.subject = v; if (location.hash === "#explore") { exploreFilters(); exploreResults(); window.scrollTo(0, 0); } else go("explore"); break;
     case "xgroup": X.group = v; X.area = ""; X.topic = ""; X.level = ""; X.transl = ""; X.n = 30; exploreFilters(); exploreResults(); break;
     case "xmore": X.n += 30; exploreResults(); break;
@@ -2705,7 +2835,7 @@ document.addEventListener("input", e => {
   else if (t.id === "xtopic") { X.topic = t.value; X.n = 30; exploreResults(); }
   else if (t.id === "xlevel") { X.level = t.value; X.n = 30; exploreResults(); }
   else if (t.id === "xtransl") { X.transl = t.value; X.n = 30; exploreResults(); }
-  else if (t.id === "mq") { if (bySubject[t.value]) window.__mapFocus && window.__mapFocus(t.value); }
+  else if (t.id === "mq") mapFind(t.value);
   else if (t.id === "xconf") { X.conf = t.checked; exploreResults(); }
   else if (t.id === "xagr") { X.dedup = t.checked; X.n = 30; exploreResults(); }
   else if (t.id === "xord") { X.ord = t.value; exploreResults(); }
