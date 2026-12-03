@@ -184,7 +184,11 @@ The current list: `uv run task validate` (prints every pending step with its tra
 ## V1
 
 - [ ] User-created trails, publish and unpublish (RF25); copy a trail with credit (RF26)
-- [ ] Prerequisite map per trail (RF27); today there are the general map and the grid
+- [x] Prerequisite map per trail (RF27): "No mapa" on the trail page (subjects before and after) and `#map-<trail>`
+- [x] Map in two tabs: "Grade" (study-order chains per area, with progress and next subject) and "Rede" (network
+  grouped by area, with arrows and names by zoom); "Tudo do catálogo" left the network, it only drew noise
+- [ ] Study order for the subjects with none yet (89 of 137 show under "ainda sem ordem" on the map;
+  `scripts/subjects.py`)
 - [ ] Rating from 1 to 5 and a short review (RF28)
 - [ ] User confirms or corrects the translation status (RF29)
 - [ ] Notes per lecture with video timestamp (RF30)
