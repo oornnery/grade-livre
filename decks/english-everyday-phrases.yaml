@@ -1,0 +1,239 @@
+id: english-everyday-phrases
+title: Inglês, frases do dia a dia
+description: Erros comuns de quem fala português, present perfect ou passado, compras online e feedback no trabalho.
+resources:
+- professor-merson-curso-de-ingles-intermediario
+- carina-fragozo-tempos-verbais
+- mairo-vergara-expressoes-em-ingles
+- bbc-learning-english-6-minute-grammar
+- englishbay-gramatica
+- teacher-allie-ingles-ativo-pratica-de-speaking
+authors:
+- equipe Grade Livre
+status: draft
+cards:
+- id: i-agree
+  front: Como dizer "concordo" em inglês?
+  back: I agree. — agree já é verbo; "I'm agree" está errado
+  tags:
+  - erros comuns
+- id: im-bored
+  front: Como dizer "tô entediado"?
+  back: 'I''m bored. — boring é o que entedia: "the class is boring"; "I''m boring" = eu sou chato'
+  tags:
+  - erros comuns
+- id: missed-the-bus
+  front: Como dizer "perdi o ônibus"?
+  back: I missed the bus. — miss é perder a hora, a chance; lose é perder um objeto (I lost my keys)
+  tags:
+  - erros comuns
+- id: turn-on-the-light
+  front: Como dizer "acende a luz"?
+  back: 'Turn on the light. — open é abrir porta ou janela; para luz e aparelhos: turn on / turn off'
+  tags:
+  - erros comuns
+- id: ask-a-question
+  front: Como dizer "posso fazer uma pergunta?"
+  back: Can I ask a question? — pergunta se faz com ask, não com make
+  tags:
+  - erros comuns
+- id: discussed-it
+  front: Como dizer "discutimos isso"?
+  back: We discussed it. — discuss não leva about
+  tags:
+  - erros comuns
+- id: taller
+  front: Como dizer "ela é mais alta"?
+  back: She's taller. — adjetivo curto ganha -er; more fica para os longos (more expensive)
+  tags:
+  - erros comuns
+- id: going-home
+  front: Como dizer "tô indo pra casa"?
+  back: I'm going home. — home dispensa to depois de go e come
+  tags:
+  - erros comuns
+- id: used-to-it
+  front: Como dizer "tô acostumado" (com algo)?
+  back: I'm used to it. — be used to + algo; "I'm used it" está errado
+  tags:
+  - erros comuns
+- id: take-a-picture
+  front: Como dizer "vamos tirar uma foto"?
+  back: Let's take a picture. — foto se tira com take, não com make
+  tags:
+  - erros comuns
+- id: im-twenty
+  front: Como dizer "tenho 20 anos"?
+  back: I'm 20 (years old). — idade usa be, não have
+  tags:
+  - erros comuns
+- id: watch-a-movie
+  front: Como dizer "assistir a um filme"?
+  back: Watch a movie. — assist quer dizer ajudar
+  tags:
+  - erros comuns
+- id: pretend
+  front: O que quer dizer pretend?
+  back: 'Fingir. Para "pretender" use plan ou intend: I plan to travel'
+  tags:
+  - erros comuns
+- id: actually
+  front: O que quer dizer actually?
+  back: Na verdade. "Atualmente" é currently ou nowadays
+  tags:
+  - erros comuns
+- id: been-to
+  front: '"Já fui a Miami" (sem dizer quando)'
+  back: 'I''ve been to Miami. — experiência sem data: present perfect (have + particípio)'
+  tags:
+  - present perfect ou passado
+- id: went-in
+  front: '"Fui a Miami em 2024"'
+  back: I went to Miami in 2024. — com data dita, simple past
+  tags:
+  - present perfect ou passado
+- id: ever-tried
+  front: '"Você já provou sushi?"'
+  back: Have you ever tried sushi? — ever pergunta se aconteceu alguma vez na vida
+  tags:
+  - present perfect ou passado
+- id: tried-last-night
+  front: '"Você provou ontem à noite?"'
+  back: Did you try it last night? — last night, yesterday e ago pedem simple past
+  tags:
+  - present perfect ou passado
+- id: lived-here-for
+  front: '"Moro aqui há 5 anos" (e ainda moro)'
+  back: 'I''ve lived here for 5 years. — começou no passado e continua: present perfect'
+  tags:
+  - present perfect ou passado
+- id: lived-there-for
+  front: '"Morei lá por 5 anos" (não moro mais)'
+  back: 'I lived there for 5 years. — terminou: simple past'
+  tags:
+  - present perfect ou passado
+- id: just-left
+  front: '"Ela acabou de sair"'
+  back: She's just left. — just com present perfect = acabou de acontecer
+  tags:
+  - present perfect ou passado
+- id: left-at-3
+  front: '"Ela saiu às 3"'
+  back: 'She left at 3. — hora exata: simple past'
+  tags:
+  - present perfect ou passado
+- id: already-eaten
+  front: '"Eu já comi"'
+  back: I've already eaten. — o que importa é o resultado agora (não estou com fome)
+  tags:
+  - present perfect ou passado
+- id: not-yet
+  front: '"Ainda não vi"'
+  back: I haven't seen it yet. — yet vai no fim, em negativas e perguntas
+  tags:
+  - present perfect ou passado
+- id: rule
+  front: Quando não dá para usar present perfect?
+  back: Quando a frase diz um tempo que já terminou (yesterday, last week, in 2024, at 3). Aí é simple past
+  tags:
+  - present perfect ou passado
+- id: in-stock
+  front: '"Tem em estoque?"'
+  back: Is this in stock? — out of stock = esgotado
+  tags:
+  - compras online
+- id: ship-to-brazil
+  front: '"Vocês enviam para o Brasil?"'
+  back: Do you ship to Brazil?
+  tags:
+  - compras online
+- id: free-shipping
+  front: '"O frete é grátis?"'
+  back: Is shipping free? — frete = shipping
+  tags:
+  - compras online
+- id: add-to-cart
+  front: '"Adicionar ao carrinho"'
+  back: Add to cart
+  tags:
+  - compras online
+- id: promo-code
+  front: '"Aplicar cupom"'
+  back: Apply a promo code (ou coupon code)
+  tags:
+  - compras online
+- id: where-order
+  front: '"Cadê meu pedido?"'
+  back: Where's my order?
+  tags:
+  - compras online
+- id: track-package
+  front: '"Rastrear meu pacote"'
+  back: Track my package — tracking number = código de rastreio
+  tags:
+  - compras online
+- id: arrived-damaged
+  front: '"Chegou danificado"'
+  back: It arrived damaged.
+  tags:
+  - compras online
+- id: return-this
+  front: '"Quero devolver isso"'
+  back: I'd like to return this. — I'd like é mais educado que I want
+  tags:
+  - compras online
+- id: refund
+  front: '"Quando recebo meu dinheiro de volta?"'
+  back: 'When will I get a refund? — refund = reembolso; também: When do I get my money back?'
+  tags:
+  - compras online
+- id: got-a-minute
+  front: '"Tem um minuto?"'
+  back: Got a minute? (ou Do you have a minute?)
+  tags:
+  - feedback no trabalho
+- id: give-feedback
+  front: '"Posso te dar um feedback?"'
+  back: 'Can I give you some feedback? — feedback é incontável: some feedback, não "a feedback"'
+  tags:
+  - feedback no trabalho
+- id: great-job-on
+  front: '"Você mandou bem em…"'
+  back: You did a great job on…
+  tags:
+  - feedback no trabalho
+- id: work-on
+  front: '"Um ponto a melhorar é…"'
+  back: One thing to work on is…
+  tags:
+  - feedback no trabalho
+- id: suggest-trying
+  front: '"Sugiro tentar…"'
+  back: I'd suggest trying… — suggest + verbo com -ing
+  tags:
+  - feedback no trabalho
+- id: heads-up
+  front: '"Valeu pelo aviso"'
+  back: Thanks for the heads-up. — heads-up = aviso antecipado
+  tags:
+  - feedback no trabalho
+- id: thats-fair
+  front: '"Justo, faz sentido"'
+  back: That's fair.
+  tags:
+  - feedback no trabalho
+- id: more-specific
+  front: '"Pode ser mais específico?"'
+  back: Could you be more specific?
+  tags:
+  - feedback no trabalho
+- id: ill-work-on-that
+  front: '"Vou trabalhar nisso"'
+  back: I'll work on that.
+  tags:
+  - feedback no trabalho
+- id: keep-up
+  front: '"Continua assim!"'
+  back: Keep up the good work!
+  tags:
+  - feedback no trabalho
