@@ -104,6 +104,29 @@ which is safe while the site runs:
 
 Copy `~/backups/` off the VPS (rclone, another machine) and try restoring one now and then.
 
+## Option: Cloudflare Workers only (not done, to review)
+
+A draft from 2026-12-03 for running everything on Cloudflare, with no server, Tunnel or Docker. Numbers from the
+Cloudflare docs on that date; check them again before starting.
+
+- **Static site: fits the free plan.** `dist/` has about 3,000 files and 64 MB, the largest being `videos.json`
+  (6 MB). Workers Static Assets allows 20,000 files of up to 25 MiB each on the free plan. The security headers and
+  the CSP go in a `_headers` file or in the Worker. The build stays in GitHub Actions and ends with `wrangler deploy`.
+- **API: three changes.**
+  - Python Workers run FastAPI (generally available since September 2026), so most of `app/` can stay. The runtime is
+    new: a package such as `httpx` may need to be swapped for the Worker's `fetch`.
+  - SQLite in `DATA_DIR` becomes D1: the same SQL, called asynchronously. D1 keeps its own history, so the backup
+    cron goes away.
+  - The AI limits live in the process memory today. A Worker runs in many isolates with their own memory, so the
+    per-person and per-address counters and `AI_DAILY_CAP` would need a Durable Object.
+- **Cost.** The free plan gives 10 ms of CPU per request. The assistant parses `data.json` (2 MB) to resolve ids and
+  search the catalog, which alone passes 10 ms; waiting on OpenRouter does not count. With the AI and accounts this
+  means the Workers Paid plan (US$ 5 a month: 30 s of CPU, no daily D1 limits). The static site alone fits the free
+  plan.
+- **Order, if approved.** (1) the static site on a Worker, the API still in the container; (2) accounts and state on
+  D1; (3) the AI limits in a Durable Object; (4) tests with `wrangler dev`; (5) this page and `decisions.md` updated.
+  The YouTube scripts stay out of the Worker, run locally or in CI as today.
+
 ## Update
 
 Each merge into `main` publishes a new image:

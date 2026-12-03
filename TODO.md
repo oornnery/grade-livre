@@ -219,6 +219,9 @@ web research and deep research.
 
 - [ ] For-profit or non-profit project (association, company or mixed)
 - [ ] Minimum age to create an account: 16 or 18
+- [ ] Hosting, to review at the computer: only Cloudflare Workers (static assets, D1, a Durable Object for the AI
+  limits, US$ 5 a month with AI and accounts) instead of the container behind the Tunnel (docs/deploy.md, "Option:
+  Cloudflare Workers only")
 - [ ] Plans, to review at the computer (docs/plans.md): the R$ 5 tier's AI budget (US$ 1 loses money; US$ 0.50, or
   R$ 7–10), one OpenRouter key with metering on our server instead of one key per account, the free budget for
   signed-in accounts (small, released after a few days of use), no device fingerprinting, and the admin panel

@@ -107,6 +107,29 @@ SQLite, que é seguro com o site no ar:
 
 Copie `~/backups/` para fora da VPS (rclone, outra máquina) e teste restaurar uma de vez em quando.
 
+## Opção: só Cloudflare Workers (não feito, para revisar)
+
+Um rascunho de 2026-12-03 para rodar tudo no Cloudflare, sem servidor, Tunnel nem Docker. Os números são da
+documentação do Cloudflare nessa data; confira de novo antes de começar.
+
+- **Site estático: cabe no plano grátis.** O `dist/` tem cerca de 3.000 arquivos e 64 MB, o maior é o `videos.json`
+  (6 MB). O Workers Static Assets aceita 20.000 arquivos de até 25 MiB cada no plano grátis. Os cabeçalhos de
+  segurança e a CSP vão num arquivo `_headers` ou no Worker. O build continua no GitHub Actions e termina com
+  `wrangler deploy`.
+- **API: três mudanças.**
+  - Python Workers rodam FastAPI (disponível para todos desde setembro de 2026), então a maior parte do `app/` fica. O
+    ambiente é novo: um pacote como o `httpx` pode precisar dar lugar ao `fetch` do Worker.
+  - O SQLite em `DATA_DIR` vira D1: o mesmo SQL, chamado de forma assíncrona. O D1 guarda o próprio histórico, então
+    o cron de backup sai.
+  - Os limites da IA ficam hoje na memória do processo. Um Worker roda em várias cópias, cada uma com a sua memória,
+    então os contadores por pessoa e por endereço e o `AI_DAILY_CAP` precisariam de um Durable Object.
+- **Custo.** O plano grátis dá 10 ms de CPU por pedido. O assistente lê o `data.json` (2 MB) para resolver ids e
+  buscar no catálogo, e só isso passa de 10 ms; esperar o OpenRouter não conta. Com IA e contas, isso pede o plano
+  Workers Paid (US$ 5 por mês: 30 s de CPU, sem os limites diários do D1). Só o site estático cabe no grátis.
+- **Ordem, se aprovado.** (1) o site estático num Worker, a API ainda no container; (2) contas e estado no D1; (3) os
+  limites da IA num Durable Object; (4) testes com `wrangler dev`; (5) esta página e `decisions.md` atualizadas. Os
+  scripts do YouTube ficam fora do Worker, rodando local ou no CI como hoje.
+
 ## Atualizar
 
 Cada merge em `main` publica uma imagem nova:
