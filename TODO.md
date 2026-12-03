@@ -150,8 +150,8 @@ The current list: `uv run task validate` (prints every pending step with its tra
 
 - [ ] Review the 5 resources still marked "não verificado" (unverified). Four do not open from a cloud session:
   flaws.cloud (HTTP only), eaulas.usp.br and ccsl.ime.usp.br (connection refused; check from a network in Brazil) and
-  @teachergiuliasartori (Instagram asks for login). The Sérgio Mergen channel exists but has only parts of two
-  courses and does not mention UFSM
+  the Grace Hopper lecture at nsa.gov (403). The Sérgio Mergen channel exists but has only parts of two courses and
+  does not mention UFSM. @teachergiuliasartori was confirmed on 2026-12-03 from screenshots of the app
 - [x] Empty the curation queue (`mapped.json`): the 3,179 playlists queued on 2026-12-02 were decided (1,377 entered the
   catalog, the rest are in `curation/rejected-playlists.yaml`) and `dist/mapped.json` had no items on 2026-12-02. New
   playlists from the channels show up there again after `scripts/map_youtube.py`
