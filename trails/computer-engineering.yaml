@@ -1,0 +1,125 @@
+id: computer-engineering
+order: 45
+title: Engenharia de Computação
+description: O curso inteiro, na ordem dos bimestres da Univesp, com cursos de fora para hardware e prática em simulador.
+status: draft
+steps:
+- resource: univesp-engenharia-univesp-calculo-i-02o-bimestre
+  module: Base de engenharia
+  required: true
+- resource: univesp-fisica-i-engenharia-2-bimestre
+  module: Base de engenharia
+  required: true
+- resource: geometria-analitica-e-algebra-linear-engenharia-univesp-3-bi
+  module: Base de engenharia
+  required: true
+- resource: univesp-engenharia-univesp-calculo-ii-04o-bimestre
+  module: Base de engenharia
+  required: true
+- resource: fisica-iii-engenharia-univesp-5-bimestre
+  module: Base de engenharia
+  required: true
+  comment: Eletricidade e magnetismo, a base dos circuitos.
+- resource: univesp-metodos-numericos-engenharia-6-bimestre
+  module: Base de engenharia
+  required: true
+- resource: estatistica-engenharia-univesp-8-bimestre
+  module: Base de engenharia
+  required: true
+- resource: programacao-de-computadores-engenharia-univesp-4-bimestre
+  module: Programação e algoritmos
+  required: true
+- resource: estrutura-de-dados-eid-001-engenharia-de-computacao-univesp
+  module: Programação e algoritmos
+  required: true
+- resource: univesp-engenharia-de-computacao-fundamentos-matematicos-da
+  module: Programação e algoritmos
+  required: true
+  comment: Lógica, conjuntos e grafos.
+- resource: univesp-engenharia-de-computacao-programacao-orientada-a
+  module: Programação e algoritmos
+  required: true
+- resource: univesp-engenharia-de-computacao-projeto-e-analise-de
+  module: Programação e algoritmos
+  required: true
+- resource: circuitos-eletricos-engenharia-de-computacao-univesp-9-bimes
+  module: Circuitos e eletrônica
+  required: true
+- resource: falstad-circuit-simulator
+  module: Circuitos e eletrônica
+  required: false
+  comment: 'Prática: veja corrente e tensão no circuito.'
+- resource: univesp-engenharia-de-computacao-circuitos-logicos-10o
+  module: Circuitos e eletrônica
+  required: true
+- resource: univesp-engenharia-de-computacao-eletronica-aplicada-10o
+  module: Circuitos e eletrônica
+  required: true
+- resource: univesp-engenharia-de-computacao-eletronica-digital-11o
+  module: Circuitos e eletrônica
+  required: true
+- resource: circuitverse
+  module: Circuitos e eletrônica
+  required: false
+  comment: 'Prática: monte as portas, os somadores e os flip-flops.'
+- resource: univesp-engenharia-de-computacao-microeletronica-12o
+  module: Circuitos e eletrônica
+  required: false
+- resource: univesp-engenharia-de-computacao-organizacao-de
+  module: Hardware e sistemas
+  required: true
+- resource: nand2tetris-from-nand-to-tetris
+  module: Hardware e sistemas
+  required: false
+  comment: Em inglês. Do portão lógico ao computador que roda um jogo.
+- resource: onur-mutlu-digital-design-computer-architecture-eth-zurich
+  module: Hardware e sistemas
+  required: false
+  comment: Em inglês. Mais fundo em projeto digital e arquitetura.
+- resource: univesp-engenharia-de-computacao-sistemas-operacionais-12o
+  module: Hardware e sistemas
+  required: true
+- resource: univesp-engenharia-de-computacao-sistemas-embarcados
+  module: Hardware e sistemas
+  required: true
+- resource: wokwi
+  module: Hardware e sistemas
+  required: false
+  comment: 'Prática: Arduino e ESP32 no navegador, sem placa.'
+- resource: univesp-redes-de-computadores-eir-001-engenharia-de-computac
+  module: Hardware e sistemas
+  required: true
+- resource: univesp-engenharia-de-computacao-sistemas-distribuidos-15o
+  module: Hardware e sistemas
+  required: true
+- resource: univesp-engenharia-de-computacao-processamento-digital-de
+  module: Sinais e controle
+  required: true
+- resource: curso-de-sinais-e-sistemas-ufpa
+  module: Sinais e controle
+  required: false
+  comment: A teoria de sinais e sistemas com mais calma.
+- resource: univesp-engenharia-de-computacao-controle-e-automacao
+  module: Sinais e controle
+  required: true
+- resource: univesp-linguagens-e-compiladores-eel101-engenharia-de-compu
+  module: Software e projeto
+  required: true
+- resource: univesp-eixo-de-computacao-banco-de-dados-2020-1
+  module: Software e projeto
+  required: true
+- resource: univesp-engenharia-de-computacao-engenharia-de-software-13o
+  module: Software e projeto
+  required: true
+- resource: univesp-engenharia-de-computacao-projeto-de-sistemas
+  module: Software e projeto
+  required: true
+- resource: univesp-engenharia-de-computacao-seguranca-da-informacao
+  module: Software e projeto
+  required: false
+- resource: univesp-inteligencia-artificial-eei101-engenharia-de-computa
+  module: Software e projeto
+  required: false
+- resource: univesp-engenharia-de-computacao-gestao-de-projetos-15o
+  module: Software e projeto
+  required: false
