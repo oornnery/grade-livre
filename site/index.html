@@ -377,14 +377,19 @@ a.card:hover { background: var(--surface-2) }
 .gchain li + li::after { content: ""; position: absolute; left: -9px; top: calc(50% - 3.25px); border-style: solid; border-width: 4px 0 4px 6px; border-color: transparent transparent transparent var(--ring) }
 .gchain li.gjoin { flex-basis: auto; align-items: center; white-space: nowrap }
 .gmore { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px }
-.gcard { width: 100%; text-align: left; font: inherit; cursor: pointer; align-content: start; box-shadow: inset 3px 0 0 var(--ac) }
-.gchain .gcard { min-height: 76px }
-.gcard.next { border-style: dashed; border-color: var(--warn) }
-.gcard.next .code { color: var(--warn); opacity: 1 }
+.gcard { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; padding: 10px 12px; text-align: left; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); cursor: pointer }
+.gcard:hover { background: var(--surface-2) }
+.gcard .dn { font-weight: 500; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere }
+.gcard .gfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto }
+.gcard .di { font-size: 12.5px; color: var(--muted); white-space: nowrap }
+.gcard .tag { height: 20px; padding: 0 6px; font-size: 11.5px }
+.gcard .cbar { display: block; height: 3px; border-radius: 2px; background: var(--surface-2); overflow: hidden }
+.gcard .cbar i { display: block; height: 100%; background: var(--brand) }
+.gcard.done { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)) }
+.gchain .gcard { min-height: 78px }
 .gcard.out { opacity: .4 }
 .gcard.flash { outline: 2px solid var(--fg); outline-offset: 2px }
-.cgrid-key i.doing { background: var(--mark); border: 1px solid var(--brand); opacity: 1 }
-.cgrid-key i.next { background: none; border: 1px dashed var(--warn); opacity: 1 }
+.gkey { margin: 0 }
 .legend { display: flex; flex-wrap: wrap; gap: 8px }
 .legend button { display: inline-flex; align-items: center; gap: 6px; height: var(--ctl-sm); padding: 0 11px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; font-size: 13px; cursor: pointer; color: var(--fg); box-shadow: var(--shadow) }
 .legend button[aria-pressed="false"] { opacity: .45 }
@@ -1937,8 +1942,8 @@ function gradeView() {
   const nx = nextUp(st), only = mapTrail ? trailSubjects(mapTrail) : null, any = Object.values(st).some(Boolean);
   const card = (s, out) => {
     const c = st[s], n = bySubject[s].length, f = c === "doing" ? Math.max(...bySubject[s].map(r => stepFrac(r.id))) : 0;
-    const label = c === "done" ? "Concluída" : c === "doing" ? "Estudando" : nx.has(s) ? "Próxima" : "";
-    return `<button type="button" class="course gcard${c === "done" ? " done" : nx.has(s) ? " next" : ""}${out ? " out" : ""}" data-act="subject" data-v="${esc(s)}" data-s="${esc(s)}" style="--ac:${areaColor(subjectArea(s))}">${label ? `<span class="code">${label}</span>` : ""}<span class="dn">${esc(s)}</span><span class="di">${n} ${n === 1 ? "opção" : "opções"}</span>${f > 0 ? `<span class="cbar" aria-hidden="true"><i style="width:${Math.round(f * 100)}%"></i></span>` : ""}</button>`;
+    const tag = c === "done" ? `<span class="tag ok">Concluída</span>` : c === "doing" ? `<span class="tag kind">Estudando</span>` : nx.has(s) ? `<span class="tag todo">Próxima</span>` : "";
+    return `<button type="button" class="gcard${c === "done" ? " done" : ""}${out ? " out" : ""}" data-act="subject" data-v="${esc(s)}" data-s="${esc(s)}"><span class="dn">${esc(s)}</span><span class="gfoot"><span class="di">${n} ${n === 1 ? "opção" : "opções"}</span>${tag}</span>${f > 0 ? `<span class="cbar" aria-hidden="true"><i style="width:${Math.round(f * 100)}%"></i></span>` : ""}</button>`;
   };
   const chains = gradeChains(SEQ, s => !!bySubject[s]), inChain = new Set(chains.flatMap(c => c.items));
   const html = AREA_ORDER.filter(a => mapAreas.has(a)).map(a => {
@@ -1950,7 +1955,7 @@ function gradeView() {
       ${rest.length ? `<p class="small muted">${mine.length ? "Outras da área, ainda sem ordem" : "Ainda sem ordem entre elas"}</p><div class="gmore">${rest.map(s => card(s)).join("")}</div>` : ""}
     </section>`;
   }).join("");
-  const key = any ? `<p class="cgrid-key"><span><i class="done"></i>concluída</span><span><i class="doing"></i>estudando</span><span><i class="next"></i>próxima</span></p>` : `<p class="small muted">Quando você marca aulas ou cursos, o mapa mostra onde está e o que vem depois.</p>`;
+  const key = any ? `<p class="tags gkey"><span class="tag ok">Concluída</span><span class="tag kind">Estudando</span><span class="tag todo">Próxima</span></p>` : `<p class="small muted">Quando você marca aulas ou cursos, o mapa mostra onde está e o que vem depois.</p>`;
   return html ? key + html : `<p class="empty">Nenhuma área escolhida. <button class="lnk" data-act="map-all">Mostrar todas</button></p>`;
 }
 /* Finds a subject on the current map: on the grid, scrolls to its card (showing its area if hidden); on the network, focuses it */
