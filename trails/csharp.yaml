@@ -21,3 +21,7 @@ steps:
   module: Web
   required: false
   comment: Módulo oficial do Microsoft Learn, em português.
+- resource: microsoft-freecodecamp-foundational-csharp
+  module: Certificação
+  required: false
+  comment: Em inglês. Fecha a trilha com uma certificação gratuita de C# do Microsoft e do freeCodeCamp.

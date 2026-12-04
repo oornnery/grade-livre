@@ -18,6 +18,10 @@ steps:
   module: Fundamentos
   required: false
   comment: Livro do IME-USP.
+- resource: helsinki-java-programming-mooc
+  module: Fundamentos
+  required: false
+  comment: Em inglês. Exercícios corrigidos na hora e certificado gratuito, da Universidade de Helsinque.
 - resource: curso-em-video-poo-java
   module: Orientação a objetos
 - resource: iluwatar-java-design-patterns

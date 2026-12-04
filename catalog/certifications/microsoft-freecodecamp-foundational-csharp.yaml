@@ -1,0 +1,15 @@
+id: microsoft-freecodecamp-foundational-csharp
+name: Foundational C# with Microsoft
+type: certificação
+institution: Microsoft + freeCodeCamp
+area: Computação
+topic: C#
+level: básico
+language: inglês
+cost: gratuito
+free_certificate: true
+url: https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/
+note: 'Certificação gratuita de C#: cerca de 35 horas de curso no Microsoft Learn, com um troféu por parte, e uma prova de 1 hora com 80 questões no freeCodeCamp.'
+curation_note: Indicado num reel do @diasdev_. Formato conferido no anúncio do freeCodeCamp (freecodecamp.org/news/free-microsoft-c-sharp-certification) em 2026-12-04.
+verified: true
+added: '2026-12-04'

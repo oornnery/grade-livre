@@ -5,7 +5,8 @@ area: Computação
 topic: IA e dados
 language: inglês
 cost: gratuito
+free_certificate: true
 url: https://www.kaggle.com/learn
 verified: true
-note: Minicursos práticos de Python, pandas, SQL e aprendizado de máquina.
+note: Minicursos práticos de Python, pandas, SQL e aprendizado de máquina, com certificado gratuito por curso.
 curation_note: Abriu num navegador na conferência de 2026-12-02 (o site recusa robôs).

@@ -1,0 +1,16 @@
+id: helsinki-java-programming-mooc
+name: Java Programming I e II (MOOC.fi)
+type: curso com exercícios
+institution: University of Helsinki
+area: Computação
+topic: Java
+subject: Java
+level: básico
+language: inglês
+cost: gratuito
+free_certificate: true
+url: https://java-programming.mooc.fi/
+note: Dois cursos de sete partes cada, com exercícios corrigidos na hora num ambiente de programação de verdade; certificado gratuito para cada um.
+curation_note: Indicado num reel do @diasdev_. Conferido em 2026-12-04, a página avisa que o curso é legado, sem créditos ECTS nem provas e sem atualização; os certificados de cada curso seguem em mooc.fi/en/profile/completions. Para créditos, a universidade indica o Python Programming MOOC.
+verified: true
+added: '2026-12-04'
