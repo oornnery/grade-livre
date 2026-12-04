@@ -1,0 +1,14 @@
+id: data-engineering-community-data-engineering-wiki
+name: Data Engineering Wiki
+type: wiki (repositório GitHub)
+institution: GitHub · Data Engineering Community
+area: Computação
+topic: Bancos de dados e SQL
+language: inglês
+license: CC0 1.0
+url: https://dataengineering.wiki/Index
+github: data-engineering-community/data-engineering-wiki
+verified: true
+added: '2026-12-04'
+note: Wiki aberta da comunidade de engenharia de dados, com conceitos, guias, ferramentas e um roteiro para começar.
+curation_note: Mantida pela comunidade do r/dataengineering. Os links de "Learning Resources" ficam num Airtable embutido; a sequência da trilha data-engineering segue o guia "Getting Started With Data Engineering".
