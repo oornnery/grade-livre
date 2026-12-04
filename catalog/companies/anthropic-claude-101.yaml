@@ -1,0 +1,15 @@
+id: anthropic-claude-101
+name: Claude 101
+type: curso
+institution: Anthropic
+area: Computação
+topic: IA e dados
+level: básico
+language: inglês
+cost: gratuito
+free_certificate: true
+url: https://anthropic.skilljar.com/claude-101
+note: Como usar o Claude no trabalho do dia a dia e os recursos principais, com certificado de conclusão.
+curation_note: Indicado num reel do @fabianobelmonte (quatro cursos de IA grátis). Página e certificado de conclusão conferidos em 2026-12-04.
+verified: true
+added: '2026-12-04'
