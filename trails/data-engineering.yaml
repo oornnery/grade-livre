@@ -1,0 +1,107 @@
+id: data-engineering
+order: 46
+title: Engenharia de dados
+description: SQL, modelagem, Python, nuvem e pipelines, na ordem do guia da Data Engineering Wiki, até o projeto do Data Engineering Zoomcamp.
+status: draft
+sources:
+- name: Data Engineering Wiki, Getting Started With Data Engineering (CC0)
+  url: https://dataengineering.wiki/Guides/Getting+Started+With+Data+Engineering
+- name: DataTalksClub Data Engineering Zoomcamp
+  url: https://github.com/DataTalksClub/data-engineering-zoomcamp
+steps:
+- resource: data-engineering-community-data-engineering-wiki
+  module: Conceitos
+  required: true
+  comment: Em inglês. Leia o FAQ e os conceitos de pipeline, lote e streaming, OLTP e OLAP, bancos relacionais e não relacionais.
+- resource: curso-em-video-banco-de-dados-mysql
+  module: SQL e bancos de dados
+  required: true
+- resource: cs50-sql-introduction-to-databases-with-sql
+  module: SQL e bancos de dados
+  required: false
+  comment: Em inglês. Mais completo, com exercícios corrigidos.
+- resource: boson-curso-de-postgresql-bancos-de-dados
+  module: SQL e bancos de dados
+  required: false
+  comment: O PostgreSQL é o banco mais usado em engenharia de dados.
+- resource: hashtag-funcoes-de-janela-no-sql
+  module: SQL e bancos de dados
+  required: true
+  comment: Funções de janela, presentes em quase toda consulta analítica.
+- resource: select-star-sql
+  module: SQL e bancos de dados
+  required: false
+  comment: 'Prática: consultas num conjunto de dados real.'
+- resource: postgresql-exercises
+  module: SQL e bancos de dados
+  required: false
+  comment: 'Prática: exercícios de PostgreSQL, do básico a funções de janela.'
+- resource: boson-curso-de-modelagem-de-dados
+  module: Modelagem de dados
+  required: true
+  comment: Modelagem relacional; o zoomcamp mostra depois a modelagem dimensional, de data warehouse.
+- resource: mattm-sql-style-guide
+  module: Modelagem de dados
+  required: false
+  comment: Um padrão de escrita de SQL para equipes.
+- resource: curso-em-video-python-mundo-1
+  module: Python
+  required: true
+- resource: curso-em-video-python-mundo-2
+  module: Python
+  required: true
+- resource: curso-em-video-python-mundo-3
+  module: Python
+  required: true
+- resource: corey-schafer-pandas
+  module: Python
+  required: true
+  comment: Em inglês. Ler, limpar e juntar tabelas com pandas.
+- resource: programador-lhama-scrapper-python-etl-pipeline
+  module: Python
+  required: false
+  comment: 'Prática: um primeiro pipeline de extração, transformação e carga.'
+- resource: curso-em-video-linux-primeiros-passos
+  module: Linux, Git e Docker
+  required: true
+- resource: curso-em-video-git-e-github
+  module: Linux, Git e Docker
+  required: true
+- resource: descomplicando-o-docker
+  module: Linux, Git e Docker
+  required: true
+- resource: jean-diogo-aws-cloud-practitioner
+  module: Nuvem
+  required: true
+  comment: A wiki indica a AWS para quem não sabe qual nuvem escolher.
+- resource: aws-skill-builder
+  module: Nuvem
+  required: false
+- resource: terraform-zero-to-hero
+  module: Nuvem
+  required: false
+  comment: Em inglês. Infraestrutura como código, usada no zoomcamp.
+- resource: data-with-marc-apache-airflow-for-beginners
+  module: Pipelines
+  required: true
+  comment: Em inglês. Orquestração de pipelines.
+- resource: datatalksclub-data-engineering-zoomcamp
+  module: Pipelines
+  required: true
+  comment: Em inglês. O curso que junta tudo, com projeto final; data warehouse, dbt, Spark e Kafka.
+- resource: danielbeach-data-engineering-practice
+  module: Pipelines
+  required: false
+  comment: 'Prática: exercícios curtos de pipeline com Docker.'
+- resource: eth-big-data-eth-zurich-fall-2023
+  module: Para aprofundar
+  required: false
+  comment: Em inglês. A teoria por trás do armazenamento e do processamento em larga escala.
+- resource: cmu-15-445-645-database-systems-andy-pavlo
+  module: Para aprofundar
+  required: false
+  comment: Em inglês. Como um banco de dados funciona por dentro.
+- resource: use-the-index-luke
+  module: Para aprofundar
+  required: false
+  comment: Índices e desempenho de consultas.
