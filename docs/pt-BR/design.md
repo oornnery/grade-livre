@@ -53,12 +53,12 @@ Os controles usam três alturas: 32, 36 e 40 px.
 - **Grade** (`trailGrid`), na página de uma trilha com mais de um módulo: uma coluna numerada por módulo; uma caixa por etapa com código, disciplina e instituição.
   No celular as colunas rolam para o lado, uma de cada vez.
 - **Mapa** (`viewMap`), duas abas. "Grade" (`gradeView`, a padrão): por área, as sequências da ordem de estudo
-  (`SEQ`) da esquerda para a direita com setas, uma caixa `.course` por disciplina com uma faixa da cor da área à
-  esquerda; uma sequência que chega a uma disciplina já posta termina em "segue em X"; as disciplinas da área ainda
+  (`SEQ`) da esquerda para a direita com setas, um cartão `.gcard` por disciplina (borda de 1px, nome, número de
+  opções e uma etiqueta de estado); uma sequência que chega a uma disciplina já posta termina em "segue em X"; as disciplinas da área ainda
   sem ordem vêm depois, em grade. "Rede" (`drawMap`, d3): a rede, cada área puxada para o seu lugar (a maior no meio),
   setas na ordem de estudo, nomes pelo zoom (os maiores sempre, mais a partir de 0,9x, todos a partir de 1,8x). As
-  duas mostram o progresso: concluída (verde), estudando (contorno ou barra verde) e próxima (âmbar tracejado: a
-  disciplina depois de uma concluída, ainda não começada). No celular o filtro de áreas fica recolhido em "Áreas".
+  duas mostram o progresso: na grade, as etiquetas "Concluída" (verde), "Estudando" (neutra, com barra verde) e
+  "Próxima" (âmbar: a disciplina depois de uma concluída, ainda não começada); na rede, anéis nas mesmas cores. No celular o filtro de áreas fica recolhido em "Áreas".
   `#map-<trilha>` destaca as disciplinas de uma trilha e apaga o resto; a página da trilha leva até lá pelo bloco
   "No mapa", com as disciplinas que vêm antes e depois da trilha.
 - **Faixa** (`trailCard`): um segmento por etapa da trilha, com a mesma convenção da grade. Uma etapa começada aula
