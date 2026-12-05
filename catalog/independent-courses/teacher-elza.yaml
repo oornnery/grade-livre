@@ -1,0 +1,16 @@
+id: teacher-elza
+name: Teacher Elza (canal)
+type: canal
+institution: Teacher Elza
+professors:
+- Elza
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+language: português
+url: https://www.youtube.com/@TeacherElza
+verified: true
+note: Inglês explicado em português por uma professora que aprendeu sozinha e aplica os testes TOEIC e TOEFL.
+curation_note: Canal UCLcEf6mtkozsPhkakN0u-TQ conferido pela página do YouTube em 2026-12-05. Indicação do usuário para o nível iniciante.
+added: '2026-12-05'

@@ -1,0 +1,16 @@
+id: google-web-dev-learn
+name: web.dev Learn
+type: plataforma de cursos
+institution: Google (equipe do Chrome)
+area: Computação
+topic: Desenvolvimento web
+subject: Desenvolvimento web
+level: básico
+language: inglês
+cost: gratuito
+url: https://web.dev/learn
+verified: true
+note: 'Cursos em texto, sem cadastro: HTML, CSS, JavaScript, acessibilidade, formulários, imagens, design responsivo, desempenho,
+  PWA, privacidade, testes e IA na web.'
+curation_note: Página conferida em 2026-12-05 (12 cursos em /learn). Indicado num vídeo do @softwarewithnick.
+added: '2026-12-05'
