@@ -21,6 +21,14 @@ steps:
   module: Começo
   required: false
   comment: O básico com um professor nativo que explica em português.
+- resource: teacher-elza
+  module: Começo
+  required: false
+  comment: Mais aulas do básico, explicadas em português.
+- resource: abc-fluent
+  module: Começo
+  required: false
+  comment: Playlists em ordem, do Nível 0 ao 5.
 - resource: carina-fragozo-melhore-sua-pronuncia
   module: Começo
   comment: Os sons que mais confundem brasileiros, antes de criar vícios.
@@ -112,6 +120,26 @@ steps:
   module: Ouvir todo dia
   required: false
   comment: Completar letras de música treina o ouvido.
+- resource: learn-english-with-tv-series
+  module: Ouvir todo dia
+  required: false
+  comment: Cenas de séries explicadas fala por fala.
+- resource: english-with-lucy
+  module: Ouvir todo dia
+  required: false
+  comment: Aulas inteiras em inglês, com sotaque britânico.
+- resource: easy-english
+  module: Ouvir todo dia
+  required: false
+  comment: Entrevistas na rua, com legenda em inglês.
+- resource: cut
+  module: Ouvir todo dia
+  required: false
+  comment: Para o nível avançado; conversas rápidas e sem roteiro.
+- resource: sydney-serena
+  module: Ouvir todo dia
+  required: false
+  comment: Para o nível avançado; vlogs em inglês informal.
 - resource: carina-fragozo-tempos-verbais
   module: Gramática intermediária
   comment: Os tempos verbais em ordem, até o present perfect.
@@ -157,6 +185,10 @@ steps:
 - resource: rachels-english-reduction-and-linking
   module: Falar
   comment: Como as palavras se juntam na fala rápida.
+- resource: hadar-shemesh-accents-way
+  module: Falar
+  required: false
+  comment: Pronúncia e fluência com uma professora que também não é nativa.
 - resource: bbc-learning-english-tims-pronunciation-workshop
   module: Falar
   required: false

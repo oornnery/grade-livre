@@ -27,6 +27,10 @@ steps:
 - resource: w3c-wai-developing
   module: HTML e CSS
   comment: Em inglês.
+- resource: google-web-dev-learn
+  module: HTML e CSS
+  required: false
+  comment: Cursos do Google em texto para HTML, CSS, JavaScript e acessibilidade. Em inglês.
 - resource: w3schools
   required: false
   comment: Referência rápida, com exemplos para editar.

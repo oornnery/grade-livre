@@ -1,0 +1,16 @@
+id: professor-kenny
+name: Professor Kenny (canal)
+type: canal
+institution: Professor Kenny
+professors:
+- Kenny
+area: Humanidades
+topic: Idiomas
+subject: Inglês
+level: básico
+language: português
+url: https://www.youtube.com/@PROFESSORKENNYOFICIAL
+verified: true
+note: Professor nativo do Canadá que mora no Brasil e explica o inglês em português, com aulas curtas para quem está começando.
+curation_note: Canal UC3re-b1oD9iJYwPjPz1CQZg conferido pela página do YouTube em 2026-12-05. Indicação do usuário para o nível iniciante.
+added: '2026-12-05'
