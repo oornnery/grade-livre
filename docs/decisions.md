@@ -16,6 +16,8 @@ English · [Português](pt-BR/decisions.md)
   file only: `LICENSE` is the MIT text, and the README states the data license with a link to its terms. The lists
   the trail sequences follow stay credited in each trail's `sources` and on the "Fontes" page. The indexed
   resources are covered by neither license.
+- **Contact:** an e-mail address set as `CONTACT_EMAIL` in `.env`, shown on the privacy page and in the footer;
+  nothing in the code names it.
 
 ## 2026-12-02
 

@@ -14,6 +14,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import secrets
 import sqlite3
 import time
@@ -77,9 +78,18 @@ def connect() -> sqlite3.Connection:
 
 
 def offers() -> dict:
-    """What this server has on: the sign-in providers (none: progress stays in the browser), the AI assistant and the
-    donation channels."""
-    return {"providers": configured(), "ai": bool(os.environ.get("OPENROUTER_API_KEY")), "donate": donations()}
+    """What this server has on: the sign-in providers (none: progress stays in the browser), the AI assistant, the
+    donation channels and the contact e-mail."""
+    return {
+        "providers": configured(), "ai": bool(os.environ.get("OPENROUTER_API_KEY")), "donate": donations(),
+        "contact": contact(),
+    }
+
+
+def contact() -> str:
+    """The contact e-mail from .env, shown on the privacy page and in the footer; only one plain address counts."""
+    email = os.environ.get("CONTACT_EMAIL", "").strip()
+    return email if len(email) <= 254 and re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", email) else ""
 
 
 PIX_MAX = 77  # the longest Pix key, an e-mail address

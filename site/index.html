@@ -549,7 +549,7 @@ details > summary.lnk::-webkit-details-marker { display: none }
 @media (min-width: 860px) { .aifab { display: none } }
 .ai-open .aifab { display: none }
 .aipanel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line); box-shadow: var(--shadow-md); padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(12px + env(safe-area-inset-bottom, 0px)) }
-.aibtn[hidden], .aifab[hidden], .aipanel[hidden], [data-donate][hidden] { display: none }
+.aibtn[hidden], .aifab[hidden], .aipanel[hidden], [data-donate][hidden], [data-contact][hidden] { display: none }
 .aipanel > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line) }
 .aipanel h2 { font-size: 16px }
 .aipanel > header .row-btns { flex-wrap: nowrap }
@@ -653,7 +653,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
     </nav>
     <nav aria-label="Projeto">
       <h2>Projeto</h2>
-      <a href="#about">Sobre</a><a href="#donate" data-donate hidden>Apoiar</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
+      <a href="#about">Sobre</a><a href="#donate" data-donate hidden>Apoiar</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a data-contact hidden>Contato</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
     </nav>
     <div>
       <h2>Responsável</h2>
@@ -733,7 +733,7 @@ const KEY = "grade-livre-v2", PREVIEW = !!window.claude;
    (the preview, and a server with an OpenRouter key). On the served site, /api/me sets both. */
 let LOCAL = PREVIEW, AI_ON = PREVIEW;
 /* The donation channels the server's .env sets: { pix, patreon, picpay }, each optional */
-let DONATE = {};
+let DONATE = {}, CONTACT = "";
 const DONATE_NAMES = { pix: "Pix", patreon: "Patreon", picpay: "PicPay" };
 const donateOn = () => Object.keys(DONATE_NAMES).filter(k => DONATE[k]);
 const orList = xs => xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ou ${xs[xs.length - 1]}` : xs.join("");
@@ -800,6 +800,7 @@ const account = PREVIEW ? Promise.resolve() : fetch("/api/me").then(r => {
   if (!j || typeof j !== "object") { keepLocal(); return; }
   AI_ON = !!j.ai;
   DONATE = j.donate && typeof j.donate === "object" ? j.donate : {};
+  CONTACT = typeof j.contact === "string" ? j.contact : "";
   ACC.providers = j.providers || [];
   if (!ACC.providers.length && !j.user) { keepLocal(); return; }
   if (!j.user) return;
@@ -2675,7 +2676,7 @@ function viewPrivacy() {
     ${PREVIEW ? `    <h2>Prévia no claude.ai</h2>
     <p>Na prévia publicada no claude.ai, curtidas e acessos ficam guardados pelo claude.ai na sua conta de lá, e as contagens aparecem para todos. As perguntas à IA vão ao Claude pela sua conta. Lá vale a política de privacidade da Anthropic.</p>` : ""}
     <h2>Responsável e contato</h2>
-    <p>O Grade Livre é mantido por ${ext("https://github.com/oornnery", "@oornnery")}, responsável pelos dados tratados aqui. Fale por uma ${ext(REPO + "/issues", "issue no GitHub")} ou, em assunto privado, por um ${ext(REPO + "/security/advisories/new", "relato privado")}.</p>
+    <p>O Grade Livre é mantido por ${ext("https://github.com/oornnery", "@oornnery")}, responsável pelos dados tratados aqui. Fale ${CONTACT ? `pelo e-mail <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>, por uma` : "por uma"} ${ext(REPO + "/issues", "issue no GitHub")} ou, em assunto privado, por um ${ext(REPO + "/security/advisories/new", "relato privado")}.</p>
     <h2>Seus direitos</h2>
     <p>A LGPD (Lei 13.709/2018, art. 18) garante confirmar se há tratamento, acessar, corrigir, apagar e levar seus dados, saber com quem são compartilhados e revogar o consentimento.</p>
     <p>${LOCAL ? `O que está no seu navegador você mesmo vê, leva e apaga em <a href="#account">Seus dados</a>.` : `O que está na conta você mesmo vê, leva e apaga em <a href="#account">Conta</a>.`} Para o resto, use o contato acima. Você também pode reclamar à ANPD, a Autoridade Nacional de Proteção de Dados.</p>
@@ -2764,6 +2765,7 @@ function route() {
   refreshDue();
   document.querySelectorAll(".aibtn, .aifab").forEach(b => { b.hidden = !AI_ON; });
   document.querySelectorAll("[data-donate]").forEach(a => { a.hidden = !donateOn().length; });
+  document.querySelectorAll("[data-contact]").forEach(a => { a.hidden = !CONTACT; a.href = "mailto:" + CONTACT; });
   const acct = $("#acct"); if (acct) { acct.hidden = LOCAL; acct.textContent = ACC.user ? "Conta" : "Entrar"; }
   if (document.body.classList.contains("ai-open") && !AI.ctl) aiRender();
   const h1 = $("h1", app); document.title = h1 && h !== "home" && h !== "" ? `${h1.textContent} · Grade Livre` : "Grade Livre";

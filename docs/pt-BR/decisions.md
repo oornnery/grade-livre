@@ -16,6 +16,8 @@
   arquivo só: o `LICENSE` é o texto da MIT, e o README declara a licença dos dados com o link para os termos. As
   listas que as sequências das trilhas seguem continuam creditadas no campo `sources` de cada trilha e na página
   "Fontes". Os materiais indexados não são cobertos por nenhuma das duas.
+- **Contato:** um endereço de e-mail definido como `CONTACT_EMAIL` no `.env`, mostrado na página de privacidade e
+  no rodapé; nada no código cita o endereço.
 
 ## 02/12/2026
 

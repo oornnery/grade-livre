@@ -100,6 +100,9 @@ As doações aparecem do mesmo jeito: `DONATE_PIX` (a chave; use uma chave aleat
 página), `DONATE_PATREON` e `DONATE_PICPAY` (links https). Cada uma preenchida põe o seu canal na página "Apoiar"
 (`#donate`), com link no rodapé, no menu Mais e no "Sobre"; sem nenhuma, a página e os links ficam ocultos.
 
+`CONTACT_EMAIL` é o endereço para onde as pessoas escrevem: preenchido, aparece em "Responsável e contato" na página
+de privacidade e como "Contato" no rodapé; vazio, o contato continua por issue no GitHub ou relato privado.
+
 O login precisa de um app OAuth em cada provedor, com as chaves no `.env` (o `.env.example` lista quais):
 
 - Google: console do Google Cloud, APIs e serviços, Credenciais, "ID do cliente OAuth" do tipo Aplicativo da Web. URI

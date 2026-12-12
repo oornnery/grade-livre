@@ -79,9 +79,9 @@ A survey of what the law and the services' terms require, by phase. Not a legal 
 before charging or adding ads.
 
 ### Before launch
-- [ ] The controller's name, a contact e-mail and, once selling, the CNPJ on the privacy page and in the footer;
-  today they say "Mantido por @oornnery" with contact by GitHub issue or private report. registro.br requires a CPF
-  or CNPJ for a .br domain
+- [x] A contact e-mail on the privacy page and in the footer, from `CONTACT_EMAIL` in `.env`
+- [ ] The controller's name and, once selling, the CNPJ on the privacy page and in the footer; today they say
+  "Mantido por @oornnery". registro.br requires a CPF or CNPJ for a .br domain
 - [x] Privacy policy (LGPD, Lei 13.709/2018, the Brazilian data protection law): `#privacy` in the single page, with
   what stays in the browser, no cookies or analytics, the third parties, the AI questions, legal basis, the art. 18
   rights and how to exercise them
