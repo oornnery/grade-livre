@@ -149,12 +149,22 @@ def test_unverified_email_or_a_foreign_state_does_not_sign_in(client, monkeypatc
 
 def test_providers_off_without_keys_and_dev_only_in_development(client, monkeypatch):
     monkeypatch.delenv("GITHUB_CLIENT_SECRET")
-    assert client.get("/api/me").json() == {"user": None, "providers": ["google"]}
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert client.get("/api/me").json() == {"user": None, "providers": ["google"], "ai": False}
     assert client.get("/auth/github", follow_redirects=False).status_code == 404
     assert client.get("/auth/dev", follow_redirects=False).status_code == 404
     monkeypatch.setenv("ENVIRONMENT", "development")
     assert client.get("/auth/dev", follow_redirects=False).status_code == 303
     assert client.get("/api/me").json()["user"]["email"] == "dev@localhost"
+
+
+def test_a_server_without_keys_offers_no_sign_in_and_no_ai(client, monkeypatch):
+    # the page then keeps progress in the browser and hides the assistant
+    for name in ("GOOGLE_CLIENT_ID", "GITHUB_CLIENT_ID", "OPENROUTER_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    assert client.get("/api/me").json() == {"user": None, "providers": [], "ai": False}
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    assert client.get("/api/me").json()["ai"] is True
 
 
 def test_state_saves_with_versions_and_refuses_a_stale_save(client, monkeypatch):

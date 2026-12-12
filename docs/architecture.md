@@ -42,7 +42,9 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
   Cálculo and `pyton` Python; explore ranks closer words first. The distinct words (~7,000) are indexed when a search
   box gets focus, with no library; a keystroke takes under 25 ms on the full catalog.
 - Progress, saved trails, reviews and study days are saved in the account (`app/accounts.py`), one JSON per
-  account; without an account nothing is saved. Only the claude.ai preview keeps them in `localStorage`.
+  account; without an account nothing is saved. When the server has no sign-in provider configured (`/api/me` says
+  so), and in the claude.ai preview, the page keeps them in `localStorage` instead; a later first sign-in moves that
+  copy into the account.
 - Lessons: `videos.json` (`{resource_id: [[video_id, title, seconds, embeddable], ...]}`) loads once, on the first
   resource or trail page, or on pages with trail cards once something was watched. Watched lessons are
   `S.watched = {video_id: "YYYY-MM-DD"}`. A step's fraction is watched over all lessons (1 when the resource is marked

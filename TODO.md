@@ -13,7 +13,8 @@ What was left for later. The RFxx codes are the requirements in the
 
 ## Launch (day 0)
 
-With login (progress saved only in the account), without payments or ads; donations only. In order:
+Without login or AI at first (progress in the browser; both turn on later by their keys in `.env`), without payments
+or ads; donations only. In order:
 
 - [ ] Register the domain and put its DNS on Cloudflare; the Tunnel points it to `http://localhost:8003`, with the WAF
   rate limiting rule ([deploy](docs/deploy.md))
@@ -63,6 +64,8 @@ With login (progress saved only in the account), without payments or ads; donati
 
 ## Account and progress
 
+- [x] Run without sign-in or AI keys: no keys in `.env` means progress stays in the browser ("Seus dados", with
+  download and upload) and the assistant is hidden; `/api/me` says what is on (`providers`, `ai`) ([deploy](docs/deploy.md#accounts))
 - [x] FastAPI with Google and GitHub login, linked from "Conta"; a Gmail joins the account with its e-mail (RF10)
 - [x] Progress, lists, saved trails and reviews on the server (RF11–RF13, RF15): one JSON per account, with versions
 - [x] Mark lectures as watched one by one (RF11): `S.watched`, in the browser; trail progress weighted by duration

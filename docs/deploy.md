@@ -88,6 +88,11 @@ with lessons to GHCR; the data stays in the Actions cache, so the image of each 
 
 ## Accounts
 
+Without keys, the site runs as it is: nothing is saved on the server, progress stays in each browser
+(`localStorage`, with a download and upload of the progress in "Seus dados"), and the assistant is off. No `.env`
+is needed. Each feature turns on by its key in `.env`: the sign-in providers and the assistant
+(`OPENROUTER_API_KEY`, see `.env.example`). `/api/me` tells the page what is on.
+
 Sign-in needs an OAuth app at each provider, with the keys in `.env` (`.env.example` lists them):
 
 - Google: Google Cloud console, APIs & Services, Credentials, "OAuth client ID" of type Web application. Authorized

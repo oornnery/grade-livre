@@ -90,6 +90,11 @@ GHCR; os dados ficam no cache do Actions, então a imagem de cada push em `main`
 
 ## Contas
 
+Sem chaves, o site roda como está: nada é salvo no servidor, o progresso fica em cada navegador
+(`localStorage`, com baixar e carregar o progresso em "Seus dados") e o assistente fica desligado. Não é preciso
+`.env`. Cada recurso liga pela sua chave no `.env`: os provedores de login e o assistente
+(`OPENROUTER_API_KEY`, veja o `.env.example`). O `/api/me` diz à página o que está ligado.
+
 O login precisa de um app OAuth em cada provedor, com as chaves no `.env` (o `.env.example` lista quais):
 
 - Google: console do Google Cloud, APIs e serviços, Credenciais, "ID do cliente OAuth" do tipo Aplicativo da Web. URI
