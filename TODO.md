@@ -28,7 +28,7 @@ or ads; donations only. In order:
 - [ ] `#privacy`: name Cloudflare among the services that receive the IP, if the site goes through it
 - [ ] Map the lessons again (`task videos`) less than 30 days before going live
 - [ ] Repository licenses (MIT for the code, CC BY 4.0 for the data, NOTICE with the lists used), below
-- [ ] Donations: the chosen channels in the footer and on "Sobre", below
+- [ ] Donations: set `DONATE_PIX` (a random key, not the CPF), `DONATE_PATREON` and `DONATE_PICPAY` in `.env`
 - [ ] GitHub: secret scanning, Dependabot alerts and protection for `main`
 - [ ] After going live: `/healthz`, the response headers (CSP, HSTS), a question to the assistant and the 429 when the
   limit runs out; then the sitemap in Google Search Console
@@ -131,7 +131,8 @@ before charging or adding ads.
 
 ## Support and ads
 
-- [ ] Donations: Pix, GitHub Sponsors or Apoia.se, with a link in the footer and on the "Sobre" (About) page
+- [x] Donations: Pix, Patreon and PicPay from `.env` (`DONATE_*`); page `#donate` ("Apoiar"), linked in the footer, the
+  More menu and "Sobre" only when a channel is set; `#privacy` says payment happens outside the site
 - [ ] Paid tiers for more AI and no ads (draft in [docs/plans.md](docs/plans.md)): R$ 5 without ads, R$ 15–20 with a
   larger AI budget and a choice of model; Mercado Pago or Stripe, with Pix
 - [ ] AI budget per account, metered on the server from the cost OpenRouter returns (docs/plans.md, "How to meter")

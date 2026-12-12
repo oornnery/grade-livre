@@ -95,6 +95,10 @@ Sem chaves, o site roda como está: nada é salvo no servidor, o progresso fica 
 `.env`. Cada recurso liga pela sua chave no `.env`: os provedores de login e o assistente
 (`OPENROUTER_API_KEY`, veja o `.env.example`). O `/api/me` diz à página o que está ligado.
 
+As doações aparecem do mesmo jeito: `DONATE_PIX` (a chave; use uma chave aleatória, não o CPF, porque ela aparece na
+página), `DONATE_PATREON` e `DONATE_PICPAY` (links https). Cada uma preenchida põe o seu canal na página "Apoiar"
+(`#donate`), com link no rodapé, no menu Mais e no "Sobre"; sem nenhuma, a página e os links ficam ocultos.
+
 O login precisa de um app OAuth em cada provedor, com as chaves no `.env` (o `.env.example` lista quais):
 
 - Google: console do Google Cloud, APIs e serviços, Credenciais, "ID do cliente OAuth" do tipo Aplicativo da Web. URI

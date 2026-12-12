@@ -150,7 +150,7 @@ def test_unverified_email_or_a_foreign_state_does_not_sign_in(client, monkeypatc
 def test_providers_off_without_keys_and_dev_only_in_development(client, monkeypatch):
     monkeypatch.delenv("GITHUB_CLIENT_SECRET")
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    assert client.get("/api/me").json() == {"user": None, "providers": ["google"], "ai": False}
+    assert client.get("/api/me").json() == {"user": None, "providers": ["google"], "ai": False, "donate": {}}
     assert client.get("/auth/github", follow_redirects=False).status_code == 404
     assert client.get("/auth/dev", follow_redirects=False).status_code == 404
     monkeypatch.setenv("ENVIRONMENT", "development")
@@ -160,11 +160,22 @@ def test_providers_off_without_keys_and_dev_only_in_development(client, monkeypa
 
 def test_a_server_without_keys_offers_no_sign_in_and_no_ai(client, monkeypatch):
     # the page then keeps progress in the browser and hides the assistant
-    for name in ("GOOGLE_CLIENT_ID", "GITHUB_CLIENT_ID", "OPENROUTER_API_KEY"):
+    for name in ("GOOGLE_CLIENT_ID", "GITHUB_CLIENT_ID", "OPENROUTER_API_KEY", "DONATE_PIX", "DONATE_PATREON", "DONATE_PICPAY"):
         monkeypatch.delenv(name, raising=False)
-    assert client.get("/api/me").json() == {"user": None, "providers": [], "ai": False}
+    assert client.get("/api/me").json() == {"user": None, "providers": [], "ai": False, "donate": {}}
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     assert client.get("/api/me").json()["ai"] is True
+
+
+def test_donation_channels_come_from_env_and_links_only_over_https(client, monkeypatch):
+    monkeypatch.setenv("DONATE_PIX", " 123e4567-e89b-12d3-a456-426614174000 ")
+    monkeypatch.setenv("DONATE_PATREON", "https://www.patreon.com/gradelivre")
+    monkeypatch.setenv("DONATE_PICPAY", "javascript:alert(1)")
+    assert client.get("/api/me").json()["donate"] == {
+        "pix": "123e4567-e89b-12d3-a456-426614174000", "patreon": "https://www.patreon.com/gradelivre"}
+    monkeypatch.setenv("DONATE_PIX", "x" * (accounts.PIX_MAX + 1))
+    monkeypatch.setenv("DONATE_PATREON", "http://www.patreon.com/gradelivre")
+    assert client.get("/api/me").json()["donate"] == {}
 
 
 def test_state_saves_with_versions_and_refuses_a_stale_save(client, monkeypatch):

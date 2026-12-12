@@ -77,8 +77,25 @@ def connect() -> sqlite3.Connection:
 
 
 def offers() -> dict:
-    """What this server has on: the sign-in providers (none: progress stays in the browser) and the AI assistant."""
-    return {"providers": configured(), "ai": bool(os.environ.get("OPENROUTER_API_KEY"))}
+    """What this server has on: the sign-in providers (none: progress stays in the browser), the AI assistant and the
+    donation channels."""
+    return {"providers": configured(), "ai": bool(os.environ.get("OPENROUTER_API_KEY")), "donate": donations()}
+
+
+PIX_MAX = 77  # the longest Pix key, an e-mail address
+
+
+def donations() -> dict:
+    """Donation channels from .env: the Pix key as text, the Patreon and PicPay pages only as https links."""
+    out = {}
+    pix = os.environ.get("DONATE_PIX", "").strip()
+    if 0 < len(pix) <= PIX_MAX:
+        out["pix"] = pix
+    for name in ("patreon", "picpay"):
+        url = os.environ.get(f"DONATE_{name.upper()}", "").strip()
+        if url.startswith("https://"):
+            out[name] = url
+    return out
 
 
 def configured() -> list[str]:

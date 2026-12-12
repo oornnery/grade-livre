@@ -549,7 +549,7 @@ details > summary.lnk::-webkit-details-marker { display: none }
 @media (min-width: 860px) { .aifab { display: none } }
 .ai-open .aifab { display: none }
 .aipanel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line); box-shadow: var(--shadow-md); padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(12px + env(safe-area-inset-bottom, 0px)) }
-.aibtn[hidden], .aifab[hidden], .aipanel[hidden] { display: none }
+.aibtn[hidden], .aifab[hidden], .aipanel[hidden], [data-donate][hidden] { display: none }
 .aipanel > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line) }
 .aipanel h2 { font-size: 16px }
 .aipanel > header .row-btns { flex-wrap: nowrap }
@@ -627,7 +627,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
         <div class="menupop">
           <a href="#books" data-nav="books">Livros</a><a href="#repos" data-nav="repos">Repositórios</a><a href="#platforms" data-nav="platforms">Plataformas</a><a href="#social" data-nav="social">Perfis</a><a href="#docs" data-nav="docs">Documentários</a>
           <hr><a href="#mine" data-nav="mine">Minhas trilhas</a><a href="#review" data-nav="review">Revisar cards</a><a href="#start" data-nav="start">Por onde começar</a>
-          <hr><a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a>
+          <hr><a href="#about">Sobre</a><a href="#donate" data-donate hidden>Apoiar</a><a href="#sources">Fontes e licenças</a>
         </div>
       </details>
       <a href="#suggest" data-nav="suggest" class="cta">Indicar</a>
@@ -653,7 +653,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
     </nav>
     <nav aria-label="Projeto">
       <h2>Projeto</h2>
-      <a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
+      <a href="#about">Sobre</a><a href="#donate" data-donate hidden>Apoiar</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
     </nav>
     <div>
       <h2>Responsável</h2>
@@ -690,6 +690,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ICONS = {
+  heart: '<path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.3 1.1 4.2 2.3h3C14.4 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/>',
   subjects: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
   map: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.3 7.2 15.6 7.6M7 8.3l1.4 7.3M16.5 10l-5.6 6.4"/>',
   books: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
@@ -731,6 +732,11 @@ const KEY = "grade-livre-v2", PREVIEW = !!window.claude;
 /* LOCAL: progress kept in this browser (the preview, and a server with no sign-in on). AI_ON: the assistant answers
    (the preview, and a server with an OpenRouter key). On the served site, /api/me sets both. */
 let LOCAL = PREVIEW, AI_ON = PREVIEW;
+/* The donation channels the server's .env sets: { pix, patreon, picpay }, each optional */
+let DONATE = {};
+const DONATE_NAMES = { pix: "Pix", patreon: "Patreon", picpay: "PicPay" };
+const donateOn = () => Object.keys(DONATE_NAMES).filter(k => DONATE[k]);
+const orList = xs => xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ou ${xs[xs.length - 1]}` : xs.join("");
 const EMPTY = () => ({ status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {}, notes: {}, mycards: [], checklists: {} });
 let S = EMPTY(), noteT = 0;
 const ACC = { user: null, providers: [], version: 0, ready: PREVIEW, timer: 0, warned: false, queue: Promise.resolve(), busy: 0, replace: false };
@@ -793,6 +799,7 @@ const account = PREVIEW ? Promise.resolve() : fetch("/api/me").then(r => {
 }).then(j => {
   if (!j || typeof j !== "object") { keepLocal(); return; }
   AI_ON = !!j.ai;
+  DONATE = j.donate && typeof j.donate === "object" ? j.donate : {};
   ACC.providers = j.providers || [];
   if (!ACC.providers.length && !j.user) { keepLocal(); return; }
   if (!j.user) return;
@@ -1635,6 +1642,7 @@ function viewMore() {
   <section><div class="sechead"><h2>Projeto</h2></div><div class="items">${[
     ["plus", "#suggest", "Indicar material", "Sugira um curso, livro ou plataforma", null],
     ["info", "#about", "Sobre", "Como o catálogo é feito", null],
+    ...(donateOn().length ? [["heart", "#donate", "Apoiar", orList(donateOn().map(k => DONATE_NAMES[k])), null]] : []),
     ["books", "#sources", "Fontes e licenças", "De onde vem cada coisa", null],
     ["shield", "#privacy", "Privacidade", "O que fica no navegador e quem recebe dados", null],
     ["doc", "#terms", "Termos de uso", "Regras para usar o site", null],
@@ -2602,6 +2610,7 @@ function viewAbout() {
     <p class="lead">Há muito curso universitário gratuito no YouTube, mas espalhado. O Grade Livre é uma curadoria desses cursos: junta por disciplina, em trilhas, com cards de revisão. Livros abertos, repositórios e plataformas entram como complemento.</p>
     <p>${LOCAL ? "O progresso fica salvo no seu navegador." : "A conta serve só para salvar o progresso."} Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
     <p>Catálogo, trilhas e cards são arquivos num repositório público no GitHub. Cada mudança tem autor e histórico.</p>
+    ${donateOn().length ? `<p>O site é gratuito e sem anúncios. Quem quiser pode <a href="#donate">apoiar o projeto</a>.</p>` : ""}
     <h2>Curadoria</h2>
     <p>Qualquer pessoa indica um material ou pede um ajuste por uma issue pública. O material entra depois que alguém confere o link, a qualidade e os dados:</p>
     <ol><li>Gratuito e publicado pelo próprio autor ou instituição.</li><li>Curso completo ou em andamento, não vídeo solto.</li><li>Autor conhecido.</li><li>Áudio e imagem bons para estudar.</li></ol>
@@ -2614,6 +2623,19 @@ function viewAbout() {
       <li>Indicar gera o texto da issue para copiar. Com o repositório no ar, abre direto no GitHub.</li>
       <li>“A revisar” são playlists achadas nos canais pela API do YouTube que a curadoria ainda não viu.</li>
     </ul>
+  </section>`;
+}
+/* Donations: only the channels the server's .env sets */
+function viewDonate() {
+  const d = DONATE, out = (href, text) => `<div class="row-btns"><a class="btn small" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}</a></div>`;
+  return `
+  <section class="prose">
+    <h1>Apoiar</h1>
+    <p class="lead">O Grade Livre é gratuito e sem anúncios. Quem quiser apoiar a curadoria e o servidor pode usar um destes canais.</p>
+    ${d.pix ? `<h2>Pix</h2><p>Qualquer valor, pelo app do seu banco. Chave: <code>${esc(d.pix)}</code></p><div class="row-btns"><button type="button" class="btn small" data-act="copy-pix">Copiar chave Pix</button></div>` : ""}
+    ${d.patreon ? `<h2>Patreon</h2><p>Apoio todo mês.</p>${out(d.patreon, "Abrir o Patreon")}` : ""}
+    ${d.picpay ? `<h2>PicPay</h2><p>Pelo app do PicPay.</p>${out(d.picpay, "Abrir o PicPay")}` : ""}
+    <p class="small muted">O pagamento acontece fora do site. Veja a <a href="#privacy">Privacidade</a>.</p>
   </section>`;
 }
 /* Legal pages: they describe what the site does today; change them before login, ads or plans exist */
@@ -2648,6 +2670,7 @@ function viewPrivacy() {
       <li>cdnjs entrega a biblioteca d3, só na página do Mapa.</li>
       <li>YouTube: quando uma aula toca, o site carrega o player em modo de privacidade aprimorada (youtube-nocookie.com) e o script do player (youtube.com). Títulos e durações das aulas vêm da API do YouTube. Valem os ${ext("https://www.youtube.com/t/terms", "Termos de Serviço do YouTube")} e a ${ext("https://policies.google.com/privacy", "Política de Privacidade do Google")}.</li>
       <li>Ao abrir um material, você vai para o site original, que tem a própria política.</li>
+      ${donateOn().length ? `<li>Doações acontecem fora do site, ${orList([DONATE.patreon && "no Patreon", DONATE.picpay && "no PicPay", DONATE.pix && "no app do seu banco, por Pix"].filter(Boolean))}, com as regras de cada um. O site não recebe dados de pagamento, mas o responsável vê quem doou como cada serviço mostra${DONATE.pix ? " (num Pix, o nome e parte do CPF)" : ""}.</li>` : ""}
     </ul>
     ${PREVIEW ? `    <h2>Prévia no claude.ai</h2>
     <p>Na prévia publicada no claude.ai, curtidas e acessos ficam guardados pelo claude.ai na sua conta de lá, e as contagens aparecem para todos. As perguntas à IA vão ao Claude pela sua conta. Lá vale a política de privacidade da Anthropic.</p>` : ""}
@@ -2718,6 +2741,7 @@ function route() {
   else if (h === "account" || h === "login-failed" || h === "login-link") html = viewAccount(h === "login-link" ? "link" : h === "login-failed"), nav = "account";
   else if (h === "suggest") html = viewSuggest();
   else if (h === "about") html = viewAbout();
+  else if (h === "donate" && donateOn().length) html = viewDonate();
   else if (h === "privacy") html = viewPrivacy();
   else if (h === "terms") html = viewTerms();
   else if (h.startsWith("res-") && h.includes("~")) { location.replace("#lesson-" + h.slice(4)); return; } // old lesson links
@@ -2739,6 +2763,7 @@ function route() {
   const mm = $("#moremenu"); if (mm) { mm.open = false; const inMore = !!mm.querySelector(`[data-nav="${nav}"]`); mm.querySelector("summary").toggleAttribute("aria-current", inMore); if (inMore) $(".tabbar [data-nav=more]")?.setAttribute("aria-current", "page"); }
   refreshDue();
   document.querySelectorAll(".aibtn, .aifab").forEach(b => { b.hidden = !AI_ON; });
+  document.querySelectorAll("[data-donate]").forEach(a => { a.hidden = !donateOn().length; });
   const acct = $("#acct"); if (acct) { acct.hidden = LOCAL; acct.textContent = ACC.user ? "Conta" : "Entrar"; }
   if (document.body.classList.contains("ai-open") && !AI.ctl) aiRender();
   const h1 = $("h1", app); document.title = h1 && h !== "home" && h !== "" ? `${h1.textContent} · Grade Livre` : "Grade Livre";
@@ -2773,6 +2798,7 @@ document.addEventListener("click", e => {
     case "gen-task": { const p = aiPage(); if (p.lesson) genTask({ resource: p.resource, lesson: p.lesson, notes: p.notes }, p.lesson, v); else if (p.trail) genTask({ trail: p.trail }, "trail:" + p.trail, v); else if (p.resource) genTask({ resource: p.resource }, "res:" + p.resource, v); break; }
     case "gen-stop": if (LG.ctl) LG.ctl.abort(); break;
     case "gen-close": if (LG.ctl) LG.ctl.abort(); Object.assign(LG, { vid: "", task: "", text: "", busy: false, err: "", ctl: null }); redrawGen(); break;
+    case "copy-pix": navigator.clipboard?.writeText(DONATE.pix || "").then(() => toast("Chave Pix copiada"), () => toast("Não deu para copiar. Selecione a chave e copie.")); break;
     case "gen-copy": navigator.clipboard?.writeText(LG.text).then(() => toast("Copiado"), () => toast("Não deu para copiar aqui")); break;
     case "chk-save": { const p = aiPage(), items = checkItems(LG.text); if (p.trail && items.length) { S.checklists[p.trail] = { items, done: [], at: todayISO() }; save(); route(); toast("Checklist salvo"); } break; }
     case "chk": { const c = S.checklists[aiPage().trail]; if (c) { const i = +v; c.done = el.checked ? [...new Set([...c.done, i])] : c.done.filter(x => x !== i); save(); const h = $("#tcheck .muted"); if (h) h.textContent = `${c.done.length} de ${c.items.length}`; } break; }

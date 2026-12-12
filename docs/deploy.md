@@ -93,6 +93,10 @@ Without keys, the site runs as it is: nothing is saved on the server, progress s
 is needed. Each feature turns on by its key in `.env`: the sign-in providers and the assistant
 (`OPENROUTER_API_KEY`, see `.env.example`). `/api/me` tells the page what is on.
 
+Donations show the same way: `DONATE_PIX` (the key; use a random key, not a CPF, since it shows on the page),
+`DONATE_PATREON` and `DONATE_PICPAY` (https links). Each one set adds its channel to the "Apoiar" page (`#donate`),
+linked in the footer, the More menu and "Sobre"; with none, the page and its links stay hidden.
+
 Sign-in needs an OAuth app at each provider, with the keys in `.env` (`.env.example` lists them):
 
 - Google: Google Cloud console, APIs & Services, Credentials, "OAuth client ID" of type Web application. Authorized
