@@ -2,6 +2,17 @@
 
 [English](../decisions.md) · Português
 
+## 12/12/2026
+
+- **Lançamento sem contas nem IA:** a primeira versão pública roda sem chaves. Cada recurso liga pelas suas chaves no
+  `.env` (provedores de login, `OPENROUTER_API_KEY`, `DONATE_*`), e o `/api/me` diz à página o que está ligado. Sem
+  provedor de login, o progresso fica no navegador (`localStorage`), com baixar e carregar em "Seus dados"; isso
+  substitui "sem conta, nada fica guardado" só nesse caso. Com o login ligado, volta a valer a regra de 02/12/2026,
+  e o que o navegador guardou entra na conta no primeiro login.
+- **Domínio:** gradelivre.dev, definido como `PUBLIC_URL` no `.env`; nada no código cita o domínio.
+- **Doações:** Pix, Patreon e PicPay, cada um só aparece quando a sua variável `DONATE_*` está definida; o pagamento
+  acontece fora do site.
+
 ## 02/12/2026
 
 - **Contas:** o progresso só fica salvo com conta, por Google ou GitHub; sem conta, nada fica guardado, nem no

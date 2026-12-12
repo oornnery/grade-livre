@@ -76,6 +76,28 @@ def connect() -> sqlite3.Connection:
     return con
 
 
+def offers() -> dict:
+    """What this server has on: the sign-in providers (none: progress stays in the browser), the AI assistant and the
+    donation channels."""
+    return {"providers": configured(), "ai": bool(os.environ.get("OPENROUTER_API_KEY")), "donate": donations()}
+
+
+PIX_MAX = 77  # the longest Pix key, an e-mail address
+
+
+def donations() -> dict:
+    """Donation channels from .env: the Pix key as text, the Patreon and PicPay pages only as https links."""
+    out = {}
+    pix = os.environ.get("DONATE_PIX", "").strip()
+    if 0 < len(pix) <= PIX_MAX:
+        out["pix"] = pix
+    for name in ("patreon", "picpay"):
+        url = os.environ.get(f"DONATE_{name.upper()}", "").strip()
+        if url.startswith("https://"):
+            out[name] = url
+    return out
+
+
 def configured() -> list[str]:
     on = [p for p in PROVIDERS if os.environ.get(f"{p.upper()}_CLIENT_ID") and os.environ.get(f"{p.upper()}_CLIENT_SECRET")]
     return on + (["dev"] if development() else [])
@@ -245,7 +267,7 @@ async def me(request: Request) -> JSONResponse:
     """Who is signed in and their saved state; without a session, which providers the site offers."""
     user = user_of(request)
     if not user:
-        return JSONResponse({"user": None, "providers": configured()}, headers={"Cache-Control": "no-store"})
+        return JSONResponse({"user": None, **offers()}, headers={"Cache-Control": "no-store"})
     with closing(connect()) as con:
         row = con.execute("select data, version from states where user_id = ?", (user["id"],)).fetchone()
         linked = [r[0] for r in con.execute("select provider from identities where user_id = ?", (user["id"],))]
@@ -255,7 +277,7 @@ async def me(request: Request) -> JSONResponse:
         )
     body = {
         "user": {"name": user["name"], "email": user["email"], "linked": sorted(linked)},
-        "providers": configured(),
+        **offers(),
         "state": json.loads(row[0]) if row else None,
         "version": row[1] if row else 0,
     }

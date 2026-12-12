@@ -2,6 +2,17 @@
 
 English · [Português](pt-BR/decisions.md)
 
+## 2026-12-12
+
+- **Launch without accounts or AI:** the first public version runs with no keys. Each feature turns on by its keys in
+  `.env` (sign-in providers, `OPENROUTER_API_KEY`, `DONATE_*`), and `/api/me` tells the page what is on. With no
+  sign-in provider, progress stays in the browser (`localStorage`), with download and upload in "Seus dados"; this
+  replaces "nothing is kept without an account" for that case only. Once sign-in is on, the rule of 2026-12-02
+  holds again, and what the browser kept joins the account on the first sign-in.
+- **Domain:** gradelivre.dev, set as `PUBLIC_URL` in `.env`; nothing in the code names it.
+- **Donations:** Pix, Patreon and PicPay, each shown only when its `DONATE_*` variable is set; payment happens
+  outside the site.
+
 ## 2026-12-02
 
 - **Accounts:** progress is saved only with an account, through Google or GitHub; without one, nothing is kept, not

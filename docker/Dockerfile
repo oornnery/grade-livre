@@ -52,8 +52,9 @@ RUN python -m app build && rm -rf build
 
 # Astro 7 needs Node 22.23.4 or newer
 FROM node:26-slim AS web
-# the domain in canonical URLs and the sitemap; empty means https://gradelivre.com.br (web/astro.config.mjs)
-ARG SITE_URL
+# the public address in canonical URLs, Open Graph and the sitemap: PUBLIC_URL from .env, which docker/compose.yml
+# passes on (web/astro.config.mjs). Empty leaves the development address in them.
+ARG PUBLIC_URL
 ENV ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /srv/web
 COPY web/package.json web/package-lock.json ./

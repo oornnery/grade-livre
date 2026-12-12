@@ -7,7 +7,8 @@ Notes for coding agents in this repository. People: start with [README.md](READM
 Open catalog of free university lectures, repositories, platforms and books, organized by subject and into trails,
 with spaced-repetition cards. The catalog is versioned YAML; the site is a static page generated from it (`dist/`)
 and served by a FastAPI app that adds the security headers, the AI assistant and accounts (Google/GitHub sign-in,
-SQLite): progress is saved only in an account; without one, nothing is kept.
+SQLite). Sign-in, the assistant and the donation channels each turn on by their keys in `.env`; with no sign-in
+configured, progress stays in the browser (`localStorage`); with sign-in on, it is saved only in an account.
 
 ## Commands
 

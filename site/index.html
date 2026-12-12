@@ -549,7 +549,7 @@ details > summary.lnk::-webkit-details-marker { display: none }
 @media (min-width: 860px) { .aifab { display: none } }
 .ai-open .aifab { display: none }
 .aipanel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line); box-shadow: var(--shadow-md); padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(12px + env(safe-area-inset-bottom, 0px)) }
-.aipanel[hidden] { display: none }
+.aibtn[hidden], .aifab[hidden], .aipanel[hidden], [data-donate][hidden] { display: none }
 .aipanel > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line) }
 .aipanel h2 { font-size: 16px }
 .aipanel > header .row-btns { flex-wrap: nowrap }
@@ -627,12 +627,12 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
         <div class="menupop">
           <a href="#books" data-nav="books">Livros</a><a href="#repos" data-nav="repos">Repositórios</a><a href="#platforms" data-nav="platforms">Plataformas</a><a href="#social" data-nav="social">Perfis</a><a href="#docs" data-nav="docs">Documentários</a>
           <hr><a href="#mine" data-nav="mine">Minhas trilhas</a><a href="#review" data-nav="review">Revisar cards</a><a href="#start" data-nav="start">Por onde começar</a>
-          <hr><a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a>
+          <hr><a href="#about">Sobre</a><a href="#donate" data-donate hidden>Apoiar</a><a href="#sources">Fontes e licenças</a>
         </div>
       </details>
       <a href="#suggest" data-nav="suggest" class="cta">Indicar</a>
       <a href="#account" data-nav="account" id="acct">Entrar</a>
-      <button type="button" class="btn small aibtn" data-act="ai-open" aria-controls="aipanel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Perguntar</button>
+      <button type="button" class="btn small aibtn" data-act="ai-open" hidden aria-controls="aipanel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Perguntar</button>
     </nav>
   </div>
 </header>
@@ -645,7 +645,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
   <div class="wrap fgrid">
     <div class="fabout">
       <a class="fbrand" href="#home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Grade Livre</a>
-      <p>Cursos gratuitos de universidades e professores, em trilhas de estudo.</p>
+      <p>Curadoria de cursos livres do YouTube, de universidades e professores, em trilhas de estudo.</p>
     </div>
     <nav aria-label="Catálogo">
       <h2>Catálogo</h2>
@@ -653,7 +653,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
     </nav>
     <nav aria-label="Projeto">
       <h2>Projeto</h2>
-      <a href="#about">Sobre</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
+      <a href="#about">Sobre</a><a href="#donate" data-donate hidden>Apoiar</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
     </nav>
     <div>
       <h2>Responsável</h2>
@@ -674,7 +674,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
   <a href="#more" data-nav="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Mais</a>
 </nav>
 
-<button type="button" class="aifab" data-act="ai-open" aria-controls="aipanel" aria-label="Perguntar ao assistente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></button>
+<button type="button" class="aifab" data-act="ai-open" hidden aria-controls="aipanel" aria-label="Perguntar ao assistente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></button>
 <aside class="aipanel" id="aipanel" aria-label="Assistente de estudos" hidden>
   <header><div><h2>Assistente</h2><p class="small muted" id="aiwhere"></p></div>
     <span class="row-btns"><button type="button" class="btn small ghost" data-act="ai-clear">Limpar</button><button type="button" class="btn small icon" data-act="ai-close" aria-label="Fechar">✕</button></span></header>
@@ -690,6 +690,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ICONS = {
+  heart: '<path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.3 1.1 4.2 2.3h3C14.4 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/>',
   subjects: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
   map: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.3 7.2 15.6 7.6M7 8.3l1.4 7.3M16.5 10l-5.6 6.4"/>',
   books: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
@@ -725,15 +726,24 @@ const GROUPS = {
 const GROUP_ORDER = Object.keys(GROUPS);
 GROUPS.mapped = "Aguardando revisão";
 
-/* ---------- The study state: saved in the account, never without one; in the claude.ai preview, in the browser ---------- */
+/* ---------- The study state: saved in the account when the server has sign-in on; in this browser when it has none,
+   and in the claude.ai preview ---------- */
 const KEY = "grade-livre-v2", PREVIEW = !!window.claude;
+/* LOCAL: progress kept in this browser (the preview, and a server with no sign-in on). AI_ON: the assistant answers
+   (the preview, and a server with an OpenRouter key). On the served site, /api/me sets both. */
+let LOCAL = PREVIEW, AI_ON = PREVIEW;
+/* The donation channels the server's .env sets: { pix, patreon, picpay }, each optional */
+let DONATE = {};
+const DONATE_NAMES = { pix: "Pix", patreon: "Patreon", picpay: "PicPay" };
+const donateOn = () => Object.keys(DONATE_NAMES).filter(k => DONATE[k]);
+const orList = xs => xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ou ${xs[xs.length - 1]}` : xs.join("");
 const EMPTY = () => ({ status: {}, saved: [], cards: {}, recent: [], activity: {}, likes: {}, watched: {}, notes: {}, mycards: [], checklists: {} });
 let S = EMPTY(), noteT = 0;
 const ACC = { user: null, providers: [], version: 0, ready: PREVIEW, timer: 0, warned: false, queue: Promise.resolve(), busy: 0, replace: false };
 const legacy = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
 if (PREVIEW) S = Object.assign(S, legacy() || {});
 function save(quiet = false) {
-  if (PREVIEW) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} return; }
+  if (LOCAL) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} return; }
   if (!ACC.user) { if (!quiet && ACC.ready && !ACC.warned) { ACC.warned = true; toast("Entre na conta para salvar o seu progresso."); } return; }
   clearTimeout(ACC.timer); ACC.timer = setTimeout(push, 800);
 }
@@ -777,9 +787,21 @@ function push(keepalive = false) {
 function useState(state, version) { S = Object.assign(EMPTY(), cleanState(state && typeof state === "object" ? state : {})); ACC.version = version || 0; }
 /* Who is signed in. Progress an older version saved in this browser joins the account on the first sign-in, and
    leaves the browser only once the server has it */
-const account = PREVIEW ? Promise.resolve() : fetch("/api/me").then(r => r.ok ? r.json() : null).then(j => {
-  if (!j) return;
+/* Progress in this browser: the preview, a server with no sign-in, or no server at all */
+const keepLocal = () => { LOCAL = true; const old = legacy(); S = Object.assign(EMPTY(), cleanState(old && typeof old === "object" ? old : {})); };
+/* No /api/me at all (404, or a page in its place: static hosting) means there is no server, so the browser keeps the
+   progress. A server that fails (5xx, network) is not that: the page stays in account mode and saves nothing, unless
+   this browser already holds progress of its own. */
+const account = PREVIEW ? Promise.resolve() : fetch("/api/me").then(r => {
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(r.status);
+  return r.json().catch(() => null);
+}).then(j => {
+  if (!j || typeof j !== "object") { keepLocal(); return; }
+  AI_ON = !!j.ai;
+  DONATE = j.donate && typeof j.donate === "object" ? j.donate : {};
   ACC.providers = j.providers || [];
+  if (!ACC.providers.length && !j.user) { keepLocal(); return; }
   if (!j.user) return;
   ACC.user = j.user;
   useState(j.state, j.version);
@@ -787,7 +809,7 @@ const account = PREVIEW ? Promise.resolve() : fetch("/api/me").then(r => r.ok ? 
   if (!old || typeof old !== "object") return;
   S = Object.assign(EMPTY(), mergeState(j.state, old));
   push().then(ok => { if (!ok) return; try { localStorage.removeItem(KEY); } catch (e) {} toast("O progresso salvo neste navegador foi para a sua conta."); });
-}).catch(() => {}).finally(() => { ACC.ready = true; });
+}).catch(() => { if (!ACC.user && legacy()) keepLocal(); }).finally(() => { ACC.ready = true; });
 /* Saves waiting for their delay go now: leaving the tab, signing out */
 function flush(keepalive = false) {
   if (noteT) { clearTimeout(noteT); noteT = 0; save(); }
@@ -1041,9 +1063,9 @@ function viewLesson(rid, vid) {
       </section>
       <section class="block"><header><h2>Anotações</h2><span class="small muted" id="nsaved" style="margin-left:auto">${S.notes[vid] ? `salvas em ${esc(S.notes[vid].at)}` : ""}</span></header>
         <textarea id="lnote" data-v="${esc(vid)}" placeholder="O que você aprendeu, dúvidas e minutos importantes (ex.: 12:30 exemplo de recursão)">${esc(note)}</textarea>
-        <p class="small muted">Ficam salvas na sua conta e vão junto quando você baixa o progresso.</p>
+        <p class="small muted">Ficam salvas ${LOCAL ? "neste navegador" : "na sua conta"} e vão junto quando você baixa o progresso.</p>
       </section>
-      <section class="block" id="lgen">${lessonGen(vid)}</section>
+      ${AI_ON ? `<section class="block" id="lgen">${lessonGen(vid)}</section>` : ""}
       <section class="block" id="lcards">${lessonCards(rid, vid)}</section>
     </div>
     <aside class="laside">${lessonsBlock(r, vid)}</aside>
@@ -1203,9 +1225,9 @@ function lessonCards(rid, vid) {
     ${g?.cards.length ? `<p class="small">Confira antes de salvar. Tire o que estiver errado.</p>
       <div class="qa">${g.cards.map((c, n) => `<div><span>${fmt(c.front)}</span><span class="muted">${fmt(c.back)} <button type="button" class="lnk sm" data-act="gen-del" data-v="${n}" aria-label="Tirar este card">Tirar</button></span></div>`).join("")}</div>
       <div class="row-btns"><button type="button" class="btn small primary" data-act="gen-save" data-r="${esc(rid)}" data-v="${esc(vid)}">Salvar ${g.cards.length} ${g.cards.length === 1 ? "card" : "cards"} na revisão</button><button type="button" class="btn small" data-act="gen-drop">Descartar</button></div>`
-      : `<div class="row-btns"><button type="button" class="btn small" data-act="gen-cards" data-r="${esc(rid)}" data-v="${esc(vid)}"${g?.busy ? " disabled" : ""}>${g?.busy ? "Gerando…" : "Gerar cards com IA"}</button>${mine ? `<button type="button" class="btn small" data-act="gen-clear" data-v="${esc(vid)}">Apagar meus ${mine} ${mine === 1 ? "card" : "cards"}</button>` : ""}<a class="lnk sm" href="#suggest" data-act="propose-cards" data-v="${esc(rid)}">Propor cards</a></div>`}
+      : `<div class="row-btns">${AI_ON ? `<button type="button" class="btn small" data-act="gen-cards" data-r="${esc(rid)}" data-v="${esc(vid)}"${g?.busy ? " disabled" : ""}>${g?.busy ? "Gerando…" : "Gerar cards com IA"}</button>` : ""}${mine ? `<button type="button" class="btn small" data-act="gen-clear" data-v="${esc(vid)}">Apagar meus ${mine} ${mine === 1 ? "card" : "cards"}</button>` : ""}<a class="lnk sm" href="#suggest" data-act="propose-cards" data-v="${esc(rid)}">Propor cards</a></div>`}
     ${g?.err ? `<p class="small muted">${esc(g.err)}</p>` : ""}
-    <p class="small muted">A IA vê o título da aula, o curso e as suas anotações, não o vídeo. Os cards gerados ficam em Meus cards, na sua conta.</p>`;
+    ${AI_ON ? `<p class="small muted">A IA vê o título da aula, o curso e as suas anotações, não o vídeo. Os cards gerados ficam em Meus cards, ${LOCAL ? "neste navegador" : "na sua conta"}.</p>` : ""}`;
 }
 const redrawCards = () => { const el = $("#lcards"), p = aiPage(); if (el && p.lesson) el.innerHTML = lessonCards(p.resource, p.lesson); };
 // same text as CARDS in app/ai.py
@@ -1620,6 +1642,7 @@ function viewMore() {
   <section><div class="sechead"><h2>Projeto</h2></div><div class="items">${[
     ["plus", "#suggest", "Indicar material", "Sugira um curso, livro ou plataforma", null],
     ["info", "#about", "Sobre", "Como o catálogo é feito", null],
+    ...(donateOn().length ? [["heart", "#donate", "Apoiar", orList(donateOn().map(k => DONATE_NAMES[k])), null]] : []),
     ["books", "#sources", "Fontes e licenças", "De onde vem cada coisa", null],
     ["shield", "#privacy", "Privacidade", "O que fica no navegador e quem recebe dados", null],
     ["doc", "#terms", "Termos de uso", "Regras para usar o site", null],
@@ -1666,8 +1689,8 @@ function viewHome() {
   const due = totalDue(), sq = streaks();
   return `
   <section class="hero">
-    <h1>Cursos gratuitos de universidades e professores, em trilhas de estudo.</h1>
-    <p class="lead">Aulas da USP, Unicamp, Univesp, UFMG, MIT, Stanford e de professores no YouTube, separadas por disciplina e com cards para revisar. Para assistir, não precisa de conta.</p>
+    <h1>Curadoria de cursos livres do YouTube, em trilhas de estudo.</h1>
+    <p class="lead">Cursos completos que universidades e professores publicaram no YouTube: USP, Unicamp, Univesp, UFMG, MIT, Stanford e outros. Separados por disciplina, em ordem de estudo, com cards para revisar.</p>
     <form class="hsearch" id="herosearch" role="search">
       <div class="bigsearch">
         <label class="sr" for="heroq">Buscar disciplina, curso ou professor</label>
@@ -1816,7 +1839,7 @@ function viewMaterial(id, cur = "") {
     <div class="blocks">
       <section class="block"><header><h2>${esc(plUrl ? "Assistir" : v.block)}</h2></header>${study}</section>
       ${lessonsBlock(r, cur)}
-      ${lessonsOf(r.id).length > 3 ? `<section class="block" id="lgen">${courseGen(id)}</section>` : ""}
+      ${AI_ON && lessonsOf(r.id).length > 3 ? `<section class="block" id="lgen">${courseGen(id)}</section>` : ""}
       ${!["practice", "documentaries"].includes(r.group) ? `
       <section class="block"><header><h2>Onde praticar</h2></header>
         ${practice.length ? `<div class="links">${practice.map(a => `<a href="#res-${esc(a.id)}"><span class="nm">${esc(a.name)}</span><span class="meta">${esc(a.type)}</span></a>`).join("")}</div>`
@@ -2320,7 +2343,7 @@ function viewTrail(id) {
   </section>` : ""}
   ${trailAround(t)}
   ${savedChecklist(id)}
-  <section class="block" id="lgen">${trailGen(id)}</section>
+  ${AI_ON ? `<section class="block" id="lgen">${trailGen(id)}</section>` : ""}
   ${(() => { const dk = decksFor(t.steps.map(e => e.resource)), n = pendingCards(dk); return dk.length ? `<div class="modrev" style="margin-left:0"><span>Para revisar: ${dk.length} ${dk.length === 1 ? "baralho" : "baralhos"}, ${n} ${n === 1 ? "card pendente" : "cards pendentes"}</span><a class="btn primary small" href="#review-${esc(t.id)}">Revisar agora</a></div>` : ""; })()}
   ${(() => { const mods = [...new Set(t.steps.map(e => e.module || ""))]; let num = 0; return mods.map((m, mi) => {
     const mSteps = t.steps.filter(e => (e.module || "") === m), ids = mSteps.map(e => e.resource);
@@ -2391,7 +2414,7 @@ function viewDeck(id) {
   <section class="mhead"><h1>${esc(b.title)}</h1>${b.resources.map(x => byId[x]).filter(Boolean).length ? `<p class="who">Reforça ${(() => { const l = b.resources.map(x => byId[x]).filter(Boolean); return l.slice(0, 3).map(r => `<a href="#res-${esc(r.id)}">${esc(r.name)}</a>`).join(", ") + (l.length > 3 ? ` e mais ${l.length - 3}` : ""); })()}</p>` : ""}</section>
   <div id="study"></div>
   <section>
-    <div class="sechead"><h2>Todos os cards</h2><span class="muted small">${b.cards.length} perguntas, ${b.id === "mine" ? "só na sua conta" : "abertas a todos"}</span></div>
+    <div class="sechead"><h2>Todos os cards</h2><span class="muted small">${b.cards.length} perguntas, ${b.id === "mine" ? (LOCAL ? "só neste navegador" : "só na sua conta") : "abertas a todos"}</span></div>
     <details><summary class="btn small" style="display:inline-flex">Mostrar perguntas e respostas</summary>
       <div class="qa" style="margin-top:12px">${b.cards.map(c => `<div><span>${fmt(c.front)}</span><span class="muted">${fmt(c.back)}</span></div>`).join("")}</div>
     </details>
@@ -2470,14 +2493,14 @@ function viewMine() {
   const empty = !savedTrails.length && groups.every(([, l]) => !l.length);
   const reviewed = Object.values(S.cards).reduce((n, d) => n + Object.keys(d).length, 0);
   return `
-  <section><h1>Minhas trilhas</h1>${PREVIEW ? `<p class="lead">Na prévia, seu progresso fica salvo neste navegador.</p>` : ACC.user ? `<p class="lead">Seu progresso fica salvo na sua conta e aparece em qualquer aparelho em que você entrar.</p>` : signInBox()}</section>
+  <section><h1>Minhas trilhas</h1>${LOCAL ? `<p class="lead">Seu progresso fica salvo neste navegador.</p>` : ACC.user ? `<p class="lead">Seu progresso fica salvo na sua conta e aparece em qualquer aparelho em que você entrar.</p>` : signInBox()}</section>
   <section><div class="sechead"><h2>Dias de estudo</h2></div>${heatmap()}</section>
   ${(() => { const due = totalDue(); return `<div class="modrev" style="margin-left:0"><span>${due ? `<b>${due} ${due === 1 ? "card" : "cards"} para revisar hoje</b>` : "Nenhum card para hoje. Cada trilha tem os seus, no fim de cada módulo."}</span><a class="btn ${due ? "primary" : ""} small" href="#review">Revisar</a></div>`; })()}
   ${empty ? `<section class="empty"><p>Nada salvo ainda.</p><p class="small">Salve uma trilha ou marque uma disciplina como Estudando.</p><div class="row-btns"><a class="btn primary" href="#trails">Ver trilhas</a><a class="btn" href="#explore">Explorar disciplinas</a></div></section>` : ""}
   ${savedTrails.length ? `<section><h2>Trilhas salvas</h2><div class="trows">${savedTrails.map(trailCard).join("")}</div></section>` : ""}
   ${groups.filter(([, l]) => l.length).map(([k, l]) => `<section><div class="sechead"><h2>${esc(STATUS[k])}</h2><span class="muted small num">${l.length}</span></div><div class="list">${l.map(itemRow).join("")}</div></section>`).join("")}
   ${recent.length ? `<section><h2>Vistos recentemente</h2><div class="links panel">${recent.map(r => `<a href="#res-${esc(r.id)}"><span class="nm">${esc(r.name)}</span><span class="meta">${esc(GROUPS[r.group])}</span></a>`).join("")}</div></section>` : ""}
-  ${ACC.user || PREVIEW ? `<p class="small muted">${S.saved.length} trilhas salvas, ${Object.keys(S.status).length} disciplinas marcadas, ${Object.keys(S.watched).length} aulas vistas, ${reviewed} cards já revisados. <a href="#account">Seus dados</a></p>` : ""}`;
+  ${ACC.user || LOCAL ? `<p class="small muted">${S.saved.length} trilhas salvas, ${Object.keys(S.status).length} disciplinas marcadas, ${Object.keys(S.watched).length} aulas vistas, ${reviewed} cards já revisados. <a href="#account">Seus dados</a></p>` : ""}`;
 }
 
 /* Sign-in buttons for the providers the server has on ("dev" only in development) */
@@ -2487,7 +2510,7 @@ const signInBox = () => ACC.providers.length
   : `<p class="lead">O login não está disponível agora, então o progresso não fica salvo.</p>`;
 const LINK_NAMES = { google: "Google", github: "GitHub", dev: "pessoa de teste" };
 function viewAccount(failed) {
-  if (PREVIEW) return `<section class="prose"><h1>Seus dados</h1><p class="lead">Na prévia, o progresso fica neste navegador.</p></section>${dataTools()}`;
+  if (LOCAL) return `<section class="prose"><h1>Seus dados</h1><p class="lead">O progresso fica neste navegador. Para levar a outro aparelho, baixe uma cópia e carregue lá.</p></section>${dataTools()}`;
   if (!ACC.user) return `<section class="prose"><h1>Entrar</h1>
     ${failed === "link" ? `<p class="err">Esse e-mail já tem uma conta aqui. Entre com o jeito que você usou antes e, em Conta, ligue este também.</p>`
       : failed ? `<p class="err">Não deu para entrar. Tente de novo; a conta precisa ter um e-mail confirmado.</p>` : ""}
@@ -2584,25 +2607,39 @@ function viewAbout() {
   return `
   <section class="prose">
     <h1>Sobre</h1>
-    <p class="lead">Há muito curso universitário gratuito na internet, mas espalhado. O Grade Livre junta esse material por disciplina, em trilhas, com cards de revisão.</p>
-    <p>O catálogo é aberto a todos, sem conta. A conta serve só para salvar o progresso. Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
+    <p class="lead">Há muito curso universitário gratuito no YouTube, mas espalhado. O Grade Livre é uma curadoria desses cursos: junta por disciplina, em trilhas, com cards de revisão. Livros abertos, repositórios e plataformas entram como complemento.</p>
+    <p>${LOCAL ? "O progresso fica salvo no seu navegador." : "A conta serve só para salvar o progresso."} Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
     <p>Catálogo, trilhas e cards são arquivos num repositório público no GitHub. Cada mudança tem autor e histórico.</p>
+    ${donateOn().length ? `<p>O site é gratuito. Quem quiser pode <a href="#donate">apoiar o projeto</a>.</p>` : ""}
     <h2>Curadoria</h2>
     <p>Qualquer pessoa indica um material ou pede um ajuste por uma issue pública. O material entra depois que alguém confere o link, a qualidade e os dados:</p>
     <ol><li>Gratuito e publicado pelo próprio autor ou instituição.</li><li>Curso completo ou em andamento, não vídeo solto.</li><li>Autor conhecido.</li><li>Áudio e imagem bons para estudar.</li></ol>
     <p>São ${D.resources.length} materiais, ${conf} com link conferido. Os outros aparecem como “não verificado”.</p>
     <h2>Esta versão</h2>
     <ul>
-      <li>Para salvar trilhas, status, anotações e revisões, entre com Google ou GitHub. Sem conta, nada fica salvo.</li>
-      <li>O assistente de IA responde sobre o catálogo, as trilhas e cada aula. Ele não assiste aos vídeos e pode errar.</li>
+      <li>${LOCAL ? `Trilhas, status, anotações e revisões ficam salvos neste navegador. Para levar a outro aparelho, baixe o progresso em <a href="#account">Seus dados</a>.` : "Para salvar trilhas, status, anotações e revisões, entre com Google ou GitHub. Sem conta, nada fica salvo."}</li>
+      ${AI_ON ? "<li>O assistente de IA responde sobre o catálogo, as trilhas e cada aula. Ele não assiste aos vídeos e pode errar.</li>" : ""}
       <li>Os vídeos abrem no YouTube. No site publicado, tocam na página da disciplina.</li>
       <li>Indicar gera o texto da issue para copiar. Com o repositório no ar, abre direto no GitHub.</li>
       <li>“A revisar” são playlists achadas nos canais pela API do YouTube que a curadoria ainda não viu.</li>
     </ul>
   </section>`;
 }
+/* Donations: only the channels the server's .env sets */
+function viewDonate() {
+  const d = DONATE, out = (href, text) => `<div class="row-btns"><a class="btn small" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}</a></div>`;
+  return `
+  <section class="prose">
+    <h1>Apoiar</h1>
+    <p class="lead">O Grade Livre é gratuito. Quem quiser apoiar a curadoria e o servidor pode usar um destes canais.</p>
+    ${d.pix ? `<h2>Pix</h2><p>Qualquer valor, pelo app do seu banco. Chave: <code>${esc(d.pix)}</code></p><div class="row-btns"><button type="button" class="btn small" data-act="copy-pix">Copiar chave Pix</button></div>` : ""}
+    ${d.patreon ? `<h2>Patreon</h2><p>Apoio todo mês.</p>${out(d.patreon, "Abrir o Patreon")}` : ""}
+    ${d.picpay ? `<h2>PicPay</h2><p>Pelo app do PicPay.</p>${out(d.picpay, "Abrir o PicPay")}` : ""}
+    <p class="small muted">O pagamento acontece fora do site. Veja a <a href="#privacy">Privacidade</a>.</p>
+  </section>`;
+}
 /* Legal pages: they describe what the site does today; change them before login, ads or plans exist */
-const LEGAL_DATE = "02/12/2026", REPO = "https://github.com/oornnery/grade-livre";
+const LEGAL_DATE = "12/12/2026", REPO = "https://github.com/oornnery/grade-livre";
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 function viewPrivacy() {
   return `
@@ -2610,34 +2647,39 @@ function viewPrivacy() {
     <h1>Privacidade</h1>
     <p class="lead">O que o Grade Livre guarda, onde fica e quem mais recebe dados quando você usa o site.</p>
     <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
-    <h2>Sem conta</h2>
+    ${LOCAL ? `<h2>No seu navegador</h2>
+    <p>O que você marca (trilhas salvas, status das disciplinas, aulas vistas, anotações, cards, revisões e dias de estudo${PREVIEW ? "" : ", além das curtidas"}) fica guardado só neste navegador, no armazenamento local do site${PREVIEW ? "" : AI_ON ? ". Ao nosso servidor só vai o que você manda à IA" : ", e não vai para o nosso servidor"}.</p>
+    <p>Em <a href="#account">Seus dados</a> você baixa uma cópia ou apaga o progresso. Limpar os dados do site no navegador também apaga tudo.</p>
+    <h2>Cookies, estatísticas e anúncios</h2>
+    <p>O site não grava cookies. Não há ferramentas de estatística nem anúncios. Se isso mudar, esta página muda antes.</p>` : `<h2>Sem conta</h2>
     <p>Dá para ver o catálogo, as trilhas e as aulas sem entrar. Nesse caso nada é salvo: o que você marca some ao fechar a página.</p>
     <h2>Com conta</h2>
     <p>Você entra com Google ou GitHub. Do provedor recebemos só o nome, o e-mail confirmado e o número da conta lá; nunca a senha. Para entrar na mesma conta pelos dois, ligue o segundo em Conta. Um Gmail entra direto na conta que já tem esse e-mail.</p>
     <p>Na conta ficam guardados, no nosso servidor: trilhas salvas, status das disciplinas, aulas vistas, anotações, cards que você gerou, curtidas, revisões de cards, checklists e dias de estudo. Ficam até você apagar o progresso ou excluir a conta.</p>
     <p>Em <a href="#account">Conta</a> você baixa uma cópia de tudo, apaga o progresso ou exclui a conta. Excluir apaga a conta, as sessões e o progresso na hora.</p>
     <h2>Cookies, estatísticas e anúncios</h2>
-    <p>Ao entrar, o site grava um cookie de sessão, necessário para saber que é você; ele dura 30 dias sem uso e some quando você sai. Durante o login, um segundo cookie dura no máximo 10 minutos. Não há cookies de estatística ou de anúncios, nem ferramentas de estatística. Se isso mudar, esta página muda antes.</p>
+    <p>Ao entrar, o site grava um cookie de sessão, necessário para saber que é você; ele dura 30 dias sem uso e some quando você sai. Durante o login, um segundo cookie dura no máximo 10 minutos. Não há cookies de estatística ou de anúncios, nem ferramentas de estatística. Se isso mudar, esta página muda antes.</p>`}
     <h2>Servidor</h2>
     <p>Como qualquer site, o servidor recebe o endereço IP, a data e a página de cada acesso. Esses registros técnicos servem só para manter o site no ar e seguro.</p>
-    <h2>Perguntas à IA</h2>
+    ${AI_ON && !PREVIEW ? `<h2>Perguntas à IA</h2>
     <p>Quando você faz uma pergunta ao assistente ou pede à IA cards, anotações, resumo ou outro material de uma aula, o navegador envia ao nosso servidor a pergunta, a conversa em andamento, o que está na tela (aula, curso ou trilha) e, numa aula, as suas anotações dela. O servidor repassa isso a um provedor de modelos de IA pelo OpenRouter. Nome e e-mail da conta não vão junto.</p>
-    <p>Para limitar o número de perguntas, o servidor guarda na memória o endereço IP, ou o número da conta de quem entrou, e a hora de cada pergunta por até um dia. Não escreva dados pessoais nas perguntas nem nas anotações.</p>
+    <p>Para limitar o número de perguntas, o servidor guarda na memória o endereço IP, ou o número da conta de quem entrou, e a hora de cada pergunta por até um dia. Não escreva dados pessoais nas perguntas nem nas anotações.</p>` : ""}
     <h2>Serviços de terceiros</h2>
     <ul>
       <li>Google Fonts (fonts.googleapis.com e fonts.gstatic.com) entrega as fontes de todas as páginas e recebe o seu endereço IP.</li>
       <li>cdnjs entrega a biblioteca d3, só na página do Mapa.</li>
       <li>YouTube: quando uma aula toca, o site carrega o player em modo de privacidade aprimorada (youtube-nocookie.com) e o script do player (youtube.com). Títulos e durações das aulas vêm da API do YouTube. Valem os ${ext("https://www.youtube.com/t/terms", "Termos de Serviço do YouTube")} e a ${ext("https://policies.google.com/privacy", "Política de Privacidade do Google")}.</li>
       <li>Ao abrir um material, você vai para o site original, que tem a própria política.</li>
+      ${donateOn().length ? `<li>Doações acontecem fora do site, ${orList([DONATE.patreon && "no Patreon", DONATE.picpay && "no PicPay", DONATE.pix && "no app do seu banco, por Pix"].filter(Boolean))}, com as regras de cada um. O site não recebe dados de pagamento, mas o responsável vê quem doou como cada serviço mostra${DONATE.pix ? " (num Pix, o nome e parte do CPF)" : ""}.</li>` : ""}
     </ul>
-    <h2>Prévia no claude.ai</h2>
-    <p>Na prévia publicada no claude.ai, curtidas e acessos ficam guardados pelo claude.ai na sua conta de lá, e as contagens aparecem para todos. As perguntas à IA vão ao Claude pela sua conta. Lá vale a política de privacidade da Anthropic.</p>
+    ${PREVIEW ? `    <h2>Prévia no claude.ai</h2>
+    <p>Na prévia publicada no claude.ai, curtidas e acessos ficam guardados pelo claude.ai na sua conta de lá, e as contagens aparecem para todos. As perguntas à IA vão ao Claude pela sua conta. Lá vale a política de privacidade da Anthropic.</p>` : ""}
     <h2>Responsável e contato</h2>
     <p>O Grade Livre é mantido por ${ext("https://github.com/oornnery", "@oornnery")}, responsável pelos dados tratados aqui. Fale por uma ${ext(REPO + "/issues", "issue no GitHub")} ou, em assunto privado, por um ${ext(REPO + "/security/advisories/new", "relato privado")}.</p>
     <h2>Seus direitos</h2>
     <p>A LGPD (Lei 13.709/2018, art. 18) garante confirmar se há tratamento, acessar, corrigir, apagar e levar seus dados, saber com quem são compartilhados e revogar o consentimento.</p>
-    <p>O que está na conta você mesmo vê, leva e apaga em <a href="#account">Conta</a>. Para o resto, use o contato acima. Você também pode reclamar à ANPD, a Autoridade Nacional de Proteção de Dados.</p>
-    <p>Os registros técnicos e as fontes se baseiam no legítimo interesse (art. 7º, IX); a conta, o progresso e as perguntas à IA, no seu pedido (art. 7º, V).</p>
+    <p>${LOCAL ? `O que está no seu navegador você mesmo vê, leva e apaga em <a href="#account">Seus dados</a>.` : `O que está na conta você mesmo vê, leva e apaga em <a href="#account">Conta</a>.`} Para o resto, use o contato acima. Você também pode reclamar à ANPD, a Autoridade Nacional de Proteção de Dados.</p>
+    <p>Os registros técnicos e as fontes se baseiam no legítimo interesse (art. 7º, IX)${LOCAL && !AI_ON ? "" : `; ${LOCAL ? "as perguntas à IA" : AI_ON ? "a conta, o progresso e as perguntas à IA" : "a conta e o progresso"}, no seu pedido (art. 7º, V)`}.</p>
     <h2>Mudanças</h2>
     <p>Anúncios e planos pagos não existem. Antes de chegarem, esta página muda, com nova data. Veja também os <a href="#terms">Termos de uso</a>.</p>
   </section>`;
@@ -2649,24 +2691,24 @@ function viewTerms() {
     <p class="lead">As regras para usar o Grade Livre.</p>
     <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
     <h2>O serviço</h2>
-    <p>O Grade Livre é gratuito. Ver o catálogo não pede conta; salvar o progresso pede entrar com Google ou GitHub. Ele organiza links para aulas, livros, repositórios e plataformas publicados por outras pessoas e instituições.</p>
-    <h2>Conta</h2>
-    <p>Uma conta por pessoa, ligada ao seu Google ou GitHub. Você responde pelo que faz com ela. Contas usadas para abusar do site podem ser encerradas.</p>
+    <p>O Grade Livre é gratuito. ${LOCAL ? "O progresso fica salvo no seu navegador." : "Ver o catálogo não pede conta; salvar o progresso pede entrar com Google ou GitHub."} Ele organiza links para cursos que universidades e professores publicaram no YouTube e para livros, repositórios e plataformas de outras pessoas e instituições.</p>
+    ${LOCAL ? "" : `<h2>Conta</h2>
+    <p>Uma conta por pessoa, ligada ao seu Google ou GitHub. Você responde pelo que faz com ela. Contas usadas para abusar do site podem ser encerradas.</p>`}
     <h2>Conteúdo de terceiros</h2>
     <p>Cada material pertence ao seu autor ou instituição. Nada é copiado para cá: o site aponta para a fonte original, e os vídeos tocam no player do YouTube.</p>
     <p>Não garantimos que um material continue no ar, gratuito, correto ou completo. Valem o site de origem e os termos dele.</p>
     <p>Tem direitos sobre um material e quer que ele saia do catálogo? Use <a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a>.</p>
-    <h2>Respostas da IA</h2>
+    ${AI_ON ? `<h2>Respostas da IA</h2>
     <p>O assistente usa um modelo de IA. As respostas podem estar erradas ou desatualizadas e não substituem a aula, o livro ou o professor. Confira antes de confiar.</p>
-    <p>Cada pessoa tem um limite de pedidos à IA por minuto e por dia, e o site tem um limite total por dia. Quando acaba, a IA volta no dia seguinte.</p>
+    ${PREVIEW ? "" : "<p>Cada pessoa tem um limite de pedidos à IA por minuto e por dia, e o site tem um limite total por dia. Quando acaba, a IA volta no dia seguinte.</p>"}` : ""}
     <h2>Uso aceitável</h2>
     <ul>
       <li>Indicações e pedidos viram issues públicas no GitHub. Não indique cópias piratas, spam ou conteúdo ilegal.</li>
       <li>Não tente derrubar, sobrecarregar ou invadir o site. Achou uma falha? Use o ${ext(REPO + "/security/advisories/new", "relato privado")}.</li>
-      <li>Não use o assistente para gerar conteúdo ilegal nem para contornar o limite de perguntas.</li>
+      ${AI_ON ? "<li>Não use o assistente para gerar conteúdo ilegal nem para contornar o limite de perguntas.</li>" : ""}
     </ul>
     <h2>Sem garantia</h2>
-    <p>O site é oferecido como está, sem garantia de que fique sempre no ar. Nos limites da lei, não respondemos por conteúdo de terceiros nem por respostas da IA.</p>
+    <p>O site é oferecido como está, sem garantia de que fique sempre no ar. Nos limites da lei, não respondemos por conteúdo de terceiros${AI_ON ? " nem por respostas da IA" : ""}.</p>
     <h2>Lei aplicável</h2>
     <p>Valem as leis do Brasil. Mudanças nestes termos aparecem aqui, com nova data. Veja também a <a href="#privacy">Privacidade</a>.</p>
   </section>`;
@@ -2699,6 +2741,7 @@ function route() {
   else if (h === "account" || h === "login-failed" || h === "login-link") html = viewAccount(h === "login-link" ? "link" : h === "login-failed"), nav = "account";
   else if (h === "suggest") html = viewSuggest();
   else if (h === "about") html = viewAbout();
+  else if (h === "donate" && donateOn().length) html = viewDonate();
   else if (h === "privacy") html = viewPrivacy();
   else if (h === "terms") html = viewTerms();
   else if (h.startsWith("res-") && h.includes("~")) { location.replace("#lesson-" + h.slice(4)); return; } // old lesson links
@@ -2719,7 +2762,9 @@ function route() {
   document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const mm = $("#moremenu"); if (mm) { mm.open = false; const inMore = !!mm.querySelector(`[data-nav="${nav}"]`); mm.querySelector("summary").toggleAttribute("aria-current", inMore); if (inMore) $(".tabbar [data-nav=more]")?.setAttribute("aria-current", "page"); }
   refreshDue();
-  const acct = $("#acct"); if (acct) { acct.hidden = PREVIEW; acct.textContent = ACC.user ? "Conta" : "Entrar"; }
+  document.querySelectorAll(".aibtn, .aifab").forEach(b => { b.hidden = !AI_ON; });
+  document.querySelectorAll("[data-donate]").forEach(a => { a.hidden = !donateOn().length; });
+  const acct = $("#acct"); if (acct) { acct.hidden = LOCAL; acct.textContent = ACC.user ? "Conta" : "Entrar"; }
   if (document.body.classList.contains("ai-open") && !AI.ctl) aiRender();
   const h1 = $("h1", app); document.title = h1 && h !== "home" && h !== "" ? `${h1.textContent} · Grade Livre` : "Grade Livre";
 }
@@ -2753,6 +2798,7 @@ document.addEventListener("click", e => {
     case "gen-task": { const p = aiPage(); if (p.lesson) genTask({ resource: p.resource, lesson: p.lesson, notes: p.notes }, p.lesson, v); else if (p.trail) genTask({ trail: p.trail }, "trail:" + p.trail, v); else if (p.resource) genTask({ resource: p.resource }, "res:" + p.resource, v); break; }
     case "gen-stop": if (LG.ctl) LG.ctl.abort(); break;
     case "gen-close": if (LG.ctl) LG.ctl.abort(); Object.assign(LG, { vid: "", task: "", text: "", busy: false, err: "", ctl: null }); redrawGen(); break;
+    case "copy-pix": navigator.clipboard?.writeText(DONATE.pix || "").then(() => toast("Chave Pix copiada"), () => toast("Não deu para copiar. Selecione a chave e copie.")); break;
     case "gen-copy": navigator.clipboard?.writeText(LG.text).then(() => toast("Copiado"), () => toast("Não deu para copiar aqui")); break;
     case "chk-save": { const p = aiPage(), items = checkItems(LG.text); if (p.trail && items.length) { S.checklists[p.trail] = { items, done: [], at: todayISO() }; save(); route(); toast("Checklist salvo"); } break; }
     case "chk": { const c = S.checklists[aiPage().trail]; if (c) { const i = +v; c.done = el.checked ? [...new Set([...c.done, i])] : c.done.filter(x => x !== i); save(); const h = $("#tcheck .muted"); if (h) h.textContent = `${c.done.length} de ${c.items.length}`; } break; }
@@ -2805,7 +2851,7 @@ document.addEventListener("click", e => {
     case "anki": { const b = D.decks.find(x => x.id === v); if (b) saveFile(`grade-livre-${b.id}.txt`, ankiText(b), "text/plain"); break; }
     case "import-text": { const msg = importState($("#importt").value); if (msg) $("#importmsg").innerHTML = `<p class="err">${esc(msg)}</p>`; break; }
     case "wipe": $("#wipe").innerHTML = `<div class="confirm"><span>Apagar trilhas salvas, status, aulas vistas, anotações e revisões?</span><button class="btn small" data-act="wipe-yes">Apagar</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
-    case "wipe-yes": S = EMPTY(); ACC.replace = true; save(); route(); toast("Progresso apagado"); break;
+    case "wipe-yes": S = EMPTY(); ACC.replace = true; if (LOCAL) { try { localStorage.removeItem(KEY); } catch (err) {} } else save(); route(); toast("Progresso apagado"); break;
     case "logout": leave("POST", "/api/logout", "Você saiu da conta"); break;
     case "del-acct": $("#delacct").innerHTML = `<div class="confirm"><span>Excluir a conta e todo o progresso? Não dá para desfazer.</span><button class="btn small" data-act="del-yes">Excluir</button><button class="btn small ghost" data-act="wipe-no">Cancelar</button></div>`; break;
     case "del-yes": leave("DELETE", "/api/me", "Conta excluída"); break;

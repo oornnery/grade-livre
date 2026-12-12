@@ -26,12 +26,13 @@ curl -s http://127.0.0.1:8003/healthz       # {"ok":true,"resources":<count>}
 ```
 
 O contêiner roda como usuário 10001, sem capabilities, com `no-new-privileges` e `/tmp` em memória. O health check
-chama `/healthz` a cada 30 s; ele falha se o catálogo não foi gerado.
+chama `/healthz` a cada 30 s; ele falha se o catálogo não foi gerado, ou se as páginas estáticas foram geradas para
+um endereço diferente do `PUBLIC_URL`.
 
 ## VPS sem CI
 
 A imagem é gerada na VPS, com os dados do YouTube mapeados ali, atrás do Caddy com HTTPS automático. Debian ou
-Ubuntu, com Docker e o plugin compose; o DNS do domínio (registros A e AAAA de `gradelivre.com.br` e `www`) aponta
+Ubuntu, com Docker e o plugin compose; o DNS do domínio (registros A e AAAA de `gradelivre.dev` e `www`) aponta
 para a VPS, e as portas 80 e 443 estão abertas.
 
 1. Código, configuração e uv (para os scripts do YouTube):
@@ -39,7 +40,7 @@ para a VPS, e as portas 80 e 443 estão abertas.
 ```bash
 git clone https://github.com/oornnery/grade-livre.git ~/grade-livre && cd ~/grade-livre
 cp .env.example .env && chmod 600 .env
-nano .env    # ENVIRONMENT=production, YOUTUBE_API_KEY=<chave> e a chave do assistente, se usar
+nano .env    # ENVIRONMENT=production, PUBLIC_URL=https://gradelivre.dev, YOUTUBE_API_KEY=<chave>; o resto é opcional
 curl -LsSf https://astral.sh/uv/install.sh | sh && . ~/.local/bin/env
 ```
 
@@ -48,7 +49,7 @@ imagem:
 
 ```bash
 uv run --env-file .env task videos
-docker compose -f docker/compose.yml up -d --build
+docker compose --env-file .env -f docker/compose.yml up -d --build
 curl -s http://127.0.0.1:8003/healthz
 ```
 
@@ -60,11 +61,11 @@ aulas. O contêiner nunca recebe a chave do YouTube: o `docker/compose.yml` a de
 ```bash
 sudo apt install -y caddy
 sudo tee /etc/caddy/Caddyfile >/dev/null <<'CADDY'
-gradelivre.com.br {
+gradelivre.dev {
 	reverse_proxy 127.0.0.1:8003
 }
-www.gradelivre.com.br {
-	redir https://gradelivre.com.br{uri} permanent
+www.gradelivre.dev {
+	redir https://gradelivre.dev{uri} permanent
 }
 CADDY
 sudo systemctl reload caddy
@@ -75,13 +76,13 @@ uma execução mensal os deixaria com 31 dias em alguns meses; o `scripts/build_
 de qualquer forma:
 
 ```cron
-23 6 1,15 * * cd ~/grade-livre && ~/.local/bin/uv run --env-file .env task videos >> ~/refresh.log 2>&1 && docker compose -f docker/compose.yml up -d --build >> ~/refresh.log 2>&1
+23 6 1,15 * * cd ~/grade-livre && ~/.local/bin/uv run --env-file .env task videos >> ~/refresh.log 2>&1 && docker compose --env-file .env -f docker/compose.yml up -d --build >> ~/refresh.log 2>&1
 ```
 
 5. Atualizar para o `main` mais recente:
 
 ```bash
-cd ~/grade-livre && git pull && uv run --env-file .env task videos && docker compose -f docker/compose.yml up -d --build && docker image prune -f
+cd ~/grade-livre && git pull && uv run --env-file .env task videos && docker compose --env-file .env -f docker/compose.yml up -d --build && docker image prune -f
 ```
 
 O usuário que roda esses comandos precisa estar no grupo `docker`. O workflow `.github/workflows/refresh.yml` faz o
@@ -90,13 +91,22 @@ GHCR; os dados ficam no cache do Actions, então a imagem de cada push em `main`
 
 ## Contas
 
+Sem chaves, o site roda como está: nada é salvo no servidor, o progresso fica em cada navegador
+(`localStorage`, com baixar e carregar o progresso em "Seus dados") e o assistente fica desligado. O `.env`
+só precisa do `PUBLIC_URL`. Cada recurso liga pela sua chave no `.env`: os provedores de login e o assistente
+(`OPENROUTER_API_KEY`, veja o `.env.example`). O `/api/me` diz à página o que está ligado.
+
+As doações aparecem do mesmo jeito: `DONATE_PIX` (a chave; use uma chave aleatória, não o CPF, porque ela aparece na
+página), `DONATE_PATREON` e `DONATE_PICPAY` (links https). Cada uma preenchida põe o seu canal na página "Apoiar"
+(`#donate`), com link no rodapé, no menu Mais e no "Sobre"; sem nenhuma, a página e os links ficam ocultos.
+
 O login precisa de um app OAuth em cada provedor, com as chaves no `.env` (o `.env.example` lista quais):
 
 - Google: console do Google Cloud, APIs e serviços, Credenciais, "ID do cliente OAuth" do tipo Aplicativo da Web. URI
-  de redirecionamento autorizado `https://gradelivre.com.br/auth/google/callback`. A tela de consentimento pede só
+  de redirecionamento autorizado `https://gradelivre.dev/auth/google/callback`. A tela de consentimento pede só
   e-mail e perfil.
-- GitHub: Settings, Developer settings, OAuth Apps. Callback URL `https://gradelivre.com.br/auth/github/callback`.
-- `PUBLIC_URL=https://gradelivre.com.br`, para os callbacks não dependerem do cabeçalho Host do proxy.
+- GitHub: Settings, Developer settings, OAuth Apps. Callback URL `https://gradelivre.dev/auth/github/callback`.
+- `PUBLIC_URL=https://gradelivre.dev`, para os callbacks não dependerem do cabeçalho Host do proxy.
 
 As contas ficam no volume `data` (`/data/grade-livre.db`). Uma cópia diária fora da VPS, com o backup do próprio
 SQLite, que é seguro com o site no ar:
@@ -145,8 +155,11 @@ Para voltar a uma versão: `TAG=sha-<commit> docker compose -f docker/compose.ym
 `docker/Dockerfile` gera a imagem `prod` em três estágios: `site` (Python: valida o catálogo, escreve o app de página
 única e o `dist/data.json`), `web` (Node: as páginas do Astro a partir desse `data.json`) e `prod`, que copia só
 `app/` e o `dist/` combinado para a base Python. O Node e os fontes do catálogo ficam fora da imagem final.
-`SITE_URL` (o domínio nas URLs canônicas e no sitemap) tem como padrão `https://gradelivre.com.br`; para outro
-domínio, `docker build --build-arg SITE_URL=https://example.org …`.
+O domínio não está no código: `PUBLIC_URL` no `.env` (`https://gradelivre.dev`) é o único lugar. As páginas
+estáticas usam esse valor no build para as URLs canônicas, o Open Graph e o sitemap: o `docker/compose.yml` passa
+como argumento de build (`docker compose --env-file .env -f docker/compose.yml up -d --build`), e o CI lê a variável
+`PUBLIC_URL` do repositório (`gh variable set PUBLIC_URL --body https://gradelivre.dev`). Uma imagem gerada sem ele
+fica com o endereço de desenvolvimento nesses lugares; confira com `curl -s http://127.0.0.1:8003/robots.txt`.
 
 Os dados da API do YouTube só entram pelo `build/youtube/`, a única parte de `build/` que o
 `docker/Dockerfile.dockerignore` deixa entrar no contexto. Com eles (`task videos`, `task youtube` na máquina que gera

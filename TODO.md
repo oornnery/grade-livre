@@ -8,14 +8,15 @@ What was left for later. The RFxx codes are the requirements in the
 - [x] Choose the name: Grade Livre (was Trilha Aberta)
   - Domains on 2026-12-02: gradelivre and ementaaberta available in .com.br, .org.br, .com, .org and .dev;
     campusaberto.com.br and trilhaaberta.com.br already registered (the second since 2026-10-18)
-- [ ] Register the domain
+- [x] Register the domain: gradelivre.dev (HTTPS only: .dev is on the HSTS preload list)
 - [x] Create the GitHub repository (oornnery/grade-livre)
 
 ## Launch (day 0)
 
-With login (progress saved only in the account), without payments or ads; donations only. In order:
+Without login or AI at first (progress in the browser; both turn on later by their keys in `.env`), without payments
+or ads; donations only. In order:
 
-- [ ] Register the domain and put its DNS on Cloudflare; the Tunnel points it to `http://localhost:8003`, with the WAF
+- [ ] Put the DNS of gradelivre.dev on Cloudflare; the Tunnel points it to `http://localhost:8003`, with the WAF
   rate limiting rule ([deploy](docs/deploy.md))
 - [ ] OAuth apps at Google and GitHub with the callback URLs, keys and `PUBLIC_URL` in `.env` ([deploy](docs/deploy.md#accounts))
 - [ ] Daily backup of the `data` volume off the VPS, and one restore test
@@ -27,7 +28,7 @@ With login (progress saved only in the account), without payments or ads; donati
 - [ ] `#privacy`: name Cloudflare among the services that receive the IP, if the site goes through it
 - [ ] Map the lessons again (`task videos`) less than 30 days before going live
 - [ ] Repository licenses (MIT for the code, CC BY 4.0 for the data, NOTICE with the lists used), below
-- [ ] Donations: the chosen channels in the footer and on "Sobre", below
+- [ ] Donations: set `DONATE_PIX` (a random key, not the CPF), `DONATE_PATREON` and `DONATE_PICPAY` in `.env`
 - [ ] GitHub: secret scanning, Dependabot alerts and protection for `main`
 - [ ] After going live: `/healthz`, the response headers (CSP, HSTS), a question to the assistant and the 429 when the
   limit runs out; then the sitemap in Google Search Console
@@ -63,6 +64,8 @@ With login (progress saved only in the account), without payments or ads; donati
 
 ## Account and progress
 
+- [x] Run without sign-in or AI keys: no keys in `.env` means progress stays in the browser ("Seus dados", with
+  download and upload) and the assistant is hidden; `/api/me` says what is on (`providers`, `ai`) ([deploy](docs/deploy.md#accounts))
 - [x] FastAPI with Google and GitHub login, linked from "Conta"; a Gmail joins the account with its e-mail (RF10)
 - [x] Progress, lists, saved trails and reviews on the server (RF11–RF13, RF15): one JSON per account, with versions
 - [x] Mark lectures as watched one by one (RF11): `S.watched`, in the browser; trail progress weighted by duration
@@ -128,7 +131,8 @@ before charging or adding ads.
 
 ## Support and ads
 
-- [ ] Donations: Pix, GitHub Sponsors or Apoia.se, with a link in the footer and on the "Sobre" (About) page
+- [x] Donations: Pix, Patreon and PicPay from `.env` (`DONATE_*`); page `#donate` ("Apoiar"), linked in the footer, the
+  More menu and "Sobre" only when a channel is set; `#privacy` says payment happens outside the site
 - [ ] Paid tiers for more AI and no ads (draft in [docs/plans.md](docs/plans.md)): R$ 5 without ads, R$ 15–20 with a
   larger AI budget and a choice of model; Mercado Pago or Stripe, with Pix
 - [ ] AI budget per account, metered on the server from the cost OpenRouter returns (docs/plans.md, "How to meter")

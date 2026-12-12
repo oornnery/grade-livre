@@ -7,3 +7,5 @@ level: básico/pós
 url: https://campusvirtual.fiocruz.br
 verified: true
 note: Dezenas de cursos online gratuitos em saúde (parceria UNA-SUS), muitos autoinstrucionais com REA; exige cadastro.
+curation_note: Abriu no navegador em 2026-12-12. O servidor envia a cadeia de certificados incompleta (só o certificado do
+  site), então curl e Python falham e a conferência automática de links acusa erro.

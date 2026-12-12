@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -69,6 +70,13 @@ async def healthz() -> JSONResponse:
     data = DIST / "data.json"
     if not data.exists():
         return JSONResponse({"ok": False, "error": "site not built"}, status_code=503)
+    # The static pages carry the public address from build time (canonical URLs, the sitemap). An image built
+    # without PUBLIC_URL, or for another address, must not go live unnoticed.
+    public, robots = os.environ.get("PUBLIC_URL", "").rstrip("/"), DIST / "robots.txt"
+    built = re.search(r"^Sitemap: (https?://[^/\s]+)", robots.read_text(encoding="utf-8"), re.M) if robots.exists() else None
+    if public and built and built.group(1) != public and not DEVELOPMENT:
+        error = f"static pages built for {built.group(1)}, PUBLIC_URL is {public}: rebuild the image with PUBLIC_URL set"
+        return JSONResponse({"ok": False, "error": error}, status_code=503)
     resources = len(json.loads(data.read_text(encoding="utf-8"))["resources"])
     return JSONResponse({"ok": True, "resources": resources})
 

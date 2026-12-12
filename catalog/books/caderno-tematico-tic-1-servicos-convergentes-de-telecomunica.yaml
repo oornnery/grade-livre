@@ -7,6 +7,10 @@ topic: Telecomunicações
 subject: Telecomunicações
 level: básico
 language: português
-url: https://www.livroaberto.ibict.br/bitstream/123456789/537/1/Caderno%20Tem%c3%a1tico%20TIC%20-%201%20%28Vers%c3%a3o%20Final%29%20-%20Servi%c3%a7os%20Convergentes%20de%20Telecomunica%c3%a7%c3%b5es.pdf
-verified: true
+url: https://livroaberto.ibict.br/bitstream/123456789/537/1/Caderno%20Tem%c3%a1tico%20TIC%20-%201%20%28Vers%c3%a3o%20Final%29%20-%20Servi%c3%a7os%20Convergentes%20de%20Telecomunica%c3%a7%c3%b5es.pdf
+verified: false
 note: Caderno em acesso aberto sobre convergência de serviços de telecomunicações (voz, dados e vídeo sobre IP).
+curation_note: 'Caderno 1 da série Cadernos Temáticos TICs da ABDI (2010). Link atualizado em 2026-12-12: o certificado do
+  IBICT (*.ibict.br) não cobre www.livroaberto.ibict.br, então o endereço com www falha em qualquer navegador; trocado pelo
+  mesmo caminho sem www. Nesse dia o repositório inteiro respondia 503 (o registro handle/123456789/537 abria em 2025-07 no
+  Internet Archive). Conferir de novo e voltar a verified: true quando o PDF abrir.'

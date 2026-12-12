@@ -4,8 +4,10 @@ type: plataforma de cursos
 institution: The Linux Foundation
 area: Computação
 topic: Nuvem e DevOps
-url: https://training.linuxfoundation.org/resources/free-courses/
+url: https://training.linuxfoundation.org/resources/?_sft_content_type=free-course
 cost: gratuito com parte paga
 language: inglês
 verified: true
 note: 'Mais de 75 cursos completos gratuitos (ex.: LFS101); certificações são pagas.'
+curation_note: 'Link atualizado em 2026-12-12: /resources/free-courses/ deu 404. O novo endereço é o do link "Free Courses"
+  do menu do site.'

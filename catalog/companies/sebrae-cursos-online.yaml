@@ -4,9 +4,11 @@ type: plataforma de cursos
 institution: Sebrae
 area: Administração
 topic: Negócios e marketing
-url: https://sebrae.com.br/cursosonline
+url: https://loja.sebrae.com.br/cursos/cursos-online
 free_certificate: true
 cost: gratuito
 language: português
 verified: true
 note: Cursos EAD gratuitos com certificado digital; plataforma também em ead.sebrae.com.br.
+curation_note: 'Link atualizado em 2026-12-12: sebrae.com.br/cursosonline deu 404. O endereço do portal
+  (sebrae.com.br/sites/PortalSebrae/cursosonline) leva a esta página, que lista os cursos online gratuitos.'

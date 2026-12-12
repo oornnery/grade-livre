@@ -140,6 +140,21 @@ def test_healthz(client):
     assert r.status_code == 200 and r.json()["ok"] is True
 
 
+def test_healthz_fails_when_the_pages_were_built_for_another_address(dist, tmp_path, monkeypatch):
+    (tmp_path / "data.json").write_text((dist / "data.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: http://localhost:8000/sitemap.xml\n", encoding="utf-8")
+    monkeypatch.setattr(main, "DIST", tmp_path)
+    monkeypatch.setattr(main, "DEVELOPMENT", False)
+    health = TestClient(main.create_app())
+    monkeypatch.delenv("PUBLIC_URL", raising=False)
+    assert health.get("/healthz").status_code == 200
+    monkeypatch.setenv("PUBLIC_URL", "https://gradelivre.test/")
+    r = health.get("/healthz")
+    assert r.status_code == 503 and "http://localhost:8000" in r.json()["error"]
+    monkeypatch.setenv("PUBLIC_URL", "http://localhost:8000")
+    assert health.get("/healthz").status_code == 200
+
+
 def test_healthz_without_build(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "DIST", tmp_path)
     monkeypatch.setattr(main, "DEVELOPMENT", False)

@@ -8,9 +8,9 @@ language: inglês
 translation: não confirmada
 cost: gratuito
 url: https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/Historical-Releases/View/article/3880193/capt-grace-hopper-on-future-possibilities-data-hardware-software-and-people-1982/
-verified: false
+verified: true
 note: Grace Hopper fala de dados, hardware e software para funcionários da NSA e prevê para onde a computação iria. Recuperada
   pelo Arquivo Nacional dos EUA e publicada em 2024, em duas partes.
-curation_note: Página oficial da NSA (Historical Releases). O nsa.gov respondeu 403 para o acesso automático em 02/12/2026;
-  o endereço vem da própria NSA e de reportagens sobre a publicação.
+curation_note: Página oficial da NSA (Historical Releases). O nsa.gov responde 403 ao acesso automático (02/12/2026); abriu
+  no navegador em 2026-12-12, com as duas partes no YouTube.
 added: '2026-12-02'

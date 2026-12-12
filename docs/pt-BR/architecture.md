@@ -43,7 +43,9 @@ visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main
   mais próximas primeiro. As palavras distintas (~7.000) são indexadas quando uma caixa de busca recebe o foco, sem
   biblioteca; cada tecla leva menos de 25 ms no catálogo inteiro.
 - Progresso, trilhas salvas, revisões e dias de estudo ficam salvos na conta (`app/accounts.py`), um JSON por
-  conta; sem conta, nada fica salvo. Só a prévia no claude.ai guarda no `localStorage`.
+  conta; sem conta, nada fica salvo. Quando o servidor não tem provedor de login configurado (o `/api/me` informa),
+  e na prévia no claude.ai, a página guarda no `localStorage`; um primeiro login depois leva essa cópia para a
+  conta.
 - Aulas: o `videos.json` (`{resource_id: [[video_id, título, segundos, incorporável], ...]}`) carrega uma vez, na
   primeira página de material ou de trilha, ou nas páginas com cards de trilha depois de alguma aula vista. As aulas
   vistas ficam em `S.watched = {video_id: "AAAA-MM-DD"}`. A fração de uma etapa é aulas vistas sobre o total (1 quando
@@ -68,7 +70,7 @@ visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main
   para que os dois fiquem iguais. O Astro junta esse CSS num único arquivo linkado (`/_astro/site.<hash>.css`), nunca
   inline.
 - Cada página tem título próprio ("<name> · Grade Livre"), meta description, URL canônica e tags Open Graph, com o
-  domínio de `SITE_URL` (padrão `https://gradelivre.com.br`).
+  domínio de `PUBLIC_URL` no `.env` (sem ele, o endereço de desenvolvimento).
 
 ## Código
 
