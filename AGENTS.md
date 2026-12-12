@@ -43,8 +43,8 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 | `app/ai.py`, `app/accounts.py` | the AI assistant (OpenRouter); sign-in, sessions and the saved state (SQLite in `DATA_DIR`) |
 | `design/tokens.json` | design tokens: colors, fonts, radius, control heights (`tests/test_tokens.py`) |
 | `docker/`, `.github/` | Dockerfile (dev/prod targets), compose; CI that publishes the image to GHCR |
-| `docs/` | architecture, catalog, development, deploy, design, security, decisions, market research; `docs/pt-BR/` mirrors them |
-| `TODO.md` | what was left for later, with the requirements from the product document |
+| `docs/` | architecture, catalog, development, design, security, decisions; `docs/pt-BR/` mirrors them |
+| `TODO.md` | what was left for later |
 | `LICENSE` | MIT, for the code; the catalog, trails and decks are CC BY 4.0, stated in the README |
 
 ## Rules
@@ -62,7 +62,8 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
   New external origins go into the CSP in `app/main.py` only with a reason.
 - **Curation.** `note` shows on the site; `curation_note` is internal. Duplicates of the same subject become
   alternatives; of the same topic, complements. Short, direct text, no stock phrases; rules in `docs/design.md`.
-- **Docs:** if behavior, layout or a decision changed, update the doc in `docs/` and `TODO.md`.
+- **Docs:** if behavior, layout or a decision changed, update the doc in `docs/` and `TODO.md`. They cover the project
+  itself (catalog, code, design); the hosting details of one deployment and business planning stay out of the repository.
 - **Tests:** new logic (a branch, a parser, security) gets a focused test.
 
 ## Design

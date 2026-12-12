@@ -22,7 +22,7 @@ app/build.py: site/index.html ──► dist/index.html + dist/assets/app.<hash>
         │           ▲
         │           │ astro build in web/ (uv run task web): reads dist/data.json and the <style> of site/index.html
         ▼
-visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
+visitor → reverse proxy (TLS) → container (127.0.0.1:8003) → app/main.py
                                                               ├─ headers: CSP, HSTS, nosniff, COOP
                                                               ├─ /healthz
                                                               ├─ POST /api/ask ──► OpenRouter (model from env), streamed back
@@ -128,10 +128,10 @@ trail grid, suggestion form) move to Astro, and the hash routes give way to real
 ```
 YAML ──► Astro (build) ──► one page per subject, trail and course + sitemap + search index
                                │
-visitor → Cloudflare → Tunnel → container ─┬─ static pages
+visitor → reverse proxy (TLS) → container ─┬─ static pages
                                            └─ /api  FastAPI: Google/GitHub login, progress, likes,
-                                                    support (payment), later the AI agent
+                                                    the AI assistant
                                                     SQLite on the container volume
 ```
 
-The catalog stays in git; the database keeps only accounts, progress, likes and support payments.
+The catalog stays in git; the database keeps only accounts, progress and likes.
