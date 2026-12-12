@@ -2610,7 +2610,7 @@ function viewAbout() {
     <p class="lead">Há muito curso universitário gratuito no YouTube, mas espalhado. O Grade Livre é uma curadoria desses cursos: junta por disciplina, em trilhas, com cards de revisão. Livros abertos, repositórios e plataformas entram como complemento.</p>
     <p>${LOCAL ? "O progresso fica salvo no seu navegador." : "A conta serve só para salvar o progresso."} Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
     <p>Catálogo, trilhas e cards são arquivos num repositório público no GitHub. Cada mudança tem autor e histórico.</p>
-    ${donateOn().length ? `<p>O site é gratuito e sem anúncios. Quem quiser pode <a href="#donate">apoiar o projeto</a>.</p>` : ""}
+    ${donateOn().length ? `<p>O site é gratuito. Quem quiser pode <a href="#donate">apoiar o projeto</a>.</p>` : ""}
     <h2>Curadoria</h2>
     <p>Qualquer pessoa indica um material ou pede um ajuste por uma issue pública. O material entra depois que alguém confere o link, a qualidade e os dados:</p>
     <ol><li>Gratuito e publicado pelo próprio autor ou instituição.</li><li>Curso completo ou em andamento, não vídeo solto.</li><li>Autor conhecido.</li><li>Áudio e imagem bons para estudar.</li></ol>
@@ -2631,7 +2631,7 @@ function viewDonate() {
   return `
   <section class="prose">
     <h1>Apoiar</h1>
-    <p class="lead">O Grade Livre é gratuito e sem anúncios. Quem quiser apoiar a curadoria e o servidor pode usar um destes canais.</p>
+    <p class="lead">O Grade Livre é gratuito. Quem quiser apoiar a curadoria e o servidor pode usar um destes canais.</p>
     ${d.pix ? `<h2>Pix</h2><p>Qualquer valor, pelo app do seu banco. Chave: <code>${esc(d.pix)}</code></p><div class="row-btns"><button type="button" class="btn small" data-act="copy-pix">Copiar chave Pix</button></div>` : ""}
     ${d.patreon ? `<h2>Patreon</h2><p>Apoio todo mês.</p>${out(d.patreon, "Abrir o Patreon")}` : ""}
     ${d.picpay ? `<h2>PicPay</h2><p>Pelo app do PicPay.</p>${out(d.picpay, "Abrir o PicPay")}` : ""}
