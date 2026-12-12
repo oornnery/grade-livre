@@ -7,7 +7,9 @@ topic: Redes
 subject: Redes
 level: intermediário
 language: inglês
-url: https://academy.apnic.net/en/course/introduction-to-bgp
+url: https://academy.apnic.net/courses/self-paced/introduction-to-bgp
 verified: true
 note: Cursos autoinstrucionais gratuitos (com conta) de Routing Fundamentals, IPv6 Overview e BGP, com labs em Cisco, Junos
   e MikroTik.
+curation_note: 'Link atualizado em 2026-12-12: /en/course/introduction-to-bgp redireciona para o novo endereço, conferido no
+  navegador. O site usa Cloudflare e às vezes responde 403 à conferência automática.'

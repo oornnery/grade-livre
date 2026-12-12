@@ -9,6 +9,8 @@ topic: Redes
 subject: Redes
 level: intermediário
 language: inglês
-url: https://inl.info.ucl.ac.be/CNP3.html
+url: https://www.computer-networking.info/
 verified: true
 note: 'Livro aberto (CC BY) com princípios e protocolos reais: IPv6, BGP, RIP, OSPF, TCP, Ethernet e WiFi.'
+curation_note: 'Link atualizado em 2026-12-12: inl.info.ucl.ac.be/CNP3.html deu 404. O livro está no site do projeto, que o
+  repositório oficial github.com/cnp3/ebook indica.'

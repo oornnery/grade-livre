@@ -7,6 +7,9 @@ topic: Redes
 subject: VoIP
 level: avançado
 language: inglês
-url: https://opensips.org/Documentation/Tutorials
+url: https://docs.opensips.org/tutorials/
 verified: true
-note: 'Tutoriais oficiais do OpenSIPS: instalação, roteamento dinâmico com failover, integração com FreeSWITCH, SIPREC e segurança.'
+note: 'Tutoriais oficiais do OpenSIPS: topology hiding, balanceamento de carga, integração com FreeSWITCH e Asterisk, SIPREC,
+  TLS e fail2ban.'
+curation_note: 'Link atualizado em 2026-12-12: opensips.org/Documentation/Tutorials passou a redirecionar para uma página 404.
+  Os tutoriais foram para a nova documentação, docs.opensips.org.'
