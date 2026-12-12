@@ -27,7 +27,7 @@ or ads; donations only. In order:
   Cloudflare, the per-person limits can be dodged)
 - [ ] `#privacy`: name Cloudflare among the services that receive the IP, if the site goes through it
 - [ ] Map the lessons again (`task videos`) less than 30 days before going live
-- [ ] Repository licenses (MIT for the code, CC BY 4.0 for the data, NOTICE with the lists used), below
+- [x] Repository licenses (MIT for the code in `LICENSE`, CC BY 4.0 for the data stated in the README), below
 - [ ] Donations: set `DONATE_PIX` (a random key, not the CPF), `DONATE_PATREON` and `DONATE_PICPAY` in `.env`
 - [ ] GitHub: secret scanning, Dependabot alerts and protection for `main`
 - [ ] After going live: `/healthz`, the response headers (CSP, HSTS), a question to the assistant and the 429 when the
@@ -79,9 +79,9 @@ A survey of what the law and the services' terms require, by phase. Not a legal 
 before charging or adding ads.
 
 ### Before launch
-- [ ] The controller's name, a contact e-mail and, once selling, the CNPJ on the privacy page and in the footer;
-  today they say "Mantido por @oornnery" with contact by GitHub issue or private report. registro.br requires a CPF
-  or CNPJ for a .br domain
+- [x] A contact e-mail on the privacy page and in the footer, from `CONTACT_EMAIL` in `.env`
+- [ ] The controller's name and, once selling, the CNPJ on the privacy page and in the footer; today they say
+  "Mantido por @oornnery". registro.br requires a CPF or CNPJ for a .br domain
 - [x] Privacy policy (LGPD, Lei 13.709/2018, the Brazilian data protection law): `#privacy` in the single page, with
   what stays in the browser, no cookies or analytics, the third parties, the AI questions, legal basis, the art. 18
   rights and how to exercise them
@@ -96,8 +96,9 @@ before charging or adding ads.
   and the YouTube player (required by the API terms)
 - [ ] Cloudflare Web Analytics without cookies: no banner needed; `#privacy` says there are no analytics, so update it
   first
-- [ ] Repository licenses: MIT for the code, CC BY 4.0 for the data; attribution to the lists used (free-programming-books
-  CC BY 4.0, coding-interview-university CC BY-SA 4.0) in a NOTICE file and on the "Fontes" (Sources) page
+- [x] Repository licenses: MIT for the code (`LICENSE`), CC BY 4.0 for the data (stated in the README, one license
+  file only); attribution to the lists used (free-programming-books CC BY 4.0, coding-interview-university
+  CC BY-SA 4.0) in each trail's `sources` and on the "Fontes" (Sources) page
 - [ ] Accessibility: the Lei Brasileira de Inclusão (Brazilian Inclusion Law, Lei 13.146/2015, art. 63) requires accessible sites; audit against
   WCAG 2.1 AA (contrast, keyboard, screen reader)
 - [ ] Trademarks: names and logos of universities and companies only as references, without suggesting a partnership

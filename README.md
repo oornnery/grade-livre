@@ -75,5 +75,7 @@ Suggest a resource, adjust a trail or propose cards through the issue forms. To 
 
 ## License
 
-To be decided: MIT for the code and CC BY 4.0 for the catalog data. The indexed resources belong to their authors
-and institutions.
+The code is under the [MIT License](LICENSE). The catalog data (`catalog/`, `trails/`, `decks/`) is under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit Grade Livre with a link to this repository. The indexed resources belong to
+their authors and institutions; the open lists the trail sequences follow are credited in each trail's `sources` and
+on the site's "Fontes" page.
