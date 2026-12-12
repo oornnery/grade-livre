@@ -78,8 +78,8 @@ Controls use three heights: 32, 36 and 40 px.
 - **Home search**: the same block with Explore's filters (type, area, level, translation, sort, verified only).
   Filters picked there are applied when the search is sent and carry over to Explore. The area chips under the search
   were removed.
-- **Footer**: name and one sentence, catalog links, project links (with "Privacidade" and "Termos de uso"), maintainer (with takedown request) and the line
-  saying the resources belong to their authors. Two columns on a phone, four on a computer.
+- **Footer**: name and one sentence, catalog links, project links (with the repository on GitHub, "Privacidade" and "Termos de uso"), maintainer (with
+  takedown request) and the line saying the resources belong to their authors. Two columns on a phone, four on a computer.
 - **Carousel** (`carousel`): four cards per row on a computer, two on a tablet, one and a peek of the next on a
   phone, with previous/next buttons; subject badge, name on one line, institution, two-line note, language and
   "Conferido" badges.

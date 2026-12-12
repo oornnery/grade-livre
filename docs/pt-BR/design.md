@@ -77,8 +77,8 @@ Os controles usam três alturas: 32, 36 e 40 px.
 - **Busca da home**: o mesmo bloco com os filtros do Explorar (tipo, área, nível, tradução, ordem, só verificados).
   Os filtros escolhidos ali são aplicados quando a busca é enviada e seguem para o Explorar. Os chips de área embaixo
   da busca foram removidos.
-- **Rodapé**: nome e uma frase, links do catálogo, links do projeto (com "Privacidade" e "Termos de uso"), mantenedor (com pedido de remoção) e a linha
-  dizendo que os materiais pertencem aos seus autores. Duas colunas no celular, quatro no computador.
+- **Rodapé**: nome e uma frase, links do catálogo, links do projeto (com o repositório no GitHub, "Privacidade" e "Termos de uso"), mantenedor (com pedido
+  de remoção) e a linha dizendo que os materiais pertencem aos seus autores. Duas colunas no celular, quatro no computador.
 - **Carrossel** (`carousel`): quatro cards por linha no computador, dois no tablet, um e uma ponta do próximo no
   celular, com botões de anterior/próximo; badge de disciplina, nome em uma linha, instituição, nota em duas linhas,
   badges de idioma e "Conferido".
