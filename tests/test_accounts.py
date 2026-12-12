@@ -178,6 +178,24 @@ def test_donation_channels_come_from_env_and_links_only_over_https(client, monke
     assert client.get("/api/me").json()["donate"] == {}
 
 
+def test_pix_code_matches_the_central_bank_example():
+    # the static code in the Central Bank's BR Code manual, checksum included
+    assert accounts.pix_code("123e4567-e12b-12d1-a456-426655440000", "Fulano de Tal", "BRASILIA") == (
+        "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+        "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D")
+
+
+def test_pix_qr_code_is_served_only_for_a_key_that_is_set(client, monkeypatch):
+    monkeypatch.delenv("DONATE_PIX", raising=False)
+    assert client.get("/api/pix.svg").status_code == 404
+    monkeypatch.setenv("DONATE_PIX", "chave-com-acento-é")
+    assert client.get("/api/pix.svg").status_code == 404 and client.get("/api/me").json()["donate"] == {}
+    monkeypatch.setenv("DONATE_PIX", "123e4567-e89b-12d3-a456-426614174000")
+    answer = client.get("/api/pix.svg")
+    assert answer.status_code == 200 and answer.headers["content-type"] == "image/svg+xml"
+    assert answer.text.startswith("<svg") and "viewBox" in answer.text
+
+
 def test_contact_email_comes_from_env_and_must_be_one_plain_address(client, monkeypatch):
     monkeypatch.setenv("CONTACT_EMAIL", " contact@example.org ")
     assert client.get("/api/me").json()["contact"] == "contact@example.org"

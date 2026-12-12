@@ -11,7 +11,9 @@
   e o que o navegador guardou entra na conta no primeiro login.
 - **Domínio:** gradelivre.dev, definido como `PUBLIC_URL` no `.env`; nada no código cita o domínio.
 - **Doações:** Pix, Patreon e PicPay, cada um só aparece quando a sua variável `DONATE_*` está definida; o pagamento
-  acontece fora do site.
+  acontece fora do site. A chave Pix também aparece como QR code desenhado pelo servidor (`/api/pix.svg`, com `segno`),
+  então a página não precisa de biblioteca de QR. O código leva o nome do projeto, não o de uma pessoa: o banco de quem
+  paga mostra quem é o titular da chave.
 - **Licenças:** MIT para o código e CC BY 4.0 para o catálogo, as trilhas e os decks, em nome de @oornnery. Um
   arquivo só: o `LICENSE` é o texto da MIT, e o README declara a licença dos dados com o link para os termos. As
   listas que as sequências das trilhas seguem continuam creditadas no campo `sources` de cada trilha e na página

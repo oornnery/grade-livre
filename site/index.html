@@ -653,7 +653,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
     </nav>
     <nav aria-label="Projeto">
       <h2>Projeto</h2>
-      <a href="#about">Sobre</a><a href="#donate" data-donate hidden>Apoiar</a><a href="#sources">Fontes e licenças</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a data-contact hidden>Contato</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
+      <a href="#about">Sobre</a><a href="#donate" data-donate hidden>Apoiar</a><a href="#sources">Fontes e licenças</a><a href="https://github.com/oornnery/grade-livre" target="_blank" rel="noopener noreferrer">Código no GitHub</a><a href="#suggest">Indicar material</a><a href="#suggest" data-act="mode" data-v="problem">Reportar problema</a><a data-contact hidden>Contato</a><a href="#privacy">Privacidade</a><a href="#terms">Termos de uso</a>
     </nav>
     <div>
       <h2>Responsável</h2>
@@ -2633,7 +2633,7 @@ function viewDonate() {
   <section class="prose">
     <h1>Apoiar</h1>
     <p class="lead">O Grade Livre é gratuito. Quem quiser apoiar a curadoria e o servidor pode usar um destes canais.</p>
-    ${d.pix ? `<h2>Pix</h2><p>Qualquer valor, pelo app do seu banco. Chave: <code>${esc(d.pix)}</code></p><div class="row-btns"><button type="button" class="btn small" data-act="copy-pix">Copiar chave Pix</button></div>` : ""}
+    ${d.pix ? `<h2>Pix</h2><p>Qualquer valor, pelo app do seu banco. Leia o código ou copie a chave: <code>${esc(d.pix)}</code></p><img src="/api/pix.svg" width="200" height="200" alt="QR code do Pix"><div class="row-btns"><button type="button" class="btn small" data-act="copy-pix">Copiar chave Pix</button></div>` : ""}
     ${d.patreon ? `<h2>Patreon</h2><p>Apoio todo mês.</p>${out(d.patreon, "Abrir o Patreon")}` : ""}
     ${d.picpay ? `<h2>PicPay</h2><p>Pelo app do PicPay.</p>${out(d.picpay, "Abrir o PicPay")}` : ""}
     <p class="small muted">O pagamento acontece fora do site. Veja a <a href="#privacy">Privacidade</a>.</p>

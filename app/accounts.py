@@ -12,6 +12,7 @@ GITHUB_CLIENT_SECRET (a provider without both is off), DATA_DIR.
 
 import base64
 import hashlib
+import io
 import json
 import os
 import re
@@ -23,8 +24,9 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 import httpx
+import segno
 from fastapi import Request
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse, Response
 
 DAY = 86400
 SESSION_DAYS = 30
@@ -99,13 +101,43 @@ def donations() -> dict:
     """Donation channels from .env: the Pix key as text, the Patreon and PicPay pages only as https links."""
     out = {}
     pix = os.environ.get("DONATE_PIX", "").strip()
-    if 0 < len(pix) <= PIX_MAX:
+    if 0 < len(pix) <= PIX_MAX and pix.isascii():
         out["pix"] = pix
     for name in ("patreon", "picpay"):
         url = os.environ.get(f"DONATE_{name.upper()}", "").strip()
         if url.startswith("https://"):
             out[name] = url
     return out
+
+
+def pix_code(key: str, name: str = "Grade Livre", city: str = "Brasil") -> str:
+    """The Pix "copia e cola" code for a key, with no amount. The format demands a name and a city; the payer's bank
+    looks the key up and shows who holds it, so the project's name stands here."""
+
+    def field(tag: str, value: str) -> str:
+        return f"{tag}{len(value):02d}{value}"
+
+    code = (
+        field("00", "01") + field("26", field("00", "br.gov.bcb.pix") + field("01", key)) + field("52", "0000")
+        + field("53", "986") + field("58", "BR") + field("59", name[:25]) + field("60", city[:15])
+        + field("62", field("05", "***")) + "6304"
+    )
+    crc = 0xFFFF  # CRC-16/CCITT-FALSE over everything, the checksum's own tag and length included
+    for byte in code.encode("ascii"):
+        crc ^= byte << 8
+        for _ in range(8):
+            crc = (crc << 1 ^ 0x1021 if crc & 0x8000 else crc << 1) & 0xFFFF
+    return f"{code}{crc:04X}"
+
+
+async def pix_qr() -> Response:
+    """The Pix key as a QR code for the support page; black on white, so it also reads on the dark theme."""
+    key = donations().get("pix")
+    if not key:
+        return Response(status_code=404)
+    out = io.BytesIO()
+    segno.make(pix_code(key), error="m").save(out, kind="svg", light="white", omitsize=True, xmldecl=False)
+    return Response(out.getvalue(), media_type="image/svg+xml")
 
 
 def configured() -> list[str]:
@@ -359,6 +391,7 @@ def routes(app) -> None:
     app.add_api_route("/auth/{provider}", start, methods=["GET"], response_model=None)
     app.add_api_route("/auth/{provider}/callback", callback, methods=["GET"], response_model=None)
     app.add_api_route("/api/me", me, methods=["GET"], response_model=None)
+    app.add_api_route("/api/pix.svg", pix_qr, methods=["GET"], response_model=None)
     app.add_api_route("/api/me", delete_account, methods=["DELETE"], response_model=None)
     app.add_api_route("/api/state", save_state, methods=["PUT"], response_model=None)
     app.add_api_route("/api/logout", logout, methods=["POST"], response_model=None)

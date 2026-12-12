@@ -11,7 +11,8 @@ English · [Português](pt-BR/decisions.md)
   holds again, and what the browser kept joins the account on the first sign-in.
 - **Domain:** gradelivre.dev, set as `PUBLIC_URL` in `.env`; nothing in the code names it.
 - **Donations:** Pix, Patreon and PicPay, each shown only when its `DONATE_*` variable is set; payment happens
-  outside the site.
+  outside the site. The Pix key also shows as a QR code the server draws (`/api/pix.svg`, with `segno`), so the page
+  needs no QR library. The code carries the project's name, not a person's: the payer's bank shows who holds the key.
 - **Licenses:** MIT for the code and CC BY 4.0 for the catalog, the trails and the decks, held by @oornnery. One
   file only: `LICENSE` is the MIT text, and the README states the data license with a link to its terms. The lists
   the trail sequences follow stay credited in each trail's `sources` and on the "Fontes" page. The indexed
