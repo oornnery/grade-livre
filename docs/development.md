@@ -90,7 +90,7 @@ resource (`/resources/<id>/`), the `/trails/` and `/subjects/` indexes, `sitemap
 ```bash
 uv run task web                         # site, then npm ci + astro build in web/, then the site again with the pages
 uv run task dev                         # serves them at /trails/…, /subjects/…, /resources/… next to the app at /
-SITE_URL=https://example.org uv run task web   # another domain in canonical URLs, Open Graph and the sitemap
+uv run --env-file .env task web         # with PUBLIC_URL from .env in canonical URLs, Open Graph and the sitemap
 ```
 
 Inside `web/`, `npm run build` alone also works once `dist/data.json` exists (`DATA_JSON` points to another file).

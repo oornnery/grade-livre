@@ -66,7 +66,7 @@ visitor → Cloudflare → Tunnel → container (127.0.0.1:8003) → app/main.py
   `web/scripts/sync-css.mjs` copies the `<style>` block and the font links of `site/index.html` before each build,
   so both look the same. Astro bundles that CSS into one linked file (`/_astro/site.<hash>.css`), never inline.
 - Each page has its own title ("<name> · Grade Livre"), meta description, canonical URL and Open Graph tags, with
-  the domain from `SITE_URL` (default `https://gradelivre.com.br`).
+  the domain from `PUBLIC_URL` in `.env` (without it, the development address).
 
 ## Code
 

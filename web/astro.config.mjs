@@ -4,7 +4,9 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: process.env.SITE_URL || "https://gradelivre.com.br",
+  // the public address, from PUBLIC_URL in .env (the same variable the sign-in callbacks use); the fallback is the
+  // development server, so a production build must set it
+  site: process.env.PUBLIC_URL || "http://localhost:8000",
   output: "static",
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "never" },

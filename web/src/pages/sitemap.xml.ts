@@ -1,4 +1,4 @@
-// /sitemap.xml: the app's home and every generated page, with the site URL from SITE_URL (astro.config.mjs).
+// /sitemap.xml: the app's home and every generated page, with the site URL from PUBLIC_URL (astro.config.mjs).
 import type { APIRoute } from "astro";
 import { pages } from "../lib/catalog";
 

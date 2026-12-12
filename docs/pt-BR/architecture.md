@@ -70,7 +70,7 @@ visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main
   para que os dois fiquem iguais. O Astro junta esse CSS num único arquivo linkado (`/_astro/site.<hash>.css`), nunca
   inline.
 - Cada página tem título próprio ("<name> · Grade Livre"), meta description, URL canônica e tags Open Graph, com o
-  domínio de `SITE_URL` (padrão `https://gradelivre.com.br`).
+  domínio de `PUBLIC_URL` no `.env` (sem ele, o endereço de desenvolvimento).
 
 ## Código
 

@@ -90,7 +90,7 @@ material (`/resources/<id>/`), os índices `/trails/` e `/subjects/`, `sitemap.x
 ```bash
 uv run task web                         # site, depois npm ci + astro build em web/, depois o site de novo com as páginas
 uv run task dev                         # serve em /trails/…, /subjects/…, /resources/… ao lado do app em /
-SITE_URL=https://example.org uv run task web   # outro domínio nas URLs canônicas, no Open Graph e no sitemap
+uv run --env-file .env task web         # com o PUBLIC_URL do .env nas URLs canônicas, no Open Graph e no sitemap
 ```
 
 Dentro de `web/`, `npm run build` sozinho também funciona quando `dist/data.json` existe (`DATA_JSON` aponta para

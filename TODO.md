@@ -8,7 +8,7 @@ What was left for later. The RFxx codes are the requirements in the
 - [x] Choose the name: Grade Livre (was Trilha Aberta)
   - Domains on 2026-12-02: gradelivre and ementaaberta available in .com.br, .org.br, .com, .org and .dev;
     campusaberto.com.br and trilhaaberta.com.br already registered (the second since 2026-10-18)
-- [ ] Register the domain
+- [x] Register the domain: gradelivre.dev (HTTPS only: .dev is on the HSTS preload list)
 - [x] Create the GitHub repository (oornnery/grade-livre)
 
 ## Launch (day 0)
@@ -16,7 +16,7 @@ What was left for later. The RFxx codes are the requirements in the
 Without login or AI at first (progress in the browser; both turn on later by their keys in `.env`), without payments
 or ads; donations only. In order:
 
-- [ ] Register the domain and put its DNS on Cloudflare; the Tunnel points it to `http://localhost:8003`, with the WAF
+- [ ] Put the DNS of gradelivre.dev on Cloudflare; the Tunnel points it to `http://localhost:8003`, with the WAF
   rate limiting rule ([deploy](docs/deploy.md))
 - [ ] OAuth apps at Google and GitHub with the callback URLs, keys and `PUBLIC_URL` in `.env` ([deploy](docs/deploy.md#accounts))
 - [ ] Daily backup of the `data` volume off the VPS, and one restore test

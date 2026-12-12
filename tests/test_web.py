@@ -33,7 +33,8 @@ def test_web_pages_have_their_own_title_description_and_canonical():
         assert title and title.group(1) not in titles, f"missing or repeated title in {page}"
         titles.add(title.group(1))
         assert re.search(r'<meta name="description" content="[^"]+">', html), page
-        assert re.search(r'<link rel="canonical" href="https://[^"]+/">', html), page
+        # absolute: PUBLIC_URL when the build had it, the development address otherwise
+        assert re.search(r'<link rel="canonical" href="https?://[^"]+/">', html), page
         assert re.search(r'<link rel="stylesheet" href="/_astro/[^"]+\.css">', html), page
 
 

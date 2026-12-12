@@ -46,6 +46,8 @@ jobs:
           context: .
           file: docker/Dockerfile
           target: prod
+          # the site's public address, a repository variable (Settings, Variables); the same value as in .env
+          build-args: PUBLIC_URL=${{ vars.PUBLIC_URL }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
