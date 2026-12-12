@@ -12,6 +12,10 @@ English · [Português](pt-BR/decisions.md)
 - **Domain:** gradelivre.dev, set as `PUBLIC_URL` in `.env`; nothing in the code names it.
 - **Donations:** Pix, Patreon and PicPay, each shown only when its `DONATE_*` variable is set; payment happens
   outside the site.
+- **Licenses:** MIT for the code and CC BY 4.0 for the catalog, the trails and the decks, held by @oornnery. One
+  file only: `LICENSE` is the MIT text, and the README states the data license with a link to its terms. The lists
+  the trail sequences follow stay credited in each trail's `sources` and on the "Fontes" page. The indexed
+  resources are covered by neither license.
 
 ## 2026-12-02
 

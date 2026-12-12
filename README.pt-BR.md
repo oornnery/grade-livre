@@ -75,5 +75,7 @@ diretamente, veja [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md).
 
 ## Licença
 
-A definir: MIT para o código e CC BY 4.0 para os dados do catálogo. Os materiais indexados pertencem aos seus autores
-e instituições.
+O código está sob a [licença MIT](LICENSE). Os dados do catálogo (`catalog/`, `trails/`, `decks/`) estão sob a
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br): credite o Grade Livre com um link para este repositório. Os
+materiais indexados pertencem aos seus autores e instituições; as listas abertas que as sequências das trilhas seguem
+estão creditadas no campo `sources` de cada trilha e na página "Fontes" do site.

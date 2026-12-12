@@ -45,6 +45,7 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 | `docker/`, `.github/` | Dockerfile (dev/prod targets), compose; CI that publishes the image to GHCR |
 | `docs/` | architecture, catalog, development, deploy, design, security, decisions, market research; `docs/pt-BR/` mirrors them |
 | `TODO.md` | what was left for later, with the requirements from the product document |
+| `LICENSE` | MIT, for the code; the catalog, trails and decks are CC BY 4.0, stated in the README |
 
 ## Rules
 
