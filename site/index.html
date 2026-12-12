@@ -68,6 +68,8 @@ kbd, .kbd { font: 500 11px var(--mono); border: 1px solid var(--line); backgroun
 .topsearch kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none }
 .topnav { display: none; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; align-items: center }
 .topnav::-webkit-scrollbar { display: none }
+/* a box that scrolls sideways also clips downwards, and that hid the list of the "Mais" menu */
+.topnav:has(.menu[open]) { overflow: visible }
 @media (min-width: 860px) { .top .wrap { max-width: 1280px } .topsearch { max-width: 260px; min-width: 170px } }
 .topnav a { text-decoration: none; color: var(--muted); padding: 6px 9px; border-radius: 8px; font-weight: 500; font-size: 14px; white-space: nowrap }
 .topnav a:hover { color: var(--fg); background: var(--surface-2) }
