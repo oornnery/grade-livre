@@ -645,7 +645,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
   <div class="wrap fgrid">
     <div class="fabout">
       <a class="fbrand" href="#home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Grade Livre</a>
-      <p>Cursos gratuitos de universidades e professores, em trilhas de estudo.</p>
+      <p>Curadoria de cursos livres do YouTube, de universidades e professores, em trilhas de estudo.</p>
     </div>
     <nav aria-label="Catálogo">
       <h2>Catálogo</h2>
@@ -1681,8 +1681,8 @@ function viewHome() {
   const due = totalDue(), sq = streaks();
   return `
   <section class="hero">
-    <h1>Cursos gratuitos de universidades e professores, em trilhas de estudo.</h1>
-    <p class="lead">Aulas da USP, Unicamp, Univesp, UFMG, MIT, Stanford e de professores no YouTube, separadas por disciplina e com cards para revisar. Para assistir, não precisa de conta.</p>
+    <h1>Curadoria de cursos livres do YouTube, em trilhas de estudo.</h1>
+    <p class="lead">Cursos completos que universidades e professores publicaram no YouTube: USP, Unicamp, Univesp, UFMG, MIT, Stanford e outros. Separados por disciplina, em ordem de estudo, com cards para revisar.</p>
     <form class="hsearch" id="herosearch" role="search">
       <div class="bigsearch">
         <label class="sr" for="heroq">Buscar disciplina, curso ou professor</label>
@@ -2599,8 +2599,8 @@ function viewAbout() {
   return `
   <section class="prose">
     <h1>Sobre</h1>
-    <p class="lead">Há muito curso universitário gratuito na internet, mas espalhado. O Grade Livre junta esse material por disciplina, em trilhas, com cards de revisão.</p>
-    <p>O catálogo é aberto a todos, sem conta. ${LOCAL ? "O progresso fica salvo no seu navegador." : "A conta serve só para salvar o progresso."} Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
+    <p class="lead">Há muito curso universitário gratuito no YouTube, mas espalhado. O Grade Livre é uma curadoria desses cursos: junta por disciplina, em trilhas, com cards de revisão. Livros abertos, repositórios e plataformas entram como complemento.</p>
+    <p>${LOCAL ? "O progresso fica salvo no seu navegador." : "A conta serve só para salvar o progresso."} Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
     <p>Catálogo, trilhas e cards são arquivos num repositório público no GitHub. Cada mudança tem autor e histórico.</p>
     <h2>Curadoria</h2>
     <p>Qualquer pessoa indica um material ou pede um ajuste por uma issue pública. O material entra depois que alguém confere o link, a qualidade e os dados:</p>
@@ -2626,7 +2626,7 @@ function viewPrivacy() {
     <p class="lead">O que o Grade Livre guarda, onde fica e quem mais recebe dados quando você usa o site.</p>
     <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
     ${LOCAL ? `<h2>No seu navegador</h2>
-    <p>Não há conta. O que você marca (trilhas salvas, status das disciplinas, aulas vistas, anotações, cards, revisões e dias de estudo${PREVIEW ? "" : ", além das curtidas"}) fica guardado só neste navegador, no armazenamento local do site${PREVIEW ? "" : AI_ON ? ". Ao nosso servidor só vai o que você manda à IA" : ", e não vai para o nosso servidor"}.</p>
+    <p>O que você marca (trilhas salvas, status das disciplinas, aulas vistas, anotações, cards, revisões e dias de estudo${PREVIEW ? "" : ", além das curtidas"}) fica guardado só neste navegador, no armazenamento local do site${PREVIEW ? "" : AI_ON ? ". Ao nosso servidor só vai o que você manda à IA" : ", e não vai para o nosso servidor"}.</p>
     <p>Em <a href="#account">Seus dados</a> você baixa uma cópia ou apaga o progresso. Limpar os dados do site no navegador também apaga tudo.</p>
     <h2>Cookies, estatísticas e anúncios</h2>
     <p>O site não grava cookies. Não há ferramentas de estatística nem anúncios. Se isso mudar, esta página muda antes.</p>` : `<h2>Sem conta</h2>
@@ -2668,7 +2668,7 @@ function viewTerms() {
     <p class="lead">As regras para usar o Grade Livre.</p>
     <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
     <h2>O serviço</h2>
-    <p>O Grade Livre é gratuito. ${LOCAL ? "Nada pede conta: o progresso fica salvo no seu navegador." : "Ver o catálogo não pede conta; salvar o progresso pede entrar com Google ou GitHub."} Ele organiza links para aulas, livros, repositórios e plataformas publicados por outras pessoas e instituições.</p>
+    <p>O Grade Livre é gratuito. ${LOCAL ? "O progresso fica salvo no seu navegador." : "Ver o catálogo não pede conta; salvar o progresso pede entrar com Google ou GitHub."} Ele organiza links para cursos que universidades e professores publicaram no YouTube e para livros, repositórios e plataformas de outras pessoas e instituições.</p>
     ${LOCAL ? "" : `<h2>Conta</h2>
     <p>Uma conta por pessoa, ligada ao seu Google ou GitHub. Você responde pelo que faz com ela. Contas usadas para abusar do site podem ser encerradas.</p>`}
     <h2>Conteúdo de terceiros</h2>

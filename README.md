@@ -2,10 +2,10 @@
 
 English · [Português](README.pt-BR.md)
 
-Free courses from universities and teachers, in study trails.
+A curated catalog of free YouTube courses from universities and teachers, in study trails.
 
-Free courses from USP, Unicamp, Univesp, UFMG, MIT, Stanford and others, sorted by subject and into trails, with
-spaced-repetition cards. The site only indexes: each item leads to the original page and nothing is downloaded. The
+Full courses that USP, Unicamp, Univesp, UFMG, MIT, Stanford and others published on YouTube, sorted by subject and
+into trails, with spaced-repetition cards; open books, repositories and platforms come as complements. The site only indexes: each item leads to the original page and nothing is downloaded. The
 whole catalog is text in this repository, and anyone can suggest a resource or a change through an issue.
 
 | | |

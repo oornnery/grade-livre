@@ -2,10 +2,10 @@
 
 [English](README.md) · Português
 
-Cursos gratuitos de universidades e professores, em trilhas de estudo.
+Curadoria de cursos livres do YouTube, de universidades e professores, em trilhas de estudo.
 
-Cursos gratuitos da USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras, separados por disciplina e em trilhas, com
-cards de repetição espaçada. O site só indexa: cada item leva à página original e nada é baixado. O catálogo inteiro
+Cursos completos que USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras publicaram no YouTube, separados por disciplina
+e em trilhas, com cards de repetição espaçada; livros abertos, repositórios e plataformas entram como complemento. O site só indexa: cada item leva à página original e nada é baixado. O catálogo inteiro
 é texto neste repositório, e qualquer pessoa pode sugerir um material ou uma mudança por uma issue.
 
 | | |
