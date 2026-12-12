@@ -2639,7 +2639,7 @@ function viewDonate() {
     <p class="small muted">O pagamento acontece fora do site. Veja a <a href="#privacy">Privacidade</a>.</p>
   </section>`;
 }
-/* Legal pages: they describe what the site does today; change them before login, ads or plans exist */
+/* Legal pages: they describe what the site does today; change them before what they describe changes */
 const LEGAL_DATE = "12/12/2026", REPO = "https://github.com/oornnery/grade-livre";
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 function viewPrivacy() {
@@ -2682,7 +2682,7 @@ function viewPrivacy() {
     <p>${LOCAL ? `O que está no seu navegador você mesmo vê, leva e apaga em <a href="#account">Seus dados</a>.` : `O que está na conta você mesmo vê, leva e apaga em <a href="#account">Conta</a>.`} Para o resto, use o contato acima. Você também pode reclamar à ANPD, a Autoridade Nacional de Proteção de Dados.</p>
     <p>Os registros técnicos e as fontes se baseiam no legítimo interesse (art. 7º, IX)${LOCAL && !AI_ON ? "" : `; ${LOCAL ? "as perguntas à IA" : AI_ON ? "a conta, o progresso e as perguntas à IA" : "a conta e o progresso"}, no seu pedido (art. 7º, V)`}.</p>
     <h2>Mudanças</h2>
-    <p>Anúncios e planos pagos não existem. Antes de chegarem, esta página muda, com nova data. Veja também os <a href="#terms">Termos de uso</a>.</p>
+    <p>Não há anúncios nem planos pagos. Se isso mudar, esta página muda antes, com nova data. Veja também os <a href="#terms">Termos de uso</a>.</p>
   </section>`;
 }
 function viewTerms() {

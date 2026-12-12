@@ -32,8 +32,8 @@
 - **Nome:** Grade Livre. "Grade" é a grade curricular; o nome diz o que o site é: uma grade universitária aberta e
   gratuita. Antes o projeto se chamava Trilha Aberta.
 - **Stack:** o Astro gera uma página estática por disciplina, trilha e curso a partir dos arquivos YAML. O FastAPI fica
-  só com o que precisa de servidor: login com Google/GitHub, progresso, curtidas, pagamento e, mais tarde, o agente de
-  IA. SQLite no começo. Tudo em um único contêiner na VPS, como hoje.
+  só com o que precisa de servidor: login com Google/GitHub, progresso, curtidas e o assistente de IA. SQLite no
+  começo. Tudo em um único contêiner.
 - **Primeiro passo do Astro:** páginas estáticas e indexáveis ao lado da página única, em `web/`: uma por trilha,
   disciplina e material, os índices `/trails/` e `/subjects/`, `sitemap.xml` e `robots.txt`. O Astro lê o `data.json`
   que o `scripts/build_data.py` grava; assim o YAML é lido e validado só em Python. Ele reaproveita o CSS do
@@ -41,17 +41,9 @@
   progresso, revisão, curtidas, sugestões) até cada tela migrar; as páginas estáticas apontam para ela ("Abrir no app").
 - **Prioridade:** depois do nome e do repositório vêm as páginas indexáveis (uma URL por disciplina, trilha e curso,
   sitemap, título e descrição por página). Login e progresso salvo vêm em seguida.
-- **Anúncios:** só quando houver tráfego de busca. Um bloco discreto por página do catálogo, nunca na revisão nem perto
-  do vídeo, com aviso de cookies (LGPD).
-- **Apoio:** doações livres desde o lançamento (Pix, GitHub Sponsors ou Apoia.se). Com login, um plano de apoiador de
-  R$ 5/mês ou R$ 50/ano, que remove os anúncios.
-- **Plano Estudo+:** R$ 20/mês ou R$ 200/ano, com um assistente de IA na API do Claude: perguntas sobre a aula e a
-  trilha (Haiku 5.5), pesquisa na web com fontes citadas e geração de cartões, mapas mentais e roteiros de estudo por
-  vídeo (Sonnet 5.5, em lote para a geração compartilhada), pesquisa aprofundada ocasional (Opus 5.5). Cotas por mês;
-  meta de custo de IA ≤ US$ 1,50 por assinante. Cartões e mapas gerados para um vídeo são compartilhados com todos
-  depois da revisão da curadoria. Sem anúncios, prioridade nas sugestões. O modelo nunca recebe transcrições do YouTube
-  extraídas de páginas: as fontes são canais parceiros (OAuth nas legendas deles), material aberto de cursos (licenças
-  "NC" não entram em funções pagas) e as anotações e PDFs do próprio estudante, no estilo do NotebookLM.
+- **Fontes do assistente de IA:** o modelo nunca recebe transcrições do YouTube extraídas de páginas. As fontes são
+  canais parceiros (OAuth nas legendas deles), material aberto de cursos e as anotações e PDFs do próprio estudante.
+  Cartões e mapas gerados para um vídeo só são compartilhados com todos depois da revisão da curadoria.
 - **A YouTube Data API fica na cota gratuita:** 10.000 unidades/dia; mapear o catálogo inteiro custa ~1.000 unidades,
   e a atualização semanal custa o mesmo. Um aumento de cota, se um dia for preciso, é um pedido de auditoria gratuito.
 - **Idioma do código:** pastas, arquivos, chaves YAML, ids, rotas, variáveis e comentários em inglês. Tudo o que aparece
@@ -86,9 +78,4 @@
   na página "Mais" e no rodapé das páginas estáticas. Elas descrevem só o que o site faz hoje: sem conta, progresso no
   localStorage do navegador, sem cookies, estatísticas nem anúncios, os terceiros que o navegador acessa (Google
   Fonts, cdnjs no mapa, player de privacidade aprimorada do YouTube) e o que uma pergunta à IA envia. Elas mudam antes
-  de existirem login, anúncios ou planos. Não é parecer jurídico: passam por um advogado antes de cobrar.
-- **Deploy sem CI:** enquanto o GitHub Actions está sem créditos, a VPS gera a imagem
-  (`docker compose -f docker/compose.yml up -d --build`) com as aulas que ela mesma mapeou (`task videos`), atrás do
-  Caddy, e o cron as renova nos dias 1 e 15 para ficar dentro dos 30 dias dos termos da API. `build/youtube/` é a única
-  parte de `build/` que o build do Docker vê. O `.github/workflows/refresh.yml` faz o mesmo na CI quando houver
-  créditos, com os dados no cache do Actions, nunca no git.
+  de mudar o que descrevem. Não é parecer jurídico.

@@ -101,6 +101,24 @@ output: the strict CSP would block them, and `tests/test_web.py` checks it whene
 
 Versions are pinned exactly in `web/package.json` and `web/package-lock.json`.
 
+## The production image
+
+`docker/Dockerfile` builds the `prod` image in three stages: `site` (Python: validates the catalog, writes the
+single-page app and `dist/data.json`), `web` (Node: the Astro pages from that `data.json`) and `prod`, which copies
+only `app/` and the merged `dist/` onto the Python base. CI builds it on every push to `main` and, once the checks
+pass, publishes it to GHCR; `docker/compose.yml` runs that image and builds nothing. The site's address is not in
+the code: the static pages take it at build time from the repository variable `PUBLIC_URL`, and the app reads
+`PUBLIC_URL` from `.env` at run time; `/healthz` answers 503 when the two differ. The YouTube data enters the build
+only through `build/youtube/` (the refresh workflow keeps it in the Actions cache); without it the image has no
+lesson lists and everything else works.
+
+To try the image locally:
+
+```bash
+docker build -f docker/Dockerfile --target prod -t grade-livre:local .
+docker run --rm --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8013:8000 grade-livre:local
+```
+
 ## Versions and tags
 
 Each commit bumps `version` in `pyproject.toml` (see [AGENTS.md](../AGENTS.md)). The `tags` workflow creates the

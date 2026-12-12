@@ -32,8 +32,8 @@ English · [Português](pt-BR/decisions.md)
 - **Name:** Grade Livre. "Grade" is the curriculum grid (grade curricular); the name says what the site is: an open,
   free university curriculum. The project was called Trilha Aberta before.
 - **Stack:** Astro generates one static page per subject, trail and course from the YAML files. FastAPI keeps only
-  what needs a server: Google/GitHub login, progress, likes, payment and, later, the AI agent. SQLite at first.
-  Everything in one container on the VPS, as today.
+  what needs a server: Google/GitHub login, progress, likes and the AI assistant. SQLite at first. Everything in one
+  container.
 - **First Astro step:** static, indexable pages next to the single page, in `web/`: one per trail, subject and
   resource, the `/trails/` and `/subjects/` indexes, `sitemap.xml` and `robots.txt`. Astro reads the `data.json`
   that `scripts/build_data.py` writes, so the YAML is parsed and validated only in Python, and it reuses the CSS of
@@ -41,17 +41,9 @@ English · [Português](pt-BR/decisions.md)
   review, likes, suggestions) until each view moves over; the static pages link to it ("Abrir no app").
 - **Priority:** after the name and the repository come the indexable pages (one URL per subject, trail and course,
   sitemap, title and description per page). Login and saved progress come next.
-- **Ads:** only once there is search traffic. One discreet block per catalog page, never in review or near the
-  video, with a cookie notice (LGPD).
-- **Support:** free donations from launch (Pix, GitHub Sponsors or Apoia.se). With login, a supporter plan of
-  R$ 5/month or R$ 50/year, which removes the ads.
-- **Estudo+ plan:** R$ 20/month or R$ 200/year, with an AI assistant on the Claude API: questions about the lesson
-  and the trail (Haiku 5.5), web research with cited sources and generation of cards, mind maps and study guides per
-  video (Sonnet 5.5, batch for shared generation), occasional deep research (Opus 5.5). Quotas per month; target AI
-  cost ≤ US$ 1.50 per subscriber. Cards and maps generated for a video are shared with everyone after curation review.
-  No ads, priority on suggestions. The model never receives YouTube transcripts scraped from pages: sources are
-  partner channels (OAuth on their own captions), open course material (not "NC" licenses for paid features) and
-  the student's own notes and PDFs, NotebookLM-style.
+- **AI assistant sources:** the model never receives YouTube transcripts scraped from pages. Its sources are partner
+  channels (OAuth on their own captions), open course material and the student's own notes and PDFs. Cards and maps
+  generated for a video are shared with everyone only after curation review.
 - **YouTube Data API stays on the free quota:** 10,000 units/day; the whole catalog costs ~1,000 units to map and
   the same to refresh weekly. A quota increase, if ever needed, is a free audit request.
 - **Code language:** folders, files, YAML keys, ids, routes, variables and comments in English. Everything shown to
@@ -84,10 +76,5 @@ English · [Português](pt-BR/decisions.md)
 - **Legal pages:** "Privacidade" (`#privacy`) and "Termos de uso" (`#terms`) in the single page, linked from the
   footer, the "Mais" page and the static pages' footer. They describe only what the site does today: no account,
   progress in the browser's localStorage, no cookies, analytics or ads, the third parties the browser reaches (Google
-  Fonts, cdnjs on the map, YouTube's privacy-enhanced player) and what an AI question sends. They change before login,
-  ads or plans exist. Not a legal opinion: reviewed by a lawyer before charging.
-- **Deploy without CI:** while GitHub Actions has no credits, the VPS builds the image itself
-  (`docker compose -f docker/compose.yml up -d --build`) with the lessons it mapped (`task videos`), behind Caddy, and
-  cron refreshes them on the 1st and the 15th to stay inside the 30 days of the API terms. `build/youtube/` is the
-  only part of `build/` the Docker build sees. `.github/workflows/refresh.yml` does the same in CI when there are
-  credits, keeping the data in the Actions cache, never in git.
+  Fonts, cdnjs on the map, YouTube's privacy-enhanced player) and what an AI question sends. They change before what
+  they describe changes. Not a legal opinion.

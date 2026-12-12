@@ -43,7 +43,7 @@ COPY decks ./decks
 COPY schema ./schema
 COPY scripts ./scripts
 # YouTube API data, only when build/youtube/ is in the context (Dockerfile.dockerignore lets in only that part of
-# build/): `task videos` and `task youtube` on the VPS, or the refresh workflow. It brings the lesson lists, the video
+# build/): `task videos` and `task youtube` on the machine that builds, or the refresh workflow. It brings the lesson lists, the video
 # counts and the "aguardando revisão" queue; without it the image has none of the three and the rest works. The
 # pattern matches nothing when the folder is missing, and the build goes on. build_data.py leaves out entries older
 # than the 30 days the API terms allow. build/ is removed after: the data stays only in the generated dist/ files.
@@ -52,7 +52,7 @@ RUN python -m app build && rm -rf build
 
 # Astro 7 needs Node 22.23.4 or newer
 FROM node:26-slim AS web
-# the public address in canonical URLs, Open Graph and the sitemap: PUBLIC_URL from .env, which docker/compose.yml
+# the public address in canonical URLs, Open Graph and the sitemap: the repository variable PUBLIC_URL, which CI
 # passes on (web/astro.config.mjs). Empty leaves the development address in them.
 ARG PUBLIC_URL
 ENV ASTRO_TELEMETRY_DISABLED=1

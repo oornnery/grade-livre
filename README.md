@@ -45,10 +45,10 @@ Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`.
 ## How it is built
 
 The catalog is YAML validated by JSON Schema. A script generates the site data, and a minimal FastAPI app serves the
-page with a strict CSP. Progress is saved in an account (Google or GitHub sign-in, SQLite). In production it is a container on
-the VPS, behind a Cloudflare Tunnel, with the image published by CI to GHCR. Astro already generates one static,
-indexable page per subject, trail and resource next to the single page (`uv run task web`); the next version moves
-the rest of the interface to Astro and puts login and progress in a FastAPI API.
+page with a strict CSP. Progress stays in the browser, or in an account when sign-in is on (Google or GitHub, SQLite).
+CI publishes the production image to GHCR. Astro already generates one static, indexable page per subject, trail and
+resource next to the single page (`uv run task web`); the next version moves the rest of the interface to Astro and
+puts login and progress in a FastAPI API.
 
 ## Docs
 
@@ -57,16 +57,10 @@ the rest of the interface to Astro and puts login and progress in a FastAPI API.
 | [Architecture](docs/architecture.md) | the path of the data and of a request, the code, the next version |
 | [Catalog](docs/catalog.md) | what gets in, the fields, duplicates, the YouTube queue |
 | [Development](docs/development.md) | tasks, YouTube scripts, how to change the interface |
-| [Deploy](docs/deploy.md) | the VPS, the compose file, updating and rolling back |
 | [Design](docs/design.md) | colors, type, the grid, text rules |
 | [Security](docs/security.md) | what is implemented; rules in [SECURITY.md](SECURITY.md) |
-| [Decisions](docs/decisions.md) | stack, priority, ads, support |
+| [Decisions](docs/decisions.md) | stack, names, sources, rules |
 | [TODO](TODO.md) | what was left for later |
-| [Market research](docs/market-research.md) | competitors and viability |
-| [Plans](docs/plans.md) | paid tiers, AI budgets and limits (draft) |
-
-The product document, with personas, requirements and roadmap, is on
-[claude.ai](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb) (private for now).
 
 ## Contribute
 

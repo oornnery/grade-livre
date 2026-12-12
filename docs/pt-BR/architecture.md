@@ -22,7 +22,7 @@ app/build.py: site/index.html ──► dist/index.html + dist/assets/app.<hash>
         │           ▲
         │           │ astro build em web/ (uv run task web): lê dist/data.json e o <style> de site/index.html
         ▼
-visitante → Cloudflare → Tunnel → contêiner (127.0.0.1:8003) → app/main.py
+visitante → proxy reverso (TLS) → contêiner (127.0.0.1:8003) → app/main.py
                                                                 ├─ cabeçalhos: CSP, HSTS, nosniff, COOP
                                                                 ├─ /healthz
                                                                 ├─ POST /api/ask ──► OpenRouter (modelo do env), em streaming
@@ -132,10 +132,10 @@ revisão, a grade da trilha, formulário de sugestão) passam para o Astro, e as
 ```
 YAML ──► Astro (build) ──► uma página por disciplina, trilha e curso + sitemap + índice de busca
                                │
-visitante → Cloudflare → Tunnel → contêiner ─┬─ páginas estáticas
+visitante → proxy reverso (TLS) → contêiner ─┬─ páginas estáticas
                                              └─ /api  FastAPI: login Google/GitHub, progresso, curtidas,
-                                                      apoio (pagamento), depois o agente de IA
+                                                      o assistente de IA
                                                       SQLite no volume do contêiner
 ```
 
-O catálogo continua no git; o banco guarda só contas, progresso, curtidas e pagamentos de apoio.
+O catálogo continua no git; o banco guarda só contas, progresso e curtidas.

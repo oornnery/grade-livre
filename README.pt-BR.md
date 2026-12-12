@@ -45,10 +45,10 @@ Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`.
 ## Como é feito
 
 O catálogo é YAML validado por JSON Schema. Um script gera os dados do site, e um app FastAPI mínimo serve a página
-com uma CSP estrita. O progresso fica salvo numa conta (login com Google ou GitHub, SQLite). Em produção, é um contêiner na VPS, atrás de
-um Cloudflare Tunnel, com a imagem publicada pela CI no GHCR. O Astro já gera uma página estática e indexável por
-disciplina, trilha e material, ao lado da página única (`uv run task web`); a próxima versão leva o resto da
-interface para o Astro e coloca login e progresso numa API FastAPI.
+com uma CSP estrita. O progresso fica no navegador, ou numa conta quando o login está ligado (Google ou GitHub,
+SQLite). A CI publica a imagem de produção no GHCR. O Astro já gera uma página estática e indexável por disciplina,
+trilha e material, ao lado da página única (`uv run task web`); a próxima versão leva o resto da interface para o
+Astro e coloca login e progresso numa API FastAPI.
 
 ## Documentação
 
@@ -57,16 +57,10 @@ interface para o Astro e coloca login e progresso numa API FastAPI.
 | [Arquitetura](docs/pt-BR/architecture.md) | o caminho dos dados e de uma requisição, o código, a próxima versão |
 | [Catálogo](docs/pt-BR/catalog.md) | o que entra, os campos, duplicatas, a fila do YouTube |
 | [Desenvolvimento](docs/pt-BR/development.md) | tarefas, scripts do YouTube, como mudar a interface |
-| [Deploy](docs/pt-BR/deploy.md) | a VPS, o arquivo compose, atualizar e voltar versão |
 | [Design](docs/pt-BR/design.md) | cores, tipografia, a grade, regras de texto |
 | [Segurança](docs/pt-BR/security.md) | o que está implementado; regras em [SECURITY.pt-BR.md](SECURITY.pt-BR.md) |
-| [Decisões](docs/pt-BR/decisions.md) | stack, prioridade, anúncios, apoio |
+| [Decisões](docs/pt-BR/decisions.md) | stack, nomes, fontes, regras |
 | [TODO](TODO.md) | o que ficou para depois |
-| [Pesquisa de mercado](docs/pt-BR/market-research.md) | concorrentes e viabilidade |
-| [Planos](docs/pt-BR/plans.md) | faixas pagas, orçamento de IA e limites (rascunho) |
-
-O documento de produto, com personas, requisitos e roadmap, está no
-[claude.ai](https://claude.ai/artifact/RAL6qeLByB6NgDtJ3sBCeb) (privado por enquanto).
 
 ## Contribuir
 

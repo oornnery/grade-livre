@@ -102,6 +102,24 @@ que `web/dist/` existe.
 
 As versões estão fixadas exatamente em `web/package.json` e `web/package-lock.json`.
 
+## A imagem de produção
+
+O `docker/Dockerfile` gera a imagem `prod` em três estágios: `site` (Python: valida o catálogo, escreve o app de
+página única e o `dist/data.json`), `web` (Node: as páginas do Astro a partir desse `data.json`) e `prod`, que copia
+só `app/` e o `dist/` combinado para a base Python. A CI gera a imagem a cada push em `main` e, passando as
+verificações, publica no GHCR; o `docker/compose.yml` roda essa imagem e não gera nada. O endereço do site não está
+no código: as páginas estáticas recebem o endereço no build, pela variável `PUBLIC_URL` do repositório, e o app lê
+o `PUBLIC_URL` do `.env` ao rodar; o `/healthz` responde 503 quando os dois diferem. Os dados do YouTube só entram
+no build pelo `build/youtube/` (o workflow de atualização os guarda no cache do Actions); sem eles a imagem fica sem
+as listas de aulas, e o resto funciona.
+
+Para testar a imagem localmente:
+
+```bash
+docker build -f docker/Dockerfile --target prod -t grade-livre:local .
+docker run --rm --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8013:8000 grade-livre:local
+```
+
 ## Versões e tags
 
 Cada commit sobe a `version` do `pyproject.toml` (veja o [AGENTS.md](../../AGENTS.md)). O workflow `tags` cria a tag

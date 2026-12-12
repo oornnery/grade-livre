@@ -1,23 +1,20 @@
-# Production, from the repository root. Two ways to get the image (docs/deploy.md):
-#   published by CI:   docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
-#   built on the VPS:  docker compose --env-file .env -f docker/compose.yml up -d --build
-#     (with the lessons when build/youtube/ was mapped here first: uv run --env-file .env task videos)
-# A later `pull` replaces a locally built image with the published one. Settings: .env at the repository root.
-# Behind a reverse proxy (Caddy) or a Cloudflare Tunnel pointing the domain to 127.0.0.1:8003.
+# Production, from the repository root: the image CI publishes on every push to main.
+#   docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
+# Nothing is built here. Settings: .env at the repository root; PUBLIC_URL there must be the address the image was
+# built for (the repository variable PUBLIC_URL in GitHub Actions), or /healthz answers 503.
+# Behind a reverse proxy pointing the domain to 127.0.0.1:8003.
 name: grade-livre
 
 services:
   site:
     image: ghcr.io/oornnery/grade-livre:${TAG:-latest}
-    # PUBLIC_URL (.env) goes into the static pages at build time: canonical URLs, Open Graph, the sitemap
-    build: { context: .., dockerfile: docker/Dockerfile, target: prod, args: { PUBLIC_URL: "${PUBLIC_URL:-}" } }
     env_file: [{ path: ../.env, required: false }]
-    # the YouTube key is only for the mapping scripts on the host; the site never needs it
+    # the YouTube key is only for the mapping scripts; the site never needs it
     environment: { YOUTUBE_API_KEY: "" }
     ports: ["127.0.0.1:8003:8000"]
     read_only: true
     tmpfs: [/tmp]
-    # accounts and saved progress (SQLite); the only place the container writes. Back it up (docs/deploy.md)
+    # accounts and saved progress (SQLite); the only place the container writes. Back it up
     volumes: [data:/data]
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
