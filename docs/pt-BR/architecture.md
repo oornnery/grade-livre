@@ -71,6 +71,10 @@ visitante → proxy reverso (TLS) → contêiner (127.0.0.1:8003) → app/main.p
   inline.
 - Cada página tem título próprio ("<name> · Grade Livre"), meta description, URL canônica e tags Open Graph, com o
   domínio de `PUBLIC_URL` no `.env` (sem ele, o endereço de desenvolvimento).
+- Um link para qualquer página, a página inicial também, mostra a mesma imagem: `web/public/link-preview.png`, um print
+  da página inicial na proporção 1.91:1 que as prévias pedem, que o README também mostra. As páginas estáticas recebem o
+  endereço absoluto dela de `PUBLIC_URL` no build; a página inicial é construída sem o endereço, então o app o acrescenta
+  ao servi-la.
 
 ## Código
 

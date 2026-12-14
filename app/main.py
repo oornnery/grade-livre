@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 
@@ -81,12 +81,21 @@ async def healthz() -> JSONResponse:
     return JSONResponse({"ok": True, "resources": resources})
 
 
+async def home(request: Request) -> HTMLResponse:
+    """The home page with the link preview's image at an absolute address, which previews require and only the
+    environment knows (PUBLIC_URL, as for the sign-in callbacks): the page is built without the public address."""
+    base = os.environ.get("PUBLIC_URL", "").rstrip("/") or str(request.base_url).rstrip("/")
+    relative, absolute = 'content="/link-preview.png"', f'content="{base}/link-preview.png"'
+    return HTMLResponse((DIST / "index.html").read_text(encoding="utf-8").replace(relative, absolute))
+
+
 def create_app() -> FastAPI:
     if DEVELOPMENT:
         build_if_stale(DIST)
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(Security)
     app.add_api_route("/healthz", healthz, methods=["GET"])
+    app.add_api_route("/", home, methods=["GET"], response_model=None)
     app.add_api_route("/api/ask", ai.endpoint(DIST), methods=["POST"])
     app.add_api_route("/api/cards", ai.cards_endpoint(DIST), methods=["POST"])
     accounts.routes(app)

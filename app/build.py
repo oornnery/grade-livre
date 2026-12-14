@@ -27,12 +27,24 @@ SITE = ROOT / "site" / "index.html"
 WEB = ROOT / "web" / "dist"
 SOURCES = [SITE, ROOT / "catalog", ROOT / "trails", ROOT / "decks", ROOT / "schema", ROOT / "scripts", WEB]
 
+DESCRIPTION = "Curadoria de cursos livres do YouTube, de universidades e professores, em trilhas de estudo."
+
+# The Open Graph tags are the title, the text and the image that other sites show with a link to the page. The image is
+# relative here, since the build does not know the public address; the app makes it absolute when serving (app/main.py).
 HEAD = """<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Curadoria de cursos livres do YouTube, de universidades e professores, em trilhas de estudo.">
+<meta name="description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade Livre">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Grade Livre">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="/link-preview.png">
+<meta property="og:image:alt" content="Página inicial do Grade Livre">
+<meta name="twitter:card" content="summary_large_image">
 {title}
 {links}
 <link rel="stylesheet" href="assets/{css}">
@@ -95,7 +107,8 @@ def page(src: str) -> tuple[str, dict[str, str]]:
     links = LINKS.findall(src)
     body = SCRIPT.sub("", STYLE.sub("", src))
     body = META_CLAUDE.sub("", LINKS.sub("", TITLE.sub("", body))).strip()
-    head = HEAD.format(title=title.group(0) if title else "<title>Grade Livre</title>", links="\n".join(links), css=css_name, js=js_name)
+    title_tag = title.group(0) if title else "<title>Grade Livre</title>"
+    head = HEAD.format(description=DESCRIPTION, title=title_tag, links="\n".join(links), css=css_name, js=js_name)
     return head + body + "\n</body>\n</html>\n", assets
 
 

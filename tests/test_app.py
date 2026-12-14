@@ -50,6 +50,12 @@ def test_page_has_no_inline_script_or_style(dist):
     assert "<style" not in html
 
 
+def test_home_link_preview_image_is_at_the_public_address(client, monkeypatch):
+    """Link previews need the image at an absolute address, and the page is built without the domain."""
+    monkeypatch.setenv("PUBLIC_URL", "https://gradelivre.test/")
+    assert '<meta property="og:image" content="https://gradelivre.test/link-preview.png">' in client.get("/").text
+
+
 def test_home_with_security_headers(client):
     r = client.get("/")
     assert r.status_code == 200

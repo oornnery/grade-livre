@@ -37,7 +37,7 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 | `scripts/map_youtube.py`, `map_videos.py`, `check_*.py` | YouTube Data API; output in `build/youtube/`, outside git |
 | `scripts/export_anki.py`, `export_obsidian.py` | exports to `build/` |
 | `site/index.html` | the whole interface (HTML, CSS and JS in one file); also published as an artifact |
-| `web/` | Astro: static pages per trail, subject and resource, sitemap; reads `dist/data.json`, reuses the app's CSS |
+| `web/` | Astro: static pages per trail, subject and resource, sitemap; reads `dist/data.json`, reuses the app's CSS; `public/` holds the image shown with links to the site |
 | `app/build.py` | splits the CSS and JS of `site/index.html` into `dist/assets/` for the strict CSP; copies `web/dist/` in |
 | `app/main.py` | `create_app`: files from `dist/`, CSP and headers, `/healthz` |
 | `app/ai.py`, `app/accounts.py` | the AI assistant (OpenRouter); sign-in, sessions and the saved state (SQLite in `DATA_DIR`) |

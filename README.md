@@ -18,7 +18,7 @@ whole catalog is text in this repository, and anyone can suggest a resource or a
 
 `uv run task validate` prints the current counts.
 
-![The home page](docs/screenshots/home-light.png)
+![The home page](web/public/link-preview.png)
 
 <p>
   <img src="docs/screenshots/trail-dark.png" alt="A trail, with the module grid" width="49%">

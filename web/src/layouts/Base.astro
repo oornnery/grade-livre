@@ -12,6 +12,8 @@ interface Props {
 }
 const { title, description, nav } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// the image of every link preview: a screenshot of the home page, which the README shows too
+const preview = new URL("/link-preview.png", Astro.site).href;
 const fullTitle = `${title} · Grade Livre`;
 const current = (k: string) => (nav === k ? "page" : undefined);
 ---
@@ -30,6 +32,9 @@ const current = (k: string) => (nav === k ? "page" : undefined);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:alt" content="Página inicial do Grade Livre" />
+    <meta name="twitter:card" content="summary_large_image" />
     {links.map((l) => <link rel={l.rel} href={l.href} />)}
   </head>
   <body>
