@@ -18,7 +18,7 @@ e em trilhas, com cards de repetição espaçada; livros abertos, repositórios 
 
 `uv run task validate` mostra os números atuais.
 
-![A página inicial](docs/screenshots/home-light.png)
+![A página inicial](web/public/link-preview.png)
 
 <p>
   <img src="docs/screenshots/trail-dark.png" alt="Uma trilha, com a grade de módulos" width="49%">

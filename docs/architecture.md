@@ -67,6 +67,9 @@ visitor → reverse proxy (TLS) → container (127.0.0.1:8003) → app/main.py
   so both look the same. Astro bundles that CSS into one linked file (`/_astro/site.<hash>.css`), never inline.
 - Each page has its own title ("<name> · Grade Livre"), meta description, canonical URL and Open Graph tags, with
   the domain from `PUBLIC_URL` in `.env` (without it, the development address).
+- A link to any page, the home page too, shows the same image: `web/public/link-preview.png`, a screenshot of the home
+  page in the 1.91:1 ratio that previews ask for, which the README shows as well. The static pages get its absolute
+  address from `PUBLIC_URL` at build time; the home page is built without the address, so the app adds it when serving.
 
 ## Code
 
