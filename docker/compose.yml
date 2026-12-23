@@ -1,4 +1,4 @@
-# Production, from the repository root: the image CI publishes on every push to main.
+# Production, from the repository root: the image CI publishes with each release. TAG picks a version (0.35.1).
 #   docker compose -f docker/compose.yml pull && docker compose -f docker/compose.yml up -d
 # Nothing is built here. Settings: .env at the repository root; PUBLIC_URL there must be the address the image was
 # built for (the repository variable PUBLIC_URL in GitHub Actions), or /healthz answers 503.

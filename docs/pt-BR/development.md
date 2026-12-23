@@ -14,20 +14,21 @@ Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`, també
 
 ## Tarefas
 
-| Tarefa                                            | O que faz                                                                                                 |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `task dev`                                        | o site com rebuild automático                                                                             |
-| `task build`                                      | valida e escreve o site em `dist/`, com as páginas estáticas de `web/dist/` se tiverem sido geradas       |
-| `task web`                                        | gera as páginas estáticas (`web/`, Astro; precisa de Node 22 e npm) e as adiciona a `dist/`               |
-| `task check`                                      | ruff, ty, bandit, validação do catálogo e pytest: o que a CI roda                                         |
-| `task lint` / `format` / `types` / `sec` / `test` | os passos do `check`, um a um                                                                             |
-| `task validate`                                   | só o catálogo, as trilhas e os baralhos                                                                   |
-| `task audit`                                      | vulnerabilidades conhecidas nas dependências                                                              |
-| `task anki`                                       | um `.apkg` por baralho em `build/anki/`                                                                   |
-| `task obsidian`                                   | o vault do Obsidian em `build/obsidian/`                                                                  |
-| `task links`                                      | links do catálogo que não abrem mais; `--write` marca como conferidos os que abrem                        |
-| `task youtube`                                    | mapeia os canais e confere as playlists (precisa da chave)                                                |
-| `task videos`                                     | lista os vídeos de cada playlist do catálogo: título, duração, se pode ser incorporado (precisa da chave) |
+| Tarefa                                 | O que faz                                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `task dev`                             | o site com rebuild automático                                                                             |
+| `task build`                           | valida e escreve o site em `dist/`, com as páginas estáticas de `web/dist/` se tiverem sido geradas       |
+| `task web`                             | gera as páginas estáticas (`web/`, Astro; precisa de Node 22 e npm) e as adiciona a `dist/`               |
+| `task check`                           | ruff, rumdl, ty, bandit, validação do catálogo e pytest: o que a CI roda                                  |
+| `task lint` / `types` / `sec` / `test` | os passos do `check`, um a um                                                                             |
+| `task format`                          | formata o código e o Markdown, que o `lint` só confere                                                    |
+| `task validate`                        | só o catálogo, as trilhas e os baralhos                                                                   |
+| `task audit`                           | vulnerabilidades conhecidas nas dependências                                                              |
+| `task anki`                            | um `.apkg` por baralho em `build/anki/`                                                                   |
+| `task obsidian`                        | o vault do Obsidian em `build/obsidian/`                                                                  |
+| `task links`                           | links do catálogo que não abrem mais; `--write` marca como conferidos os que abrem                        |
+| `task youtube`                         | mapeia os canais e confere as playlists (precisa da chave)                                                |
+| `task videos`                          | lista os vídeos de cada playlist do catálogo: título, duração, se pode ser incorporado (precisa da chave) |
 
 Rode `uv run task check` antes de abrir um pull request.
 
@@ -106,8 +107,8 @@ As versões estão fixadas exatamente em `web/package.json` e `web/package-lock.
 
 O `docker/Dockerfile` gera a imagem `prod` em três estágios: `site` (Python: valida o catálogo, escreve o app de
 página única e o `dist/data.json`), `web` (Node: as páginas do Astro a partir desse `data.json`) e `prod`, que copia
-só `app/` e o `dist/` combinado para a base Python. A CI gera a imagem a cada push em `main` e, passando as
-verificações, publica no GHCR; o `docker/compose.yml` roda essa imagem e não gera nada. O endereço do site não está
+só `app/` e o `dist/` combinado para a base Python. O workflow `test` gera a imagem em todo pull request; a tag de uma
+release publica no GHCR; o `docker/compose.yml` roda essa imagem e não gera nada. O endereço do site não está
 no código: as páginas estáticas recebem o endereço no build, pela variável `PUBLIC_URL` do repositório, e o app lê
 o `PUBLIC_URL` do `.env` ao rodar; o `/healthz` responde 503 quando os dois diferem. Os dados do YouTube só entram
 no build pelo `build/youtube/` (o workflow de atualização os guarda no cache do Actions); sem eles a imagem fica sem
@@ -120,9 +121,18 @@ docker build -f docker/Dockerfile --target prod -t grade-livre:local .
 docker run --rm --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8013:8000 grade-livre:local
 ```
 
-## Versões e tags
+## Versões e releases
 
-Cada commit sobe a `version` do `pyproject.toml` (veja o [AGENTS.md](../../AGENTS.md)). O workflow `tags` cria a tag
-anotada `vX.Y.Z` de cada versão que chega ao `main`, então as tags existem mesmo para commits feitos onde não dá para
-enviar tags. Para marcar versões antigas, rode à mão: Actions → tags → Run workflow. Sem Actions (sem minutos de
-CI), o mesmo script funciona em qualquer clone: `bash scripts/tag_versions.sh && git push origin --tags`.
+Cada release é o próximo patch (`0.35.1` → `0.35.2`), seja qual for o tamanho. O pull request dela sobe a `version` do
+`pyproject.toml` e roda `uv lock`. Depois do merge, a release cria a tag, com notas sobre o que mudou para quem usa o
+site:
+
+```bash
+gh release create v0.35.1 --target main --title v0.35.1 --notes "O que mudou"
+```
+
+A tag inicia o workflow `image`, que publica a imagem como `0.35.1` e `latest`; ele para se a tag não for a versão do
+`pyproject.toml` ou se o commit dela não estiver no `main`. O merge sozinho não publica nada. Nos dias 1 e 15, o
+workflow `refresh` publica de novo a última release, com as aulas novas.
+
+Até a `v0.35.0` há uma tag por commit, sem notas.

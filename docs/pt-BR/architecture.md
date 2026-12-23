@@ -109,7 +109,7 @@ schema/          material, trilha e baralho (JSON Schema)
 design/tokens.json   cores, fontes, raio e alturas de controles (tests/test_tokens.py mantém site/index.html igual)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml
 docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
-.github/         CI, checagem semanal de links, tags de versão, Dependabot, formulários de issue
+.github/         CI (lint, test, image), aulas duas vezes por mês, checagem semanal de links, Dependabot, formulários de issue
 ```
 
 ## Dados

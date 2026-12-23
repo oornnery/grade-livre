@@ -15,14 +15,16 @@ configured, progress stays in the browser (`localStorage`); with sign-in on, it 
 ```bash
 uv sync                    # dependencies
 uv run task dev            # http://127.0.0.1:8000, rebuilds the site when the interface or the catalog changes
-uv run task check          # ruff, ty, bandit, catalog validation and pytest: what CI runs
+uv run task check          # ruff, rumdl, ty, bandit, catalog validation and pytest: what CI runs
+uv run task format         # formats the code and the Markdown
 uv run task build          # only generates dist/
 uv run task web            # the static pages (web/, Astro; needs Node 22) and dist/ with them
 ```
 
-Run `uv run task check` before saying a change is done. CI runs `uv run task web`, `npm audit` on `web/` and the same
-check, plus `pip-audit` and the image build; a weekly job checks links and the `tags` workflow tags every version on
-`main`.
+Run `uv run task check` before saying a change is done. CI runs the same steps in two workflows: `lint` (format, lint,
+types, security, plus `pip-audit` and `npm audit` on `web/`) and `test` (`uv run task web`, the catalog, pytest and the
+image build). `image` publishes the image from the tag of a release, `refresh` renews its lessons twice a month and
+`links` checks the catalog links every week.
 
 ## Where things are
 
@@ -43,7 +45,7 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 | `app/ai.py`, `app/accounts.py`                          | the AI assistant (OpenRouter); sign-in, sessions and the saved state (SQLite in `DATA_DIR`)                                                                        |
 | `design/tokens.json`                                    | design tokens: colors, fonts, radius, control heights (`tests/test_tokens.py`)                                                                                     |
 | `docker/`, `.github/`                                   | Dockerfile (dev/prod targets), compose; CI that publishes the image to GHCR                                                                                        |
-| `docs/`                                                 | architecture, catalog, development, design, security, decisions; `docs/pt-BR/` mirrors them                                                                        |
+| `docs/`                                                 | architecture, catalog, development, design, security, decisions; `docs/pt-BR/` mirrors them; `log.md` is the work log                                              |
 | `TODO.md`                                               | what was left for later                                                                                                                                            |
 | `LICENSE`                                               | MIT, for the code; the catalog, trails and decks are CC BY 4.0, stated in the README                                                                               |
 
@@ -81,7 +83,8 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 
 - English is the default; `README.pt-BR.md`, `CONTRIBUTING.pt-BR.md`, `SECURITY.pt-BR.md` and `docs/pt-BR/` mirror it.
   When you change an English doc, change its Portuguese mirror in the same commit.
-- Each doc starts with the language switch line under the title.
+- Each doc starts with the language switch line under the title. `TODO.md` and `docs/log.md` have no mirror.
+- `docs/log.md` gets one entry per work session, newest first: what was done and why, what was checked, what is left.
 
 ## Artifacts
 
@@ -94,12 +97,12 @@ is no server there, so progress stays in `localStorage` and the account link is 
 
 ## Versioning and commits
 
-- Semantic versions starting at `0.0.1`. A small commit bumps the patch (`0.0.1` → `0.0.2` … up to `0.0.100`); a
-  feature or a large change bumps the minor and resets the patch (`0.1.0`); `1.0.0` is the public launch.
+- Each release is the next patch (`0.35.1` → `0.35.2`), whatever its size; minor or major only when the maintainer asks.
+  A version belongs to a release, not to a commit.
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `build:`, `ci:`, `chore:`, `refactor:`, `style:`, and
   `data:` for the catalog, trails and decks), in English, one topic each.
-- Each commit bumps `version` in `pyproject.toml`, runs `uv lock` and gets an annotated tag `vX.Y.Z`
-  (`git tag -a vX.Y.Z -m "<commit subject>"`). Push the branch and the tags together. Where tags can't be pushed
-  (cloud sessions push only working branches), `.github/workflows/tags.yml` creates them once the commits reach `main`
-  (or `bash scripts/tag_versions.sh && git push origin --tags` from any clone).
-- Commit or push only when asked.
+- Work lands on `dev` and reaches `main` by pull request. The pull request to be released bumps `version` in
+  `pyproject.toml` and runs `uv lock`.
+- After the merge, a GitHub release on the tag `vX.Y.Z`, with notes for who uses the site, publishes the image
+  ([development](docs/development.md#versions-and-releases)). A merge alone publishes nothing.
+- Commit, push or release only when asked.

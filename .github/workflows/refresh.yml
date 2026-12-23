@@ -1,9 +1,8 @@
 name: refresh
-# The image with lessons: maps each catalog playlist's videos (title, duration) with the YouTube Data API and publishes
-# the prod image with them to ghcr.io/<owner>/<repository> (:latest and :sha-<commit>), as the ci workflow does.
+# The lessons of the image: maps each catalog playlist's videos (title, duration) with the YouTube Data API and runs the
+# image workflow on the last release, which publishes that version again with them.
 # The API terms allow keeping that data for 30 days, so it runs on the 1st and the 15th; scripts/build_data.py leaves
-# out anything older. The data never goes into git: it stays in the Actions cache, where the ci workflow's image job
-# finds it, so a push to main between two runs still publishes an image with lessons.
+# out anything older. The data never goes into git: it stays in the Actions cache, where the image workflow finds it.
 # Needs the YOUTUBE_API_KEY repository secret (YouTube Data API v3 only). About 1,000 of the 10,000 daily units.
 on:
   schedule: [{ cron: "23 6 1,15 * *" }]
@@ -14,7 +13,8 @@ concurrency: { group: refresh }
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    permissions: { contents: read, packages: write }
+    timeout-minutes: 30
+    permissions: { contents: read, actions: write }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with: { persist-credentials: false }
@@ -27,29 +27,13 @@ jobs:
         env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
         run: |
           test -n "$YOUTUBE_API_KEY" || { echo "::error::the YOUTUBE_API_KEY secret is not set"; exit 1; }
-          uv run --frozen task videos
+          uv run --locked task videos
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with: { path: build/youtube, key: "youtube-${{ github.run_id }}" }
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
-        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
-      - id: meta
-        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
-        with:
-          images: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}
-          tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=sha
-      # build/youtube/ goes into the context (docker/Dockerfile.dockerignore) and the site stage builds the lessons
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
-        with:
-          context: .
-          file: docker/Dockerfile
-          target: prod
-          # the site's public address, a repository variable (Settings, Variables); the same value as in .env
-          build-args: PUBLIC_URL=${{ vars.PUBLIC_URL }}
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+      - name: publish the last release again, with the new lessons
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=$(gh release view --json tagName --jq .tagName)
+          gh workflow run image.yml --ref "$tag"

@@ -104,7 +104,7 @@ schema/          resource, trail and deck (JSON Schema)
 design/tokens.json   colors, fonts, radius and control heights (tests/test_tokens.py keeps site/index.html in sync)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml
 docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
-.github/         CI, weekly link check, version tags, Dependabot, issue forms
+.github/         CI (lint, test, image), lessons twice a month, weekly link check, Dependabot, issue forms
 ```
 
 ## Data
