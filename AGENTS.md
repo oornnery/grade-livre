@@ -26,26 +26,26 @@ check, plus `pip-audit` and the image build; a weekly job checks links and the `
 
 ## Where things are
 
-| Path | What |
-| --- | --- |
-| `catalog/<group>/*.yaml` | one resource per file; fields in `schema/resource.schema.json` |
-| `trails/*.yaml` | trails with modules and steps in order |
-| `decks/*.yaml` | review decks, linked to subjects |
-| `schema/` | the JSON schemas; `scripts/validate.py` applies them and checks for duplicate ids and links |
-| `scripts/subjects.py` | the standardized subjects (regex) and the sequence between them |
-| `scripts/build_data.py` | `dist/data.json` (catalog), `dist/mapped.json` (YouTube queue) and `dist/videos.json` (lessons) |
-| `scripts/map_youtube.py`, `map_videos.py`, `check_*.py` | YouTube Data API; output in `build/youtube/`, outside git |
-| `scripts/export_anki.py`, `export_obsidian.py` | exports to `build/` |
-| `site/index.html` | the whole interface (HTML, CSS and JS in one file); also published as an artifact |
-| `web/` | Astro: static pages per trail, subject and resource, sitemap; reads `dist/data.json`, reuses the app's CSS; `public/` holds the image shown with links to the site |
-| `app/build.py` | splits the CSS and JS of `site/index.html` into `dist/assets/` for the strict CSP; copies `web/dist/` in |
-| `app/main.py` | `create_app`: files from `dist/`, CSP and headers, `/healthz` |
-| `app/ai.py`, `app/accounts.py` | the AI assistant (OpenRouter); sign-in, sessions and the saved state (SQLite in `DATA_DIR`) |
-| `design/tokens.json` | design tokens: colors, fonts, radius, control heights (`tests/test_tokens.py`) |
-| `docker/`, `.github/` | Dockerfile (dev/prod targets), compose; CI that publishes the image to GHCR |
-| `docs/` | architecture, catalog, development, design, security, decisions; `docs/pt-BR/` mirrors them |
-| `TODO.md` | what was left for later |
-| `LICENSE` | MIT, for the code; the catalog, trails and decks are CC BY 4.0, stated in the README |
+| Path                                                    | What                                                                                                                                                               |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `catalog/<group>/*.yaml`                                | one resource per file; fields in `schema/resource.schema.json`                                                                                                     |
+| `trails/*.yaml`                                         | trails with modules and steps in order                                                                                                                             |
+| `decks/*.yaml`                                          | review decks, linked to subjects                                                                                                                                   |
+| `schema/`                                               | the JSON schemas; `scripts/validate.py` applies them and checks for duplicate ids and links                                                                        |
+| `scripts/subjects.py`                                   | the standardized subjects (regex) and the sequence between them                                                                                                    |
+| `scripts/build_data.py`                                 | `dist/data.json` (catalog), `dist/mapped.json` (YouTube queue) and `dist/videos.json` (lessons)                                                                    |
+| `scripts/map_youtube.py`, `map_videos.py`, `check_*.py` | YouTube Data API; output in `build/youtube/`, outside git                                                                                                          |
+| `scripts/export_anki.py`, `export_obsidian.py`          | exports to `build/`                                                                                                                                                |
+| `site/index.html`                                       | the whole interface (HTML, CSS and JS in one file); also published as an artifact                                                                                  |
+| `web/`                                                  | Astro: static pages per trail, subject and resource, sitemap; reads `dist/data.json`, reuses the app's CSS; `public/` holds the image shown with links to the site |
+| `app/build.py`                                          | splits the CSS and JS of `site/index.html` into `dist/assets/` for the strict CSP; copies `web/dist/` in                                                           |
+| `app/main.py`                                           | `create_app`: files from `dist/`, CSP and headers, `/healthz`                                                                                                      |
+| `app/ai.py`, `app/accounts.py`                          | the AI assistant (OpenRouter); sign-in, sessions and the saved state (SQLite in `DATA_DIR`)                                                                        |
+| `design/tokens.json`                                    | design tokens: colors, fonts, radius, control heights (`tests/test_tokens.py`)                                                                                     |
+| `docker/`, `.github/`                                   | Dockerfile (dev/prod targets), compose; CI that publishes the image to GHCR                                                                                        |
+| `docs/`                                                 | architecture, catalog, development, design, security, decisions; `docs/pt-BR/` mirrors them                                                                        |
+| `TODO.md`                                               | what was left for later                                                                                                                                            |
+| `LICENSE`                                               | MIT, for the code; the catalog, trails and decks are CC BY 4.0, stated in the README                                                                               |
 
 ## Rules
 

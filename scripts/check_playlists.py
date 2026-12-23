@@ -30,7 +30,8 @@ THIRD_PARTY = re.compile(r"terceiros|não oficial|recópia|espelho|reupload|não
 
 def batch(ids):
     url = "https://www.googleapis.com/youtube/v3/playlists?" + urllib.parse.urlencode(
-        {"part": "snippet,contentDetails,status", "id": ",".join(ids), "maxResults": 50})
+        {"part": "snippet,contentDetails,status", "id": ",".join(ids), "maxResults": 50}
+    )
     req = urllib.request.Request(url, headers={"X-Goog-Api-Key": KEY} if KEY else {})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r).get("items", [])
@@ -70,14 +71,19 @@ def main():
     found = {}
     for i in range(0, len(ids), 50):
         try:
-            items = batch(ids[i:i + 50])
+            items = batch(ids[i : i + 50])
         except urllib.error.HTTPError as e:
             body = e.read().decode(errors="replace")
-            sys.exit("API daily quota used up; run again after it resets." if "quota" in body.lower() else f"API error {e.code}: {body[:200]}")
+            sys.exit(
+                "API daily quota used up; run again after it resets." if "quota" in body.lower() else f"API error {e.code}: {body[:200]}"
+            )
         for p in items:
             if p["status"]["privacyStatus"] in ("public", "unlisted"):
-                found[p["id"]] = {"channel": p["snippet"]["channelTitle"], "channel_id": p["snippet"]["channelId"],
-                                  "videos": p["contentDetails"]["itemCount"]}
+                found[p["id"]] = {
+                    "channel": p["snippet"]["channelTitle"],
+                    "channel_id": p["snippet"]["channelId"],
+                    "videos": p["contentDetails"]["itemCount"],
+                }
     changed = 0
     for pid, entries in files.items():
         for path, d in entries:
@@ -88,8 +94,9 @@ def main():
                 print(f"{path.relative_to(ROOT)}: no institution; the API names the channel {found[pid]['channel']!r}")
     out = ROOT / "build" / "youtube"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "playlists.json").write_text(json.dumps({"checked_at": time.strftime("%Y-%m-%d"), "playlists": found}, ensure_ascii=False, indent=1),
-                                        encoding="utf-8")
+    (out / "playlists.json").write_text(
+        json.dumps({"checked_at": time.strftime("%Y-%m-%d"), "playlists": found}, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     print(f"{len(ids)} playlists in the catalog, {len(found)} found, {len(ids) - len(found)} missing, {changed} with a changed check")
 
 

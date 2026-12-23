@@ -10,24 +10,24 @@ uv run task dev        # http://127.0.0.1:8000, rebuilds the site when the inter
 uv run task            # lists the tasks
 ```
 
-Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`, also at http://localhost:8000.
+Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`, also at <http://localhost:8000>.
 
 ## Tasks
 
-| Task | What it does |
-| --- | --- |
-| `task dev` | the site with automatic rebuild |
-| `task build` | validates and writes the site to `dist/`, with the static pages of `web/dist/` if they were built |
-| `task web` | builds the static pages (`web/`, Astro; needs Node 22 and npm) and adds them to `dist/` |
-| `task check` | ruff, ty, bandit, catalog validation and pytest: what CI runs |
-| `task lint` / `format` / `types` / `sec` / `test` | the single steps of `check` |
-| `task validate` | only the catalog, the trails and the decks |
-| `task audit` | known vulnerabilities in the dependencies |
-| `task anki` | one `.apkg` per deck in `build/anki/` |
-| `task obsidian` | the Obsidian vault in `build/obsidian/` |
-| `task links` | catalog links that no longer open; `--write` marks the ones that open as checked |
-| `task youtube` | maps the channels and checks the playlists (needs the key) |
-| `task videos` | lists the videos of each catalog playlist: title, duration, embeddable (needs the key) |
+| Task                                              | What it does                                                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `task dev`                                        | the site with automatic rebuild                                                                   |
+| `task build`                                      | validates and writes the site to `dist/`, with the static pages of `web/dist/` if they were built |
+| `task web`                                        | builds the static pages (`web/`, Astro; needs Node 22 and npm) and adds them to `dist/`           |
+| `task check`                                      | ruff, ty, bandit, catalog validation and pytest: what CI runs                                     |
+| `task lint` / `format` / `types` / `sec` / `test` | the single steps of `check`                                                                       |
+| `task validate`                                   | only the catalog, the trails and the decks                                                        |
+| `task audit`                                      | known vulnerabilities in the dependencies                                                         |
+| `task anki`                                       | one `.apkg` per deck in `build/anki/`                                                             |
+| `task obsidian`                                   | the Obsidian vault in `build/obsidian/`                                                           |
+| `task links`                                      | catalog links that no longer open; `--write` marks the ones that open as checked                  |
+| `task youtube`                                    | maps the channels and checks the playlists (needs the key)                                        |
+| `task videos`                                     | lists the videos of each catalog playlist: title, duration, embeddable (needs the key)            |
 
 Run `uv run task check` before opening a pull request.
 

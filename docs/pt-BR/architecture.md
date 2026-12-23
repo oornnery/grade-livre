@@ -8,7 +8,7 @@ app FastAPI mínimo. A migração leva as telas da página única para o Astro, 
 
 ## Hoje
 
-```
+```text
 YAML (catalog/, trails/, decks/)                  YouTube Data API
         │                                                 │
         │ scripts/validate.py  (schema/, ids, links)      │ scripts/map_youtube.py, map_videos.py, check_*.py
@@ -78,7 +78,7 @@ visitante → proxy reverso (TLS) → contêiner (127.0.0.1:8003) → app/main.p
 
 ## Código
 
-```
+```text
 app/
   build.py       gera dist/: valida, roda scripts/build_data.py, separa CSS e JS de site/index.html,
                  copia as páginas estáticas de web/dist/
@@ -114,16 +114,16 @@ docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
 
 ## Dados
 
-| Arquivo | O que tem | Quem escreve |
-| --- | --- | --- |
-| `catalog/<group>/<id>.yaml` | um material: nome, instituição, disciplina, idioma, tradução, licença, link, nota | curadoria, por pull request |
-| `trails/<id>.yaml` | módulos e etapas em ordem, obrigatória ou eletiva, comentário | curadoria |
-| `decks/<id>.yaml` | perguntas e respostas, ligadas a materiais | curadoria |
-| `build/youtube/` | `channels/<id do canal>.json` (as playlists de cada canal), `playlists.json` (contagens), `videos.json` (aulas) | scripts, com a chave da API |
-| `dist/data.json` | catálogo + disciplinas + sequências, pronto para o site | `build_data.py` |
-| `dist/mapped.json` | playlists encontradas e ainda não revisadas | `build_data.py` |
-| `dist/videos.json` | as aulas de cada playlist: id, título, segundos, incorporável; só quando `build/youtube/videos.json` existe | `build_data.py` |
-| `web/dist/` | as páginas estáticas, copiadas para `dist/` | `npm run build` em `web/` |
+| Arquivo                     | O que tem                                                                                                       | Quem escreve                |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `catalog/<group>/<id>.yaml` | um material: nome, instituição, disciplina, idioma, tradução, licença, link, nota                               | curadoria, por pull request |
+| `trails/<id>.yaml`          | módulos e etapas em ordem, obrigatória ou eletiva, comentário                                                   | curadoria                   |
+| `decks/<id>.yaml`           | perguntas e respostas, ligadas a materiais                                                                      | curadoria                   |
+| `build/youtube/`            | `channels/<id do canal>.json` (as playlists de cada canal), `playlists.json` (contagens), `videos.json` (aulas) | scripts, com a chave da API |
+| `dist/data.json`            | catálogo + disciplinas + sequências, pronto para o site                                                         | `build_data.py`             |
+| `dist/mapped.json`          | playlists encontradas e ainda não revisadas                                                                     | `build_data.py`             |
+| `dist/videos.json`          | as aulas de cada playlist: id, título, segundos, incorporável; só quando `build/youtube/videos.json` existe     | `build_data.py`             |
+| `web/dist/`                 | as páginas estáticas, copiadas para `dist/`                                                                     | `npm run build` em `web/`   |
 
 Duplicatas não são apagadas: materiais da mesma disciplina (`subject`) aparecem como alternativas; do mesmo tema,
 como complementos ([catálogo](catalog.md)).
@@ -133,7 +133,7 @@ como complementos ([catálogo](catalog.md)).
 As páginas estáticas acima são o primeiro passo. Depois, as telas da página única (explorar com busca, mapa,
 revisão, a grade da trilha, formulário de sugestão) passam para o Astro, e as rotas com hash dão lugar a URLs reais.
 
-```
+```text
 YAML ──► Astro (build) ──► uma página por disciplina, trilha e curso + sitemap + índice de busca
                                │
 visitante → proxy reverso (TLS) → contêiner ─┬─ páginas estáticas

@@ -83,7 +83,9 @@ def offers() -> dict:
     """What this server has on: the sign-in providers (none: progress stays in the browser), the AI assistant, the
     donation channels and the contact e-mail."""
     return {
-        "providers": configured(), "ai": bool(os.environ.get("OPENROUTER_API_KEY")), "donate": donations(),
+        "providers": configured(),
+        "ai": bool(os.environ.get("OPENROUTER_API_KEY")),
+        "donate": donations(),
         "contact": contact(),
     }
 
@@ -118,9 +120,15 @@ def pix_code(key: str, name: str = "Grade Livre", city: str = "Brasil") -> str:
         return f"{tag}{len(value):02d}{value}"
 
     code = (
-        field("00", "01") + field("26", field("00", "br.gov.bcb.pix") + field("01", key)) + field("52", "0000")
-        + field("53", "986") + field("58", "BR") + field("59", name[:25]) + field("60", city[:15])
-        + field("62", field("05", "***")) + "6304"
+        field("00", "01")
+        + field("26", field("00", "br.gov.bcb.pix") + field("01", key))
+        + field("52", "0000")
+        + field("53", "986")
+        + field("58", "BR")
+        + field("59", name[:25])
+        + field("60", city[:15])
+        + field("62", field("05", "***"))
+        + "6304"
     )
     crc = 0xFFFF  # CRC-16/CCITT-FALSE over everything, the checksum's own tag and length included
     for byte in code.encode("ascii"):
@@ -177,8 +185,9 @@ def set_cookie(response, name: str, value: str, max_age: int) -> None:
     response.set_cookie(name, value, max_age=max_age, httponly=True, secure=not development(), samesite="lax", path="/")
 
 
-def sign_in(con: sqlite3.Connection, provider: str, subject: str, email: str, name: str, current: int | None = None,
-            trusted: bool = False) -> str | None:
+def sign_in(
+    con: sqlite3.Connection, provider: str, subject: str, email: str, name: str, current: int | None = None, trusted: bool = False
+) -> str | None:
     """The account for this identity: the one already linked; else the signed-in one (`current`, linking); else the
     one with the same e-mail, only when the provider vouches the address belongs to this person now (`trusted`);
     else a new one. None when this sign-in may not join that account. Returns a new session token."""

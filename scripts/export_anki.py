@@ -38,12 +38,14 @@ for path in sorted((ROOT / "decks").glob("*.yaml")):
     d = yaml.safe_load(path.read_text(encoding="utf-8"))
     deck = genanki.Deck(stable_id(d["id"]), f"Grade Livre::{d['title']}")
     for c in d["cards"]:
-        deck.add_note(genanki.Note(
-            model=MODEL,
-            fields=[render(c["front"]), render(c["back"])],
-            guid=genanki.guid_for(d["id"], c["id"]),
-            tags=[re.sub(r"\s+", "-", t) for t in c.get("tags", [])],
-        ))
+        deck.add_note(
+            genanki.Note(
+                model=MODEL,
+                fields=[render(c["front"]), render(c["back"])],
+                guid=genanki.guid_for(d["id"], c["id"]),
+                tags=[re.sub(r"\s+", "-", t) for t in c.get("tags", [])],
+            )
+        )
     target = OUT / f"{d['id']}.apkg"
     genanki.Package(deck).write_to_file(target)
     print(f"{target.relative_to(ROOT) if target.is_relative_to(ROOT) else target}: {len(d['cards'])} cards")

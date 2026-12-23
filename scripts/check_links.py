@@ -31,8 +31,12 @@ def status(url):
     if gh:
         try:
             # a private or missing repository must fail, not wait for a password
-            r = subprocess.run(["git", "ls-remote", f"https://github.com/{gh.group(1)}", "HEAD"], capture_output=True, timeout=60,
-                               env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+            r = subprocess.run(
+                ["git", "ls-remote", f"https://github.com/{gh.group(1)}", "HEAD"],
+                capture_output=True,
+                timeout=60,
+                env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+            )
         except subprocess.TimeoutExpired:
             return "timeout"
         return 200 if r.returncode == 0 else 404
@@ -57,7 +61,7 @@ def check(item):
     url = item[2]
     code = status(url)
     if not (isinstance(code, int) and code < 400) and url.startswith("http://"):
-        alt = "https://" + url[len("http://"):]
+        alt = "https://" + url[len("http://") :]
         alt_code = status(alt)
         if isinstance(alt_code, int) and alt_code < 400:
             return alt_code, alt

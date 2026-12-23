@@ -10,24 +10,24 @@ uv run task dev        # http://127.0.0.1:8000, refaz o site quando a interface 
 uv run task            # lista as tarefas
 ```
 
-Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`, também em http://localhost:8000.
+Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`, também em <http://localhost:8000>.
 
 ## Tarefas
 
-| Tarefa | O que faz |
-| --- | --- |
-| `task dev` | o site com rebuild automático |
-| `task build` | valida e escreve o site em `dist/`, com as páginas estáticas de `web/dist/` se tiverem sido geradas |
-| `task web` | gera as páginas estáticas (`web/`, Astro; precisa de Node 22 e npm) e as adiciona a `dist/` |
-| `task check` | ruff, ty, bandit, validação do catálogo e pytest: o que a CI roda |
-| `task lint` / `format` / `types` / `sec` / `test` | os passos do `check`, um a um |
-| `task validate` | só o catálogo, as trilhas e os baralhos |
-| `task audit` | vulnerabilidades conhecidas nas dependências |
-| `task anki` | um `.apkg` por baralho em `build/anki/` |
-| `task obsidian` | o vault do Obsidian em `build/obsidian/` |
-| `task links` | links do catálogo que não abrem mais; `--write` marca como conferidos os que abrem |
-| `task youtube` | mapeia os canais e confere as playlists (precisa da chave) |
-| `task videos` | lista os vídeos de cada playlist do catálogo: título, duração, se pode ser incorporado (precisa da chave) |
+| Tarefa                                            | O que faz                                                                                                 |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `task dev`                                        | o site com rebuild automático                                                                             |
+| `task build`                                      | valida e escreve o site em `dist/`, com as páginas estáticas de `web/dist/` se tiverem sido geradas       |
+| `task web`                                        | gera as páginas estáticas (`web/`, Astro; precisa de Node 22 e npm) e as adiciona a `dist/`               |
+| `task check`                                      | ruff, ty, bandit, validação do catálogo e pytest: o que a CI roda                                         |
+| `task lint` / `format` / `types` / `sec` / `test` | os passos do `check`, um a um                                                                             |
+| `task validate`                                   | só o catálogo, as trilhas e os baralhos                                                                   |
+| `task audit`                                      | vulnerabilidades conhecidas nas dependências                                                              |
+| `task anki`                                       | um `.apkg` por baralho em `build/anki/`                                                                   |
+| `task obsidian`                                   | o vault do Obsidian em `build/obsidian/`                                                                  |
+| `task links`                                      | links do catálogo que não abrem mais; `--write` marca como conferidos os que abrem                        |
+| `task youtube`                                    | mapeia os canais e confere as playlists (precisa da chave)                                                |
+| `task videos`                                     | lista os vídeos de cada playlist do catálogo: título, duração, se pode ser incorporado (precisa da chave) |
 
 Rode `uv run task check` antes de abrir um pull request.
 

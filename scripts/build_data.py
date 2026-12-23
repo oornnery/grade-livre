@@ -35,23 +35,55 @@ KEEP_DAYS = 30
 
 # area names are shown on the site, so they stay in Portuguese
 AREAS = [
-    ("Saúde", r"sa[uú]de|medicin|m[eé]dic|enfermag|anatom|histolog|fisiolog|patolog|farmac|epidemi|nutri|odonto|psicolog|psiquiatr|health|cl[ií]nic|oftalm|retina|infectolog"),
+    (
+        "Saúde",
+        r"sa[uú]de|medicin|m[eé]dic|enfermag|anatom|histolog|fisiolog|patolog|farmac|epidemi|nutri|odonto|psicolog|psiquiatr|health|cl[ií]nic|oftalm|retina|infectolog",
+    ),
     ("Direito", r"direito|jur[ií]dic|\blaw\b|constitucional|penal|processo civil|tribut|legisla"),
-    ("Computação", r"programa[cç][aã]o|programming|programas? de computador|python|java\b|javascript|\bc\+\+|\bc#|linguagem c\b|redes de computadores|linux|banco[s]? de dados|database|\bsql\b|algorit|software|\bweb\b|html|computa|intelig[eê]ncia artificial|machine learning|aprendizado de m|deep learning|neural|ci[eê]ncia de dados|data science|seguran[cç]a da informa|cyber|hardware|\bcs\s?\d|\b6\.\d|ccna|devops|cloud|git\b|llm|nlp"),
-    ("Matemática", r"c[aá]lculo|[aá]lgebra|matem[aá]tic|geometria|estat[ií]stic|probabil|equa[cç][oõ]es|calculus|algebra|\bmath|18\.\d|an[aá]lise real|topolog|combinat|aritm|trigonom"),
+    (
+        "Computação",
+        r"programa[cç][aã]o|programming|programas? de computador|python|java\b|javascript|\bc\+\+|\bc#|linguagem c\b|redes de computadores|linux|banco[s]? de dados|database|\bsql\b|algorit|software|\bweb\b|html|computa|intelig[eê]ncia artificial|machine learning|aprendizado de m|deep learning|neural|ci[eê]ncia de dados|data science|seguran[cç]a da informa|cyber|hardware|\bcs\s?\d|\b6\.\d|ccna|devops|cloud|git\b|llm|nlp",
+    ),
+    (
+        "Matemática",
+        r"c[aá]lculo|[aá]lgebra|matem[aá]tic|geometria|estat[ií]stic|probabil|equa[cç][oõ]es|calculus|algebra|\bmath|18\.\d|an[aá]lise real|topolog|combinat|aritm|trigonom",
+    ),
     ("Física", r"f[ií]sica|physics|\b8\.\d|qu[aâ]ntica|eletromag|relatividade|astronom|cosmolog"),
     ("Química", r"qu[ií]mic|chem|\b5\.\d"),
     ("Biologia", r"biolog|gen[eé]tic|ecolog|zoolog|bot[aâ]nic|bioqu[ií]m|evolu[cç]|microbiolog|\b7\.\d"),
-    ("Engenharia", r"engenharia|circuit|el[eé]tric|eletr[oô]nic|mec[aâ]nica dos|estrutur|resist[eê]ncia dos|termodin|controle|produ[cç][aã]o|engineering|aerodin|hidr[aá]ul|materiais"),
+    (
+        "Engenharia",
+        r"engenharia|circuit|el[eé]tric|eletr[oô]nic|mec[aâ]nica dos|estrutur|resist[eê]ncia dos|termodin|controle|produ[cç][aã]o|engineering|aerodin|hidr[aá]ul|materiais",
+    ),
     ("Economia", r"econom|finan[cç]|\b14\.\d|\b15\.4|monet[aá]r|contabil"),
     ("Administração", r"administra|gest[aã]o|log[ií]stica|marketing|neg[oó]cio|empreend|cadeia de supr"),
     ("Educação", r"educa[cç]|pedagog|did[aá]tic|ensino de|forma[cç][aã]o de professores|alfabetiz"),
-    ("Humanidades", r"filosof|hist[oó]ri|sociolog|antropolog|letras|literat|pol[ií]tic|lingu[ií]st|libras|ingl[eê]s|l[ií]ngua portuguesa|arte|m[uú]sica|philosophy|history|literature|psychology|geograf"),
+    (
+        "Humanidades",
+        r"filosof|hist[oó]ri|sociolog|antropolog|letras|literat|pol[ií]tic|lingu[ií]st|libras|ingl[eê]s|l[ií]ngua portuguesa|arte|m[uú]sica|philosophy|history|literature|psychology|geograf",
+    ),
 ]
-COURSE = re.compile(r"aula|curso|disciplina|lecture|course|m[oó]dulo|semestre|bimestre|mestrado|doutorado|gradua|licenciatura|bacharel|\b[A-Z]{2,5}[ -]?\d{3,4}[A-Z]?\b|\b\d{1,2}\.\d{2,4}[A-Z]{0,2}\b|cs\d{2,3}|spring|fall|primeiros passos|introdu|fundamentos|completo", re.I)
-NOT_COURSE = re.compile(r"ato p[uú]blico|semana d[aoe]|ciclo de palestras|palestra|encontro|jornada|simp[oó]sio|workshop|seminars?\b|walkthroughs|public programming|office hours|\bfair\b|puzzle day|websérie|\b\d{1,2}[ºo°] ano\b|ensino fundamental|\bEF ?I+\b|\bkids\b|graduation|commencement|class of \d{4}|lecture series|devane|\btcc\b|trabalho de conclus|est[aá]gio supervisionado|how we teach|\blive|\bevento|semin[aá]rio|congresso|webinar|entrevista|podcast|jornal|not[ií]cia|cerim[oô]nia|formatura|cola[cç][aã]o|defesa|posse|conselho|reuni[aã]o|shorts|vlog|teaser|trailer|homenage|festival|mostra|debate|audi[eê]ncia|boletim|fair\b|reels|favorites|uploads|clips|cortes|bastidores|campanha|institucional|vestibular|inscri[cç]|edital|programa [a-z]+ no ar|talk show|document[aá]rio", re.I)
-FOREIGN_CHANNELS = {"Stanford Online", "CS50", "MIT OpenCourseWare", "YaleCourses", "3Blue1Brown", "StatQuest with Josh Starmer",
-                    "Caltech", "Harvard University", "CMU Database Group", "CS186Berkeley", "Vizuara"}
+COURSE = re.compile(
+    r"aula|curso|disciplina|lecture|course|m[oó]dulo|semestre|bimestre|mestrado|doutorado|gradua|licenciatura|bacharel|\b[A-Z]{2,5}[ -]?\d{3,4}[A-Z]?\b|\b\d{1,2}\.\d{2,4}[A-Z]{0,2}\b|cs\d{2,3}|spring|fall|primeiros passos|introdu|fundamentos|completo",
+    re.I,
+)
+NOT_COURSE = re.compile(
+    r"ato p[uú]blico|semana d[aoe]|ciclo de palestras|palestra|encontro|jornada|simp[oó]sio|workshop|seminars?\b|walkthroughs|public programming|office hours|\bfair\b|puzzle day|websérie|\b\d{1,2}[ºo°] ano\b|ensino fundamental|\bEF ?I+\b|\bkids\b|graduation|commencement|class of \d{4}|lecture series|devane|\btcc\b|trabalho de conclus|est[aá]gio supervisionado|how we teach|\blive|\bevento|semin[aá]rio|congresso|webinar|entrevista|podcast|jornal|not[ií]cia|cerim[oô]nia|formatura|cola[cç][aã]o|defesa|posse|conselho|reuni[aã]o|shorts|vlog|teaser|trailer|homenage|festival|mostra|debate|audi[eê]ncia|boletim|fair\b|reels|favorites|uploads|clips|cortes|bastidores|campanha|institucional|vestibular|inscri[cç]|edital|programa [a-z]+ no ar|talk show|document[aá]rio",
+    re.I,
+)
+FOREIGN_CHANNELS = {
+    "Stanford Online",
+    "CS50",
+    "MIT OpenCourseWare",
+    "YaleCourses",
+    "3Blue1Brown",
+    "StatQuest with Josh Starmer",
+    "Caltech",
+    "Harvard University",
+    "CMU Database Group",
+    "CS186Berkeley",
+    "Vizuara",
+}
 
 
 def area_of(text):
@@ -68,8 +100,7 @@ def cutoff():
 
 def stale(n, what):
     if n:
-        print(f"warning: left out {n} {what} older than {KEEP_DAYS} days or without a date; run the YouTube scripts again",
-              file=sys.stderr)
+        print(f"warning: left out {n} {what} older than {KEEP_DAYS} days or without a date; run the YouTube scripts again", file=sys.stderr)
 
 
 def rejected():
@@ -94,7 +125,9 @@ def lessons(resources):
     for r in resources:
         skip = set(r.get("skip", []))
         # U+FFFD comes from titles broken at the source; the artifact refuses files that carry it
-        videos = [[v["id"], v["t"].replace("\ufffd", ""), v["s"], v["e"]] for v in fresh.get(r["id"], {}).get("videos", []) if v["id"] not in skip]
+        videos = [
+            [v["id"], v["t"].replace("\ufffd", ""), v["s"], v["e"]] for v in fresh.get(r["id"], {}).get("videos", []) if v["id"] not in skip
+        ]
         if videos:
             out[r["id"]] = videos
             r["vn"], r["vs"] = len(videos), sum(v[2] for v in videos)
@@ -160,8 +193,9 @@ def main(out: pathlib.Path | None = None) -> None:
     else:
         (out / "videos.json").unlink(missing_ok=True)
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (out / "mapped.json").write_text(json.dumps({"checked_at": data["generated_at"], "items": mapped}, ensure_ascii=False, separators=(",", ":")),
-                                     encoding="utf-8")
+    (out / "mapped.json").write_text(
+        json.dumps({"checked_at": data["generated_at"], "items": mapped}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
     by_area = {}
     for m in mapped:
         by_area[m["a"]] = by_area.get(m["a"], 0) + 1

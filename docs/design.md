@@ -16,18 +16,18 @@ The reference is the curriculum grid (grade curricular), drawn with the shadcn/u
 
 ## Color
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `--bg` | `#ffffff` | `#09090b` | background, inputs, outline buttons |
-| `--surface` | `#ffffff` | `#0f0f11` | cards, panels |
-| `--surface-2` | `#f4f4f5` | `#1c1c1f` | hover, secondary badges, muted blocks |
-| `--fg` | `#09090b` | `#fafafa` | text, required steps |
-| `--muted` | `#71717a` | `#a1a1aa` | secondary text |
-| `--line` | `#e4e4e7` | `#27272a` | borders |
-| `--accent` | `#18181b` | `#fafafa` | primary buttons, active chips |
-| `--brand` | `#16a34a` | `#22c55e` | logo, progress, done |
-| `--warn` | `#b45309` | `#f59e0b` | pending, "não verificado" (not verified) |
-| `--like` | `#e11d48` | `#fb7185` | likes |
+| Token         | Light     | Dark      | Use                                      |
+| ------------- | --------- | --------- | ---------------------------------------- |
+| `--bg`        | `#ffffff` | `#09090b` | background, inputs, outline buttons      |
+| `--surface`   | `#ffffff` | `#0f0f11` | cards, panels                            |
+| `--surface-2` | `#f4f4f5` | `#1c1c1f` | hover, secondary badges, muted blocks    |
+| `--fg`        | `#09090b` | `#fafafa` | text, required steps                     |
+| `--muted`     | `#71717a` | `#a1a1aa` | secondary text                           |
+| `--line`      | `#e4e4e7` | `#27272a` | borders                                  |
+| `--accent`    | `#18181b` | `#fafafa` | primary buttons, active chips            |
+| `--brand`     | `#16a34a` | `#22c55e` | logo, progress, done                     |
+| `--warn`      | `#b45309` | `#f59e0b` | pending, "não verificado" (not verified) |
+| `--like`      | `#e11d48` | `#fb7185` | likes                                    |
 
 The values live in `design/tokens.json` (also area colors, shadows, fonts, radius, control heights);
 `tests/test_tokens.py` fails if the `:root` blocks of `site/index.html` differ.
@@ -38,13 +38,13 @@ The current menu item only changes to `--fg`. The 13 area colors (`--g1`…`--g1
 
 Geist everywhere, weights 400, 500 and 600. Geist Mono for counts, codes (MC202, 6.006), step meta and issue text.
 
-| Use | Size | Weight |
-| --- | --- | --- |
-| Home title | 30–46 px, fluid, tracking −0.035em | 600 |
-| Page title | 28–40 px, fluid | 600 |
-| Section | 20 px | 600 |
-| Card title | 15–16 px | 500–600 |
-| Body | 14 px, line height 1.55 | 400 |
+| Use        | Size                               | Weight  |
+| ---------- | ---------------------------------- | ------- |
+| Home title | 30–46 px, fluid, tracking −0.035em | 600     |
+| Page title | 28–40 px, fluid                    | 600     |
+| Section    | 20 px                              | 600     |
+| Card title | 15–16 px                           | 500–600 |
+| Body       | 14 px, line height 1.55            | 400     |
 
 Controls use three heights: 32, 36 and 40 px.
 

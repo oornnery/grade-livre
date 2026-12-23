@@ -19,6 +19,7 @@ dev = [
   "pip-audit>=2.10",
   "pytest>=8.3",
   "ruff>=0.7",
+  "rumdl>=0.4",
   "taskipy>=1.14",
   "ty>=0.0.1a20",
 ]
@@ -46,6 +47,13 @@ exclude_dirs = ["tests", ".venv"]
 [tool.ty.src]
 include = ["app", "tests"]
 
+[tool.rumdl]
+disable = ["MD013", "MD033"]  # line length, inline HTML
+
+[tool.rumdl.MD060]
+enabled = true
+style = "aligned"
+
 [tool.taskipy.tasks]
 build = { cmd = "python -m app build", help = "validate the catalog and write the site to dist/" }
 # the Astro pages read dist/data.json, so the site is built before them and again after, to copy them into dist/
@@ -53,8 +61,8 @@ web = { cmd = "python -m app build && npm --prefix web ci && npm --prefix web ru
 dev = { cmd = "ENVIRONMENT=development python -m app serve --reload", help = "run the site, rebuilding it when the interface or the catalog changes" }
 validate = { cmd = "python scripts/validate.py", help = "check the catalog, trails and decks against the schemas" }
 test = { cmd = "pytest", help = "the test suite" }
-lint = { cmd = "ruff check app scripts tests", help = "lint and security rules" }
-format = { cmd = "ruff format app tests && ruff check --fix app scripts tests", help = "format the code" }
+lint = { cmd = "ruff format --check app scripts tests && ruff check app scripts tests && rumdl check .", help = "format, lint and security rules, Markdown" }
+format = { cmd = "ruff format app scripts tests && ruff check --fix app scripts tests && rumdl fmt .", help = "format the code and the Markdown" }
 types = { cmd = "ty check", help = "type check" }
 sec = { cmd = "bandit -c pyproject.toml -r app -q", help = "security patterns" }
 audit = { cmd = "pip-audit --strict --progress-spinner off", help = "known vulnerabilities in the installed packages" }

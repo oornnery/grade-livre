@@ -27,7 +27,7 @@ What is implemented today.
 - **Strict CSP.** No inline script or style in the served HTML: the build splits the blocks into files, and the
   static pages of `web/` have no script and link their CSS (`tests/test_web.py` checks). Scripts only from the site
   itself and three exact external sources: d3 7.8.5 on cdnjs, YouTube's IFrame API (`/iframe_api`) and the widget
-  script it loads (`/s/player/`); frames only from www.youtube-nocookie.com; styles and fonts from Google Fonts.
+  script it loads (`/s/player/`); frames only from `www.youtube-nocookie.com`; styles and fonts from Google Fonts.
   `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'none'`.
 - **Headers:** `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; HSTS unless
   `ENVIRONMENT=development`, which only `task dev` and `docker/compose.dev.yml` set. No `server` header.

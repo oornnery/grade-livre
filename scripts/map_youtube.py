@@ -102,16 +102,20 @@ def map_channel(ref, known):
         n = p["contentDetails"]["itemCount"]
         if n < MIN_VIDEOS or p["status"]["privacyStatus"] != "public":
             continue
-        playlists.append({
-            "youtube_playlist": p["id"],
-            "title": p["snippet"]["title"],
-            "videos": n,
-            "published": p["snippet"]["publishedAt"][:10],
-            "in_catalog": p["id"] in known,
-        })
+        playlists.append(
+            {
+                "youtube_playlist": p["id"],
+                "title": p["snippet"]["title"],
+                "videos": n,
+                "published": p["snippet"]["publishedAt"][:10],
+                "in_catalog": p["id"] in known,
+            }
+        )
     playlists.sort(key=lambda x: (x["in_catalog"], -x["videos"]))
     return {
-        "channel": info["snippet"]["title"], "channel_id": cid, "ref": ref,
+        "channel": info["snippet"]["title"],
+        "channel_id": cid,
+        "ref": ref,
         "subscribers": info["statistics"].get("subscriberCount"),
         "videos": info["statistics"].get("videoCount"),
         "playlists": playlists,
