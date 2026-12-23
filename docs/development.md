@@ -10,24 +10,25 @@ uv run task dev        # http://127.0.0.1:8000, rebuilds the site when the inter
 uv run task            # lists the tasks
 ```
 
-Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`, also at http://localhost:8000.
+Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`, also at <http://localhost:8000>.
 
 ## Tasks
 
-| Task | What it does |
-| --- | --- |
-| `task dev` | the site with automatic rebuild |
-| `task build` | validates and writes the site to `dist/`, with the static pages of `web/dist/` if they were built |
-| `task web` | builds the static pages (`web/`, Astro; needs Node 22 and npm) and adds them to `dist/` |
-| `task check` | ruff, ty, bandit, catalog validation and pytest: what CI runs |
-| `task lint` / `format` / `types` / `sec` / `test` | the single steps of `check` |
-| `task validate` | only the catalog, the trails and the decks |
-| `task audit` | known vulnerabilities in the dependencies |
-| `task anki` | one `.apkg` per deck in `build/anki/` |
-| `task obsidian` | the Obsidian vault in `build/obsidian/` |
-| `task links` | catalog links that no longer open; `--write` marks the ones that open as checked |
-| `task youtube` | maps the channels and checks the playlists (needs the key) |
-| `task videos` | lists the videos of each catalog playlist: title, duration, embeddable (needs the key) |
+| Task                                   | What it does                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `task dev`                             | the site with automatic rebuild                                                                   |
+| `task build`                           | validates and writes the site to `dist/`, with the static pages of `web/dist/` if they were built |
+| `task web`                             | builds the static pages (`web/`, Astro; needs Node 22 and npm) and adds them to `dist/`           |
+| `task check`                           | ruff, rumdl, ty, bandit, catalog validation and pytest: what CI runs                              |
+| `task lint` / `types` / `sec` / `test` | the single steps of `check`                                                                       |
+| `task format`                          | formats the code and the Markdown, which `lint` only checks                                       |
+| `task validate`                        | only the catalog, the trails and the decks                                                        |
+| `task audit`                           | known vulnerabilities in the dependencies                                                         |
+| `task anki`                            | one `.apkg` per deck in `build/anki/`                                                             |
+| `task obsidian`                        | the Obsidian vault in `build/obsidian/`                                                           |
+| `task links`                           | catalog links that no longer open; `--write` marks the ones that open as checked                  |
+| `task youtube`                         | maps the channels and checks the playlists (needs the key)                                        |
+| `task videos`                          | lists the videos of each catalog playlist: title, duration, embeddable (needs the key)            |
 
 Run `uv run task check` before opening a pull request.
 
@@ -105,8 +106,8 @@ Versions are pinned exactly in `web/package.json` and `web/package-lock.json`.
 
 `docker/Dockerfile` builds the `prod` image in three stages: `site` (Python: validates the catalog, writes the
 single-page app and `dist/data.json`), `web` (Node: the Astro pages from that `data.json`) and `prod`, which copies
-only `app/` and the merged `dist/` onto the Python base. CI builds it on every push to `main` and, once the checks
-pass, publishes it to GHCR; `docker/compose.yml` runs that image and builds nothing. The site's address is not in
+only `app/` and the merged `dist/` onto the Python base. The `test` workflow builds it on every pull request; the tag
+of a release publishes it to GHCR; `docker/compose.yml` runs that image and builds nothing. The site's address is not in
 the code: the static pages take it at build time from the repository variable `PUBLIC_URL`, and the app reads
 `PUBLIC_URL` from `.env` at run time; `/healthz` answers 503 when the two differ. The YouTube data enters the build
 only through `build/youtube/` (the refresh workflow keeps it in the Actions cache); without it the image has no
@@ -119,9 +120,18 @@ docker build -f docker/Dockerfile --target prod -t grade-livre:local .
 docker run --rm --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8013:8000 grade-livre:local
 ```
 
-## Versions and tags
+## Versions and releases
 
-Each commit bumps `version` in `pyproject.toml` (see [AGENTS.md](../AGENTS.md)). The `tags` workflow creates the
-annotated tag `vX.Y.Z` for every version that reaches `main`, so tags exist even for commits made where tags can't be
-pushed. To tag older versions, run it by hand: Actions → tags → Run workflow. Without Actions (no CI minutes),
-the same script works from any clone: `bash scripts/tag_versions.sh && git push origin --tags`.
+Each release is the next patch (`0.35.1` → `0.35.2`), whatever its size. Its pull request bumps `version` in
+`pyproject.toml` and runs `uv lock`. After the merge, the release creates the tag, with notes on what changed for who
+uses the site:
+
+```bash
+gh release create v0.35.1 --target main --title v0.35.1 --notes "What changed"
+```
+
+The tag starts the `image` workflow, which publishes the image as `0.35.1` and `latest`; it stops if the tag is not the
+version in `pyproject.toml` or its commit is not on `main`. A merge alone publishes nothing. On the 1st and the 15th,
+the `refresh` workflow publishes the last release again, with new lessons.
+
+Up to `v0.35.0` there is one tag per commit, without notes.

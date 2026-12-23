@@ -60,8 +60,8 @@ Not a legal opinion.
 - [x] On GitHub: secret scanning with push protection, Dependabot alerts and security updates, and private
   vulnerability reporting, which `SECURITY.md` points to
 - [ ] Protection for `main` on GitHub
-- [ ] Drop the `css-what` override in `web/package.json` once `svgo` accepts 8.x (it pins 8.1.0, the release with
-  the fixes for three advisories; `svgo` 4.1.0 still asks for 7.x)
+- [ ] Drop the `css-what` and `css-select` overrides in `web/package.json` once `svgo` asks for `css-what` 8.x and
+  `css-select` 7.x (`svgo` 4.1.0 still asks for 7.x and 6.x, with open advisories in `css-what` and `domutils`)
 - [x] Pin the Actions by SHA (Dependabot keeps them current)
 
 ## Pending steps in the trails

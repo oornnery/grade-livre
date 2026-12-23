@@ -8,13 +8,13 @@ Cursos completos que USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras publica
 e em trilhas, com cards de repetição espaçada; livros abertos, repositórios e plataformas entram como complemento. O site só indexa: cada item leva à página original e nada é baixado. O catálogo inteiro
 é texto neste repositório, e qualquer pessoa pode sugerir um material ou uma mudança por uma issue.
 
-| | |
-| --- | --- |
-| Materiais | Mais de 1.000: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas |
-| Disciplinas | 92, cada uma com várias fontes |
-| Trilhas | Mais de 40, de "Programação do zero" a Ruby, algumas com etapas ainda sem material |
-| Cards de revisão | 107, em 12 baralhos, exportáveis para o Anki |
-| Playlists a revisar | encontradas nos canais pela API do YouTube, à espera de curadoria |
+|                     |                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------- |
+| Materiais           | Mais de 1.000: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas |
+| Disciplinas         | 92, cada uma com várias fontes                                                                          |
+| Trilhas             | Mais de 40, de "Programação do zero" a Ruby, algumas com etapas ainda sem material                      |
+| Cards de revisão    | 107, em 12 baralhos, exportáveis para o Anki                                                            |
+| Playlists a revisar | encontradas nos canais pela API do YouTube, à espera de curadoria                                       |
 
 `uv run task validate` mostra os números atuais.
 
@@ -52,15 +52,15 @@ Astro e coloca login e progresso numa API FastAPI.
 
 ## Documentação
 
-| Documento | O que tem |
-| --- | --- |
-| [Arquitetura](docs/pt-BR/architecture.md) | o caminho dos dados e de uma requisição, o código, a próxima versão |
-| [Catálogo](docs/pt-BR/catalog.md) | o que entra, os campos, duplicatas, a fila do YouTube |
-| [Desenvolvimento](docs/pt-BR/development.md) | tarefas, scripts do YouTube, como mudar a interface |
-| [Design](docs/pt-BR/design.md) | cores, tipografia, a grade, regras de texto |
-| [Segurança](docs/pt-BR/security.md) | o que está implementado; regras em [SECURITY.pt-BR.md](SECURITY.pt-BR.md) |
-| [Decisões](docs/pt-BR/decisions.md) | stack, nomes, fontes, regras |
-| [TODO](TODO.md) | o que ficou para depois |
+| Documento                                    | O que tem                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------- |
+| [Arquitetura](docs/pt-BR/architecture.md)    | o caminho dos dados e de uma requisição, o código, a próxima versão       |
+| [Catálogo](docs/pt-BR/catalog.md)            | o que entra, os campos, duplicatas, a fila do YouTube                     |
+| [Desenvolvimento](docs/pt-BR/development.md) | tarefas, scripts do YouTube, como mudar a interface                       |
+| [Design](docs/pt-BR/design.md)               | cores, tipografia, a grade, regras de texto                               |
+| [Segurança](docs/pt-BR/security.md)          | o que está implementado; regras em [SECURITY.pt-BR.md](SECURITY.pt-BR.md) |
+| [Decisões](docs/pt-BR/decisions.md)          | stack, nomes, fontes, regras                                              |
+| [TODO](TODO.md)                              | o que ficou para depois                                                   |
 
 ## Contribuir
 

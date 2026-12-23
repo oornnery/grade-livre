@@ -39,9 +39,9 @@ def main():
     for r in resources:
         n = fname(r["name"])
         if n.lower() in used:
-            n = fname(f'{r["name"]} ({institution(r) or r["id"]})')
+            n = fname(f"{r['name']} ({institution(r) or r['id']})")
         if n.lower() in used:
-            n = fname(f'{r["name"]} ({r["id"]})')
+            n = fname(f"{r['name']} ({r['id']})")
         used.add(n.lower())
         names[r["id"]] = n
     by_subject, by_area, by_institution, trails_of = {}, {}, {}, {}
@@ -68,47 +68,68 @@ def main():
 
     # Resources
     for r in resources:
-        lines = ["---", "type: resource", f'grupo: {r["group"]}', f'area: {r.get("area", "")}']
+        lines = ["---", "type: resource", f"grupo: {r['group']}", f"area: {r.get('area', '')}"]
         for k, label in (("topic", "tema"), ("level", "nivel"), ("language", "idioma"), ("translation", "traducao"), ("videos", "videos")):
             if r.get(k):
                 lines.append(f"{label}: {json.dumps(r[k], ensure_ascii=False)}")
-        lines += [f'conferido: {str(r.get("verified", False)).lower()}', f'url: {r.get("url", "")}', "---", f'# {r["name"]}', ""]
+        lines += [f"conferido: {str(r.get('verified', False)).lower()}", f"url: {r.get('url', '')}", "---", f"# {r['name']}", ""]
         meta = []
         if r.get("subject"):
-            meta.append(f'Matéria: [[{fname(r["subject"])}]]')
-        meta.append(f'Área: [[{fname(r.get("area") or "Multidisciplinar")}]]')
+            meta.append(f"Matéria: [[{fname(r['subject'])}]]")
+        meta.append(f"Área: [[{fname(r.get('area') or 'Multidisciplinar')}]]")
         if institution(r):
             meta.append(f"Fonte: [[{fname(institution(r))}]]")
         lines += [" · ".join(meta), ""]
         if r.get("url"):
-            lines += [f'[Abrir o material]({r["url"]})', ""]
+            lines += [f"[Abrir o material]({r['url']})", ""]
         if r.get("note"):
             lines += [r["note"], ""]
         if r.get("practice"):
             lines += ["## Para praticar", *[f"- {link(a)}" for a in r["practice"] if a in names], ""]
         if trails_of.get(r["id"]):
-            lines += ["## Trilhas", *[f'- [[{fname(t["title"])}]]' for t in trails_of[r["id"]]], ""]
-        (TARGET / "Materiais" / f'{names[r["id"]]}.md').write_text("\n".join(lines), encoding="utf-8")
+            lines += ["## Trilhas", *[f"- [[{fname(t['title'])}]]" for t in trails_of[r["id"]]], ""]
+        (TARGET / "Materiais" / f"{names[r['id']]}.md").write_text("\n".join(lines), encoding="utf-8")
     # Subjects
     for s in sorted(set(by_subject) | set(queue)):
-        items = sorted(by_subject.get(s, []), key=lambda r: (not r.get("verified"), r.get("language") not in (None, "português"), -(r.get("videos") or 0)))
+        items = sorted(
+            by_subject.get(s, []),
+            key=lambda r: (not r.get("verified"), r.get("language") not in (None, "português"), -(r.get("videos") or 0)),
+        )
         before = [x for x, y in nxt.items() if y == s]
-        lines = ["---", "type: subject", f"area: {subject_area.get(s, '')}", "---", f"# {s}", "", f"Área: [[{fname(subject_area.get(s, 'Multidisciplinar'))}]]"]
+        lines = [
+            "---",
+            "type: subject",
+            f"area: {subject_area.get(s, '')}",
+            "---",
+            f"# {s}",
+            "",
+            f"Área: [[{fname(subject_area.get(s, 'Multidisciplinar'))}]]",
+        ]
         if before:
             lines.append("Antes: " + ", ".join(f"[[{fname(x)}]]" for x in before))
         if nxt.get(s):
             lines.append(f"Depois: [[{fname(nxt[s])}]]")
         lines.append("")
         if items:
-            lines += [f"## Opções revisadas ({len(items)})",
-                      *[f'- {link(r["id"])}: {institution(r)}, {r.get("language") or "português"}' + (f', {r["videos"]} vídeos' if r.get("videos") else "") for r in items], ""]
+            lines += [
+                f"## Opções revisadas ({len(items)})",
+                *[
+                    f"- {link(r['id'])}: {institution(r)}, {r.get('language') or 'português'}"
+                    + (f", {r['videos']} vídeos" if r.get("videos") else "")
+                    for r in items
+                ],
+                "",
+            ]
         if queue.get(s):
-            lines += [f"## Na fila de curadoria ({len(queue[s])})",
-                      *[f'- [{m["n"]}](https://www.youtube.com/playlist?list={m["p"]}): {m["c"]}, {m["v"]} vídeos' for m in queue[s]], ""]
+            lines += [
+                f"## Na fila de curadoria ({len(queue[s])})",
+                *[f"- [{m['n']}](https://www.youtube.com/playlist?list={m['p']}): {m['c']}, {m['v']} vídeos" for m in queue[s]],
+                "",
+            ]
         (TARGET / "Matérias" / f"{fname(s)}.md").write_text("\n".join(lines), encoding="utf-8")
     # Trails
     for t in data["trails"]:
-        lines = ["---", "type: trail", "---", f'# {t["title"]}', "", t["description"], ""]
+        lines = ["---", "type: trail", "---", f"# {t['title']}", "", t["description"], ""]
         module, n_module = None, 0
         for i, s in enumerate(t["steps"], 1):
             if s.get("module") and s["module"] != module:
@@ -118,7 +139,7 @@ def main():
                 decks = [d for d in data["decks"] if set(d["resources"]) & set(module_ids)]
                 lines += ["", f"## Módulo {n_module}: {module}", ""]
                 if decks:
-                    lines += ["Revisar: " + ", ".join(f'[[{fname(d["title"])}]]' for d in decks), ""]
+                    lines += ["Revisar: " + ", ".join(f"[[{fname(d['title'])}]]" for d in decks), ""]
             if s.get("pending"):
                 lines.append(f"{i}. Pendente: {s['pending']}" + (f" ({s['comment']})" if s.get("comment") else ""))
                 continue
@@ -129,8 +150,8 @@ def main():
                 extra.append("opcional")
             if s.get("comment"):
                 extra.append(s["comment"])
-            lines.append(f'{i}. {link(s["resource"])}' + (f" ({'; '.join(extra)})" if extra else ""))
-        (TARGET / "Trilhas" / f'{fname(t["title"])}.md').write_text("\n".join(lines) + "\n", encoding="utf-8")
+            lines.append(f"{i}. {link(s['resource'])}" + (f" ({'; '.join(extra)})" if extra else ""))
+        (TARGET / "Trilhas" / f"{fname(t['title'])}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # Areas and institutions
     for area, items in by_area.items():
         subjects = sorted(s for s, a in subject_area.items() if a == area)
@@ -139,17 +160,34 @@ def main():
             lines += ["## Disciplinas", *[f"- [[{fname(s)}]]" for s in subjects], ""]
         (TARGET / "Áreas" / f"{fname(area)}.md").write_text("\n".join(lines), encoding="utf-8")
     for inst, items in by_institution.items():
-        lines = ["---", "type: institution", "---", f"# {inst}", "", *[f'- {link(r["id"])}' for r in items]]
+        lines = ["---", "type: institution", "---", f"# {inst}", "", *[f"- {link(r['id'])}" for r in items]]
         (TARGET / "Instituições" / f"{fname(inst)}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # Decks
     for d in data["decks"]:
-        lines = ["---", "type: deck", "---", f'# {d["title"]}', "", "#flashcards", "",
-                 "Reforça: " + ", ".join(link(x) for x in d["resources"] if x in names), ""]
-        lines += [f'{c["front"]}::{c["back"]}' for c in d["cards"]]
-        (TARGET / "Baralhos" / f'{fname(d["title"])}.md').write_text("\n".join(lines) + "\n", encoding="utf-8")
-    home = ["# Grade Livre", "", "Cofre gerado a partir do repositório do catálogo. Use a visão de grafo para navegar.", "",
-            "## Trilhas", *[f'- [[{fname(t["title"])}]]' for t in data["trails"]], "",
-            "## Áreas", *[f"- [[{fname(a)}]]" for a in sorted(by_area)]]
+        lines = [
+            "---",
+            "type: deck",
+            "---",
+            f"# {d['title']}",
+            "",
+            "#flashcards",
+            "",
+            "Reforça: " + ", ".join(link(x) for x in d["resources"] if x in names),
+            "",
+        ]
+        lines += [f"{c['front']}::{c['back']}" for c in d["cards"]]
+        (TARGET / "Baralhos" / f"{fname(d['title'])}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    home = [
+        "# Grade Livre",
+        "",
+        "Cofre gerado a partir do repositório do catálogo. Use a visão de grafo para navegar.",
+        "",
+        "## Trilhas",
+        *[f"- [[{fname(t['title'])}]]" for t in data["trails"]],
+        "",
+        "## Áreas",
+        *[f"- [[{fname(a)}]]" for a in sorted(by_area)],
+    ]
     (TARGET / "Início.md").write_text("\n".join(home) + "\n", encoding="utf-8")
     print(f"Vault at {TARGET}: {sum(1 for _ in TARGET.rglob('*.md'))} notes")
 

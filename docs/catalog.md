@@ -15,41 +15,41 @@ Platforms with a paid part get in with `cost: gratuito com parte paga`, and the 
 
 ## Groups
 
-| Folder | What it has |
-| --- | --- |
-| `br-universities` | subjects and channels of Brazilian universities |
-| `independent-courses` | courses from independent professors and channels |
-| `international` | foreign universities (MIT, Stanford, Harvard, IITs) |
-| `companies` | free programs from companies (Google, Microsoft, Cisco, IBM) |
-| `study-repos` | GitHub repositories with resources or exercises |
-| `curricula` | curricula and study guides (OSSU, Universidade Livre) |
-| `practice` | exercises, online judges, CTFs, simulators, games |
-| `books` | open books, documentation and course platforms |
-| `social` | social media profiles that give study tips |
-| `certifications` | certifications with an exam that is free or cheap, with free official study material |
-| `documentaries` | documentaries and talks about languages, tools and hacker culture |
+| Folder                | What it has                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| `br-universities`     | subjects and channels of Brazilian universities                                      |
+| `independent-courses` | courses from independent professors and channels                                     |
+| `international`       | foreign universities (MIT, Stanford, Harvard, IITs)                                  |
+| `companies`           | free programs from companies (Google, Microsoft, Cisco, IBM)                         |
+| `study-repos`         | GitHub repositories with resources or exercises                                      |
+| `curricula`           | curricula and study guides (OSSU, Universidade Livre)                                |
+| `practice`            | exercises, online judges, CTFs, simulators, games                                    |
+| `books`               | open books, documentation and course platforms                                       |
+| `social`              | social media profiles that give study tips                                           |
+| `certifications`      | certifications with an exam that is free or cheap, with free official study material |
+| `documentaries`       | documentaries and talks about languages, tools and hacker culture                    |
 
 ## Fields
 
 The accepted fields are in `schema/resource.schema.json`. Keys are in English; the values shown on the site
 (name, subject, note) stay in Portuguese. The ones that matter most:
 
-| Field | Rule |
-| --- | --- |
-| `id` | the file name, lowercase with hyphens |
-| `area` | one of the 13 fixed areas |
-| `subject` | the standardized subject from `scripts/subjects.py`; it is what groups alternatives |
-| `topic` | a wider grouping; it groups complements |
-| `language`, `translation` | the original language and what exists in Portuguese: dubbing, official captions, automatic captions |
-| `translation_checked_at` | date the captions were checked through the API; valid for 30 days |
+| Field                          | Rule                                                                                                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                           | the file name, lowercase with hyphens                                                                                                                                                             |
+| `area`                         | one of the 13 fixed areas                                                                                                                                                                         |
+| `subject`                      | the standardized subject from `scripts/subjects.py`; it is what groups alternatives                                                                                                               |
+| `topic`                        | a wider grouping; it groups complements                                                                                                                                                           |
+| `language`, `translation`      | the original language and what exists in Portuguese: dubbing, official captions, automatic captions                                                                                               |
+| `translation_checked_at`       | date the captions were checked through the API; valid for 30 days                                                                                                                                 |
 | `exam_cost`, `exam_checked_at` | for a certification: the exam price as shown on the site ("gratuito", "US$ 99") and the date it was checked on the official page; the site shows both, since prices and free-exam programs change |
-| `verified` | `true` when someone confirmed that the link opens and is the right resource |
-| `note` | shown on the site: what the resource covers, in one or two sentences |
-| `curation_note` | internal: open questions, where the suggestion came from, what is left to check |
-| `added` | date it entered the catalog (YYYY-MM-DD); sorts "Mais recentes" (most recent). Older items do not have it |
-| `featured` | curation's pick for the featured carousel on the home page |
-| `via` | ids of the profiles that suggested the resource; the profile lists its own tips |
-| `skip` | YouTube video ids of the playlist that the lesson list hides: intros, trailers, duplicates, off-topic videos |
+| `verified`                     | `true` when someone confirmed that the link opens and is the right resource                                                                                                                       |
+| `note`                         | shown on the site: what the resource covers, in one or two sentences                                                                                                                              |
+| `curation_note`                | internal: open questions, where the suggestion came from, what is left to check                                                                                                                   |
+| `added`                        | date it entered the catalog (YYYY-MM-DD); sorts "Mais recentes" (most recent). Older items do not have it                                                                                         |
+| `featured`                     | curation's pick for the featured carousel on the home page                                                                                                                                        |
+| `via`                          | ids of the profiles that suggested the resource; the profile lists its own tips                                                                                                                   |
+| `skip`                         | YouTube video ids of the playlist that the lesson list hides: intros, trailers, duplicates, off-topic videos                                                                                      |
 
 ## Social media profiles
 

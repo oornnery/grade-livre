@@ -16,18 +16,18 @@ A referência é a grade curricular, desenhada com o visual do shadcn/ui: neutro
 
 ## Cor
 
-| Token | Claro | Escuro | Uso |
-| --- | --- | --- | --- |
-| `--bg` | `#ffffff` | `#09090b` | fundo, campos, botões outline |
-| `--surface` | `#ffffff` | `#0f0f11` | cards, painéis |
+| Token         | Claro     | Escuro    | Uso                                        |
+| ------------- | --------- | --------- | ------------------------------------------ |
+| `--bg`        | `#ffffff` | `#09090b` | fundo, campos, botões outline              |
+| `--surface`   | `#ffffff` | `#0f0f11` | cards, painéis                             |
 | `--surface-2` | `#f4f4f5` | `#1c1c1f` | hover, badges secundários, blocos apagados |
-| `--fg` | `#09090b` | `#fafafa` | texto, etapas obrigatórias |
-| `--muted` | `#71717a` | `#a1a1aa` | texto secundário |
-| `--line` | `#e4e4e7` | `#27272a` | bordas |
-| `--accent` | `#18181b` | `#fafafa` | botões primários, chips ativos |
-| `--brand` | `#16a34a` | `#22c55e` | logo, progresso, concluído |
-| `--warn` | `#b45309` | `#f59e0b` | pendente, "não verificado" |
-| `--like` | `#e11d48` | `#fb7185` | curtidas |
+| `--fg`        | `#09090b` | `#fafafa` | texto, etapas obrigatórias                 |
+| `--muted`     | `#71717a` | `#a1a1aa` | texto secundário                           |
+| `--line`      | `#e4e4e7` | `#27272a` | bordas                                     |
+| `--accent`    | `#18181b` | `#fafafa` | botões primários, chips ativos             |
+| `--brand`     | `#16a34a` | `#22c55e` | logo, progresso, concluído                 |
+| `--warn`      | `#b45309` | `#f59e0b` | pendente, "não verificado"                 |
+| `--like`      | `#e11d48` | `#fb7185` | curtidas                                   |
 
 Os valores ficam em `design/tokens.json` (também as cores de área, sombras, fontes, raio e alturas de controles);
 `tests/test_tokens.py` falha se os blocos `:root` de `site/index.html` forem diferentes.
@@ -38,13 +38,13 @@ O item atual do menu só muda para `--fg`. As 13 cores de área (`--g1`…`--g13
 
 Geist em tudo, pesos 400, 500 e 600. Geist Mono para contagens, códigos (MC202, 6.006), meta das etapas e texto das issues.
 
-| Uso | Tamanho | Peso |
-| --- | --- | --- |
-| Título da home | 30–46 px, fluido, tracking −0.035em | 600 |
-| Título de página | 28–40 px, fluido | 600 |
-| Seção | 20 px | 600 |
-| Título de card | 15–16 px | 500–600 |
-| Corpo | 14 px, altura de linha 1.55 | 400 |
+| Uso              | Tamanho                             | Peso    |
+| ---------------- | ----------------------------------- | ------- |
+| Título da home   | 30–46 px, fluido, tracking −0.035em | 600     |
+| Título de página | 28–40 px, fluido                    | 600     |
+| Seção            | 20 px                               | 600     |
+| Título de card   | 15–16 px                            | 500–600 |
+| Corpo            | 14 px, altura de linha 1.55         | 400     |
 
 Os controles usam três alturas: 32, 36 e 40 px.
 

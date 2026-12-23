@@ -2,6 +2,19 @@
 
 [English](../decisions.md) · Português
 
+## 23/12/2026
+
+- **CI:** um workflow por tarefa, e o arquivo, o workflow e a verificação no pull request têm o mesmo nome: `lint`,
+  `test`, `image`. `lint` e `test` rodam nos pull requests para o `main` e nos pushes para `main` e `dev`; o `test`
+  também gera a imagem sem publicar, então um Dockerfile quebrado aparece antes do merge.
+- **Releases:** a versão é da release, é sempre o próximo patch e tem notas no GitHub; a tag dela publica a imagem.
+  Isso substitui uma versão e uma tag por commit; as tags antigas ficam como estão.
+- **Formatação:** o `task check` falha quando o Python ou o Markdown está fora do formato (`ruff format`, `rumdl`).
+- **Comparado com o layout habitual dos projetos do mantenedor e mantido como está:** `main` como branch padrão;
+  `compose.yml` e o `.dockerignore` em `docker/`; imagens da documentação em `docs/screenshots/`; configurações lidas
+  de `os.environ`; httpx; as regras atuais do ruff; SQLite, Astro e o CSS próprio do site; Actions fixadas pelo hash do
+  commit; pendências no `TODO.md`, não em issues; `site/index.html` em um arquivo só até as telas passarem para o Astro.
+
 ## 12/12/2026
 
 - **Lançamento sem contas nem IA:** a primeira versão pública roda sem chaves. Cada recurso liga pelas suas chaves no

@@ -78,7 +78,9 @@ def playlist_videos(playlist):
     """The public and unlisted videos of a playlist, in playlist order."""
     titles, token = {}, None
     while True:
-        page = call("playlistItems", part="contentDetails,snippet", playlistId=playlist, maxResults=50, **({"pageToken": token} if token else {}))
+        page = call(
+            "playlistItems", part="contentDetails,snippet", playlistId=playlist, maxResults=50, **({"pageToken": token} if token else {})
+        )
         for it in page.get("items", []):
             titles.setdefault(it["contentDetails"]["videoId"], it["snippet"]["title"])
         token = page.get("nextPageToken")
@@ -86,11 +88,14 @@ def playlist_videos(playlist):
             break
     ids, details = list(titles), {}
     for i in range(0, len(ids), 50):
-        for v in call("videos", part="contentDetails,status", id=",".join(ids[i:i + 50]), maxResults=50).get("items", []):
+        for v in call("videos", part="contentDetails,status", id=",".join(ids[i : i + 50]), maxResults=50).get("items", []):
             details[v["id"]] = v
     # deleted videos are missing from videos.list; private ones come back with their status
-    return [{"id": vid, "t": titles[vid], "s": seconds(v["contentDetails"].get("duration")), "e": v["status"].get("embeddable", True)}
-            for vid in ids if (v := details.get(vid)) and v["status"].get("privacyStatus") in ("public", "unlisted")]
+    return [
+        {"id": vid, "t": titles[vid], "s": seconds(v["contentDetails"].get("duration")), "e": v["status"].get("embeddable", True)}
+        for vid in ids
+        if (v := details.get(vid)) and v["status"].get("privacyStatus") in ("public", "unlisted")
+    ]
 
 
 def targets(only=(), trails_only=False):

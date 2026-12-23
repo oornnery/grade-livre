@@ -1,0 +1,49 @@
+name: image
+# Publishes the production image, the one docker/compose.yml runs, to ghcr.io/<owner>/<repository> as :X.Y.Z and
+# :latest, from the tag vX.Y.Z of a release. The refresh workflow runs it again on the last release, for new lessons.
+on:
+  push: { tags: ["v*"] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: image }
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      # main only takes commits that passed lint and test, so nothing unchecked is published
+      - name: the tag is the version in pyproject.toml, on main
+        run: |
+          version="v$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml)"
+          test "$GITHUB_REF" = "refs/tags/$version" || { echo "::error::$GITHUB_REF is not the tag $version"; exit 1; }
+          git merge-base --is-ancestor HEAD origin/main || { echo "::error::$version is not on main"; exit 1; }
+      # the lessons the refresh workflow mapped (YouTube API data, kept only in the Actions cache); without them the
+      # image is built without lesson lists. They go into the context through docker/Dockerfile.dockerignore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with: { path: build/youtube, key: youtube-, restore-keys: youtube- }
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=raw,value=latest
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: prod
+          # the site's public address, a repository variable (Settings, Variables); the same value as in .env
+          build-args: PUBLIC_URL=${{ vars.PUBLIC_URL }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

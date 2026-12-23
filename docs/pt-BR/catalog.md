@@ -15,41 +15,41 @@ Plataformas com parte paga entram com `cost: gratuito com parte paga`, e a nota 
 
 ## Grupos
 
-| Pasta | O que tem |
-| --- | --- |
-| `br-universities` | disciplinas e canais de universidades brasileiras |
-| `independent-courses` | cursos de professores e canais independentes |
-| `international` | universidades estrangeiras (MIT, Stanford, Harvard, IITs) |
-| `companies` | programas gratuitos de empresas (Google, Microsoft, Cisco, IBM) |
-| `study-repos` | repositórios do GitHub com materiais ou exercícios |
-| `curricula` | currículos e guias de estudo (OSSU, Universidade Livre) |
-| `practice` | exercícios, juízes online, CTFs, simuladores, jogos |
-| `books` | livros abertos, documentação e plataformas de cursos |
-| `social` | perfis em redes sociais que dão dicas de estudo |
-| `certifications` | certificações com exame gratuito ou barato e material oficial de estudo gratuito |
-| `documentaries` | documentários e palestras sobre linguagens, ferramentas e cultura hacker |
+| Pasta                 | O que tem                                                                        |
+| --------------------- | -------------------------------------------------------------------------------- |
+| `br-universities`     | disciplinas e canais de universidades brasileiras                                |
+| `independent-courses` | cursos de professores e canais independentes                                     |
+| `international`       | universidades estrangeiras (MIT, Stanford, Harvard, IITs)                        |
+| `companies`           | programas gratuitos de empresas (Google, Microsoft, Cisco, IBM)                  |
+| `study-repos`         | repositórios do GitHub com materiais ou exercícios                               |
+| `curricula`           | currículos e guias de estudo (OSSU, Universidade Livre)                          |
+| `practice`            | exercícios, juízes online, CTFs, simuladores, jogos                              |
+| `books`               | livros abertos, documentação e plataformas de cursos                             |
+| `social`              | perfis em redes sociais que dão dicas de estudo                                  |
+| `certifications`      | certificações com exame gratuito ou barato e material oficial de estudo gratuito |
+| `documentaries`       | documentários e palestras sobre linguagens, ferramentas e cultura hacker         |
 
 ## Campos
 
 Os campos aceitos estão em `schema/resource.schema.json`. As chaves são em inglês; os valores mostrados no site
 (nome, disciplina, nota) ficam em português. Os que mais importam:
 
-| Campo | Regra |
-| --- | --- |
-| `id` | o nome do arquivo, em minúsculas com hífens |
-| `area` | uma das 13 áreas fixas |
-| `subject` | a disciplina padronizada de `scripts/subjects.py`; é o que agrupa as alternativas |
-| `topic` | um agrupamento mais amplo; agrupa os complementos |
-| `language`, `translation` | o idioma original e o que existe em português: dublagem, legendas oficiais, legendas automáticas |
-| `translation_checked_at` | data em que as legendas foram conferidas pela API; vale por 30 dias |
+| Campo                          | Regra                                                                                                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                           | o nome do arquivo, em minúsculas com hífens                                                                                                                                                             |
+| `area`                         | uma das 13 áreas fixas                                                                                                                                                                                  |
+| `subject`                      | a disciplina padronizada de `scripts/subjects.py`; é o que agrupa as alternativas                                                                                                                       |
+| `topic`                        | um agrupamento mais amplo; agrupa os complementos                                                                                                                                                       |
+| `language`, `translation`      | o idioma original e o que existe em português: dublagem, legendas oficiais, legendas automáticas                                                                                                        |
+| `translation_checked_at`       | data em que as legendas foram conferidas pela API; vale por 30 dias                                                                                                                                     |
 | `exam_cost`, `exam_checked_at` | numa certificação: o preço do exame como aparece no site ("gratuito", "US$ 99") e a data em que foi conferido na página oficial; o site mostra os dois, porque preços e programas de exame grátis mudam |
-| `verified` | `true` quando alguém confirmou que o link abre e é o material certo |
-| `note` | aparece no site: o que o material cobre, em uma ou duas frases |
-| `curation_note` | interna: dúvidas em aberto, de onde veio a sugestão, o que falta conferir |
-| `added` | data em que entrou no catálogo (YYYY-MM-DD); ordena "Mais recentes". Itens mais antigos não têm |
-| `featured` | escolha da curadoria para o carrossel de destaques da página inicial |
-| `via` | ids dos perfis que sugeriram o material; o perfil lista as próprias dicas |
-| `skip` | ids de vídeos do YouTube da playlist que a lista de aulas esconde: introduções, trailers, duplicados, vídeos fora do tema |
+| `verified`                     | `true` quando alguém confirmou que o link abre e é o material certo                                                                                                                                     |
+| `note`                         | aparece no site: o que o material cobre, em uma ou duas frases                                                                                                                                          |
+| `curation_note`                | interna: dúvidas em aberto, de onde veio a sugestão, o que falta conferir                                                                                                                               |
+| `added`                        | data em que entrou no catálogo (YYYY-MM-DD); ordena "Mais recentes". Itens mais antigos não têm                                                                                                         |
+| `featured`                     | escolha da curadoria para o carrossel de destaques da página inicial                                                                                                                                    |
+| `via`                          | ids dos perfis que sugeriram o material; o perfil lista as próprias dicas                                                                                                                               |
+| `skip`                         | ids de vídeos do YouTube da playlist que a lista de aulas esconde: introduções, trailers, duplicados, vídeos fora do tema                                                                               |
 
 ## Perfis em redes sociais
 

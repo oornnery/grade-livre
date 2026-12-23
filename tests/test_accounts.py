@@ -172,7 +172,9 @@ def test_donation_channels_come_from_env_and_links_only_over_https(client, monke
     monkeypatch.setenv("DONATE_PATREON", "https://www.patreon.com/gradelivre")
     monkeypatch.setenv("DONATE_PICPAY", "javascript:alert(1)")
     assert client.get("/api/me").json()["donate"] == {
-        "pix": "123e4567-e89b-12d3-a456-426614174000", "patreon": "https://www.patreon.com/gradelivre"}
+        "pix": "123e4567-e89b-12d3-a456-426614174000",
+        "patreon": "https://www.patreon.com/gradelivre",
+    }
     monkeypatch.setenv("DONATE_PIX", "x" * (accounts.PIX_MAX + 1))
     monkeypatch.setenv("DONATE_PATREON", "http://www.patreon.com/gradelivre")
     assert client.get("/api/me").json()["donate"] == {}
@@ -182,7 +184,8 @@ def test_pix_code_matches_the_central_bank_example():
     # the static code in the Central Bank's BR Code manual, checksum included
     assert accounts.pix_code("123e4567-e12b-12d1-a456-426655440000", "Fulano de Tal", "BRASILIA") == (
         "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
-        "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D")
+        "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"
+    )
 
 
 def test_pix_qr_code_is_served_only_for_a_key_that_is_set(client, monkeypatch):

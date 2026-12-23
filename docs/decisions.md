@@ -2,6 +2,19 @@
 
 English · [Português](pt-BR/decisions.md)
 
+## 2026-12-23
+
+- **CI:** one workflow per job, and the file, the workflow and the check on the pull request share one name: `lint`,
+  `test`, `image`. `lint` and `test` run on pull requests to `main` and on pushes to `main` and `dev`; `test` also
+  builds the image without publishing it, so a broken Dockerfile shows before the merge.
+- **Releases:** a version belongs to a release, is always the next patch and has notes on GitHub; its tag publishes the
+  image. This replaces one version and one tag per commit; the old tags stay as they are.
+- **Formatting:** `task check` fails when the Python or the Markdown is out of format (`ruff format`, `rumdl`).
+- **Compared with the maintainer's usual project layout and kept as it is:** `main` as the default branch;
+  `compose.yml` and the `.dockerignore` in `docker/`; images of the docs in `docs/screenshots/`; settings read from
+  `os.environ`; httpx; the current ruff rules; SQLite, Astro and the site's own CSS; Actions pinned by commit hash;
+  pending work in `TODO.md`, not in issues; `site/index.html` as one file until its views move to Astro.
+
 ## 2026-12-12
 
 - **Launch without accounts or AI:** the first public version runs with no keys. Each feature turns on by its keys in

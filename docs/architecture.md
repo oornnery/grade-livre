@@ -8,7 +8,7 @@ FastAPI app. The migration moves the single page's views to Astro one by one ([d
 
 ## Today
 
-```
+```text
 YAML (catalog/, trails/, decks/)                  YouTube Data API
         │                                                 │
         │ scripts/validate.py  (schema/, ids, links)      │ scripts/map_youtube.py, map_videos.py, check_*.py
@@ -73,7 +73,7 @@ visitor → reverse proxy (TLS) → container (127.0.0.1:8003) → app/main.py
 
 ## Code
 
-```
+```text
 app/
   build.py       generates dist/: validates, runs scripts/build_data.py, splits CSS and JS out of site/index.html,
                  copies the static pages from web/dist/
@@ -104,21 +104,21 @@ schema/          resource, trail and deck (JSON Schema)
 design/tokens.json   colors, fonts, radius and control heights (tests/test_tokens.py keeps site/index.html in sync)
 catalog/<group>/<id>.yaml, trails/<id>.yaml, decks/<id>.yaml
 docker/          Dockerfile (dev, prod), compose.yml, compose.dev.yml
-.github/         CI, weekly link check, version tags, Dependabot, issue forms
+.github/         CI (lint, test, image), lessons twice a month, weekly link check, Dependabot, issue forms
 ```
 
 ## Data
 
-| File | What it has | Who writes it |
-| --- | --- | --- |
-| `catalog/<group>/<id>.yaml` | one resource: name, institution, subject, language, translation, license, link, note | curation, by pull request |
-| `trails/<id>.yaml` | modules and steps in order, required or elective, comment | curation |
-| `decks/<id>.yaml` | questions and answers, linked to resources | curation |
-| `build/youtube/` | `channels/<channel id>.json` (each channel's playlists), `playlists.json` (counts), `videos.json` (lessons) | scripts, with the API key |
-| `dist/data.json` | catalog + subjects + sequences, ready for the site | `build_data.py` |
-| `dist/mapped.json` | playlists found and not yet reviewed | `build_data.py` |
-| `dist/videos.json` | the lessons of each playlist: id, title, seconds, embeddable; only when `build/youtube/videos.json` exists | `build_data.py` |
-| `web/dist/` | the static pages, copied into `dist/` | `npm run build` in `web/` |
+| File                        | What it has                                                                                                 | Who writes it             |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `catalog/<group>/<id>.yaml` | one resource: name, institution, subject, language, translation, license, link, note                        | curation, by pull request |
+| `trails/<id>.yaml`          | modules and steps in order, required or elective, comment                                                   | curation                  |
+| `decks/<id>.yaml`           | questions and answers, linked to resources                                                                  | curation                  |
+| `build/youtube/`            | `channels/<channel id>.json` (each channel's playlists), `playlists.json` (counts), `videos.json` (lessons) | scripts, with the API key |
+| `dist/data.json`            | catalog + subjects + sequences, ready for the site                                                          | `build_data.py`           |
+| `dist/mapped.json`          | playlists found and not yet reviewed                                                                        | `build_data.py`           |
+| `dist/videos.json`          | the lessons of each playlist: id, title, seconds, embeddable; only when `build/youtube/videos.json` exists  | `build_data.py`           |
+| `web/dist/`                 | the static pages, copied into `dist/`                                                                       | `npm run build` in `web/` |
 
 Duplicates are not deleted: resources of the same subject (`subject`) show up as alternatives; of the same topic, as
 complements ([catalog](catalog.md)).
@@ -128,7 +128,7 @@ complements ([catalog](catalog.md)).
 The static pages above are the first step. Next, the single page's views (explore with search, map, review, the
 trail grid, suggestion form) move to Astro, and the hash routes give way to real URLs.
 
-```
+```text
 YAML ──► Astro (build) ──► one page per subject, trail and course + sitemap + search index
                                │
 visitor → reverse proxy (TLS) → container ─┬─ static pages

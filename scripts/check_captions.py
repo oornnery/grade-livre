@@ -28,8 +28,10 @@ KEEP = {"dublado", "versão brasileira"}
 
 
 def call(resource, **params):
-    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/" + resource + "?" + urllib.parse.urlencode(params),
-                                 headers={"X-Goog-Api-Key": KEY} if KEY else {})
+    req = urllib.request.Request(
+        "https://www.googleapis.com/youtube/v3/" + resource + "?" + urllib.parse.urlencode(params),
+        headers={"X-Goog-Api-Key": KEY} if KEY else {},
+    )
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
